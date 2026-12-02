@@ -1,6 +1,6 @@
 # CityMETER Administrative Area — data method
 
-Release 0.1.0 · built 2026-12-02 · research sheet “Administrative area” (Google Sheets, 22 tabs; registry row `research.TH.local-administrative-organizations`, R01_DATASETS row 43). The sheet itself is private and never committed; `data/index.json` records the SHA-256 of the export this build read.
+Release 0.2.0 (Locale Insight, §10–§13) · built 2026-12-02 · research sheet “Administrative area” (Google Sheets, 22 tabs; registry row `research.TH.local-administrative-organizations`, R01_DATASETS row 43). The sheet itself is private and never committed; `data/index.json` records the SHA-256 of the export this build read.
 
 ## 1. What the page reads
 
@@ -46,7 +46,7 @@ Names, units and groups follow the dataset list of CityMETER · Commercial Distr
 ## 5. Comparison and highlights
 
 - Rank: among units of the same type with a counted record of the layer (the province's, and the country's). A unit without a record is not ranked.
-- Highlights (“จุดเด่น”): the layers where a unit sits in the top 10% of its type nationwide (at least 10 peers with a record), best first, at most 3. They say where a unit stands among its peers; they are not a score of the unit.
+- Highlights (“เด่นเรื่อง”): the layers where a unit sits in the top 10% of its type nationwide (at least 10 peers with a record), best first, 4 shown (the tile counts them all); for a province, the layers where its counted total is in the top 10% of the provinces with a record (at least 10), at most 6. Top 10% is read both ways: rank within the first tenth and level (§10) 90 or more — a count shared by many peers is not a highlight (30 of the 31 provinces with a counted airport have one: none of them is “top 10%” for airports). They say where an area stands among its peers; they are not a score of the area.
 - First finding (country, area type): outside Bangkok, the share of a layer's counted records in เทศบาลนคร and เทศบาลเมือง against their share of the production area of all อปท. (restaurants 44% in 1.3% of the area; schools 7%).
 - Concentration (a layer): the smallest number of units holding half of the counted records.
 
@@ -84,3 +84,30 @@ npm test
 - Every layer lists what its source lists: not a census of places (07_POI_SOURCES `coverage_scope` partial_coordinate_coverage_not_census).
 - The sheet's release gates are open (05_REVIEW_QUEUE): the DLA register has not been compared code by code (QA-G01), and the rights and legal standing of the outlines are not established (QA-G02).
 - The 30 m edge rule leaves out real places near a unit's edge; a small unit with long edges loses more of them.
+
+## 10. Levels (Locale Insight)
+
+- A level is the mid-rank percentile 0–100 of a value among its peers: the share of peers below it plus half the share equal to it (`js/levels.js`, as Commercial District reads its neighbourhoods).
+- Peers of a unit and a layer: the units of the same type nationwide with a counted record of the layer. A unit without a record, and the 24 units the sheet has no count for, are not peers and have no level — never level 0.
+- Peers of a province: the 77 provinces with a value of the same figure (registered people, visitors, new vehicles, GPP, local-government revenue, local roads). Bangkok has no level for revenue and roads: both are outside their sources' scope.
+- A level is printed as a number (and as five steps on the meters); its colour is the LDS 0.9.7 `count` LUT, sample round(level × 40 / 100) of 41 (Commercial District's exception D-V1d). A level is a reading of position, never a score, and two levels are never added.
+- “*” marks a layer held by fewer than 10 units of the type: too few to place.
+
+## 11. Profiles («ใครน่าจะอยู่ตรงนี้»)
+
+- Fifteen profiles in three groups (คนอยู่ · ผู้มาเยือน · คนมาทำงานและเรียน), their words, pictograms and weeks from Commercial District's `js/personas.js`, read on a unit's layers (`js/personas.js`).
+- A profile holds when every layer it needs has a counted record in the unit (travellers: any one of the layers airports, long-distance rail stops, rail stations, intercity buses or piers). Its clarity is the level of its first layer among units of the same type: ชัดมาก at 80 or more, ชัด at 50 or more, not shown below 50; with fewer than 10 peers it reads ชัด and is marked.
+- One profile per group, the clearest, at most three per unit. A profile is an Inference from counts of places, never a count of people, customers, footfall or sales.
+- The week strip (Mon–Fri, Sat–Sun × 24 hours) is a Hypothesis written for the profile: no hour is measured; its five steps are relative to the profile's own busiest hour (a daypart, not footfall).
+
+## 12. Province character and figure cards
+
+- The triangle: three levels among the 77 provinces — อยู่ = registered population Oct 2026, เที่ยว = visitors Nov 2025–Oct 2026 (Apr–Oct 2026 preliminary), ค้าขาย = GPP 2024. Each corner is “high” at level 50 or more, which gives eight types (ครบสามด้าน … เบาบาง); the page says how many provinces share the type. Not a score of liveability or investment.
+- Figure cards keep each source's unit and period (§7) and add its level among the 77, a 12- or 24-month sparkline where the sheet has months, the revenue years 2017–2024 as columns, and parts bars where the sheet splits the figure (Thai/foreign visitors; own, allocated and grant revenue; concrete, asphalt and gravel roads). Nothing is added to or divided by another figure.
+- A province's units by type: counts and production areas of its units by type, as two parts bars.
+
+## 13. Pictograms, locators and map labels
+
+- Pictograms: Material Symbols Rounded (Apache-2.0), a static FILL 0 / wght 300 / GRAD 0 / opsz 24 subset of 92 roles (`assets/icons/material-pictogram-300.woff2`, SHA-256 31441679…5f53), built by `scripts/build-pictogram-font.py` from the variable font with SHA-256 7e74e365…c97c — Commercial District's glyph table plus the roles of this page. Each layer has one role (`js/insight.js` LAYER_ICON); the word always stands beside it.
+- Locators: the unit's outline drawn in its province (until the province's frame loads, a dot at the unit's label point), and the province highlighted in Thailand, from the same outlines as the map.
+- Map labels: with a layer open, every count label carries the layer's pictogram (the glyph's codepoint, `ROLE_CODEPOINT`, tested against the font's manifest).

@@ -16,7 +16,9 @@
 import {registerDataNames} from './lang.js';
 import {decodeIndex, decodeMetrics, searchUnits, shortName} from './model.js';
 import {measureList, resolveMeasure, DEFAULT_MEASURE, GROUP_LABEL, provinceValue, unitValue, L, isEnglish, nameOf, unitWord, inScope} from './measures.js';
-import {renderCountry, renderProvince, renderUnit, tableRows, renderTable, esc, num, valueText, stateText, provinceName, unitName, unitLabel, typeName} from './panel.js';
+import {renderCountry, renderProvince, renderUnit, unitLocator, tableRows, renderTable, esc, num, valueText, stateText, provinceName, unitName, unitLabel, typeName} from './panel.js';
+import {unitLevels} from './levels.js';
+import {provinceCharacter, provinceFigureLevels, layerGlyph} from './insight.js';
 import {rampFor, rampLegendHTML, inkFor} from './scales.js';
 import {installLayers, setUnitOutlines, paintStates, flag, installAreaLabels, cssVar, SOURCES, LAYERS, UNIT_LABEL_MIN_ZOOM} from './maplayers.js';
 import {loadMapLibrary} from './shell/vendors.js';
@@ -83,7 +85,9 @@ function restore(own) {
 
 /* ---------- context ---------- */
 const measure = () => resolveMeasure(state.measure, state.metrics);
-const ctx = () => ({index: state.index, metrics: state.metrics, pdata: state.pdata, measure: measure(), level: state.level, province: state.province, unit: state.unit});
+const ctx = () => ({index: state.index, metrics: state.metrics, pdata: state.pdata, measure: measure(), level: state.level, province: state.province, unit: state.unit,
+  levels: state.levels, character: state.character, figureLevels: state.figureLevels, provincesGeo: state.provincesGeo,
+  provinceFeature: code => state.provinceFeatures?.get(code) || null, frameOf: code => state.frames.get(code) || null});
 
 /* ---------- theme ---------- */
 const theme = () => document.documentElement.dataset.theme;
@@ -312,6 +316,8 @@ function cameraPadding() {
 function renderLabels() {
   if (!state.provinceLabels || !state.unitLabels) return;
   const m = measure();
+  // the layer's pictogram before every count on the map's labels (the words of the legend say which layer)
+  $('map').closest('.map-panel')?.style.setProperty('--label-glyph', m.kind === 'layer' ? layerGlyph(m.layer.key) : 'none');
   const c = ctx();
   if (state.level === 'country') {
     const items = state.index.provinces.map(p => {
@@ -346,6 +352,10 @@ async function ensureFrame(code) {
     state.frames.set(code, fc);
     state.framesLoading.delete(code);
     if (state.province === code) paintMap({fit: false});
+    if (state.level === 'unit' && state.province === code) {
+      const slot = document.querySelector('#panel-view [data-locator]');
+      if (slot) slot.innerHTML = unitLocator(ctx(), state.unit);
+    }
     return fc;
   }).catch(e => {
     state.framesLoading.delete(code);
@@ -597,7 +607,11 @@ async function init() {
     state.index.locales = indexJSON.locales || {};
     state.metrics = decodeMetrics(metricsJSON, state.index.n);
     state.pdata = pdataJSON?.provinces || {};
+    state.levels = unitLevels(state.index, state.metrics);
+    state.character = provinceCharacter(state.pdata);
+    state.figureLevels = provinceFigureLevels(state.pdata);
     state.provincesGeo = provincesJSON;
+    state.provinceFeatures = new Map((provincesJSON?.features || []).map(f => [String(f.id ?? f.properties?.id), f]));
     state.measures = measureList(state.metrics);
     registerDataNames({index: state.index, metrics: state.metrics});
     restore(nav.read());

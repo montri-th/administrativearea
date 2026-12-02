@@ -1,18 +1,22 @@
 # CityMETER · Administrative Area
 
-> Thailand's 77 provinces drilled down to the 7,774 local governments (อปท.: city, town and subdistrict municipalities, subdistrict administrative organisations, Pattaya) that have an outline and Bangkok's 180 khwaeng, read one layer at a time as a count per area (46 layers of the research sheet “Administrative area”) or as a province indicator, every unit compared only with units of its own type. A Landometer CityMETER public demo, release 0.1.0 (2026-12-02). Research sheet read 2026-12-02.
+> Thailand's 77 provinces drilled down to the 7,774 local governments (อปท.: city, town and subdistrict municipalities, subdistrict administrative organisations, Pattaya) that have an outline and Bangkok's 180 khwaeng, read one layer at a time as a count per area (46 layers of the research sheet “Administrative area”) or as a province indicator, every unit compared only with units of its own type. A Landometer CityMETER public demo, release 0.2.0 (2026-12-02; Locale Insight panels). Research sheet read 2026-12-02.
 
 What one figure means:
 - a layer value = the number of the layer's source records whose point lies strictly inside one unit, about 30 m or more from its edge (the sheet's rule JOIN-01/JOIN-06). Points on an edge, over two units or with conflicting data are in no count. Each layer has its own unit (places, permits, registrations, rai for parks) and is never added to another layer.
 - a blank = no admitted record in this snapshot (the sheet writes no zero). It is not 0 and not “none exist”. Bangkok-only layers (motorcycle taxi stands, condominiums) are outside the scope of every other province.
 - a rank = the unit's position among units of the same type with a record of that layer (in the province, and nationwide). A rank is not a quality score.
+- a level (0–100) = the mid-rank percentile of a value among its peers: units of the same type nationwide with a record of the layer, or the 77 provinces. A position, not a score; no record = no level, never 0.
+- a profile («ใครน่าจะอยู่ตรงนี้») = an inference from a unit's counts of places (Commercial District's profiles), with a hypothetical week. Not a count of people, customers or footfall.
+- the province triangle = levels among the 77 provinces of registered population (Oct 2026), visitors (12 months to Oct 2026) and GPP 2024; eight types split at level 50. Not a liveability or investment score.
 - province indicators = official totals per province as the sheet records them (BORA registered population Oct 2026; Ministry of Tourism and Sports visitors Nov 2025–Oct 2026, partly preliminary; DLT new vehicle registrations Jan–Oct 2026; NESDC GPP 2024 preliminary; local-government revenue FY2024 and local roads 2024, Bangkok outside both sources' scope).
 - units and outlines = the sheet's analytical units (09_BOUNDARY_RULES GEO-01); outlines from CityMETER production, the same ones the sheet counted in, simplified for display. Not legal boundaries.
 
-Snapshot (release 0.1.0; recompute from data):
+Snapshot (release 0.2.0; recompute from data):
 - 77 provinces · 7,954 units: 30 city municipalities, 195 town municipalities, 2,247 subdistrict municipalities, 5,300 subdistrict administrative organisations, Pattaya (special), 1 under type review, 180 khwaeng.
 - Outside Bangkok, the 225 city and town municipalities cover 1.3% of the local governments' area but hold 44% of the restaurants counted in local governments (3,964 of 9,082), 43% of the pharmacies (903 of 2,082) and 7% of the schools (2,085 of 29,801).
 - Half of the 13,005 restaurants counted in all units are in 130 units; 2,152 units have at least one.
+- Province triangles: 26 of 77 provinces are high (level 50+) on all three of live, visit and trade; 22 on none.
 
 Deep links (https://montri-th.github.io/administrativearea/, the shared CityMETER address grammar):
 - ?at={province} | ?at={province}/M/{lao_code} | ?at=BKK/S/{khwaeng code} — e.g. CMI, CBI/M/03200701, BKK/S/103301

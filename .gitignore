@@ -3,3 +3,5 @@ node_modules/
 evidence/
 *.xlsx
 .DS_Store
+handoff/handoff-manifest.json
+__pycache__/

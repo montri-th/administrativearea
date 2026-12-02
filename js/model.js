@@ -86,24 +86,6 @@ export function rankAmong(values, i, peers) {
   return {rank: above + 1, of, value: v};
 }
 
-/**
- * Highlights of a unit: the layers where it stands highest among every unit of its type in the country, by the share of
- * its peers with a counted value that it is ahead of. A layer needs at least `minPeers` peers with a value, and the unit
- * must sit in the top `topShare` of them. Returns at most `limit`, best first.
- */
-export function highlightsOf(metrics, index, i, {peers = index.peersOf(i), limit = 3, minPeers = 10, topShare = 0.1} = {}) {
-  const out = [];
-  for (const l of metrics.layers) {
-    const r = rankAmong(l.values, i, peers);
-    if (!r || r.of < minPeers) continue;
-    const share = r.rank / r.of;
-    if (share > topShare) continue;
-    out.push({layer: l, ...r, share});
-  }
-  out.sort((a, b) => a.share - b.share || a.rank - b.rank || b.value - a.value);
-  return out.slice(0, limit);
-}
-
 /** Sum of a layer over a list of units (missing values are skipped); null when no unit has a value. */
 export function sumOver(values, list) {
   let s = 0, any = false;

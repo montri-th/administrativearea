@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "documentType": "product-brief",
   "productId": "citymeter-administrativearea",
-  "productVersion": "0.1.0",
-  "releaseTag": "20261202-r1",
+  "productVersion": "0.2.0",
+  "releaseTag": "20261202-r2",
   "updatedOn": "2026-12-02",
   "liveUrl": "https://montri-th.github.io/administrativearea/",
   "familyUrl": "https://citymeter.pages.dev/administrativearea/",
@@ -83,6 +83,43 @@
     "A7 41-sample legend",
     "A8 English has no untranslated Thai except proper names",
     "A9 393 px no horizontal scroll, secondary items never cover content",
-    "A10 GitHub Pages bytes equal the commit"
-  ]
+    "A10 GitHub Pages bytes equal the commit",
+    "A11 every panel shows a picture (locator, pictogram tiles) before its first paragraph",
+    "A12 every pictogram has its word",
+    "A13 every level is printed with its peer group"
+  ],
+  "localeInsight": {
+    "basis": "owner review 2026-12-02 18:43 (AGENTS.md, VERBATIM): a Locale Insight section like Commercial District, adapted to อปท./แขวง and provinces; visuals, charts, icons and colours over text",
+    "country": [
+      "first finding as two share bars with map actions",
+      "totals",
+      "provinces by triangle type (8)",
+      "province ranking",
+      "area types"
+    ],
+    "province": [
+      "locator in Thailand",
+      "tiles: people, km², units, layers with a record",
+      "units by type (count, area)",
+      "triangle live · visit · trade (levels among 77)",
+      "six figure cards (level, sparkline, columns, parts)",
+      "highlights: top 10% of provinces"
+    ],
+    "unit": [
+      "locator in its province",
+      "tiles: area, layers n/46, highlights, peers of the type",
+      "highlights: top 10% of the type nationwide (>= 10 peers)",
+      "profiles: <= 3, one per group, clarity >= 50 (Inference; weeks Hypothesis)",
+      "profile by Land/Location/Living with level tracks",
+      "full table folded"
+    ],
+    "level": "mid-rank percentile 0-100 among peers (js/levels.js); colour LDS count LUT 41 samples (family exception D-V1d); printed as a number; never added",
+    "pictograms": "assets/icons/material-pictogram-300.woff2 (92 roles, Material Symbols Rounded FILL0 wght300, Apache-2.0); always beside a word",
+    "evidenceLabels": {
+      "figures": "Observed fact",
+      "levels, highlights, triangle types": "Benchmark interpretation (peer group named)",
+      "profiles": "Inference",
+      "weeks": "Hypothesis"
+    }
+  }
 }

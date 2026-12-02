@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './helpers.js';
-import {shortName, rankAmong, highlightsOf, searchUnits, areaRai} from '../js/model.js';
+import {shortName, rankAmong, searchUnits, areaRai} from '../js/model.js';
 import {resolveMeasure, provinceValue, unitValue, measureList, provenance, inScope} from '../js/measures.js';
 import {halfIn, cityShare, valueText, tableRows} from '../js/panel.js';
 import {rampFor, COUNT_SCALE, DELTA_SCALE, PRICE_SCALE, CAPITA_SCALE} from '../js/scales.js';
@@ -53,14 +53,6 @@ test('the first findings are computed from the data (no constant in the page)', 
   const h = halfIn(metrics.byKey.get('restaurant').values, all);
   assert.equal(h.total, 13005);
   assert.ok(h.k > 0 && h.k < h.withValue);
-});
-
-test('highlights: top 10% of the same type nationwide, with a named peer count', () => {
-  const {index, metrics} = load();
-  const i = index.byRef.get('S:103301');
-  const hl = highlightsOf(metrics, index, i);
-  assert.ok(hl.length >= 1);
-  for (const h of hl) assert.ok(h.rank / h.of <= 0.1 && h.of >= 10);
 });
 
 test('search finds provinces, อปท. by the bare name and แขวง by English', () => {
