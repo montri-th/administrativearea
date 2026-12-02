@@ -31,6 +31,7 @@ from shapely.validation import make_valid
 SHEET_NAME = 'Administrative area'
 GEOM_URL = 'https://landometer.com/api/v2/citymeter-v3/grocery/info/geom/{uuid}/{kind}'
 BASE_URL = 'https://landometer.com/api/v2/citymeter-v3/base/info/'
+COUNTED_OUTLINES_AS_OF = '2026-10-04'  # the outline set the sheet counted in (CM-LAO-2026-10-04, 10_DEMO_BOUNDARIES)
 SIMPLIFY_INTERVAL_M = 20
 PRECISION = 0.00001
 
@@ -528,6 +529,11 @@ def main():
     sheet_release = [text(r['release_id']) for r in releases12 if text(r['release_id']).startswith('ADMIN-')]
     built_on = datetime.date.today().isoformat()
     index = {
+        # `meta`: the dates this file states, under keys the family's release record reads (citymeter-pages-deploy
+        # assemble.py describe_demo: keys ending asOf/On/From/To); `metadata` keeps the full provenance.
+        'meta': {'sheetReadOn': built_on, 'baseInfoReadOn': min(v[2] for v in base_receipts.values())[:10],
+                 'outlinesFrom': retrieved[0][:10], 'outlinesTo': retrieved[-1][:10],
+                 'countedOutlinesAsOf': COUNTED_OUTLINES_AS_OF, 'builtOn': built_on},
         'metadata': {
             'dataset': 'Administrative area', 'registryId': 'research.TH.local-administrative-organizations', 'builtOn': built_on,
             'sheet': {'name': SHEET_NAME, 'exportSha256': sha256_bytes(sheet_bytes), 'tabs': len(tabs), 'releases': sheet_release},
