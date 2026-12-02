@@ -6,10 +6,10 @@
  * units of the same type (a แขวง with the 180 แขวง, a เทศบาลตำบล with the 2,247 เทศบาลตำบล); a unit without a counted
  * record of a layer is not ranked and is never shown as 0.
  */
-import {L, isEnglish, unitWord, nameOf, provinceValue, unitValue, provenance, inScope, INDICATORS, GROUP_LABEL, thaiDate, englishDate, periodText, BANGKOK_ONLY} from './measures.js';
+import {L, isEnglish, nameOf, provinceValue, unitValue, provenance, inScope, INDICATORS, GROUP_LABEL, thaiDate, englishDate, periodText, BANGKOK_ONLY} from './measures.js';
 import {shortName, rankAmong, areaKm2, areaRai, LAYER_GROUPS} from './model.js';
 import {productionHref} from './shell/area-path.js';
-import {esc, num, pct, signed} from './format.js';
+import {esc, num, pct, signed, tg, countWord} from './format.js';
 import {unitInsight, provinceInsight, shareBars, characterMix, locatorSVG, countryLocatorSVG, pic} from './insight.js';
 
 export {esc, num, pct};
@@ -43,7 +43,7 @@ export function valueText(m, r) {
   if (!r || r.state === 'measured') {
     const v = r?.value;
     if (m?.scale === 'delta') return `${signed(v, m.decimals ?? 2)}%`;
-    return `${num(v, m?.decimals ?? (Number.isInteger(v) ? 0 : 1))} ${unitWord(m)}`;
+    return `${num(v, m?.decimals ?? (Number.isInteger(v) ? 0 : 1))} ${m ? countWord(m.unitTh, m.unitEn, v) : ''}`;
   }
   return stateText(r.state);
 }
@@ -120,9 +120,9 @@ export function renderCountry(ctx) {
     parts.push(ahaBlock({
       eyebrow: L('ข้อค้นพบแรก', 'First finding'),
       number: num(h.k),
-      headline: esc(L(`อปท./แขวง จาก ${num(h.of)} หน่วย รวม${m.layer.th}ที่นับได้ครึ่งหนึ่ง`, `of the ${num(h.of)} local governments and khwaeng hold half of the ${m.layer.en.toLowerCase()} counted`)),
+      headline: esc(L(`อปท./แขวง จาก ${num(h.of)} หน่วย รวม${tg(m.layer.th)}ที่นับได้ครึ่งหนึ่ง`, `of the ${num(h.of)} local governments and khwaeng hold half of the ${m.layer.en.toLowerCase()} counted`)),
       copy: esc(L(`นับได้ ${num(h.total)} ${m.layer.unitTh} ใน ${num(h.withValue)} หน่วย${top ? ` · จังหวัดที่มากที่สุด ${provinceName(top.p)} ${num(top.value)} ${m.layer.unitTh}` : ''}`,
-        `${num(h.total)} ${m.layer.unitEn} counted in ${num(h.withValue)} units${top ? ` · most in ${provinceName(top.p)}: ${num(top.value)}` : ''}`)),
+        `${num(h.total)} ${countWord(m.layer.unitTh, m.layer.unitEn, h.total)} counted in ${num(h.withValue)} units${top ? ` · most in ${provinceName(top.p)}: ${num(top.value)}` : ''}`)),
       actions: top ? `<button type="button" class="btn" data-action="open-province" data-id="${esc(top.p.id)}">${esc(L(`ดู${provinceName(top.p)}`, `Open ${provinceName(top.p)}`))}</button>` : '',
     }));
   } else {
@@ -132,7 +132,7 @@ export function renderCountry(ctx) {
     parts.push(ahaBlock({
       eyebrow: L('ข้อค้นพบแรก', 'First finding'),
       number: top ? valueText(m, {value: top.value, state: 'measured'}) : '—',
-      headline: esc(top ? L(`${provinceName(top.p)} มี${m.th}มากที่สุดใน ${num(ranked.length)} จังหวัดที่มีข้อมูล`, `${provinceName(top.p)} has the highest ${m.en.toLowerCase()} of the ${num(ranked.length)} provinces with data`) : ''),
+      headline: esc(top ? L(`${provinceName(top.p)} มี${tg(m.th)}มากที่สุดใน ${num(ranked.length)} จังหวัดที่มีข้อมูล`, `${provinceName(top.p)} has the highest ${m.en.toLowerCase()} of the ${num(ranked.length)} provinces with data`) : ''),
       copy: esc(pos != null ? L(`เพิ่มขึ้น ${num(pos)} จังหวัด · ลดลงหรือเท่าเดิม ${num(ranked.length - pos)} จังหวัด · ${m.periodTh}`, `${num(pos)} provinces up · ${num(ranked.length - pos)} down or level · ${m.periodEn}`)
         : L(`${m.periodTh} · แหล่ง ${m.sourceTh}`, `${m.periodEn} · source ${m.sourceEn}`)),
       actions: top ? `<button type="button" class="btn" data-action="open-province" data-id="${esc(top.p.id)}">${esc(L(`ดู${provinceName(top.p)}`, `Open ${provinceName(top.p)}`))}</button>` : '',
@@ -196,19 +196,19 @@ export function renderProvince(ctx, code) {
   // finding for the measure in this province
   if (m.kind === 'layer') {
     if (!inScope(m.layer, code)) {
-      parts.push(ahaBlock({eyebrow: L('ในจังหวัดนี้', 'In this province'), headline: esc(L(`${m.layer.th}มีเฉพาะกรุงเทพมหานคร`, `${m.layer.en} covers Bangkok only`))}));
+      parts.push(ahaBlock({eyebrow: L('ในจังหวัดนี้', 'In this province'), headline: esc(L(`${tg(m.layer.th)}มีเฉพาะกรุงเทพมหานคร`, `${m.layer.en} covers Bangkok only`))}));
     } else {
       const h = halfIn(m.layer.values, list);
       const ranked = list.filter(i => Number.isFinite(m.layer.values[i])).sort((a, b) => m.layer.values[b] - m.layer.values[a]);
       const pr = provinceRank(ctx, code);
       if (!h.total) {
-        parts.push(ahaBlock({eyebrow: L('ในจังหวัดนี้', 'In this province'), headline: esc(L(`ไม่มี${m.layer.th}ที่นับได้ในรอบนี้`, `No ${m.layer.en.toLowerCase()} counted in this snapshot`)), copy: esc(L('ไม่ใช่การยืนยันว่าไม่มีในพื้นที่: จุดที่อยู่บนแนวขอบหรือยังไม่ผ่านการตรวจไม่ถูกนับ', 'This does not confirm there are none: points on an edge or not yet checked are not counted'))}));
+        parts.push(ahaBlock({eyebrow: L('ในจังหวัดนี้', 'In this province'), headline: esc(L(`ไม่มี${tg(m.layer.th)}ที่นับได้ในรอบนี้`, `No ${m.layer.en.toLowerCase()} counted in this snapshot`)), copy: esc(L('ไม่ใช่การยืนยันว่าไม่มีในพื้นที่: จุดที่อยู่บนแนวขอบหรือยังไม่ผ่านการตรวจไม่ถูกนับ', 'This does not confirm there are none: points on an edge or not yet checked are not counted'))}));
       } else {
         const first = ranked[0];
         parts.push(ahaBlock({
           eyebrow: L('ในจังหวัดนี้', 'In this province'),
-          number: `${num(h.total)} ${L(m.layer.unitTh, m.layer.unitEn)}`,
-          headline: esc(L(`${m.layer.th}ที่นับได้ในจังหวัดนี้${pr ? ` · อันดับ ${num(pr.rank)} จาก ${num(pr.of)} จังหวัดที่มีระเบียน` : ''}`, `${m.layer.en} counted in this province${pr ? ` · ${ordinal(pr.rank)} of ${num(pr.of)} provinces with a record` : ''}`)),
+          number: `${num(h.total)} ${countWord(m.layer.unitTh, m.layer.unitEn, h.total)}`,
+          headline: esc(L(`${tg(m.layer.th)}ที่นับได้ในจังหวัดนี้${pr ? ` · อันดับ ${num(pr.rank)} จาก ${num(pr.of)} จังหวัดที่มีระเบียน` : ''}`, `${m.layer.en} counted in this province${pr ? ` · ${ordinal(pr.rank)} of ${num(pr.of)} provinces with a record` : ''}`)),
           copy: `${esc(L(`ครึ่งหนึ่งอยู่ใน ${num(h.k)} จาก ${num(h.of)} ${bkk ? 'แขวง' : 'อปท.'}`, `Half are in ${num(h.k)} of the ${num(h.of)} ${bkk ? 'khwaeng' : 'local governments'}`))} · ${esc(L('มากที่สุด', 'most'))} <button type="button" class="link-button" data-action="open-unit" data-id="${first}"${thaiLang(unitName(index, first))}>${esc(unitName(index, first))}</button> ${esc(num(m.layer.values[first]))}`,
         }));
       }
@@ -243,7 +243,7 @@ function unitRankSection(ctx, list) {
   if (!ranked.length) return '';
   const max = m.layer.values[ranked[0]];
   const rows = ranked.slice(0, 10).map((i, k) => barRow({id: i, action: 'open-unit', rank: k + 1, name: unitLabel(index, i), sub: typeName(typeOf(index, i)), value: m.layer.values[i], max, m, thai: EN && !index.units.nameEn[i]})).join('');
-  return `<section class="section" aria-labelledby="unit-rank-title"><div class="section-heading"><h3 id="unit-rank-title">${esc(L(`มี${m.layer.th}มากที่สุด`, `Most ${m.layer.en.toLowerCase()}`))}</h3><button type="button" class="link-button" data-action="open-table">${esc(L(`ดูทั้ง ${num(list.length)} หน่วย`, `All ${num(list.length)} units`))}</button></div><ol class="bar-list">${rows}</ol><p class="hint">${esc(L(`${num(list.length - ranked.length)} หน่วยไม่มีระเบียนที่นับได้ในรอบนี้ ไม่ใช่ 0 ที่ยืนยันแล้ว`, `${num(list.length - ranked.length)} units have no admitted record in this snapshot — not a confirmed zero`))}</p></section>`;
+  return `<section class="section" aria-labelledby="unit-rank-title"><div class="section-heading"><h3 id="unit-rank-title">${esc(L(`มี${tg(m.layer.th)}มากที่สุด`, `Most ${m.layer.en.toLowerCase()}`))}</h3><button type="button" class="link-button" data-action="open-table">${esc(L(`ดูทั้ง ${num(list.length)} หน่วย`, `All ${num(list.length)} units`))}</button></div><ol class="bar-list">${rows}</ol><p class="hint">${esc(L(`${num(list.length - ranked.length)} หน่วยไม่มีระเบียนที่นับได้ในรอบนี้ ไม่ใช่ 0 ที่ยืนยันแล้ว`, `${num(list.length - ranked.length)} units have no admitted record in this snapshot — not a confirmed zero`))}</p></section>`;
 }
 
 function dl(rows) {
@@ -286,8 +286,8 @@ export function renderUnit(ctx, i) {
     const r = unitValue(m, i, ctx);
     const rp = rankAmong(m.layer.values, i, peersProv), rn = rankAmong(m.layer.values, i, peersAll);
     parts.push(`<section class="section current-measure" aria-labelledby="cm-title"><div class="section-heading"><h3 id="cm-title">${esc(nameOf(m))}</h3></div><p class="big-value data-number">${esc(valueText(m, r))}</p>${rp ? `<p class="subtle">${esc(peersProv.length === peersAll.length
-      ? L(`อันดับ ${num(rp.rank)} จาก ${num(rp.of)} ${t.th}ที่มีระเบียน`, `${ordinal(rp.rank)} of ${num(rp.of)} ${peerWord(t)} with a record`)
-      : L(`อันดับ ${num(rp.rank)} จาก ${num(rp.of)} ${t.th}ในจังหวัดที่มีระเบียน · อันดับ ${num(rn.rank)} จาก ${num(rn.of)} ทั่วประเทศ`, `${ordinal(rp.rank)} of ${num(rp.of)} ${peerWord(t)} with a record in the province · ${ordinal(rn.rank)} of ${num(rn.of)} nationwide`))}</p>` : ''}</section>`);
+      ? L(`อันดับ ${num(rp.rank)} จาก ${num(rp.of)} ${tg(t.th)}ที่มีระเบียน`, `${ordinal(rp.rank)} of ${num(rp.of)} ${peerWord(t)} with a record`)
+      : L(`อันดับ ${num(rp.rank)} จาก ${num(rp.of)} ${tg(t.th)}ในจังหวัดที่มีระเบียน · อันดับ ${num(rn.rank)} จาก ${num(rn.of)} ทั่วประเทศ`, `${ordinal(rp.rank)} of ${num(rp.of)} ${peerWord(t)} with a record in the province · ${ordinal(rn.rank)} of ${num(rn.of)} nationwide`))}</p>` : ''}</section>`);
   }
   parts.push(`<details class="li-table-fold"><summary>${esc(L('ตารางทุกชั้นข้อมูลของหน่วยนี้', 'Every layer of this unit as a table'))}</summary>${layerTable(ctx, i, peersProv)}</details>`);
   const locs = index.locales?.[String(i)] || [];
@@ -308,7 +308,7 @@ function layerTable(ctx, i, peersProv) {
       const v = l.values[i];
       const has = Number.isFinite(v) && !metrics.noResult.has(i);
       const r = has ? rankAmong(l.values, i, peersProv) : null;
-      return `<tr${m.kind === 'layer' && m.layer.key === l.key ? ' class="is-selected"' : ''}><th scope="row"><button type="button" class="link-button" data-action="measure" data-id="l:${esc(l.key)}">${esc(L(l.th, l.en))}</button></th><td class="data-number">${has ? esc(num(v)) : '<span class="muted">—</span>'}</td><td class="hint">${has ? esc(L(l.unitTh, l.unitEn)) : ''}</td><td class="data-number hint">${r ? esc(`${num(r.rank)}/${num(r.of)}`) : ''}</td></tr>`;
+      return `<tr${m.kind === 'layer' && m.layer.key === l.key ? ' class="is-selected"' : ''}><th scope="row"><button type="button" class="link-button" data-action="measure" data-id="l:${esc(l.key)}">${esc(L(l.th, l.en))}</button></th><td class="data-number">${has ? esc(num(v)) : '<span class="muted">—</span>'}</td><td class="hint">${has ? esc(countWord(l.unitTh, l.unitEn, v)) : ''}</td><td class="data-number hint">${r ? esc(`${num(r.rank)}/${num(r.of)}`) : ''}</td></tr>`;
     }).join('');
     return `<tbody><tr class="group-row"><th colspan="4" scope="colgroup">${esc(L(GROUP_LABEL[g].th, GROUP_LABEL[g].en))}</th></tr>${rows}</tbody>`;
   }).join('');
@@ -322,7 +322,7 @@ function linksSection(ctx, {province, unit = null}) {
   const links = [`<a class="btn quiet" href="${esc(productionHref('', at))}" target="_blank" rel="noopener">${esc(L('ดูใน CityMETER', 'Open in CityMETER'))}</a>`];
   if (m.kind === 'layer' && m.layer.demo) {
     const demoAt = province;
-    links.push(`<a class="btn quiet" href="../${esc(m.layer.demo)}/?at=${esc(demoAt)}${isEnglish() ? '&lang=en' : ''}">${esc(L(`เปิดเดโม${m.layer.th}ที่จังหวัดนี้`, `Open the ${m.layer.en} demo here`))}</a>`);
+    links.push(`<a class="btn quiet" href="../${esc(m.layer.demo)}/?at=${esc(demoAt)}${isEnglish() ? '&lang=en' : ''}">${esc(L(`เปิดเดโม${tg(m.layer.th)}ที่จังหวัดนี้`, `Open the ${m.layer.en} demo here`))}</a>`);
   }
   if (unit != null) links.push(`<button type="button" class="btn quiet" data-action="open-province" data-id="${esc(province)}">${esc(L('กลับไปทั้งจังหวัด', 'Back to the province'))}</button>`);
   return `<section class="section links-row">${links.join('')}</section>`;

@@ -22,7 +22,7 @@
  */
 import {L, isEnglish, inScope} from './measures.js';
 import {areaKm2, areaRai, LAYER_GROUPS} from './model.js';
-import {esc, num, pct, signed, compact, countWord} from './format.js';
+import {esc, num, pct, signed, compact, countWord, tg} from './format.js';
 import {levelFill, levelStep, provinceLevels, midPctSorted} from './levels.js';
 import {COUNT_SCALE} from './scales.js';
 import {GROUPS, personasOf, clearWords, weekLevels, peakHours} from './personas.js';
@@ -75,7 +75,7 @@ export function meter(level, {label = true} = {}) {
 export function track(level) {
   if (level == null) return '<span class="li-track is-empty" aria-hidden="true"></span>';
   const x = Math.max(0, Math.min(100, level));
-  return `<svg class="li-track" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="li-track-band" x="25" y="4" width="50" height="4" rx="2"/><rect class="li-track-line" x="0" y="5.25" width="100" height="1.5" rx=".75"/><rect class="li-track-mid" x="49.6" y="2" width=".8" height="8"/></svg><span class="li-dot" style="left:${x.toFixed(1)}%;background:${levelFill(level)}" aria-hidden="true"></span>`;
+  return `<svg class="li-track" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="li-track-band" x="25" y="4" width="50" height="4" rx="2"/><rect class="li-track-line" x="0" y="5.25" width="100" height="1.5" rx=".75"/><rect class="li-track-mid" x="49.6" y="2" width=".8" height="8"/></svg><span class="li-dot" style="left:clamp(5.5px, ${x.toFixed(1)}%, calc(100% - 5.5px));background:${levelFill(level)}" aria-hidden="true"></span>`;
 }
 
 /** A small line of a monthly series, the last point marked (decorative: the card says the figures in words). */
@@ -220,7 +220,7 @@ export function unitInsight(ctx, i, {levels, locator = '', typeColor = 'var(--te
     ${tile('area', num(areaKm2(u.areaSqm[i]), areaKm2(u.areaSqm[i]) < 10 ? 2 : 1), L('ตร.กม.', 'km²'), L(`${num(areaRai(u.areaSqm[i]))} ไร่`, `${num(areaRai(u.areaSqm[i]))} rai`))}
     ${tile('dataset', `${num(withRecord)}/${num(metrics.layers.length)}`, L('ชั้นที่มีระเบียน', 'layers with a record'))}
     ${tile('rank', num(hlAll.length), L('จุดเด่น', 'highlights'), L('10% แรกของชนิด', 'top tenth of the type'))}
-    ${tile('segment', num(typePeers), L(`${t.th}ทั้งประเทศ`, `${PEERS_EN[t.id] || t.en} nationwide`), L(`ในจังหวัด ${num(inProv)}`, `${num(inProv)} in the province`))}
+    ${tile('segment', num(typePeers), L(`${tg(t.th)}ทั้งประเทศ`, `${PEERS_EN[t.id] || t.en} nationwide`), L(`ในจังหวัด ${num(inProv)}`, `${num(inProv)} in the province`))}
   </div></div>`);
   if (metrics.noResult.has(i)) {
     parts.push(`<p class="li-note">${pic('dataset')}${esc(L('ทะเบียนวิจัยยังไม่มีผลนับของหน่วยนี้ในรอบนี้', 'The research sheet has no count for this unit in this snapshot'))}</p>`);
@@ -232,7 +232,7 @@ export function unitInsight(ctx, i, {levels, locator = '', typeColor = 'var(--te
       <span class="li-hl-icon">${pic(layerIcon(h.layer.key))}</span><span class="li-hl-name">${esc(layerName(h.layer))}</span>
       <span class="li-hl-value"><b class="data-number">${esc(num(h.value))}</b> ${esc(layerUnit(h.layer, h.value))}</span>
       <span class="li-hl-rank">${meter(h.level, {label: false})}<span>${esc(L(`อันดับ ${num(h.rank)}/${num(h.of)}`, `${num(h.rank)} of ${num(h.of)}`))}</span></span></button></li>`).join('');
-    parts.push(`<section class="li-block" aria-labelledby="li-hl-title"><h3 id="li-hl-title" class="li-title">${pic('rank')}${esc(L('เด่นเรื่อง', 'Stands out for'))} <small>${esc(L(`เทียบ${t.th}ทั้งประเทศ`, `among ${PEERS_EN[t.id] || t.en} nationwide`))}</small></h3><ul class="li-hl-grid">${cards}</ul></section>`);
+    parts.push(`<section class="li-block" aria-labelledby="li-hl-title"><h3 id="li-hl-title" class="li-title">${pic('rank')}${esc(L('เด่นเรื่อง', 'Stands out for'))} <small>${esc(L(`เทียบ${tg(t.th)}ทั้งประเทศ`, `among ${PEERS_EN[t.id] || t.en} nationwide`))}</small></h3><ul class="li-hl-grid">${cards}</ul></section>`);
   }
   // profiles
   const layerOf = key => metrics.byKey.get(key);
@@ -243,7 +243,7 @@ export function unitInsight(ctx, i, {levels, locator = '', typeColor = 'var(--te
       const [cTh, cEn] = clearWords(score);
       const lv = weekLevels(p.week);
       const strip = (d, k) => `<span class="ps-row"><span class="ps-day">${esc(k ? L('ส.–อา.', 'Sat–Sun') : L('จ.–ศ.', 'Mon–Fri'))}</span><span class="ps-cells">${d.map(c => `<i class="g${c}"></i>`).join('')}</span></span>`;
-      const ticks = `<span class="ps-row ps-ticks"><span class="ps-day"></span><span class="ps-cells">${Array.from({length: 24}, (_, h) => `<b>${h % 6 === 0 ? String(h).padStart(2, '0') : ''}</b>`).join('')}</span></span>`;
+      const ticks = `<span class="ps-row ps-ticks"><span class="ps-day"></span><span class="ps-cells">${[0, 6, 12, 18].map(h => `<b>${String(h).padStart(2, '0')}</b>`).join('')}</span></span>`;
       const peak = [peakHours(lv[0]), peakHours(lv[1])];
       const peakText = [peak[0] ? `${L('จ.–ศ.', 'Mon–Fri')} ${peak[0]}` : '', peak[1] ? `${L('ส.–อา.', 'Sat–Sun')} ${peak[1]}` : ''].filter(Boolean).join(' · ');
       const why = uses.map(x => nw(`${pic(layerIcon(x.layer.key))}<b class="data-number">${esc(num(x.value))}</b> ${esc(layerUnit(x.layer, x.value))}<span class="sr-only"> ${esc(layerName(x.layer))}</span>`)).join('<span class="li-sep" aria-hidden="true">·</span>');

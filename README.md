@@ -5,7 +5,7 @@
 - เว็บ: https://montri-th.github.io/administrativearea/
 - ในครอบครัวเดโม: https://citymeter.pages.dev/administrativearea/ (กลุ่ม Location)
 - ระบบจริงของ CityMETER: https://landometer.com/v3/citymeter
-- รุ่น 0.2.0 · 2 ธันวาคม 2569 (Locale Insight ทั้งสามระดับ) · ชีตวิจัยอ่าน 2 ธันวาคม 2569 · ขอบ อปท. ชุดที่ชีตใช้นับ (CityMETER 4 ต.ค. 2569)
+- รุ่น 0.2.1 · 2 ธันวาคม 2569 (Locale Insight ทั้งสามระดับ · 0.2.1 แก้ข้อความล้นการ์ดและตารางบนโทรศัพท์) · ชีตวิจัยอ่าน 2 ธันวาคม 2569 · ขอบ อปท. ชุดที่ชีตใช้นับ (CityMETER 4 ต.ค. 2569)
 
 ข้อค้นพบแรก (snapshot ปัจจุบัน นอกกรุงเทพฯ): **เทศบาลนครและเทศบาลเมือง 225 แห่ง มีพื้นที่รวม 1.3% ของพื้นที่ อปท. ทั้งหมด แต่มีร้านอาหาร 44% ของร้านที่นับได้ใน อปท. (3,964 จาก 9,082 ร้าน)** ขณะที่สถานศึกษาอยู่ในเทศบาลกลุ่มนี้ 7% (2,085 จาก 29,801 แห่ง)
 
@@ -50,6 +50,7 @@ npm test    # unit tests บนข้อมูลจริง (node --test)
 npm test                                                           # ข้อมูล โมเดล สเกล ตาราง release และ Locale Insight
 npm run check:lds -- --lds <LDS 0.9.7 .md> --li <LI profile .md>   # ค่าสี LDS ทุกค่าเทียบไฟล์ต้นฉบับ
 npm run verify:live                                                # ไฟล์บน GitHub Pages ตรงกับ repository
+npm run audit:layout -- '{"viewport":{"width":360,"height":740},"mobile":true,"lang":"en"}'   # แผงทุกมุมมองไม่ล้นการ์ดหรือเลื่อนข้าง (ต้องมี playwright-core และ Chrome)
 ```
 
 ผลตรวจของรุ่นนี้อยู่ใน `handoff/VERIFICATION.md`

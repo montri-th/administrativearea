@@ -7,6 +7,9 @@ Owner answers the same day: URL and repository “administrativearea (Recommende
 Changed 2026-12-02 (release 0.2.0) on the owner's review of 0.1.0 at 18:43, VERBATIM:
 “ผมดูตัวอย่างใน web browsing แล้ว ไม่เอาแบบนี้ ควรให้มี section "Locale Insight" ในลักษณะเดียวกับ demo web = Commercial district แต่ปรับให้เข้า อปท/แขวง และจังหวัด / เน้น visualization, charts, icon, symbol, images, colors เพื่อลด text ให้กระชับเข้าใจง่าย ได้ aha moment และ user ได้ insight ที่สำคัญอย่างรวดเร็ว”.
 
+Changed 2026-12-02 (release 0.2.1) on the owner's review of 0.2.0 on a phone at 19:40, with a screenshot of Khon Kaen, VERBATIM:
+“ยังมี Text ล้น card อยู่นะครับ ฝากตรวจสอบ ประเด็นหน้าจออื่นๆด้วยแล้วปรับแก้ให้เรียบร้อย”.
+
 The family rules of CityMETER · Commercial District and CityMETER · Tourism apply (their `AGENTS.md` hold the history of each rule). This file keeps the rules that bind this repository.
 
 ## Product
@@ -50,6 +53,7 @@ The family rules of CityMETER · Commercial District and CityMETER · Tourism ap
 - One cache tag `?v=YYYYMMDD-rN` on every entry and module (`tests/release.test.js`), with `package.json` and `design-intent.json` versions.
 - Never commit the research sheet or its export, private Drive/Sheet links, credentials, the full LDS library or the profile; never put prices, contracts, proposals or pipeline here.
 - Local renders are not proof of a live release: `npm run verify:live` and a live walk (Thai and English, desktop and 393 px) before calling a release done.
+- No text leaves its card and no view scrolls sideways (owner 19:40): `scripts/audit-panel-overflow.mjs` must report 0 issues at 320, 360 and 393 px and on a desktop, in Thai and English, with folds open. The sheet on a phone is its own scroll box, so a page-level check is not enough. `button` defaults to `nowrap` and `table` to `min-width: 820px` in the family stylesheet: a card that is a button and a table on this page say otherwise (`tests/layout.test.js`).
 - Sheet work is ChatGPT's on Claude's instruction (owner 2026-11-29): the registry row, 12_LAYER_RELEASES and the dataviz tab 30_DEMO_DATAVIZ_METHODS are updated by ChatGPT after each web change.
 
 ## Waiting for the owner (2026-12-02)

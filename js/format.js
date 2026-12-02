@@ -27,3 +27,7 @@ export function compact(v) {
 const SINGULAR = {'points of sale': 'point of sale', branches: 'branch', facilities: 'facility', pharmacies: 'pharmacy', people: 'person', rai: 'rai', km: 'km'};
 export const singular = word => SINGULAR[word] || String(word || '').replace(/s$/, '');
 export const countWord = (th, en, n) => (isEnglish() ? (n === 1 ? singular(en) : en) : th);
+
+/** A name that ends in a bracket or a Latin word takes a space before the Thai word that follows it:
+ *  “สถานี BRT ที่นับได้”, “(รฟท.) ที่นับได้” — Thai words otherwise run on without one. */
+export const tg = name => (/[)A-Za-z0-9.]$/.test(String(name ?? '')) ? `${name} ` : String(name ?? ''));

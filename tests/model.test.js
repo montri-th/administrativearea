@@ -12,6 +12,7 @@ test('short names keep the type in words (the map labels)', () => {
   assert.equal(shortName('องค์การบริหารส่วนตำบล บางพลีใหญ่'), 'อบต.บางพลีใหญ่');
   assert.equal(shortName('เทศบาลนคร สมุทรปราการ'), 'ทน.สมุทรปราการ');
   assert.equal(shortName('เมืองพัทยา'), 'เมืองพัทยา');
+  assert.equal(shortName('องค์กรปกครองส่วนท้องถิ่นรูปแบบพิเศษ เมืองพัทยา'), 'เมืองพัทยา');
   assert.equal(areaRai(1600), 1);
 });
 

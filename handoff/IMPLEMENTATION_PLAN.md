@@ -1,6 +1,6 @@
 # CityMETER Administrative Area — Implementation Plan
 
-รุ่น 0.2.0 · 2 ธ.ค. 2569 (Locale Insight)
+รุ่น 0.2.1 · 2 ธ.ค. 2569 (Locale Insight · แก้ layout บนโทรศัพท์)
 
 ## สถาปัตยกรรม
 
@@ -23,6 +23,7 @@ Static site, ES modules ผ่าน import map, ไม่มี build step ข�
 | `js/lang.js`, `js/lang-en.js` | พจนานุกรมอังกฤษ และชื่อจากข้อมูล |
 | `scripts/fetch-base.py`, `fetch-geometry.py`, `build-data.py` | ดึง production + ใบรับ · สร้างข้อมูลและตรวจกับชีต |
 | `scripts/check-lds-parity.mjs`, `verify-live.mjs`, `build-handoff.mjs` | ตรวจสี LDS · ตรวจไบต์บนเว็บ · manifest/bundle |
+| `scripts/audit-panel-overflow.mjs` | ตรวจ layout ของแผงทุกมุมมองในเบราว์เซอร์จริง (ล้นการ์ด เลื่อนข้าง ข้อความถูกตัด) ที่ 320 360 393 px และ desktop ไทย/อังกฤษ |
 
 ## Backlog (ยังไม่ทำในรุ่นนี้)
 

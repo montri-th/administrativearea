@@ -13,6 +13,8 @@ export const LAYER_GROUPS = Object.freeze(['Land', 'Location', 'Living']);
 /** Thai short forms of the unit types, used on the map's labels (the full name is in the panel). */
 export const SHORT = Object.freeze([
   ['องค์การบริหารส่วนตำบล', 'อบต.'], ['เทศบาลนคร', 'ทน.'], ['เทศบาลเมือง', 'ทม.'], ['เทศบาลตำบล', 'ทต.'],
+  // เมืองพัทยา: the register writes the type before the name; its name already says what it is
+  ['องค์กรปกครองส่วนท้องถิ่นรูปแบบพิเศษ ', ''],
 ]);
 
 /** 'เทศบาลตำบล ตะโหมด' → 'ทต.ตะโหมด'; a แขวง or เมืองพัทยา keeps its name. */

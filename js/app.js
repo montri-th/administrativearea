@@ -466,6 +466,21 @@ function closeMobilePanel() {
   $('panel').classList.remove('is-open');
   $('mobile-panel').setAttribute('aria-expanded', 'false');
 }
+/* The table: on a phone the open sheet would cover it, so the sheet closes, as in Commercial District and Tourism. */
+function openTable() {
+  state.tableOpen = true; state.page = 0;
+  renderTablePanel();
+  closeMobilePanel();
+  $('results').scrollIntoView?.({block: 'nearest'});
+  $('toggle-table').focus({preventScroll: true});
+  save();
+}
+function closeTable() {
+  state.tableOpen = false;
+  renderTablePanel();
+  $('open-table').focus({preventScroll: true});
+  save();
+}
 
 function fillMeasureSelect() {
   const sel = $('measure');
@@ -486,7 +501,7 @@ function onAction(e) {
     case 'open-province': openProvince(id); break;
     case 'open-unit': openUnit(id); break;
     case 'measure': setMeasure(id); break;
-    case 'open-table': state.tableOpen = true; state.page = 0; update(); $('results').scrollIntoView?.({block: 'nearest'}); break;
+    case 'open-table': openTable(); break;
     case 'open-help': openHelp(b.dataset.section); break;
     case 'crumb-country': openCountry(); break;
     case 'crumb-province': openProvince(id); break;
@@ -550,8 +565,8 @@ function wireEvents() {
     state.map?.easeTo({pitch: state.view3d ? 45 : 0, duration: reduced() ? 0 : 500});
     save();
   };
-  $('open-table').onclick = () => { state.tableOpen = !state.tableOpen; state.page = 0; renderTablePanel(); save(); };
-  $('toggle-table').onclick = () => { state.tableOpen = false; renderTablePanel(); save(); };
+  $('open-table').onclick = () => (state.tableOpen ? closeTable() : openTable());
+  $('toggle-table').onclick = closeTable;
   $('prev-page').onclick = () => { state.page = Math.max(0, state.page - 1); renderTablePanel(); };
   $('next-page').onclick = () => { state.page += 1; renderTablePanel(); };
   $('open-help').onclick = () => openHelp();

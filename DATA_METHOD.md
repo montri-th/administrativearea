@@ -1,6 +1,6 @@
 # CityMETER Administrative Area — data method
 
-Release 0.2.0 (Locale Insight, §10–§13) · built 2026-12-02 · research sheet “Administrative area” (Google Sheets, 22 tabs; registry row `research.TH.local-administrative-organizations`, R01_DATASETS row 43). The sheet itself is private and never committed; `data/index.json` records the SHA-256 of the export this build read.
+Release 0.2.1 (Locale Insight, §10–§13; 0.2.1 changes layout only) · built 2026-12-02 · research sheet “Administrative area” (Google Sheets, 22 tabs; registry row `research.TH.local-administrative-organizations`, R01_DATASETS row 43). The sheet itself is private and never committed; `data/index.json` records the SHA-256 of the export this build read.
 
 ## 1. What the page reads
 
