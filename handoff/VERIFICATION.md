@@ -9,6 +9,8 @@
 - `scripts/build-data.py` (0.1.0, ข้อมูลไม่เปลี่ยนใน 0.2.0): 0 problems · ขอบ อปท. 7,774 / 7,774 เท่ากับ SHA-256 ที่ชีตบันทึก · ผลรวมรายจังหวัดเท่ากับ 14_PROVINCE_POI_CONTEXT ทุกชั้น
 - Render (Playwright + Google Chrome + MapLibre 5.6.2 จาก npm, OpenFreeMap stub ไม่มี basemap): ประเทศ ไทย/อังกฤษ/ธีมมืด · เชียงใหม่ ไทย/อังกฤษ และชั้นที่พัก (ไอคอนบนป้ายแผนที่) · ขอนแก่น · ภูเก็ต อังกฤษ · กรุงเทพฯ ธีมมืด · เทศบาลนครแหลมฉบัง ไทย/อังกฤษ · แขวงคลองเตย · แขวงพระบรมมหาราชวัง (แหล่งท่องเที่ยว ธีมมืด) · โทรศัพท์ 393 × 740: ขอนแก่น, แหลมฉบัง, คลองเตย อังกฤษ, อปท. ในสงขลา อังกฤษ — ไม่มี console error ไม่มีเลื่อนแนวนอน `window.__citymeterI18n.missing` ว่างทุกหน้าอังกฤษ
 
-## Live
+## Live (2 ธ.ค. 2569 · หน้าเว็บของรุ่น 0.2.0 = commit `bb536e0`)
 
-ยังไม่ได้ตรวจ — เติมหลังเผยแพร่
+- GitHub Pages: deployment ของ `bb536e0` สำเร็จ · `npm run verify:live` 165 ok, 0 failed (ไฟล์บน https://montri-th.github.io/administrativearea/ เท่ากับ commit ทุกไบต์)
+- citymeter.pages.dev: workflow `cloudflare-pages.yml` (publish) run 46879967252 สำเร็จ · 126 / 126 live checks · Demo family check (live; pass): administrativearea `bb536e0` shell 0.6.7 เมนู 20 ไม่มีขาด/เกิน · hub = 20 เดโม shell รุ่นเดียว
+- เดินหน้าจริงใน Chrome (https://citymeter.pages.dev/administrativearea/): แหลมฉบัง ไทย (cache tag `20261202-r2`, Locale Insight 4 ไทล์ แผนที่ระบุตำแหน่งมีขอบหน่วย ไม่มี `undefined`/`NaN` ไม่มีเลื่อนแนวนอน) · เชียงใหม่ อังกฤษ (สามเหลี่ยม · การ์ดตัวเลข 6 ใบ · เด่นเรื่อง 6 การ์ด · ป้ายช่วงเวลา “split in Oct 2026” · 294 billion baht · `missing` ว่าง) · คลองเตย อังกฤษ ชั้นที่พัก (ไอคอนที่พัก `\EFDF` บนป้ายแผนที่ 135 ป้าย · `missing` ว่าง) · โทรศัพท์ iframe 393 × 740 (`?lean=phone`): ขอนแก่น ไทย และแหลมฉบัง อังกฤษ — ไทล์ 2 คอลัมน์ ไม่มีเลื่อนแนวนอน · ไม่มี console error
