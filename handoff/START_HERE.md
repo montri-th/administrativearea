@@ -1,6 +1,6 @@
 # CityMETER Administrative Area — Developer Handoff
 
-รุ่นเผยแพร่ 0.2.1 · 2 ธ.ค. 2569 (Locale Insight · แก้ layout บนโทรศัพท์) · ชีตวิจัยอ่าน 2 ธ.ค. 2569
+รุ่นเผยแพร่ 0.3.0 · 2 ธ.ค. 2569 (มุมมองประเทศไทยมี Locale Insight · ตัวชี้วัดจังหวัดลงสีทั้งประเทศ · แผนที่อยู่กับประเทศไทย) · ชีตวิจัยอ่าน 2 ธ.ค. 2569
 
 เริ่มอ่าน `source/handoff/README.md` จากนั้น `source/PRODUCT_STATEMENT.md`, `source/handoff/PRODUCT_BRIEF.md` (+ `product-brief.json`) และ `source/handoff/IMPLEMENTATION_PLAN.md`
 

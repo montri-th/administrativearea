@@ -13,6 +13,7 @@
  * Map clicks: a unit of the open province → the unit; another province → that province (its units load from
  * data/frames/{CODE}.json). The table, the search and the panel lists open the same levels.
  */
+import {THAILAND, MIN_ZOOM, thailandShift} from './bounds.js';
 import {registerDataNames} from './lang.js';
 import {decodeIndex, decodeMetrics, searchUnits, shortName} from './model.js';
 import {measureList, resolveMeasure, DEFAULT_MEASURE, GROUP_LABEL, provinceValue, unitValue, L, isEnglish, nameOf, unitWord, inScope} from './measures.js';
@@ -31,7 +32,6 @@ import {pageTitle} from './shell/title.js';
 const $ = id => document.getElementById(id);
 const RELEASE = (() => { try { return new URL(import.meta.url).searchParams.get('v') || ''; } catch { return ''; } })();
 const THEME_KEY = 'citymeter-administrativearea-theme';
-const THAILAND = [[97.34, 5.61], [105.64, 20.47]];
 const PAGE_SIZE = 50;
 const EN = isEnglish();
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -123,9 +123,10 @@ function openUnit(i) {
 }
 function setMeasure(key) {
   if (!resolveMeasure(key, state.metrics)) return;
+  const before = nationwide();
   state.measure = key; state.page = 0;
   $('measure').value = key;
-  update({fit: false});
+  update({fit: before !== nationwide()});
 }
 
 /* ---------- render ---------- */
@@ -175,18 +176,18 @@ function renderTablePanel() {
   $('open-table').setAttribute('aria-expanded', String(state.tableOpen));
   if (!state.tableOpen) return;
   const c = ctx();
-  const rows = tableRows({...c, level: state.level === 'country' ? 'country' : 'province'});
+  const rows = tableRows({...c, level: nationwide() ? 'country' : 'province'});
   const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   state.page = Math.min(state.page, pages - 1);
-  $('results-title').textContent = state.level === 'country' ? L('77 จังหวัด', '77 provinces') : `${provinceName(state.index.provinceById.get(state.province))} · ${state.province === 'BKK' ? L('แขวง', 'khwaeng') : L('อปท.', 'local governments')}`;
+  $('results-title').textContent = nationwide() ? L('77 จังหวัด', '77 provinces') : `${provinceName(state.index.provinceById.get(state.province))} · ${state.province === 'BKK' ? L('แขวง', 'khwaeng') : L('อปท.', 'local governments')}`;
   const m = c.measure;
-  $('col-value').textContent = m.kind === 'type' ? (state.level === 'country' ? L('อปท./แขวงที่มีขอบ', 'Units with an outline') : L('พื้นที่', 'Area')) : nameOf(m);
+  $('col-value').textContent = m.kind === 'type' ? (nationwide() ? L('อปท./แขวงที่มีขอบ', 'Units with an outline') : L('พื้นที่', 'Area')) : nameOf(m);
   $('result-rows').innerHTML = renderTable(c, rows, {page: state.page, size: PAGE_SIZE});
   $('page-label').textContent = `${num(state.page + 1)} / ${num(pages)}`;
   $('prev-page').disabled = state.page === 0;
   $('next-page').disabled = state.page >= pages - 1;
   $('table-hint').textContent = m.kind === 'indicator' && state.level !== 'country'
-    ? L('ตัวชี้วัดนี้มีเฉพาะระดับจังหวัด ตารางจึงเรียงตามชื่อ', 'This indicator is province-level only, so the table is ordered by name')
+    ? L('ตัวชี้วัดระดับจังหวัด: ตารางเรียง 77 จังหวัดเหมือนแผนที่', 'A province indicator: the table ranks the 77 provinces, as the map does')
     : L('เรียงจากมากไปน้อย · ช่องที่ไม่มีระเบียนอยู่ท้ายตาราง ไม่ใช่ 0 · กดชื่อเพื่อเปิด', 'Most first · rows without a record come last and are not 0 · press a name to open it');
 }
 
@@ -204,13 +205,8 @@ function renderLegend() {
     host.innerHTML = `<span class="type-legend">${[...counts].sort((a, b) => a[0] - b[0]).map(([t, n]) => `<span class="legend-step"><i class="type-swatch" style="background:var(--series-${state.index.types[t].series}-fill)" aria-hidden="true"></i>${esc(typeName(state.index.types[t]))} <span class="data-number">${num(n)}</span></span>`).join('')}</span>`;
     return;
   }
-  if (state.level !== 'country' && m.kind === 'indicator') {
-    title.textContent = nameOf(m);
-    host.innerHTML = `<span class="hint">${esc(L('มีเฉพาะระดับจังหวัด · แผนที่แสดงขอบ อปท./แขวง', 'Province level only · the map shows unit outlines'))}</span>`;
-    return;
-  }
   const model = legendModel;
-  const scopeWord = state.level === 'country' ? L('จังหวัด', 'Provinces') : state.province === 'BKK' ? L('แขวง', 'Khwaeng') : L('อปท.', 'Local governments');
+  const scopeWord = nationwide(m) ? L('จังหวัด', 'Provinces') : state.province === 'BKK' ? L('แขวง', 'Khwaeng') : L('อปท.', 'Local governments');
   title.textContent = `${scopeWord} · ${m.kind === 'type' ? L('จำนวน อปท./แขวงที่มีขอบ', 'units with an outline') : nameOf(m)} (${unitWord(m)})`;
   const noData = `<span class="legend-step" title="${esc(stateText('no_record'))}"><i class="legend-hatch" aria-hidden="true"></i>${esc(L('ไม่มีระเบียนที่นับได้', 'No admitted record'))}</span>`;
   host.innerHTML = model?.levels?.length ? `${rampLegendHTML(model)}${m.kind === 'layer' || m.kind === 'indicator' ? noData : ''}` : `<span class="hint">${esc(L('ไม่มีค่าที่นับได้ในพื้นที่ที่แสดง', 'No counted value in the areas shown'))}</span>${noData}`;
@@ -219,10 +215,14 @@ function renderLegend() {
 /* ---------- map ---------- */
 const TYPE_FILL = series => cssVar(`--series-${series}-fill`, '#8AA4AA');
 
+/** The map reads all 77 provinces in the country view and, from any level, for a province indicator (owner
+ *  2026-12-02 21:56: a province indicator chosen inside a province shows the choropleth of every province). */
+const nationwide = (m = measure()) => state.level === 'country' || m.kind === 'indicator';
+
 function provinceFills() {
   const m = measure();
   const fills = new Map();
-  if (state.level !== 'country') { legendModel = null; return fills; }
+  if (!nationwide(m)) { legendModel = null; return fills; }
   const c = ctx();
   const values = new Map(state.index.provinces.map(p => [p.id, provinceValue(m, p.id, c)]));
   const fmt = m.scale === 'delta' ? null : v => num(v, m.decimals ?? (Number.isInteger(v) ? 0 : 1));
@@ -239,7 +239,7 @@ function unitFills() {
   const m = measure();
   const fills = new Map();
   const list = state.index.unitsByProvince.get(state.province) || [];
-  if (state.level === 'country') return fills;
+  if (nationwide(m)) return fills; // the provinces carry the colour (and the legend)
   if (m.kind === 'type') {
     for (const i of list) fills.set(i, {fill: TYPE_FILL(state.index.types[state.index.units.type[i]].series)});
     legendModel = null;
@@ -290,7 +290,9 @@ function paintMap({fit = false} = {}) {
 function fitView() {
   if (!state.map) return;
   let bounds = THAILAND;
-  if (state.level === 'unit') {
+  if (nationwide()) {
+    // the whole country: the open province stays outlined
+  } else if (state.level === 'unit') {
     const b = state.index.units.bbox[state.unit];
     const pad = Math.max(0.004, Math.max(b[2] - b[0], b[3] - b[1]) * 0.08);
     bounds = [[b[0] - pad, b[1] - pad], [b[2] + pad, b[3] + pad]];
@@ -301,7 +303,13 @@ function fitView() {
   const key = JSON.stringify(bounds) + state.view3d;
   state.lastFit = key;
   const pad = cameraPadding();
-  state.map.fitBounds(bounds, {padding: pad, maxZoom: state.level === 'unit' ? 15.5 : 12.5, pitch: state.view3d ? 45 : 0, bearing: 0, duration: reduced() ? 0 : 700});
+  // the zoom floor: the whole country fits (a phone's open sheet leaves a short strip of map), and not much further
+  const whole = state.map.cameraForBounds?.(THAILAND, {padding: pad});
+  if (whole && Number.isFinite(whole.zoom)) {
+    const floor = Math.max(2, Math.min(MIN_ZOOM, whole.zoom - 0.6));
+    if (Math.abs(floor - state.map.getMinZoom()) > 0.01) state.map.setMinZoom(floor);
+  }
+  state.map.fitBounds(bounds, {padding: pad, maxZoom: nationwide() ? 12.5 : state.level === 'unit' ? 15.5 : 12.5, pitch: state.view3d ? 45 : 0, bearing: 0, duration: reduced() ? 0 : 700});
 }
 
 function cameraPadding() {
@@ -319,7 +327,7 @@ function renderLabels() {
   // the layer's pictogram before every count on the map's labels (the words of the legend say which layer)
   $('map').closest('.map-panel')?.style.setProperty('--label-glyph', m.kind === 'layer' ? layerGlyph(m.layer.key) : 'none');
   const c = ctx();
-  if (state.level === 'country') {
+  if (nationwide(m)) {
     const items = state.index.provinces.map(p => {
       const r = provinceValue(m, p.id, c);
       return {id: p.id, name: provinceName(p), value: r.state === 'measured' ? (m.scale === 'delta' ? valueText(m, r).replace(/\s*%$/, '%') : num(r.value, m.decimals ?? (Number.isInteger(r.value) ? 0 : 1))) : '', title: `${provinceName(p)} · ${valueText(m, r)}`, center: p.label, state: r.state === 'measured' ? 'measured' : 'zero', rank: r.state === 'measured' ? r.value : -Infinity};
@@ -375,7 +383,7 @@ const MAP_LOCALE = {
 function initMap() {
   state.mapTheme = theme();
   state.budget = mapBudget();
-  const map = new maplibregl.Map({container: 'map', bounds: THAILAND, fitBoundsOptions: {padding: 24}, pitch: 0, maxPitch: 70, attributionControl: {compact: true, customAttribution: L('ขอบเขต: CityMETER', 'Boundaries: CityMETER')},
+  const map = new maplibregl.Map({container: 'map', bounds: THAILAND, fitBoundsOptions: {padding: 24}, pitch: 0, maxPitch: 70, minZoom: MIN_ZOOM, renderWorldCopies: false, attributionControl: {compact: true, customAttribution: L('ขอบเขต: CityMETER', 'Boundaries: CityMETER')},
     locale: MAP_LOCALE, style: buildMapStyle(state.mapTheme), pixelRatio: budgetPixelRatio(state.budget), maxTileCacheZoomLevels: state.budget.cacheZoomLevels, dragRotate: true});
   state.map = map;
   guardRetainedTiles(map, maplibregl.version);
@@ -396,11 +404,34 @@ function initMap() {
     paintMap({fit: false});
   });
   map.on('load', () => { if (!state.lastFit) fitView(); window.dispatchEvent(new CustomEvent('citymeter:map-ready')); });
+  map.on('moveend', keepThailandInView);
   map.on('click', onMapClick);
   map.on('mousemove', onMapMove);
   map.on('mouseout', clearHover);
   map.on('error', e => console.warn('Map resource', e.error?.message || e));
   watchContext(map, () => { window.dispatchEvent(new CustomEvent('citymeter:map-trouble', {detail: {kind: 'context-lost'}})); });
+}
+
+/* Thailand stays on screen (owner 2026-12-02 21:56 point 3). Not a hard maxBounds: on a phone the open sheet needs the
+   camera's centre far south of the country, which maxBounds would forbid. After a move the reader made (drag, wheel,
+   keys, pinch: the event carries `originalEvent`; the page's own camera moves always frame Thailand or a part of it),
+   a view that keeps less than 60% of its span (or of Thailand's, when the view is larger) over Thailand's box eases
+   back by the shortest move (js/bounds.js). The check runs after MapLibre has finished its event, never inside it: an
+   ease started inside `moveend` while MapLibre is stopping another one leaves an orphaned frame that stops the render
+   loop (“_onEaseFrame is not a function”, then “already running” on every frame — found by the layout audit, 0.3.0). */
+let boundsCheck = 0;
+function keepThailandInView(e) {
+  if (!e?.originalEvent) return;
+  clearTimeout(boundsCheck);
+  boundsCheck = setTimeout(() => {
+    const map = state.map;
+    if (!map || map.isMoving?.()) return;
+    const b = map.getBounds();
+    const [dx, dy] = thailandShift({west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth()});
+    if (Math.abs(dx) < 1e-6 && Math.abs(dy) < 1e-6) return;
+    const c = map.getCenter();
+    map.easeTo({center: [c.lng + dx, Math.max(-60, Math.min(60, c.lat + dy))], duration: reduced() ? 0 : 300});
+  }, 0);
 }
 
 function hitUnit(point) {
@@ -436,11 +467,14 @@ function onMapMove(e) {
   if (unit != null) {
     const c = ctx();
     const r = m.kind === 'layer' ? unitValue(m, unit, c) : null;
-    tip.innerHTML = `<strong${EN && !state.index.units.nameEn[unit] ? ' lang="th"' : ''}>${esc(unitName(state.index, unit))}</strong><span>${esc(typeName(state.index.types[state.index.units.type[unit]]))}${r ? ` · ${esc(valueText(m, r))}` : ''}</span>`;
+    const pr = m.kind === 'indicator' ? provinceValue(m, state.index.units.province[unit], c) : null;
+    const pn = pr ? `${provinceName(state.index.provinceById.get(state.index.units.province[unit]))} ${valueText(m, pr)}` : '';
+    tip.innerHTML = `<strong${EN && !state.index.units.nameEn[unit] ? ' lang="th"' : ''}>${esc(unitName(state.index, unit))}</strong><span>${esc(typeName(state.index.types[state.index.units.type[unit]]))}${r ? ` · ${esc(valueText(m, r))}` : ''}${pn ? ` · ${esc(pn)}` : ''}</span>`;
   } else if (provinceHover) {
     const p = state.index.provinceById.get(provinceHover);
     const r = provinceValue(m, provinceHover, ctx());
-    tip.innerHTML = `<strong>${esc(provinceName(p))}</strong><span>${esc(state.level === 'country' ? valueText(m, r) : L('กดเพื่อเปิดจังหวัดนี้', 'Press to open this province'))}</span>`;
+    const open = L('กดเพื่อเปิดจังหวัดนี้', 'Press to open this province');
+    tip.innerHTML = `<strong>${esc(provinceName(p))}</strong><span>${esc(state.level === 'country' ? valueText(m, r) : nationwide(m) ? `${valueText(m, r)} · ${open}` : open)}</span>`;
   }
   if (unit != null || provinceHover) {
     tip.hidden = false;

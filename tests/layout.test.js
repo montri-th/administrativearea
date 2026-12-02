@@ -19,6 +19,9 @@ test('cards wrap their words: buttons default to nowrap, so the cards that are b
   assert.match(rule('.li-hl-name'), /overflow-wrap: anywhere/);
   assert.doesNotMatch(rule('.li-hl-rank'), /white-space: nowrap/, 'the rank line may wrap under its meter');
   assert.doesNotMatch(rule('.bar-list .bar-name'), /text-overflow: ellipsis/, 'names wrap, they are not cut');
+  // 0.3.0: the concentration cards carry longer lines than a highlight's rank; the fold's chevron stays in its summary
+  assert.match(rule('.li-conc-grid .li-hl-value, .li-conc-grid .li-hl-rank > span'), /white-space: normal; overflow-wrap: anywhere/);
+  assert.match(rule('.li-mix-more > summary'), /padding-inline-end: 4px/);
 });
 
 test('the panel is one shrinkable column, and cards inside it are too', () => {
@@ -43,4 +46,24 @@ test('words: a bracketed or Latin name takes a space before Thai, one item takes
   assert.equal(`${tg('ร้านอาหาร')}ที่นับได้`, 'ร้านอาหารที่นับได้');
   assert.equal(countWord('แห่ง', 'places', 1), 'แห่ง', 'Thai counting words do not change');
   assert.equal(singular('permits'), 'permit');
+});
+
+test('the map keeps Thailand on screen: a view that leaves it eases back by the shortest move', async () => {
+  const {thailandShift, LIMIT, MIN_ZOOM} = await import('../js/bounds.js');
+  assert.ok(MIN_ZOOM >= 3 && MIN_ZOOM <= 5, 'the zoom stops at the region');
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≈ ${b}`);
+  assert.deepEqual(thailandShift({west: 98, south: 12, east: 102, north: 15}), [0, 0], 'inside: no move');
+  assert.deepEqual(thailandShift({west: 80, south: -20, east: 125, north: 40}), [0, 0], 'Thailand inside a wide view: no move');
+  const [dx, dy] = thailandShift({west: 110, south: 12, east: 114, north: 15});
+  near(dx, LIMIT.east - 2.4 - 110);
+  near(dy, 0);
+  const [, dy2] = thailandShift({west: 99, south: 25, east: 103, north: 29});
+  near(dy2, LIMIT.north - 2.4 - 25);
+  const [dx3] = thailandShift({west: 90, south: 10, east: 94, north: 14});
+  near(dx3, LIMIT.west + 2.4 - 94);
+  // the check follows only the reader's own moves and runs outside MapLibre's event (an ease started inside `moveend`
+  // while MapLibre stops another one broke the render loop in the 0.3.0 audit)
+  const app = readText('js/app.js');
+  assert.match(app, /function keepThailandInView\(e\) \{\s*if \(!e\?\.originalEvent\) return;[\s\S]*?setTimeout\(\(\) => \{/);
+  assert.match(app, /renderWorldCopies: false/);
 });

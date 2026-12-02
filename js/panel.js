@@ -10,7 +10,7 @@ import {L, isEnglish, nameOf, provinceValue, unitValue, provenance, inScope, IND
 import {shortName, rankAmong, areaKm2, areaRai, LAYER_GROUPS} from './model.js';
 import {productionHref} from './shell/area-path.js';
 import {esc, num, pct, signed, tg, countWord} from './format.js';
-import {unitInsight, provinceInsight, shareBars, characterMix, locatorSVG, countryLocatorSVG, pic} from './insight.js';
+import {unitInsight, provinceInsight, shareBars, locatorSVG, countryLocatorSVG, pic, countryInsight} from './insight.js';
 
 export {esc, num, pct};
 
@@ -138,15 +138,8 @@ export function renderCountry(ctx) {
       actions: top ? `<button type="button" class="btn" data-action="open-province" data-id="${esc(top.p.id)}">${esc(L(`ดู${provinceName(top.p)}`, `Open ${provinceName(top.p)}`))}</button>` : '',
     }));
   }
-  const typeCounts = index.types.map((t, ti) => ({t, n: u.type.filter(x => x === ti).length})).filter(x => x.n);
-  parts.push(`<section class="metrics compact" aria-label="${esc(L('ทั้งประเทศ', 'Thailand'))}">
-    <div class="metric"><strong class="data-number">${num(index.provinces.length)}</strong><span>${esc(L('จังหวัด', 'provinces'))}</span></div>
-    <div class="metric"><strong class="data-number">${num(lao)}</strong><span>${esc(L('อปท. ที่มีขอบ', 'local governments with an outline'))}</span></div>
-    <div class="metric"><strong class="data-number">${num(khw)}</strong><span>${esc(L('แขวง กรุงเทพฯ', 'Bangkok khwaeng'))}</span></div>
-    <div class="metric"><strong class="data-number">${num(metrics.layers.length)}</strong><span>${esc(L('ชั้นข้อมูลที่นับ', 'layers counted'))}</span></div></section>`);
-  if (ctx.character) parts.push(characterMix(index, ctx.character));
+  parts.push(countryInsight(ctx, {character: ctx.character}));
   parts.push(rankSection(ctx, 'country'));
-  parts.push(typeSection(ctx, typeCounts, L('ชนิดพื้นที่ทั้งประเทศ', 'Area types in Thailand')));
   parts.push(provenanceLine(m, {level: 'country', index}));
   return parts.join('');
 }
@@ -156,11 +149,6 @@ export function topProvinces(ctx, limit = 10) {
   const {index, measure: m} = ctx;
   return index.provinces.map(p => ({p, ...provinceValue(m, p.id, ctx)})).filter(r => r.state === 'measured')
     .sort((a, b) => b.value - a.value || a.p.name.localeCompare(b.p.name, 'th')).slice(0, limit);
-}
-
-function typeSection(ctx, typeCounts, title) {
-  const rows = typeCounts.map(({t, n}) => `<li><i class="type-swatch" style="background:var(--series-${t.series}-fill)" aria-hidden="true"></i><span class="type-name">${esc(typeName(t))}</span><span class="data-number">${num(n)}</span></li>`).join('');
-  return `<section class="section" aria-labelledby="types-title"><div class="section-heading"><h3 id="types-title">${esc(title)}</h3></div><ul class="type-list">${rows}</ul><p class="hint">${esc(L('อบจ. 76 แห่งและกรุงเทพมหานครเป็นหน่วยกำกับดูแลทั้งจังหวัด ไม่นับเป็นพื้นที่ในชั้นนี้', 'The 76 provincial administrative organisations and the Bangkok Metropolitan Administration govern whole provinces and are not areas of this layer'))}</p></section>`;
 }
 
 function rankSection(ctx, level) {
@@ -217,7 +205,7 @@ export function renderProvince(ctx, code) {
     const r = provinceValue(m, code, ctx);
     const pr = provinceRank(ctx, code);
     parts.push(ahaBlock({eyebrow: L('ตัวชี้วัดจังหวัด', 'Province indicator'), number: r.state === 'measured' ? valueText(m, r) : '', headline: esc(r.state === 'measured' ? `${nameOf(m)}${pr ? L(` · อันดับ ${num(pr.rank)} จาก ${num(pr.of)} จังหวัด`, ` · ${ordinal(pr.rank)} of ${num(pr.of)} provinces`) : ''}` : `${nameOf(m)}: ${stateText(r.state)}`),
-      copy: esc(L(`${m.periodTh} · ตัวชี้วัดนี้มีเฉพาะระดับจังหวัด แผนที่จึงแสดงเพียงขอบ อปท./แขวง`, `${m.periodEn} · this indicator is province-level only, so the map shows the outlines of the units`))}));
+      copy: esc(L(`${m.periodTh} · ตัวชี้วัดระดับจังหวัด: แผนที่ระบายสีทุกจังหวัด จังหวัดนี้มีเส้นขอบเข้ม`, `${m.periodEn} · a province indicator: the map colours every province, this one outlined`))}));
   }
   if (m.kind === 'layer' && inScope(m.layer, code)) parts.push(unitRankSection(ctx, list));
   parts.push(provinceInsight(ctx, code, {character: ctx.character || {}, figureLevels: ctx.figureLevels || {}}));

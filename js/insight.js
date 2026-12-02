@@ -99,7 +99,7 @@ function trend(v, {digits = 1, suffix = '%'} = {}) {
 function partsBar(parts, {label, show = null, caption = ''}) {
   const total = parts.reduce((s, p) => s + (p.value > 0 ? p.value : 0), 0);
   if (!(total > 0)) return '';
-  const share = v => { const x = (100 * v) / total; return pct(x, x < 1 ? 1 : 0); };
+  const share = v => { const x = (100 * v) / total; return x > 0 && x < 0.05 ? L('<0.1%', '<0.1%') : pct(x, x < 1 ? 1 : 0); };
   const shown = p => (show ? show(p.value) : share(p.value));
   const kept = parts.filter(p => p.value > 0);
   const segs = kept.map(p => `<span class="li-part" style="flex:${(p.value / total).toFixed(4)};background:${p.color}" title="${esc(`${p.label} ${shown(p)}`)}"></span>`).join('');
@@ -451,8 +451,154 @@ export function characterMix(index, character) {
   const rows = order.filter(k => by[k]?.length).map(k => {
     const [th, en] = CHARACTER_TYPES[k];
     const marks = CORNERS.map((c, j) => `<i class="${k[j] === '1' ? 'on' : ''}" title="${esc(L(c.th, c.en))}">${pic(c.icon)}</i>`).join('');
-    const names = by[k].sort((a, b) => name(a).localeCompare(name(b), EN ? 'en' : 'th')).slice(0, 4).map(code => `<button type="button" class="link-button" data-action="open-province" data-id="${esc(code)}">${esc(name(code))}</button>`).join(', ');
-    return `<li><span class="li-mix-marks" aria-hidden="true">${marks}</span><span class="li-mix-name">${esc(L(th, en))}</span><b class="data-number">${num(by[k].length)}</b><span class="li-mix-eg">${names}${by[k].length > 4 ? ' …' : ''}</span></li>`;
+    // every province of the type, the first four in view and the rest behind “อีก N จังหวัด” (owner 2026-12-02 21:56)
+    const link = code => `<button type="button" class="link-button" data-action="open-province" data-id="${esc(code)}">${esc(name(code))}</button>`;
+    const all = by[k].sort((a, b) => name(a).localeCompare(name(b), EN ? 'en' : 'th'));
+    const first = all.slice(0, 4).map(link).join(', ');
+    const rest = all.slice(4);
+    const more = rest.length ? `<details class="li-mix-more"><summary>${esc(L(`อีก ${num(rest.length)} จังหวัด`, `${num(rest.length)} more`))}</summary><span class="li-mix-eg">${rest.map(link).join(', ')}</span></details>` : '';
+    return `<li><span class="li-mix-marks" aria-hidden="true">${marks}</span><span class="li-mix-name">${esc(L(th, en))}</span><b class="data-number">${num(by[k].length)}</b><span class="li-mix-eg">${first}</span>${more}</li>`;
   }).join('');
   return `<section class="li-block" aria-labelledby="li-mix-title"><h3 id="li-mix-title" class="li-title">${pic('segment')}${esc(L('จังหวัดแบบไหน', 'What kind of province'))} <small>${esc(L('อยู่ · เที่ยว · ค้าขาย เทียบ 77 จังหวัด', 'live · visit · trade among the 77'))}</small></h3><ul class="li-mix">${rows}</ul><p class="li-foot">${esc(L('ไอคอนเข้ม = ด้านที่ถึงระดับกลาง (50) ขึ้นไป · อยู่ = คนในทะเบียน · เที่ยว = ผู้เยี่ยมเยือน 12 เดือน · ค้าขาย = GPP', 'a dark icon = the side at or above the middle level (50) · live = registered people · visit = visitors, 12 months · trade = GPP'))}</p></section>`;
+}
+
+/* ---------------- Thailand (0.3.0) ---------------- */
+
+/**
+ * The country's Locale Insight (owner 2026-12-02 21:56: the Thailand view should have the Locale Insight visuals too).
+ * Figures are the sums of the provinces' own figures, same field and period, labelled “รวม 77 จังหวัด” (76 where Bangkok
+ * is outside a source's scope); a visitor who visits several provinces is counted in each, and the card says so. Nothing
+ * is divided by another figure. Concentration = the share of the sum held by the first province, the next four and the
+ * rest (DATA_METHOD.md §14).
+ */
+const CONC = [COUNT_SCALE.lut[34], COUNT_SCALE.lut[20], COUNT_SCALE.lut[6]];
+export function countryFigures(pdata, index) {
+  const codes = Object.keys(pdata || {});
+  const name = code => { const p = index?.provinceById.get(code); return p ? (EN && p.nameEn ? p.nameEn : p.name) : code; };
+  const series = f => codes.map(c => [c, f(pdata[c])]).filter(([, v]) => Number.isFinite(v));
+  const sum = rows => rows.reduce((s, [, v]) => s + v, 0);
+  const spread = rows => {
+    const sorted = [...rows].sort((a, b) => b[1] - a[1]);
+    const total = sum(sorted);
+    return {total, n: sorted.length, top: sorted[0] ? {code: sorted[0][0], name: name(sorted[0][0]), value: sorted[0][1]} : null, next4: sum(sorted.slice(1, 5)), rest: sum(sorted.slice(5))};
+  };
+  const monthly = key => {
+    const byMonth = new Map();
+    for (const c of codes) for (const [ym, v] of pdata[c]?.monthly?.[key] || []) if (Number.isFinite(v)) { const m = byMonth.get(ym) || {s: 0, n: 0}; m.s += v; m.n += 1; byMonth.set(ym, m); }
+    return [...byMonth].filter(([, m]) => m.n === codes.length).sort(([a], [b]) => a.localeCompare(b)).map(([ym, m]) => [ym, m.s]);
+  };
+  const scoped = (d, key) => d?.[key]?.status !== 'outside_source_scope';
+  const years = {};
+  for (const c of codes) {
+    if (!scoped(pdata[c], 'laoIncome')) continue;
+    for (const [yr, y] of Object.entries(pdata[c]?.laoIncome?.years || {})) if (Number.isFinite(y.total)) { const t = years[yr] || {total: 0, self: 0, allocated: 0, grants: 0, n: 0}; t.total += y.total; t.self += y.self || 0; t.allocated += y.allocated || 0; t.grants += y.grants || 0; t.n += 1; years[yr] = t; }
+  }
+  const incomeProvinces = codes.filter(c => scoped(pdata[c], 'laoIncome')).length;
+  return {
+    provinces: codes.length,
+    pop: {now: spread(series(d => d?.population?.['2026-10'])), before: sum(series(d => d?.population?.['2025-10']))},
+    vis: {now: spread(series(d => d?.visitors?.twelve)), before: sum(series(d => d?.visitors?.twelvePrev)), thai: sum(series(d => d?.visitors?.thai)), foreign: sum(series(d => d?.visitors?.foreign)), monthly: monthly('visitors')},
+    cars: {now: spread(series(d => d?.cars?.janOct2026)), before: sum(series(d => d?.cars?.janOct2025)), monthly: monthly('cars')},
+    gpp: {now: spread(series(d => d?.gpp?.million))},
+    inc: {now: spread(series(d => (scoped(d, 'laoIncome') ? d?.laoIncome?.fy2024Million : NaN))), years: Object.entries(years).filter(([, t]) => t.n === incomeProvinces).sort(([a], [b]) => a.localeCompare(b)), provinces: incomeProvinces},
+    roads: {now: spread(series(d => (scoped(d, 'roads') ? d?.roads?.km : NaN))), parts: {concrete: sum(series(d => (scoped(d, 'roads') ? d?.roads?.concrete : NaN))), asphalt: sum(series(d => (scoped(d, 'roads') ? d?.roads?.asphalt : NaN))), gravel: sum(series(d => (scoped(d, 'roads') ? d?.roads?.gravel : NaN)))}},
+  };
+}
+
+/**
+ * Where a layer's places sit: the first province's share of the national count and how many provinces hold half.
+ * Point layers only (places counted by their point): an extent layer is an area estimate in its own grain (parks in
+ * ไร่ from 40 m cells, industrial estates by outline) and Bangkok-only layers have no national spread.
+ */
+export function layerConcentration(metrics, index) {
+  const out = [];
+  for (const l of metrics.layers) {
+    if (l.kind !== 'point' || !inScope(l, 'CMI')) continue;
+    const rows = Object.entries(l.province || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+    const total = rows.reduce((s, [, v]) => s + v, 0);
+    if (total < 50) continue;
+    let acc = 0, half = 0;
+    for (const [, v] of rows) { acc += v; half += 1; if (acc >= total / 2) break; }
+    const p = index.provinceById.get(rows[0][0]);
+    out.push({layer: l, total, top: {code: rows[0][0], name: p ? (EN && p.nameEn ? p.nameEn : p.name) : rows[0][0], value: rows[0][1]}, share: (100 * rows[0][1]) / total, half, provinces: rows.length});
+  }
+  return out.sort((a, b) => b.share - a.share);
+}
+
+export function countryInsight(ctx, {character} = {}) {
+  const {index, metrics, pdata} = ctx;
+  const u = index.units;
+  const f = countryFigures(pdata, index);
+  const lao = u.kind.filter(k => k === 'M').length, khw = u.kind.length - lao;
+  const areaSqm = index.provinces.reduce((s, p) => s + (p.areaSqm || 0), 0);
+  const parts = [];
+  parts.push(`<div class="li-head"><div class="li-tiles">
+    ${tile('people', num(f.pop.now.total / 1e6, 1), L('ล้านคน', 'million people'), L(`ทะเบียนราษฎร ต.ค. 2569 · รวม ${num(f.pop.now.n)} จังหวัด`, `civil register, Oct 2026 · ${num(f.pop.now.n)} provinces`))}
+    ${tile('area', num(areaKm2(areaSqm)), L('ตร.กม.', 'km²'), L(`${num(areaRai(areaSqm) / 1e6, 1)} ล้านไร่ · 77 จังหวัด`, `${num(areaRai(areaSqm) / 1e6, 1)} million rai · 77 provinces`))}
+    ${tile('gov', num(lao), L('อปท. ที่มีขอบ', 'local govts with an outline'), L(`และแขวง ${num(khw)}`, `and ${num(khw)} khwaeng`))}
+    ${tile('dataset', num(metrics.layers.length), L('ชั้นข้อมูล', 'layers'), 'Land · Location · Living')}
+  </div></div>`);
+  if (character) parts.push(characterMix(index, character));
+  parts.push(countryCards(f));
+  parts.push(concentrationBlock(layerConcentration(metrics, index)));
+  // the units by type, nationwide, in counts and in area (the province view's bars)
+  const types = index.types.map((t, ti) => {
+    let n = 0, area = 0;
+    for (let i = 0; i < index.n; i++) if (u.type[i] === ti) { n += 1; area += u.areaSqm[i] || 0; }
+    return {t, n, area};
+  }).filter(x => x.n);
+  const color = t => `var(--series-${t.series}-fill)`;
+  parts.push(`<section class="li-block" aria-labelledby="li-ccmp-title"><h3 id="li-ccmp-title" class="li-title">${pic('gov')}${esc(L('อปท. และแขวงทั้งประเทศ', 'Local governments and khwaeng'))}</h3>
+    <p class="li-sub">${esc(L('จำนวน', 'By count'))}</p>${partsBar(types.map(x => ({label: L(x.t.th, x.t.en), value: x.n, color: color(x.t)})), {label: L('จำนวนตามชนิด', 'Count by type'), show: v => num(v)})}
+    <p class="li-sub">${esc(L('พื้นที่', 'By area'))}</p>${partsBar(types.map(x => ({label: L(x.t.th, x.t.en), value: x.area, color: color(x.t)})), {label: L('พื้นที่ตามชนิด', 'Area by type')})}
+    <p class="li-foot">${esc(L('อบจ. 76 แห่งและกรุงเทพมหานครเป็นหน่วยกำกับดูแลทั้งจังหวัด ไม่นับเป็นพื้นที่ในชั้นนี้', 'The 76 provincial administrative organisations and Bangkok govern whole provinces and are not areas of this layer'))}</p></section>`);
+  return `<section class="li" aria-label="Locale Insight">${parts.join('')}</section>`;
+}
+
+function concentrationBars(s, {label}) {
+  if (!s?.top || !(s.total > 0)) return '';
+  const others = s.n - 5;
+  return partsBar([
+    {label: s.top.name, value: s.top.value, color: CONC[0]},
+    {label: L('อีก 4 จังหวัด', 'next 4'), value: s.next4, color: CONC[1]},
+    {label: L(`อีก ${num(others)} จังหวัด`, `other ${num(others)}`), value: s.rest, color: CONC[2]},
+  ], {label});
+}
+
+function countryCards(f) {
+  const card = ({role, label, value, unit, sub = '', chart = ''}) => `<li class="li-kpi">${pic(role)}<p class="li-kpi-label">${esc(label)}</p><p class="li-kpi-value"><b class="data-number">${esc(value)}</b> <span>${esc(unit)}</span></p>${chart}${sub ? `<p class="li-kpi-sub">${sub}</p>` : ''}</li>`;
+  const change = (now, before) => (now > 0 && before > 0 ? (100 * (now - before)) / before : NaN);
+  const cards = [];
+  cards.push(card({role: 'people', label: L(`คนในทะเบียนราษฎร · รวม ${num(f.pop.now.n)} จังหวัด`, `Registered population · ${num(f.pop.now.n)} provinces`), value: compact(f.pop.now.total), unit: L('คน', 'people'),
+    chart: concentrationBars(f.pop.now, {label: L('คนในทะเบียนตามจังหวัด', 'Registered people by province')}),
+    sub: `${trend(change(f.pop.now.total, f.pop.before), {digits: 2})} ${esc(L('เทียบ ต.ค. 2568', 'on Oct 2025'))}`}));
+  cards.push(card({role: 'luggage', label: L(`ผู้เยี่ยมเยือน 12 เดือน · รวม ${num(f.vis.now.n)} จังหวัด`, `Visitors, 12 months · ${num(f.vis.now.n)} provinces`), value: compact(f.vis.now.total), unit: L('คน', 'people'),
+    chart: `${spark(f.vis.monthly.slice(-12))}${concentrationBars(f.vis.now, {label: L('ผู้เยี่ยมเยือนตามจังหวัด', 'Visitors by province')})}${partsBar([{label: L('ไทย', 'Thai'), value: f.vis.thai, color: 'var(--series-7-fill)'}, {label: L('ต่างชาติ', 'foreign'), value: f.vis.foreign, color: 'var(--series-2-fill)'}], {label: L('ผู้เยี่ยมเยือนไทยและต่างชาติ', 'Thai and foreign visitors'), caption: L('สัดส่วนเดือน ต.ค. 2569', 'split in Oct 2026')})}`,
+    sub: `${trend(change(f.vis.now.total, f.vis.before))} ${esc(L('เทียบ 12 เดือนก่อนหน้า · คนที่เที่ยวหลายจังหวัดนับทุกจังหวัด · ข้อมูลเบื้องต้น', 'on the 12 months before · a visitor to several provinces counts in each · preliminary'))}`}));
+  cards.push(card({role: 'vehicle', label: L(`รถจดทะเบียนใหม่ ม.ค.–ต.ค. · รวม ${num(f.cars.now.n)} จังหวัด`, `New vehicles, Jan–Oct · ${num(f.cars.now.n)} provinces`), value: compact(f.cars.now.total), unit: L('คัน', 'vehicles'),
+    chart: `${spark(f.cars.monthly.slice(-24))}${concentrationBars(f.cars.now, {label: L('รถจดทะเบียนใหม่ตามจังหวัด', 'New vehicles by province')})}`,
+    sub: `${trend(change(f.cars.now.total, f.cars.before))} ${esc(L('เทียบ ม.ค.–ต.ค. 2568', 'on Jan–Oct 2025'))}`}));
+  cards.push(card({role: 'economy', label: L(`GPP ปี 2567 · รวม ${num(f.gpp.now.n)} จังหวัด`, `GPP 2024 · ${num(f.gpp.now.n)} provinces`), value: compact(f.gpp.now.total * 1e6), unit: L('บาท', 'baht'),
+    chart: concentrationBars(f.gpp.now, {label: L('GPP ตามจังหวัด', 'GPP by province')}), sub: esc(L('ข้อมูลเบื้องต้น', 'preliminary'))}));
+  const years = f.inc.years;
+  const max = Math.max(...years.map(([, y]) => y.total), 1);
+  const cols = years.length > 2 ? `<span class="li-cols" aria-hidden="true">${years.map(([yr, y]) => `<i style="height:${Math.max(6, (100 * y.total) / max).toFixed(0)}%" title="${esc(`${yr} ${num(y.total, 0)}`)}"></i>`).join('')}</span><span class="li-cols-axis" aria-hidden="true"><span>${esc(years[0][0])}</span><span>${esc(years.at(-1)[0])}</span></span>` : '';
+  const y24 = years.find(([yr]) => yr === '2024')?.[1];
+  cards.push(card({role: 'wallet', label: L(`รายได้ อปท. ปีงบ 2567 · รวม ${num(f.inc.provinces)} จังหวัด`, `Local-government revenue, FY2024 · ${num(f.inc.provinces)} provinces`), value: compact(f.inc.now.total * 1e6), unit: L('บาท', 'baht'),
+    chart: `${cols}${y24 ? partsBar([{label: L('จัดเก็บเอง', 'own'), value: y24.self, color: 'var(--series-4-fill)'}, {label: L('รัฐจัดสรร', 'allocated'), value: y24.allocated, color: 'var(--series-7-fill)'}, {label: L('เงินอุดหนุน', 'grants'), value: y24.grants, color: 'var(--series-3-fill)'}], {label: L('สัดส่วนรายได้ปี 2567', 'Revenue parts, 2024')}) : ''}`,
+    sub: esc(L('กรุงเทพฯ นอกขอบเขตของแหล่ง', 'Bangkok is outside the source’s scope'))}));
+  cards.push(card({role: 'road', label: L(`ถนนท้องถิ่นที่รายงาน · รวม ${num(f.roads.now.n)} จังหวัด`, `Local roads reported · ${num(f.roads.now.n)} provinces`), value: num(f.roads.now.total, 0), unit: L('กม.', 'km'),
+    chart: partsBar([{label: L('คอนกรีต', 'concrete'), value: f.roads.parts.concrete, color: 'var(--series-9-fill)'}, {label: L('ลาดยาง', 'asphalt'), value: f.roads.parts.asphalt, color: 'var(--series-8-fill)'}, {label: L('ลูกรัง', 'gravel'), value: f.roads.parts.gravel, color: 'var(--series-2-fill)'}], {label: L('ผิวถนน', 'Surface')}),
+    sub: esc(L('กรุงเทพฯ นอกขอบเขตของแหล่ง', 'Bangkok is outside the source’s scope'))}));
+  return `<section class="li-block" aria-labelledby="li-ckpi-title"><h3 id="li-ckpi-title" class="li-title">${pic('economy')}${esc(L('ตัวเลขสำคัญของประเทศ', 'Thailand in figures'))} <small>${esc(L('ผลรวมของจังหวัด', 'sums of the provinces'))}</small></h3><ul class="li-kpis">${cards.join('')}</ul>
+    <p class="li-foot">${esc(L('แต่ละการ์ดคือผลรวมของจังหวัดในช่องและช่วงเวลาเดียวกัน ไม่รวมหรือหารข้ามการ์ด · แถบสีบอกว่าจังหวัดแรก 4 จังหวัดถัดไป และที่เหลือ ถือส่วนเท่าไร · กราฟเส้นคือรายเดือนล่าสุด', 'Each card sums the provinces’ figure for the same field and period; none is added to or divided by another · the bar shows the share of the first province, the next four and the rest · the lines are the latest months'))}</p></section>`;
+}
+
+function concentrationBlock(list) {
+  if (!list.length) return '';
+  const cards = list.slice(0, 6).map(c => `<li><button type="button" class="li-hl" data-action="measure" data-id="l:${esc(c.layer.key)}"><span class="li-hl-icon">${pic(layerIcon(c.layer.key))}</span><span class="li-hl-name">${esc(layerName(c.layer))}</span><span class="li-hl-value"><b class="data-number">${esc(pct(c.share, 0))}</b> ${esc(L(`อยู่ที่${c.top.name}`, `in ${c.top.name}`))}</span><span class="li-hl-rank"><span>${esc(L(`ครึ่งหนึ่งอยู่ใน ${num(c.half)} จังหวัด`, `half in ${num(c.half)} ${c.half === 1 ? 'province' : 'provinces'}`))}</span></span></button></li>`).join('');
+  const even = [...list].sort((a, b) => a.share - b.share).slice(0, 3);
+  const evenText = even.map(c => L(`${layerName(c.layer)} (จังหวัดแรก ${pct(c.share, 0)})`, `${layerName(c.layer)} (first province ${pct(c.share, 0)})`)).join(' · ');
+  return `<section class="li-block" aria-labelledby="li-conc-title"><h3 id="li-conc-title" class="li-title">${pic('rank')}${esc(L('กระจุกตัวที่ไหน', 'Where things concentrate'))} <small>${esc(L('ส่วนของจังหวัดที่มีมากที่สุด', 'the share of the first province'))}</small></h3><ul class="li-hl-grid li-conc-grid">${cards}</ul>
+    <p class="li-foot">${esc(L(`กระจายที่สุด: ${evenText}`, `Most spread: ${evenText}`))} · ${esc(L('นับจากชั้นจุดที่มีอย่างน้อย 50 ระเบียน ไม่รวมชั้นพื้นที่ (สวนสาธารณะเป็นไร่ นิคมอุตสาหกรรม) และชั้นที่มีเฉพาะกรุงเทพฯ', 'point layers with at least 50 records; area layers (parks in rai, estates) and Bangkok-only layers left out'))}</p></section>`;
 }

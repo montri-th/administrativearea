@@ -1,6 +1,6 @@
 # CityMETER Administrative Area — data method
 
-Release 0.2.1 (Locale Insight, §10–§13; 0.2.1 changes layout only) · built 2026-12-02 · research sheet “Administrative area” (Google Sheets, 22 tabs; registry row `research.TH.local-administrative-organizations`, R01_DATASETS row 43). The sheet itself is private and never committed; `data/index.json` records the SHA-256 of the export this build read.
+Release 0.3.0 (Locale Insight §10–§14; 0.3.0 adds the Thailand figures §14 and the map frame §15; data unchanged since 0.1.0) · built 2026-12-02 · research sheet “Administrative area” (Google Sheets, 22 tabs; registry row `research.TH.local-administrative-organizations`, R01_DATASETS row 43). The sheet itself is private and never committed; `data/index.json` records the SHA-256 of the export this build read.
 
 ## 1. What the page reads
 
@@ -70,6 +70,8 @@ Names, units and groups follow the dataset list of CityMETER · Commercial Distr
 
 Each line keeps its unit and period; none is added to or divided by another on the page.
 
+A province indicator is read on the 77 provinces whichever level is open (§15): it is a province figure, so a unit's panel shows its province's value and the map paints the provinces, never the units.
+
 ## 8. Rebuild
 
 ```
@@ -111,3 +113,17 @@ npm test
 - Pictograms: Material Symbols Rounded (Apache-2.0), a static FILL 0 / wght 300 / GRAD 0 / opsz 24 subset of 92 roles (`assets/icons/material-pictogram-300.woff2`, SHA-256 31441679…5f53), built by `scripts/build-pictogram-font.py` from the variable font with SHA-256 7e74e365…c97c — Commercial District's glyph table plus the roles of this page. Each layer has one role (`js/insight.js` LAYER_ICON); the word always stands beside it.
 - Locators: the unit's outline drawn in its province (until the province's frame loads, a dot at the unit's label point), and the province highlighted in Thailand, from the same outlines as the map.
 - Map labels: with a layer open, every count label carries the layer's pictogram (the glyph's codepoint, `ROLE_CODEPOINT`, tested against the font's manifest).
+
+## 14. Thailand (0.3.0)
+
+- Figure cards: each card is the sum of the provinces' own figure in the same field and period (§7), and says how many provinces it sums — registered population Oct 2026 (77) against Oct 2025; visitors in the 12 months to Oct 2026 (77) against the 12 months before, with the Thai and foreign split of Oct 2026; new vehicles Jan–Oct 2026 (77) against Jan–Oct 2025; GPP 2024 (77, preliminary); local-government revenue FY2024 (76: Bangkok is outside the source) with the years 2017–2024 that all 76 have and its parts (own, allocated, grants); local roads 2024 (76) with their surfaces. Nothing is added to or divided by another card.
+- Visitors: the provinces' counts are added as published, so a visitor to several provinces is counted in each; the sum is visits to provinces, not people, and the card says so. Monthly lines use only the months that all 77 provinces have.
+- Spread bar: the share of the sum held by the first province, the next four and the others (`countryFigures` in `js/insight.js`), in three samples of the LDS `count` LUT (34, 20, 6), the same on both themes. Snapshot: registered people 65.6 million, Bangkok 8.2%; new vehicles 606,387, Bangkok 57.4%; GPP Bangkok 34.0%.
+- «กระจุกตัวที่ไหน»: for each point layer with at least 50 counted records, the first province's share of the national count and the smallest number of provinces that hold half (`layerConcentration`); the six largest shares are buttons that open the layer, the three most spread are named below. Extent layers (parks in ไร่ from 40 m cells, industrial estates by outline) are another grain and are left out, as are the Bangkok-only layers (condominiums, motorcycle taxis). Snapshot: rail stations 69% in Bangkok; schools the most spread (first province 5%).
+- «จังหวัดแบบไหน»: every province of a type is a button that opens it; the first four by name are in view, the rest behind «อีก N จังหวัด» — never an ellipsis (owner 2026-12-02 21:56, point 1).
+- The units by type, nationwide: counts and production areas of the 7,954 units by type, as two parts bars; อบจ. and กรุงเทพมหานคร are not areas (GEO-01).
+
+## 15. Map frame (0.3.0)
+
+- A province indicator paints the 77 provinces whichever level is open (owner 21:56, point 2): from a province or a unit the camera frames Thailand, the open province keeps its dark outline, the colour is the rank among the 77 (§6), and the legend and the table read “จังหวัด”. Layers and area types keep the open province's units.
+- The map stays on Thailand (point 3; `js/bounds.js`): no world copies; the zoom floor is the zoom that fits Thailand (97.34°E 5.61°N – 105.64°E 20.47°N) in the space the panel leaves — a phone's open sheet leaves a strip — less 0.6, kept between 2 and 3.6; after a pan, a view that keeps less than 60% of its span (or of Thailand's, whichever is smaller) over Thailand's box widened by 0.5° eases back.

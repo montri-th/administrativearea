@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "documentType": "product-brief",
   "productId": "citymeter-administrativearea",
-  "productVersion": "0.2.1",
-  "releaseTag": "20261202-r3",
+  "productVersion": "0.3.0",
+  "releaseTag": "20261202-r4",
   "updatedOn": "2026-12-02",
   "liveUrl": "https://montri-th.github.io/administrativearea/",
   "familyUrl": "https://citymeter.pages.dev/administrativearea/",
@@ -87,16 +87,21 @@
     "A11 every panel shows a picture (locator, pictogram tiles) before its first paragraph",
     "A12 every pictogram has its word",
     "A13 every level is printed with its peer group",
-    "A14 no view scrolls sideways or lets text leave its card at 320, 360 and 393 px or on a desktop (scripts/audit-panel-overflow.mjs: 0 issues)"
+    "A14 no view scrolls sideways or lets text leave its card at 320, 360 and 393 px or on a desktop (scripts/audit-panel-overflow.mjs: 0 issues)",
+    "A15 every province of a «จังหวัดแบบไหน» type opens from the list; no ellipsis hides one",
+    "A16 a province indicator chosen at a province or a unit paints all 77 provinces",
+    "A17 a pan far outside Thailand eases back; the zoom floor shows the whole country"
   ],
   "localeInsight": {
-    "basis": "owner review 2026-12-02 18:43 (AGENTS.md, VERBATIM): a Locale Insight section like Commercial District, adapted to อปท./แขวง and provinces; visuals, charts, icons and colours over text",
+    "basis": "owner review 2026-12-02 18:43 (AGENTS.md, VERBATIM): a Locale Insight section like Commercial District, adapted to อปท./แขวง and provinces; visuals, charts, icons and colours over text; Thailand view, nationwide province indicators and the map frame: owner review 2026-12-02 21:56 (AGENTS.md, VERBATIM)",
     "country": [
       "first finding as two share bars with map actions",
-      "totals",
-      "provinces by triangle type (8)",
-      "province ranking",
-      "area types"
+      "tiles: million people, km², local governments + khwaeng, layers",
+      "provinces by triangle type (8), every province a button (four in view, the rest behind a fold)",
+      "six figure cards summed over the provinces (77; 76 outside a source's scope) with first / next four / rest spread bars, sparklines, revenue years, parts",
+      "where point layers concentrate (first province's share, provinces holding half)",
+      "units by type nationwide (count, area)",
+      "province ranking"
     ],
     "province": [
       "locator in Thailand",
@@ -122,5 +127,9 @@
       "profiles": "Inference",
       "weeks": "Hypothesis"
     }
+  },
+  "mapFrame": {
+    "provinceIndicator": "painted on the 77 provinces from any level; the open province keeps a dark outline",
+    "bounds": "js/bounds.js: no world copies; zoom floor fits Thailand in the space the panel leaves, less 0.6, between 2 and 3.6; a pan keeping < 60% over Thailand ±0.5° eases back"
   }
 }

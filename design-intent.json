@@ -1,6 +1,6 @@
 {
   "artifact": "CityMETER Administrative Area — a 2D-first map that drills down from the 77 provinces to the 7,774 local governments (อปท.) with an outline and the 180 แขวง of Bangkok, filled by the area type, one of 46 point layers of the research sheet “Administrative area” or a province indicator; every unit read against the units of its own type",
-  "productVersion": "0.2.1",
+  "productVersion": "0.3.0",
   "updatedOn": "2026-12-02",
   "ldsVersion": "0.9.7",
   "release": "v0.9.7-owner.1",
@@ -41,5 +41,5 @@
     "renderedHarness": "Playwright + Google Chrome + MapLibre 5.6.2 from npm (SRI equal), OpenFreeMap stubbed (no basemap in the harness)",
     "layoutAudit": "scripts/audit-panel-overflow.mjs — every view (country, 77 provinces × 3 measures, ~160 units × 2 measures, folds open) at 320, 360 and 393 px and on a desktop, Thai and English: 0 issues before a release"
   },
-  "localeInsight": "0.2.0 (owner review 2026-12-02 18:43): country → first finding as share bars, provinces by triangle type; province → locator, tiles, units by type, triangle live · visit · trade, six figure cards, highlights; unit → locator, tiles, highlights, profiles with week strips (Inference/Hypothesis), profile by pillar with level tracks. Layout and words follow https://citymeter.pages.dev/commercialdistrict/ (js/insight.js, js/levels.js, js/personas.js)"
+  "localeInsight": "0.2.0 (owner review 2026-12-02 18:43), country view 0.3.0 (owner 21:56): country → first finding as share bars, tiles, every province by triangle type (four in view, the rest behind a fold), six figure cards summed over the provinces with the first/next-four/rest spread, where layers concentrate, units by type; province → locator, tiles, units by type, triangle live · visit · trade, six figure cards, highlights; unit → locator, tiles, highlights, profiles with week strips (Inference/Hypothesis), profile by pillar with level tracks. Layout and words follow https://citymeter.pages.dev/commercialdistrict/ (js/insight.js, js/levels.js, js/personas.js)"
 }

@@ -5,9 +5,9 @@ import {load, readJSON} from './helpers.js';
 import {midPctSorted, levelFill, levelStep, unitLevels, provinceLevels} from '../js/levels.js';
 import {PERSONAS, GROUPS, MIN_PEERS, personasOf, weekLevels, peakHours, clearWords} from '../js/personas.js';
 import {LAYER_ICON, ROLE_CODEPOINT, layerGlyph, characterType, CHARACTER_TYPES, provinceCharacter, triangleSVG, provinceFigureLevels,
-  provinceHighlights, unitHighlights} from '../js/insight.js';
+  provinceHighlights, unitHighlights, characterMix, countryFigures, layerConcentration} from '../js/insight.js';
 import {renderCountry, renderProvince, renderUnit} from '../js/panel.js';
-import {resolveMeasure} from '../js/measures.js';
+import {resolveMeasure, inScope} from '../js/measures.js';
 import {COUNT_SCALE} from '../js/scales.js';
 import {compact, singular} from '../js/format.js';
 
@@ -179,3 +179,42 @@ test('numbers in words: full figures below a million, ล้าน and ล้า
   assert.equal(compact(NaN), '—');
   assert.deepEqual(['places', 'facilities', 'points of sale', 'rai', 'pharmacies'].map(singular), ['place', 'facility', 'point of sale', 'rai', 'pharmacy']);
 });
+
+test('Thailand (0.3.0): every province reachable from its type group; sums of the provinces; concentration from 50 records', () => {
+  const ctx = context();
+  // owner 2026-12-02 21:56: “ตรง "..." ควรให้คลิกดูว่า 26 จังหวัดมีจังหวัดอะไรบ้าง ให้ได้ครบด้วย”
+  const mix = characterMix(ctx.index, ctx.character);
+  const ids = [...mix.matchAll(/data-action="open-province" data-id="([A-Z]{3})"/g)].map(m => m[1]);
+  assert.equal(ids.length, 77, 'every province is a button once');
+  assert.equal(new Set(ids).size, 77);
+  assert.ok(mix.includes('<summary>อีก 22 จังหวัด</summary>'), 'the 26 of the first type: four in view, 22 behind the fold');
+  assert.ok(!/…/.test(mix), 'no ellipsis hides a province');
+
+  const f = countryFigures(ctx.pdata, ctx.index);
+  const total = get => Object.values(ctx.pdata).map(get).filter(Number.isFinite).reduce((s, v) => s + v, 0);
+  assert.equal(f.provinces, 77);
+  assert.equal(f.pop.now.n, 77);
+  assert.equal(f.pop.now.total, total(d => d?.population?.['2026-10']));
+  assert.equal(f.pop.now.top.code, 'BKK');
+  for (const s of [f.pop.now, f.vis.now, f.cars.now, f.gpp.now, f.inc.now, f.roads.now]) {
+    assert.ok(Math.abs(s.top.value + s.next4 + s.rest - s.total) < 1e-6 * s.total, 'first + next four + the rest = the sum');
+  }
+  assert.equal(f.inc.provinces, 76, 'Bangkok is outside the income source: 76 provinces, not a 0');
+  assert.equal(f.inc.now.n, 76);
+  assert.equal(f.roads.now.n, 76);
+  assert.ok(f.vis.monthly.length >= 12 && f.cars.monthly.length >= 12, 'months that all 77 provinces have');
+  for (const [, v] of f.vis.monthly) assert.ok(v > 0);
+
+  const list = layerConcentration(ctx.metrics, ctx.index);
+  assert.ok(list.length >= 20);
+  for (let k = 0; k < list.length; k++) {
+    const c = list[k];
+    assert.ok(inScope(c.layer, 'CMI'), `${c.layer.key}: a Bangkok-only layer has no national spread`);
+    assert.equal(c.layer.kind, 'point', `${c.layer.key}: places counted by their point, not an area estimate`);
+    assert.ok(c.total >= 50 && c.share > 0 && c.share <= 100 && c.half >= 1 && c.half <= c.provinces);
+    if (k) assert.ok(list[k - 1].share >= c.share, 'most concentrated first');
+  }
+  const country = renderCountry(withMeasure(ctx, 'type'));
+  for (const id of ['li-mix-title', 'li-ckpi-title', 'li-conc-title', 'li-ccmp-title']) assert.ok(country.includes(`id="${id}"`), id);
+});
+
