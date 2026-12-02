@@ -1,0 +1,32 @@
+{
+ "problems": [],
+ "notes": [],
+ "outlineSameAsSheet": {
+  "same": 7774
+ },
+ "units": 7954,
+ "unitsByType": {
+  "แขวง": 180,
+  "เทศบาลตำบล": 2247,
+  "อบต.": 5300,
+  "เทศบาลเมือง": 195,
+  "เทศบาลนคร": 30,
+  "รูปแบบพิเศษ": 1,
+  "อปท. รอตรวจประเภท": 1
+ },
+ "metricStates": {
+  "partial_snapshot_observed": 7930,
+  "no_admitted_record": 24
+ },
+ "localesLinked": 83,
+ "builtOn": "2026-12-02",
+ "sheetExportSha256": "0f49d6c551531c0ad06b67a3543b271e747e723f66f9e19d7e235a16ea9f2782",
+ "layers": 46,
+ "held": [
+  "research.TH.government_office",
+  "research.TH.industrial_estates",
+  "production.TH.nonBank"
+ ],
+ "noResultUnits": 24,
+ "frames": 77
+}

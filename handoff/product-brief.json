@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentType": "product-brief",
+  "productId": "citymeter-administrativearea",
+  "productVersion": "0.1.0",
+  "releaseTag": "20261202-r1",
+  "updatedOn": "2026-12-02",
+  "liveUrl": "https://montri-th.github.io/administrativearea/",
+  "familyUrl": "https://citymeter.pages.dev/administrativearea/",
+  "repository": "https://github.com/montri-th/administrativearea",
+  "group": {
+    "value": "Location",
+    "basis": "owner answer 2026-12-02 (registry row research.TH.local-administrative-organizations had no dataset_group)"
+  },
+  "question": {
+    "th": "แต่ละจังหวัด อปท. และแขวงมีอะไรอยู่บ้าง เทียบกับพื้นที่ชนิดเดียวกัน",
+    "en": "What does each province, local government and khwaeng have, compared with areas of the same type",
+    "status": "drafted from the owner request; owner to confirm"
+  },
+  "levels": [
+    {
+      "id": "country",
+      "address": "",
+      "areas": "77 provinces"
+    },
+    {
+      "id": "province",
+      "address": "at={CODE}",
+      "areas": "the province's local governments with an outline; Bangkok: its 180 khwaeng",
+      "geometry": "data/frames/{CODE}.json"
+    },
+    {
+      "id": "unit",
+      "address": "at={CODE}/M/{lao_code} | at=BKK/S/{khwaeng code}"
+    }
+  ],
+  "measures": {
+    "type": "area type (LDS series)",
+    "layers": 46,
+    "provinceIndicators": [
+      "population",
+      "population-change",
+      "visitors",
+      "cars",
+      "gpp",
+      "gpp-capita",
+      "lao-income",
+      "roads"
+    ],
+    "address": "m=type | m=l:{layer} | m=p:{indicator}"
+  },
+  "colour": {
+    "families": [
+      "count",
+      "price",
+      "density.capita",
+      "delta"
+    ],
+    "samples": 41,
+    "method": "rank among the areas on screen; delta by side around pivot 0 (sample 20)",
+    "themes": "identical analytical values on light and dark"
+  },
+  "states": [
+    "measured",
+    "no_record (hatch, EVID-05)",
+    "out_of_scope (no fill)",
+    "no_result (24 units)"
+  ],
+  "provenance": "one line per view: dataset · source · date · boundary + method link",
+  "nonMapReading": "table of the same view (รายชื่อทั้งหมด), keyboard search",
+  "languages": [
+    "th",
+    "en"
+  ],
+  "discovery": "noindex, nofollow",
+  "acceptance": [
+    "A1 first finding and 77-province map on first load",
+    "A2 province shows its units",
+    "A3 unit panel and camera fit",
+    "A4 back goes up a level",
+    "A5 blanks never 0",
+    "A6 provenance line on every view",
+    "A7 41-sample legend",
+    "A8 English has no untranslated Thai except proper names",
+    "A9 393 px no horizontal scroll, secondary items never cover content",
+    "A10 GitHub Pages bytes equal the commit"
+  ]
+}

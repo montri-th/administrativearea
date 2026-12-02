@@ -1,0 +1,41 @@
+{
+  "artifact": "CityMETER Administrative Area — a 2D-first map that drills down from the 77 provinces to the 7,774 local governments (อปท.) with an outline and the 180 แขวง of Bangkok, filled by the area type, one of 46 point layers of the research sheet “Administrative area” or a province indicator; every unit read against the units of its own type",
+  "productVersion": "0.1.0",
+  "updatedOn": "2026-12-02",
+  "ldsVersion": "0.9.7",
+  "release": "v0.9.7-owner.1",
+  "revision": "standalone-0.9.7-r1",
+  "colorSetId": "color-srgb-10",
+  "baseDocumentSha256": "d3085cbc0a50195f1cbf0c77b1d77c0d19b84364daf2948eb367348d65432d96",
+  "locationIntelligenceProfile": "read, not applied to a measure: every layer is a count of source records per area (a count is not capacity), the province indicators are official totals, money, a per-person value and a signed change; their base families are count, price, density.capita and delta (location-intelligence-profile-lds-0.9.7-r1, sha256 5d4856041709735d3a04d4a510a88b551df86c211fdcab8a0707e8fe7c9efc3b). Locale Insight is not aggregated: the panel of a แขวง lists the production locales whose box lies inside it, as links",
+  "layoutReference": "https://citymeter.pages.dev/commercialdistrict/ (the family layout of CityMETER · Tourism 0.1.1 styles.css)",
+  "fontRoles": {
+    "body": "Bai Jamjuree 400/600",
+    "thaiHeadings": "IBM Plex Sans Thai Looped 700",
+    "latinHeadings": "Arvo 700",
+    "dataAndMetrics": "JetBrains Mono 400; tabular numerals",
+    "navigation": "Material Symbols Rounded approved nav-7 subset"
+  },
+  "colors": {
+    "applied": "assets/theme.css — the family's tokens (foundation, map roles, dataState noData/zero, series 1–10)",
+    "analytical": "js/scales.js — count (points per area, units per province, people, visitors, vehicles, km), price (GPP, local-government revenue, million baht), density.capita (GPP per person), delta (registered population change, pivot 0 on sample 20); exact 41-sample LUTs, the same HEX on both themes; all 41 samples by rank among the areas being read (the 77 provinces, or the units of the open province)",
+    "categorical": "unit type → series (เทศบาลนคร 8 · เทศบาลเมือง 6 · เทศบาลตำบล 5 · อบต. 3 · รูปแบบพิเศษ 1 · รอตรวจประเภท 9 · แขวง 7); the type word is in every name and label (ทน. ทม. ทต. อบต.)",
+    "states": "no admitted record in this snapshot = EVID-05 no-data hatch, never 0; outside a source's scope = no fill; a unit the sheet has no count for (24) says so in its panel",
+    "parity": "scripts/check-lds-parity.mjs against the LDS base file and the Location Intelligence Profile"
+  },
+  "firstAha": "outside Bangkok the 225 city and town municipalities cover 1.3% of the local governments' area but hold 44% of the restaurants counted in local governments (3,964 of 9,082); schools 7% — computed from data/metrics.json by js/panel.js cityShare",
+  "drilldown": "country (provinces) → province (its อปท.; Bangkok: its แขวง, data/frames/{CODE}.json on demand) → unit; address at=CODE · CODE/M/<lao_code> · BKK/S/<khwaeng code> (citymeter-shell 0.6.7, production grammar); browser back goes up a level",
+  "accessibility": [
+    "table equivalent of every map view (รายชื่อทั้งหมด)",
+    "search with arrow keys",
+    "visible focus",
+    "reduced motion respected",
+    "Escape goes up a level",
+    "text labels beside every colour",
+    "Thai names marked lang=th on English pages"
+  ],
+  "validation": {
+    "status": "handoff/VERIFICATION.md",
+    "renderedHarness": "Playwright + Google Chrome + MapLibre 5.6.2 from npm (SRI equal), OpenFreeMap stubbed (no basemap in the harness)"
+  }
+}
