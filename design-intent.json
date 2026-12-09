@@ -1,6 +1,6 @@
 {
   "artifact": "CityMETER Administrative Area — a 2D-first map that drills down from the 77 provinces to the 7,774 local governments (อปท.) with an outline and the 180 แขวง of Bangkok, filled by the area type, one of 46 point layers of the research sheet “Administrative area” or a province indicator; every unit read against the units of its own type",
-  "productVersion": "0.3.1",
+  "productVersion": "0.3.2",
   "updatedOn": "2026-12-02",
   "ldsVersion": "0.9.7",
   "release": "v0.9.7-owner.1",
