@@ -56,7 +56,7 @@ The family rules of CityMETER · Commercial District and CityMETER · Tourism ap
 
 ## Shared shell
 
-- `js/shell/` is citymeter-shell 0.6.8 (`js/shell/manifest.json`), the same bytes in every CityMETER demo. 0.6.8 (release 0.3.1, 2026-12-04) adds Road to the dataset picker (Living, as the registry groups `research.TH.road`, with English), so the picker matches the 21 demos of the hub; 0.6.7 added Administrative Area (Location, with English); everything else is 0.6.6's bytes. Never edit it in one repository: the family sync (skill `citymeter-demo-family-sync`) changes it everywhere at once.
+- `js/shell/` is citymeter-shell 0.6.9 (`js/shell/manifest.json`), the same bytes in every CityMETER demo. 0.6.9 (release 0.3.2, 2026-12-09; owner 2026-12-09, VERBATIM: “…ขอให้ทำแบบเดียวกันให้กับ CityMETER: Optical shops แล้ว publish ที่ https://github.com/montri-th/opticalshops และ https://citymeter.pages.dev/opticalshops …”) adds Optical Shops to the dataset picker (Location, as the registry groups `research.TH.optical`, read 2026-12-09, with English), so the picker matches the 22 demos of the hub; 0.6.8 (release 0.3.1, 2026-12-04) added Road (Living, with English); 0.6.7 added Administrative Area (Location, with English); everything else is 0.6.6's bytes. Never edit it in one repository: the family sync (skill `citymeter-demo-family-sync`) changes it everywhere at once.
 
 ## Release and publication
 
