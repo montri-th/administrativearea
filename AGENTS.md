@@ -57,6 +57,7 @@ The family rules of CityMETER · Commercial District and CityMETER · Tourism ap
 ## Shared shell
 
 - `js/shell/` is citymeter-shell 0.6.9 (`js/shell/manifest.json`), the same bytes in every CityMETER demo. 0.6.9 (release 0.3.2, 2026-12-09; owner 2026-12-09, VERBATIM: “…ขอให้ทำแบบเดียวกันให้กับ CityMETER: Optical shops แล้ว publish ที่ https://github.com/montri-th/opticalshops และ https://citymeter.pages.dev/opticalshops …”) adds Optical Shops to the dataset picker (Location, as the registry groups `research.TH.optical`, read 2026-12-09, with English), so the picker matches the 22 demos of the hub; 0.6.8 (release 0.3.1, 2026-12-04) added Road (Living, with English); 0.6.7 added Administrative Area (Location, with English); everything else is 0.6.6's bytes. Never edit it in one repository: the family sync (skill `citymeter-demo-family-sync`) changes it everywhere at once.
+- Since release 0.3.3 (citymeter-shell 0.6.10; owner 2026-12-12, VERBATIM: “ปรับ 1) URL จาก tourism ไปเป็น touristdestination …”) the dataset picker lists Tourist Destination in place of Tourism (Location, the same dataset registry row `research.TH.tourism_supply`, with English; montri-th/touristdestination, formerly montri-th/tourism: tourist destinations and how ready their surroundings are), so the picker on this page matches the 22 demos of the hub. 0.6.10 differs from 0.6.9 only in `js/shell/datasets.js`, its manifest and `tests/shell.test.js` (Tourist Destination carries the same bytes since its 0.2.0 of 2026-12-12); nothing else changes here.
 
 ## Release and publication
 
