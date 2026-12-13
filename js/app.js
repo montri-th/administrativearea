@@ -27,7 +27,7 @@ import {buildMapStyle} from './shell/map-style.js';
 import {guardRetainedTiles, guardElevationFreeze, mapBudget, budgetPixelRatio, watchContext} from './shell/maplibre-guard.js';
 import {buildBreadcrumb, renderBreadcrumb} from './shell/breadcrumb.js';
 import {createCodec, createNavigator, parseTime} from './shell/url.js';
-import {TREND_FILES, TREND_BLOCKS, populationFile, trendSection, trendSources, validTrend} from './trend-view.js';
+import {blocksAt, variantOf, fileOf, trendSection, trendSources, validTrend} from './trend-view.js';
 import {pic} from './insight.js';
 import {pageTitle} from './shell/title.js';
 
@@ -48,7 +48,7 @@ const state = {
   tableOpen: false, page: 0, lastFit: '',
   // Over time (TS-12, TS-13): trend files by name, loaded the first time a view shows them; the range chip of each block;
   // `t`, the period the address names (yyyy or yyyy-mm, Christian era), kept in the address and marked on the charts.
-  trend: {docs: new Map(), loading: new Set(), failed: new Set()}, trendChips: {}, t: '',
+  trend: {docs: new Map(), loading: new Set(), failed: new Set()}, trendChips: {}, trendVariants: {}, t: '',
 };
 
 /* ---------- address ---------- */
@@ -96,13 +96,20 @@ const ctx = () => ({index: state.index, metrics: state.metrics, pdata: state.pda
   levels: state.levels, character: state.character, figureLevels: state.figureLevels, provincesGeo: state.provincesGeo,
   provinceFeature: code => state.provinceFeatures?.get(code) || null, frameOf: code => state.frames.get(code) || null, trend: trendCtx()});
 
-/* ---------- over time (TS-12, TS-13) ---------- */
-/** The trend files a level reads: the country reads population (TH) and vehicles; a province all four; a unit none. */
+/* ---------- over time (TS-12, TS-13, TS-66) ---------- */
+/**
+ * The trend files a level reads, one per block in the block's current view: the country reads population (TH),
+ * vehicles and companies; a province all five; a unit none.
+ */
 function trendNeeds() {
   if (state.level === 'unit' || !state.index) return null;
   const at = state.level === 'province' ? state.province : 'TH';
-  return {at, files: {population: populationFile(at === 'TH' ? '' : at), vehicles: TREND_FILES.vehicles,
-    ...(at === 'TH' ? {} : {visitors: TREND_FILES.visitors, revenue: TREND_FILES.revenue})}};
+  const files = {};
+  for (const block of blocksAt(at)) {
+    const variant = variantOf(block, state.trendVariants[block.key]);
+    files[block.key] = {file: fileOf(block, variant, at), id: variant.id};
+  }
+  return {at, files};
 }
 /** The name a trend area reads under: ประเทศไทย / Thailand, or the province. */
 function trendName(at) {
@@ -115,29 +122,30 @@ function trendCtx() {
   const need = trendNeeds();
   if (!need) return null;
   const docs = {};
-  for (const [key, file] of Object.entries(need.files)) {
+  const pending = new Set();
+  for (const [key, {file, id}] of Object.entries(need.files)) {
     const doc = state.trend.docs.get(file);
-    if (doc) docs[key] = doc; else loadTrend(file, key);
+    if (doc) docs[key] = doc;
+    else if (!state.trend.failed.has(file)) { pending.add(key); loadTrend(file, id); }
   }
-  const html = trendSection(docs, need.at, {chips: state.trendChips, t: state.t, nameOf: trendName, lang: EN ? 'en' : 'th', pic});
+  const html = trendSection(docs, need.at, {chips: state.trendChips, variants: state.trendVariants, pending, t: state.t, nameOf: trendName, lang: EN ? 'en' : 'th', pic});
   return html ? {html, sources: trendSources(docs, {country: need.at === 'TH', lang: EN ? 'en' : 'th'})} : null;
 }
 /** Fetch one file once; a failure is said once (`trend`) and the views go on without that block. */
-function loadTrend(file, key) {
+function loadTrend(file, id) {
   const t = state.trend;
   if (t.docs.has(file) || t.loading.has(file) || t.failed.has(file)) return;
   t.loading.add(file);
-  const id = TREND_BLOCKS.find(b => b.key === key)?.id;
   fetchJSON(`${file}${RELEASE ? `?v=${RELEASE}` : ''}`, {timeout: 90000})
     .then(doc => {
       if (!validTrend(doc, id)) throw new Error(`Invalid trend file ${file}`);
       t.docs.set(file, doc);
       renderPanelView();
     })
-    .catch(e => { t.failed.add(file); partial('trend'); console.warn('trend', e); })
+    .catch(e => { t.failed.add(file); partial('trend'); console.warn('trend', e); renderPanelView(); })
     .finally(() => t.loading.delete(file));
 }
-/** Redraw the panel alone (a trend file arrived, or a range chip was pressed), keeping its scroll position. */
+/** Redraw the panel alone (a trend file arrived, a range chip or a view was pressed), keeping its scroll position. */
 function renderPanelView(focusChip) {
   const view = $('panel-view');
   const scroller = view.closest('.panel-scroll') || view.parentElement;
@@ -145,7 +153,8 @@ function renderPanelView(focusChip) {
   const c = ctx();
   view.innerHTML = state.level === 'unit' ? renderUnit(c, state.unit) : state.level === 'province' ? renderProvince(c, state.province) : renderCountry(c);
   if (scroller && top != null) scroller.scrollTop = top;
-  if (focusChip) view.querySelector(`[data-trend-key="${CSS.escape(focusChip.key)}"] [data-trend-chip="${CSS.escape(focusChip.chip)}"]`)?.focus({preventScroll: true});
+  if (focusChip?.chip) view.querySelector(`[data-trend-key="${CSS.escape(focusChip.key)}"] [data-trend-chip="${CSS.escape(focusChip.chip)}"]`)?.focus({preventScroll: true});
+  if (focusChip?.variant) view.querySelector(`[data-trend-key="${CSS.escape(focusChip.key)}"] [data-trend-variant="${CSS.escape(focusChip.variant)}"]`)?.focus({preventScroll: true});
 }
 /** A card's “ดูกราฟ” link: open the block in the panel (loading it first when needed). */
 function jumpToTrend(key) {
@@ -594,6 +603,12 @@ function fillMeasureSelect() {
 }
 
 function onAction(e) {
+  const view = e.target.closest('[data-trend-variant]');
+  if (view) {
+    const key = view.closest('[data-trend-key]')?.dataset.trendKey;
+    if (key) { state.trendVariants[key] = view.dataset.trendVariant; renderPanelView({key, variant: view.dataset.trendVariant}); }
+    return;
+  }
   const chip = e.target.closest('[data-trend-chip]');
   if (chip) {
     const key = chip.closest('[data-trend-key]')?.dataset.trendKey;

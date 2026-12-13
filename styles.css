@@ -1094,4 +1094,11 @@ td.num, th.num { text-align: right; }
 .trend-head .pictogram { width: 17px; height: 17px; font-size: 17px; vertical-align: -3px; color: var(--text-primary); }
 .trend-head small { font-size: 12px; font-weight: 400; color: var(--text-secondary); }
 .trend-section .trend-split { margin: 8px 0 0; font-size: 12px; }
+/* Views of one measure (TS-66, release 0.5.0): the switch takes the shared chip's look; each view is its own file, so a
+   press redraws the block, never two series on one axis. A flow (businesses) reads each part on its own (P-T36). */
+.trend-variants { display: flex; flex-wrap: wrap; gap: 8px; }
+.trend-block .trend-wait { margin: 0; font-size: 12px; }
+.trend-block .trend-define { margin: 0; font-size: 12px; }
+.trend-part-badges { display: grid; gap: 8px; }
+.trend-part-name { display: block; margin: 0 0 4px; font-size: .75rem; font-weight: 600; color: var(--text-secondary); }
 .li-kpi-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; font-size: 12.5px; }

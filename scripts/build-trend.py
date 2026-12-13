@@ -19,6 +19,23 @@ TS-12 · the province series this demo already showed as sparklines, now read by
   data/trend/vehicles-new.json   new registrations of vehicle types 1–3 per month (DLT via thai-auto-data), country + 77
   data/trend/local-revenue.json  revenue of the local governments in the province per fiscal year (DLA), 76 provinces
 
+TS-66 · more of the same series and a new context set, read from CSV snapshots of the research tabs (.cache/sources,
+git-excluded, each checked against .cache/sources/sources-read.json before it is read):
+  data/trend/visitors.json                  now from January 2022: tab 01_VISITORS of the visitors research sheet to
+                                            October 2024 (the ministry's files, revised where it revised them), then tab
+                                            16 as before
+  data/trend/visitors-year.json             visitors per calendar year 2019–2026: the ministry's quarterly files for
+                                            2019–2023 (tab 02_VISITORS_OTHER_PERIODS), the months added up from 2024; a
+                                            quarter is never split into months, and the two agree on every quarter of
+                                            2022–2023 (the build stops if not)
+  data/trend/vehicles-new-motorcycle.json   new motorcycles (RY12) per month, January 2022 – February 2026 (tab 24, the
+                                            DLT's monthly files), country + 77
+  data/trend/vehicles-new-all.json          every Motor Vehicle Act type the file lists, added up, same months
+  data/trend/companies.json                 businesses registered and dissolved per month (DBD, tab 23), January 2020 –
+                                            November 2026, country + 77: a flow (S3), read part by part
+  data/trend/companies-capital.json         the registered capital of the new businesses, million baht, same months
+The RY1–3 of tab 24 must equal vehicles-new.json in every province-month both hold (the build stops if not).
+
   CITYMETER_API_BASE=<api base> python3 -I scripts/build-trend.py --fetch   # read production population (GET only)
   python3 -I scripts/build-trend.py                                          # build every file
   python3 -I scripts/build-trend.py --check                                  # rebuild and compare byte for byte
@@ -36,8 +53,11 @@ cards print (registered population in October 2025 and 2026, 12-month visitors, 
 vehicles, fiscal 2024 revenue).
 """
 import argparse
+import csv
 import datetime as dt
+import gzip
 import hashlib
+import io
 import json
 import os
 import subprocess
@@ -49,6 +69,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data/trend'
 POP = OUT / 'population'
 RAW = ROOT / '.cache/population-trend'
+SRC = ROOT / '.cache/sources'
 ICT = dt.timezone(dt.timedelta(hours=7))
 SCHEMA = 'citymeter-trend/1'
 MAX_BYTES = 300_000
@@ -360,6 +381,386 @@ def population(raw, crosswalk):
     return files, problems, placed
 
 
+def snapshot(name):
+    """The rows of one research-tab snapshot, after its bytes, row count and columns match the read record."""
+    record = json.loads((SRC / 'sources-read.json').read_text('utf-8'))
+    rec = next((r for r in record['reads'] if r['file'] == f'{name}.csv.gz'), None)
+    if not rec:
+        raise SystemExit(f'{name}: not in sources-read.json')
+    raw = gzip.decompress((SRC / rec['file']).read_bytes())
+    if sha(raw) != rec['csvSha256'] or len(raw) != rec['csvBytes']:
+        raise SystemExit(f'{name}: the snapshot differs from its read record')
+    rows = list(csv.DictReader(io.StringIO(raw.decode('utf-8'))))
+    if len(rows) != rec['rows'] or (rows and list(rows[0]) != rec['columns']):
+        raise SystemExit(f'{name}: rows or columns differ from the read record')
+    return rows, rec
+
+
+def snap_source(rec, name, url=None, rights=None):
+    out = {'name': name}
+    if url:
+        out['url'] = url
+    out.update({'file': f"{rec['workbook']} · แท็บ {rec['tab']} · สำเนา CSV {len(rec['columns'])} คอลัมน์ {rec['rows']:,} แถว",
+                'retrievedAt': rec['exportSavedAt'], 'sha256': rec['csvSha256']})
+    if rights:
+        out['rights'] = rights
+    return out
+
+
+def province_codes():
+    """DOPA code → this demo's province id (data/index.json): the research tabs name provinces by code only."""
+    index = json.loads((ROOT / 'data/index.json').read_text('utf-8'))
+    return {p['code']: p['id'] for p in index['provinces']}
+
+
+def months_between(a, b):
+    y, m = int(a[:4]), int(a[5:7])
+    out = []
+    while f'{y}-{m:02d}' <= b:
+        out.append(f'{y}-{m:02d}')
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def num(v):
+    return None if v in (None, '') else float(v)
+
+
+def whole(v):
+    return int(round(v)) if v is not None and abs(v - round(v)) < 1e-9 else v
+
+
+def visitor_files(prov, codes, base_source, boundary):
+    """visitors.json from January 2022 and visitors-year.json from 2019 (TS-66, OD-T16)."""
+    code_of = province_codes()
+    problems, files = [], {}
+    rows01, rec01 = snapshot('visitors01')
+    rows02, rec02 = snapshot('visitors02')
+    tab16 = {c: dict(prov[c]['monthly']['visitors']) for c in codes}
+    m16 = [p for p, _ in prov[codes[0]]['monthly']['visitors']]
+    early = {}
+    for r in rows01:
+        c = code_of.get(r['province_code'])
+        if not c:
+            problems.append(f"visitors01: unknown province code {r['province_code']}")
+            continue
+        if r['period'] >= m16[0]:
+            continue  # tab 16 holds these months, by code (01_VISITORS has them by name only)
+        if r['visitors_total_status'] not in ('measured', 'measured_zero') or num(r['visitors_total']) is None:
+            problems.append(f"visitors01: {c} {r['period']} is {r['visitors_total_status']}")
+            continue
+        if (c, r['period']) in early:
+            problems.append(f"visitors01: {c} {r['period']} twice")
+        early[(c, r['period'])] = whole(num(r['visitors_total']))
+    em = sorted({p for _, p in early})
+    months = months_between(em[0], m16[-1])
+    if months != em + m16:
+        problems.append('visitors: the months of 01_VISITORS do not run on into those of tab 16')
+    monthly = {}
+    for c in codes:
+        row = []
+        for p in months:
+            v = early.get((c, p)) if p < m16[0] else tab16[c].get(p)
+            row.append(point(p, v) if v is not None else [p, None, 'no_data'])
+        monthly[c] = row
+    missing = sum(1 for c in codes for q in monthly[c] if q[2] == 'no_data')
+    if missing:
+        problems.append(f'visitors: {missing} province-months without a figure')
+    src = snap_source(rec01, 'กระทรวงการท่องเที่ยวและกีฬา · ผู้เยี่ยมเยือนรายจังหวัด (ชีตวิจัยผู้มาเยือน แท็บ 01_VISITORS ม.ค. 2565 – ต.ค. 2567 · ชีตวิจัย Administrative area แท็บ 16_PROVINCE_MONTHLY พ.ย. 2567 – ต.ค. 2569)',
+                      rights=base_source['rights'])
+    src['reads'] = [{'file': base_source['file'], 'retrievedAt': base_source['retrievedAt'], 'sha256': base_source['sha256']}]
+    visitors = {
+        'schema': SCHEMA,
+        'measure': {'id': 'visitors', 'th': 'ผู้เยี่ยมเยือน', 'en': 'Visitors', 'unit': 'คน-ครั้ง', 'unitEn': 'visits', 'denominator': None, 'kind': 'S1', 'additive': False},
+        'source': src,
+        'time': {'mode': 'MONTH', 'grain': 'month', 'start': months[0], 'end': months[-1], 'preliminaryFrom': '2026-04', 'calendar': 'gregorian'},
+        'boundary': boundary,
+        'segments': [{'id': 'mots', 'from': months[0], 'to': months[-1], 'definition': 'ผู้เยี่ยมเยือนไทยและต่างชาติตามนิยามของกระทรวงการท่องเที่ยวและกีฬา นับตามจังหวัดที่ไปเยือน (คน-ครั้ง)',
+                      'definitionEn': 'Thai and foreign visitors as the Ministry of Tourism and Sports defines them, counted in the province visited (person-visits)'}],
+        'areas': monthly,
+        'display': {'chart': 'season', 'transform': 'none', 'scale': SERIES, 'question': 'คนมาเยือนจังหวัดนี้ 12 เดือนล่าสุดมากหรือน้อยกว่าปีก่อน เดือนไหนคึก',
+                    'questionEn': 'Did more people visit this province in the latest 12 months than the year before, and which months are busy', 'table': True},
+        'direction': MONTHLY,
+        'notes': ['นับเป็นคน-ครั้งตามนิยามของกระทรวง คนเดียวเที่ยวหลายจังหวัดนับซ้ำ จึงไม่รวมเป็นยอดประเทศ',
+                  'ปี 2566 และ ม.ค.–ต.ค. 2567 เป็นฉบับปรับปรุง (R) ของกระทรวง · ไฟล์ปี 2565 ไม่ได้ระบุ',
+                  'เม.ย.–ต.ค. 2569 เป็นตัวเลขเบื้องต้น (P) ของกระทรวง'],
+    }
+    files['visitors.json'] = dump(visitors)
+
+    # by year: the ministry's quarters for 2019–2023, the months added up from 2024; never a quarter split into months
+    quarters = {}
+    for r in rows02:
+        c = code_of.get(r['province_code'])
+        if not c or r['granularity'] != 'quarter':
+            problems.append(f"visitors02: row {r['province_code']} {r['period_start']}")
+            continue
+        start, end = r['period_start'][:10], r['period_end'][:10]
+        y, mo = int(start[:4]), int(start[5:7])
+        if mo not in (1, 4, 7, 10) or end[:7] != f'{y}-{mo + 2:02d}':
+            problems.append(f'visitors02: {c} {start}–{end} is not a calendar quarter')
+            continue
+        if r['visitors_total_status'] not in ('measured', 'measured_zero'):
+            problems.append(f"visitors02: {c} {start} is {r['visitors_total_status']}")
+            continue
+        key = (c, y, (mo - 1) // 3 + 1)
+        if key in quarters:
+            problems.append(f'visitors02: {key} twice')
+        quarters[key] = whole(num(r['visitors_total']))
+    qyears = sorted({y for _, y, _ in quarters})
+    mvalue = {(c, q[0]): q[1] for c in codes for q in monthly[c] if q[2] in ('measured', 'measured_zero')}
+    # the quarters both hold must agree: a quarter of the ministry's files = its three months
+    agree = 0
+    for (c, y, q), v in quarters.items():
+        ms = [f'{y}-{(q - 1) * 3 + k:02d}' for k in (1, 2, 3)]
+        if all((c, m) in mvalue for m in ms):
+            if sum(mvalue[(c, m)] for m in ms) != v:
+                problems.append(f'visitors: {c} {y} Q{q} quarterly {v} ≠ months {sum(mvalue[(c, m)] for m in ms)}')
+            else:
+                agree += 1
+    if agree != 77 * 8:
+        problems.append(f'visitors: {agree} quarters held by both, expected 616 (2022–2023)')
+    years = [str(y) for y in range(qyears[0], int(months[-1][:4]) + 1)]
+    year_rows = {}
+    for c in codes:
+        row = []
+        for y in years:
+            yi = int(y)
+            qs = [quarters.get((c, yi, q)) for q in (1, 2, 3, 4)]
+            ms = [mvalue.get((c, f'{y}-{m:02d}')) for m in range(1, 13)]
+            if yi <= qyears[-1] and all(v is not None for v in qs):
+                row.append(point(y, sum(qs)))
+            elif all(v is not None for v in ms):
+                row.append(point(y, sum(ms)))
+            elif y == months[-1][:4]:
+                row.append([y, None, 'not_yet'])
+            else:
+                row.append([y, None, 'no_data'])
+        year_rows[c] = row
+    ysrc = snap_source(rec02, 'กระทรวงการท่องเที่ยวและกีฬา · ผู้เยี่ยมเยือนรายจังหวัด (ชีตวิจัยผู้มาเยือน แท็บ 02_VISITORS_OTHER_PERIODS รายไตรมาส 2562–2566 · รายเดือนจาก 2567)',
+                       rights=base_source['rights'])
+    ysrc['reads'] = [{'file': src['file'], 'retrievedAt': src['retrievedAt'], 'sha256': src['sha256']},
+                     {'file': base_source['file'], 'retrievedAt': base_source['retrievedAt'], 'sha256': base_source['sha256']}]
+    yearly = {
+        'schema': SCHEMA,
+        'measure': {'id': 'visitors-year', 'th': 'ผู้เยี่ยมเยือนรายปี', 'en': 'Visitors by year', 'unit': 'คน-ครั้ง', 'unitEn': 'visits', 'denominator': None, 'kind': 'S1', 'additive': False},
+        'source': ysrc,
+        'time': {'mode': 'YEAR', 'grain': 'year', 'start': years[0], 'end': years[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
+        'boundary': boundary,
+        'segments': [{'id': 'mots', 'from': years[0], 'to': years[-1], 'definition': 'ผู้เยี่ยมเยือนไทยและต่างชาติตามนิยามของกระทรวงการท่องเที่ยวและกีฬา นับตามจังหวัดที่ไปเยือน รวมทั้งปีปฏิทิน (คน-ครั้ง)',
+                      'definitionEn': 'Thai and foreign visitors as the Ministry of Tourism and Sports defines them, counted in the province visited, by calendar year (person-visits)'}],
+        'areas': year_rows,
+        'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES, 'question': 'คนมาเยือนจังหวัดนี้กลับมาเท่าก่อนโควิด-19 หรือยัง',
+                    'questionEn': 'Have visits to this province come back to where they were before COVID-19', 'table': True},
+        'direction': YEARLY,
+        'notes': ['นับเป็นคน-ครั้งตามนิยามของกระทรวง คนเดียวเที่ยวหลายจังหวัดนับซ้ำ จึงไม่รวมเป็นยอดประเทศ',
+                  'ปี 2562–2566 รวมจากไฟล์รายไตรมาสของกระทรวง · ปี 2567 เป็นต้นไปรวมจากรายเดือน · ไตรมาสของปี 2565–2566 เท่าผลรวมรายเดือนทุกจังหวัด',
+                  'ปี 2569 ยังไม่ครบปี'],
+    }
+    files['visitors-year.json'] = dump(yearly)
+    return files, visitors, problems
+
+
+DLT_URL = 'https://gdcatalog.dlt.go.th/dataset/c097e3cd-3cea-44cf-9e4e-e0cb3b5439b5'
+
+
+def vehicle_type_files(cars, codes, boundary):
+    """New motorcycles (RY12) and every Motor Vehicle Act type the DLT file lists, by month (TS-66; tab 24)."""
+    code_of = province_codes()
+    rows, rec = snapshot('tab24')
+    problems, files = [], {}
+    cover = {r['period']: r['coverage_status'] for r in rows if r['row_kind'] == 'coverage'}
+    months = months_between(min(cover), max(cover))
+    if sorted(cover) != months:
+        problems.append('tab24: the coverage rows skip a month')
+    cells = {}
+    for r in rows:
+        if r['row_kind'] != 'data':
+            continue
+        if r['vehicle_law'] != 'motor_vehicle_act':
+            problems.append(f"tab24: a row under {r['vehicle_law']}")
+            continue
+        c = code_of.get(r['province_code'])
+        if not c:
+            problems.append(f"tab24: unknown province code {r['province_code']}")
+            continue
+        if cover.get(r['period']) != 'measured':
+            problems.append(f"tab24: a row in {r['period']}, a month without coverage")
+            continue
+        if r['new_red_plate_status'] not in ('measured', 'measured_zero') or num(r['new_red_plate']) is None:
+            problems.append(f"tab24: {c} {r['period']} {r['vehicle_type_code']} is {r['new_red_plate_status']}")
+            continue
+        key = (c, r['period'], r['vehicle_type_code'])
+        if key in cells:
+            problems.append(f'tab24: {key} twice')
+        cells[key] = whole(num(r['new_red_plate']))
+    # RY1–3 of the DLT files = thai-auto-data in every province-month both hold
+    same = 0
+    for c in codes:
+        for p in months:
+            parts = [cells.get((c, p, t)) for t in ('RY1', 'RY2', 'RY3')]
+            if cars[c].get(p) is None or all(v is None for v in parts):
+                continue
+            if sum(v or 0 for v in parts) != cars[c][p]:
+                problems.append(f'tab24: {c} {p} RY1–3 {sum(v or 0 for v in parts)} ≠ vehicles-new {cars[c][p]}')
+            else:
+                same += 1
+    types = sorted({t for _, _, t in cells}, key=lambda t: int(t[2:]))
+    listed = {(c, p) for c, p, _ in cells}
+
+    def series(pick):
+        areas = {}
+        for c in codes:
+            row = []
+            for p in months:
+                if cover[p] != 'measured' or (c, p) not in listed:
+                    row.append([p, None, 'no_data'])
+                    continue
+                v = pick(c, p)
+                row.append(point(p, v) if v is not None else [p, None, 'no_data'])
+            areas[c] = row
+        th = []
+        for i, p in enumerate(months):
+            vals = [areas[c][i] for c in codes]
+            th.append(point(p, sum(q[1] for q in vals)) if all(q[2] in ('measured', 'measured_zero') for q in vals) else [p, None, 'no_data'])
+        return {'TH': th, **areas}
+    moto = series(lambda c, p: cells.get((c, p, 'RY12')))
+    per = {}
+    for (c, p, _), v in cells.items():
+        per[(c, p)] = per.get((c, p), 0) + v
+    every = series(lambda c, p: per.get((c, p)))
+    if same < 3700:
+        problems.append(f'tab24: only {same} province-months agree with vehicles-new')
+    gap = [p for p in months if cover[p] != 'measured']
+    gap_th = ' · '.join(f"{['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'][int(p[5:7]) - 1]} {int(p[:4]) + 543}" for p in gap)
+    common = ['นับตามจังหวัดที่จดทะเบียน ไม่ใช่ที่ใช้รถ · รถใหม่ป้ายแดง',
+              f'{gap_th}: ไฟล์ของกรมการขนส่งทางบกที่ลิงก์ชื่อเดือนนี้เป็นข้อมูลของปีก่อน จึงไม่มีข้อมูลเดือนนี้' if gap else None,
+              'รย.1–3 ในไฟล์ของกรมการขนส่งทางบกเท่ากับชุด รย.1–3 จาก thai-auto-data ทุกจังหวัดทุกเดือนที่มีทั้งสองแหล่ง']
+    src = snap_source(rec, 'กรมการขนส่งทางบก · สถิติรถจดทะเบียนใหม่รายเดือนรายจังหวัด (ชีตวิจัย Administrative area แท็บ 24_DLT_NEW_REGISTRATIONS_BY_TYPE)', url=DLT_URL,
+                      rights='ไฟล์ข้อมูลเปิดของกรมการขนส่งทางบก (gdcatalog.dlt.go.th)')
+
+    def doc(mid, th, en, seg_th, seg_en, areas, question, question_en, notes):
+        return {
+            'schema': SCHEMA,
+            'measure': {'id': mid, 'th': th, 'en': en, 'unit': 'คัน', 'unitEn': 'vehicles', 'denominator': None, 'kind': 'S1', 'additive': True},
+            'source': src,
+            'time': {'mode': 'MONTH', 'grain': 'month', 'start': months[0], 'end': months[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
+            'boundary': boundary,
+            'segments': [{'id': 'dlt', 'from': months[0], 'to': months[-1], 'definition': seg_th, 'definitionEn': seg_en}],
+            'areas': areas,
+            'parents': {c: 'TH' for c in codes},
+            'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES, 'question': question, 'questionEn': question_en, 'table': True},
+            'direction': MONTHLY,
+            'notes': [n for n in notes if n],
+        }
+    files['vehicles-new-motorcycle.json'] = dump(doc(
+        'vehicles-new-motorcycle', 'รถจักรยานยนต์จดทะเบียนใหม่ รย.12', 'New motorcycle registrations, type 12',
+        'รถจักรยานยนต์ส่วนบุคคล (รย.12) จดทะเบียนใหม่ ตามจังหวัดที่จดทะเบียน', 'New private motorcycles (type 12), counted in the province of registration',
+        moto, 'รถจักรยานยนต์ใหม่ที่จดทะเบียนในจังหวัดนี้แต่ละเดือนมากหรือน้อยกว่าปีก่อน', 'Are more new motorcycles registered here each month than the year before', common))
+    files['vehicles-new-all.json'] = dump(doc(
+        'vehicles-new-all', 'รถจดทะเบียนใหม่ทุกประเภทตาม พ.ร.บ.รถยนต์', 'New registrations of every Motor Vehicle Act type',
+        'รถทุกประเภทตาม พ.ร.บ.รถยนต์ (รย.) ที่ไฟล์มีแถวในจังหวัดนั้น รวมรถยนต์ รถจักรยานยนต์ รถแทรกเตอร์ และรถพ่วง ตามจังหวัดที่จดทะเบียน',
+        'Every Motor Vehicle Act type the file lists for the province — cars, motorcycles, tractors and trailers together — counted in the province of registration',
+        every, 'รถใหม่ทุกประเภทที่จดทะเบียนในจังหวัดนี้แต่ละเดือนมากหรือน้อยกว่าปีก่อน', 'Are more new vehicles of every type registered here each month than the year before',
+        common + [f"รวม {len(types)} ประเภท ({' '.join('รย.' + t[2:] for t in types)}) · ประเภทที่ไฟล์ไม่มีแถวในจังหวัดนั้นไม่นับ · ไม่รวมรถตาม พ.ร.บ.การขนส่งทางบก"]))
+    return files, problems
+
+
+DBD_URL = 'https://opendata.dbd.go.th/'
+
+
+def company_files(codes, boundary):
+    """Businesses registered and dissolved, and the new businesses' registered capital, by month (TS-66; tab 23)."""
+    code_of = province_codes()
+    rows, rec = snapshot('tab23')
+    problems, files = [], {}
+    cells = {}
+    for r in rows:
+        c = code_of.get(r['province_code'])
+        if not c:
+            problems.append(f"tab23: unknown province code {r['province_code']}")
+            continue
+        if (c, r['period']) in cells:
+            problems.append(f"tab23: {c} {r['period']} twice")
+        cells[(c, r['period'])] = r
+    months = months_between(min(p for _, p in cells), max(p for _, p in cells))
+    if len(cells) != len(months) * len(codes):
+        problems.append(f'tab23: {len(cells)} province-months, expected {len(months) * len(codes)}')
+
+    def cell(c, p, value, status, cap=False):
+        r = cells.get((c, p))
+        if not r or r[status] not in ('measured', 'measured_zero') or num(r[value]) is None:
+            return [p, None, 'no_data']
+        v = round(num(r[value]), 2) if cap else whole(num(r[value]))
+        return point(p, v)
+
+    def total(rowsets, p_index, period, cap=False):
+        vals = [rs[p_index] for rs in rowsets]
+        if not all(q[2] in ('measured', 'measured_zero') for q in vals):
+            return [period, None, 'no_data']
+        return point(period, round(sum(q[1] for q in vals), 2) if cap else sum(q[1] for q in vals))
+    new = {c: [cell(c, p, 'new_registrations', 'new_status') for p in months] for c in codes}
+    gone = {c: [cell(c, p, 'dissolutions', 'dissolutions_status') for p in months] for c in codes}
+    cap = {c: [cell(c, p, 'new_capital_million_thb_raw', 'capital_status', True) for p in months] for c in codes}
+    th_new = [total([new[c] for c in codes], i, p) for i, p in enumerate(months)]
+    th_gone = [total([gone[c] for c in codes], i, p) for i, p in enumerate(months)]
+    th_cap = [total([cap[c] for c in codes], i, p, True) for i, p in enumerate(months)]
+    flows = {a: [q + ['new'] for q in nw] + [q + ['dissolved'] for q in gn] for a, nw, gn in
+             [('TH', th_new, th_gone)] + [(c, new[c], gone[c]) for c in codes]}
+    src = snap_source(rec, 'กรมพัฒนาธุรกิจการค้า · สถิติการจดทะเบียนนิติบุคคลรายจังหวัดรายเดือน (ชีตวิจัย Administrative area แท็บ 23_DBD_REGISTRATIONS_MONTHLY)', url=DBD_URL,
+                      rights='ข้อมูลเปิดของกรมพัฒนาธุรกิจการค้า (opendata.dbd.go.th)')
+    seg = 'นิติบุคคลที่จดทะเบียนจัดตั้งใหม่ และที่จดทะเบียนเลิก ในสถิติรายจังหวัดของกรมพัฒนาธุรกิจการค้า'
+    seg_en = 'Businesses newly registered, and those whose dissolution was registered, in the Department of Business Development’s statistics by province'
+    files['companies.json'] = dump({
+        'schema': SCHEMA,
+        'measure': {'id': 'companies', 'th': 'นิติบุคคลจดทะเบียนใหม่และเลิก', 'en': 'Businesses registered and dissolved', 'unit': 'ราย', 'unitEn': 'businesses', 'denominator': None,
+                    'kind': 'S3', 'additive': True,
+                    'parts': [{'id': 'new', 'th': 'จดใหม่', 'en': 'Registered', 'sign': 1}, {'id': 'dissolved', 'th': 'เลิก', 'en': 'Dissolved', 'sign': -1}]},
+        'source': src,
+        'time': {'mode': 'MONTH', 'grain': 'month', 'start': months[0], 'end': months[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
+        'boundary': boundary,
+        'segments': [{'id': 'dbd', 'from': months[0], 'to': months[-1], 'definition': seg, 'definitionEn': seg_en}],
+        'areas': flows,
+        'parents': {c: 'TH' for c in codes},
+        'display': {'chart': 'inout', 'transform': 'none', 'scale': SERIES, 'question': 'จังหวัดนี้มีนิติบุคคลจดใหม่และเลิกมากหรือน้อยกว่าปีก่อน',
+                    'questionEn': 'Are more businesses registered and dissolved in this province than the year before', 'table': True},
+        'direction': MONTHLY,
+        'notes': ['เลิก = จดทะเบียนเลิกกับกรมพัฒนาธุรกิจการค้า เป็นชุดของแหล่งนี้ ไม่เทียบกับ “เลิก” ของชุดข้อมูลอื่น',
+                  'ยอดประเทศคือผลรวม 77 จังหวัดในเดือนที่ทุกจังหวัดมีตัวเลข'],
+    })
+    files['companies-capital.json'] = dump({
+        'schema': SCHEMA,
+        'measure': {'id': 'companies-capital', 'th': 'ทุนจดทะเบียนของนิติบุคคลจดใหม่', 'en': 'Registered capital of new businesses', 'unit': 'ล้านบาท', 'unitEn': 'million baht', 'denominator': None,
+                    'kind': 'S1', 'additive': True},
+        'source': src,
+        'time': {'mode': 'MONTH', 'grain': 'month', 'start': months[0], 'end': months[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
+        'boundary': boundary,
+        'segments': [{'id': 'dbd', 'from': months[0], 'to': months[-1], 'definition': 'ทุนจดทะเบียนรวมของนิติบุคคลที่จดทะเบียนจัดตั้งใหม่ในเดือนนั้น ในสถิติรายจังหวัดของกรมพัฒนาธุรกิจการค้า',
+                      'definitionEn': 'The registered capital of the businesses newly registered that month, in the Department of Business Development’s statistics by province'}],
+        'areas': {'TH': th_cap, **cap},
+        'parents': {c: 'TH' for c in codes},
+        'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES, 'question': 'ทุนของนิติบุคคลที่จดใหม่ในจังหวัดนี้มากหรือน้อยกว่าปีก่อน',
+                    'questionEn': 'Is more capital registered by new businesses in this province than the year before', 'table': True},
+        'direction': MONTHLY,
+        'notes': ['ทุนจดทะเบียนไม่ใช่เงินลงทุนจริงหรือรายได้ · นิติบุคคลใหญ่รายเดียวทำให้เดือนนั้นสูงได้',
+                  'ยอดประเทศคือผลรวม 77 จังหวัดในเดือนที่ทุกจังหวัดมีตัวเลข'],
+    })
+    return files, problems
+
+
+def sources_receipts():
+    """The read record of the snapshots, for data/trend/sources-receipts.json: what was read, when, and its SHA-256."""
+    record = json.loads((SRC / 'sources-read.json').read_text('utf-8'))
+    reads = []
+    for rec in record['reads']:
+        rows, _ = snapshot(rec['file'].removesuffix('.csv.gz'))
+        fetched = sorted({r['fetched_at_ict'] for r in rows if r.get('fetched_at_ict')})
+        reads.append({**{k: rec[k] for k in ('file', 'workbook', 'workbookModified', 'exportSavedAt', 'tab', 'columns', 'rows', 'csvBytes', 'csvSha256')},
+                      'sourceReadFrom': fetched[0] if fetched else None, 'sourceReadTo': fetched[-1] if fetched else None})
+    return dump({'schema': 'citymeter-trend-sources/1',
+                 'note': 'CSV snapshots of the research tabs the TS-66 files read (kept out of the repository in .cache/sources); sourceReadFrom/To is when the research team read the public sources',
+                 'reads': reads})
+
+
 def git_time(path):
     out = subprocess.run(['git', '-C', str(ROOT), 'log', '-1', '--format=%H %cI', '--', str(path.relative_to(ROOT))], capture_output=True, text=True, check=True).stdout.split()
     if len(out) != 2:
@@ -383,23 +784,10 @@ def province_files():
     boundary = {'level': 'province', 'version': 'CityMETER production base · 77 จังหวัด'}
     problems, files = [], {}
 
-    # visitors: 77 provinces, never summed into a national count of people
-    vm = [p for p, _ in prov[codes[0]]['monthly']['visitors']]
-    visitors = {
-        'schema': SCHEMA,
-        'measure': {'id': 'visitors', 'th': 'ผู้เยี่ยมเยือน', 'en': 'Visitors', 'unit': 'คน-ครั้ง', 'unitEn': 'visits', 'denominator': None, 'kind': 'S1', 'additive': False},
-        'source': source('mots_visitors_province_month', 'กระทรวงการท่องเที่ยวและกีฬา · ผู้เยี่ยมเยือนรายจังหวัด (ชีตวิจัย Administrative area แท็บ 16_PROVINCE_MONTHLY)'),
-        'time': {'mode': 'MONTH', 'grain': 'month', 'start': vm[0], 'end': vm[-1], 'preliminaryFrom': '2026-04', 'calendar': 'gregorian'},
-        'boundary': boundary,
-        'segments': [{'id': 'mots', 'from': vm[0], 'to': vm[-1], 'definition': 'ผู้เยี่ยมเยือนไทยและต่างชาติตามนิยามของกระทรวงการท่องเที่ยวและกีฬา นับตามจังหวัดที่ไปเยือน (คน-ครั้ง)'}],
-        'areas': {c: [point(p, v) for p, v in prov[c]['monthly']['visitors']] for c in codes},
-        'display': {'chart': 'season', 'transform': 'none', 'scale': SERIES, 'question': 'คนมาเยือนจังหวัดนี้ 12 เดือนล่าสุดมากหรือน้อยกว่าปีก่อน เดือนไหนคึก',
-                    'questionEn': 'Did more people visit this province in the latest 12 months than the year before, and which months are busy', 'table': True},
-        'direction': MONTHLY,
-        'notes': ['นับเป็นคน-ครั้งตามนิยามของกระทรวง คนเดียวเที่ยวหลายจังหวัดนับซ้ำ จึงไม่รวมเป็นยอดประเทศ',
-                  'เม.ย.–ต.ค. 2569 เป็นตัวเลขเบื้องต้น (P) ของกระทรวง'],
-    }
-    files['visitors.json'] = dump(visitors)
+    # visitors: 77 provinces, never summed into a national count of people (TS-66: from January 2022, and by year)
+    more, visitors, bad = visitor_files(prov, codes, source('mots_visitors_province_month', 'x'), boundary)
+    files.update(more)
+    problems += bad
 
     # new vehicles: the country is the sum of the provinces (the file of thai-auto-data reconciles with the national table)
     cm = [p for p, _ in prov[codes[0]]['monthly']['cars']]
@@ -423,6 +811,13 @@ def province_files():
                   'ต้นทางไม่มีระเบียนของบางประเภทรถในบางเดือน 1,316 ช่องจาก 77 จังหวัด × 70 เดือน × 3 ประเภท ยอดรวมนับเฉพาะประเภทที่มีระเบียน'],
     }
     files['vehicles-new.json'] = dump(vehicles)
+    more, bad = vehicle_type_files(cars, codes, boundary)
+    files.update(more)
+    problems += bad
+    more, bad = company_files(codes, boundary)
+    files.update(more)
+    problems += bad
+    files['sources-receipts.json'] = sources_receipts()
 
     # local-government revenue: fiscal years, Bangkok outside the source
     years = sorted({y for c in codes for y in (prov[c]['laoIncome'].get('years') or {})})

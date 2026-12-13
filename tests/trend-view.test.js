@@ -3,14 +3,16 @@
  *   files    citymeter-trend/1 · every province and district of production placed by code · districts add up to the
  *            province and provinces to the country where production holds them · missing is null, never 0 · the cards
  *            print the figures the files hold · the plan's acceptance
- *   section  four blocks for a province, two and a note for the country, none for a unit; one provenance line
+ *   section  five blocks for a province, three and a note for the country, none for a unit; one provenance line
+ *   TS-66    visitors from 2022 and by year, motorcycles and every type, businesses registered and dissolved and their
+ *            capital; the views of a block; a flow read part by part
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {ROOT, load, readJSON} from './helpers.js';
-import {TREND_FILES, TREND_BLOCKS, populationFile, trendSection, trendSources, validTrend} from '../js/trend-view.js';
+import {TREND_FILES, TREND_BLOCKS, populationFile, trendSection, trendSources, trendBlock, validTrend, DISSOLVED_LINE} from '../js/trend-view.js';
 import {direction, summaryText, TREND_SCHEMA} from '../js/shell/trend.js';
 import {renderProvince, renderCountry, renderUnit} from '../js/panel.js';
 import {resolveMeasure, DEFAULT_MEASURE} from '../js/measures.js';
@@ -19,6 +21,8 @@ import {unitLevels} from '../js/levels.js';
 
 const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ');
 const visitors = readJSON(TREND_FILES.visitors), vehicles = readJSON(TREND_FILES.vehicles), revenue = readJSON(TREND_FILES.revenue);
+const visitorsYear = readJSON(TREND_FILES.visitorsYear), motorcycles = readJSON(TREND_FILES.vehiclesMotorcycle), allTypes = readJSON(TREND_FILES.vehiclesAll);
+const companies = readJSON(TREND_FILES.companies), capital = readJSON(TREND_FILES.capital);
 const popFiles = readdirSync(join(ROOT, 'data/trend/population')).filter(f => f.endsWith('.json')).sort();
 const value = (doc, at, p) => doc.areas[at].find(x => x[0] === p);
 
@@ -128,8 +132,8 @@ function ctxFor(level, province = '', unit = -1, docs = {}) {
     trend: level === 'unit' ? null : (html ? {html, sources: trendSources(docs, {country: at === 'TH', lang: 'th'})} : null)};
 }
 
-test('a province shows four blocks, each its own unit, the cards link to them, one provenance line', () => {
-  const docs = {population: readJSON(populationFile('KKN')), visitors, vehicles, revenue};
+test('a province shows five blocks, each its own unit, the cards link to them, one provenance line', () => {
+  const docs = {population: readJSON(populationFile('KKN')), visitors, vehicles, companies, revenue};
   const html = renderProvince(ctxFor('province', 'KKN', -1, docs), 'KKN');
   for (const b of TREND_BLOCKS) assert.ok(html.includes(`id="trend-${b.key}"`), b.key);
   for (const key of ['population', 'visitors', 'vehicles', 'revenue']) assert.ok(html.includes(`data-action="trend-jump" data-id="${key}"`), key);
@@ -138,10 +142,10 @@ test('a province shows four blocks, each its own unit, the cards link to them, o
   assert.equal((html.match(/class="trend-source"/g) || []).length, 0, 'the module’s own source line is not drawn');
 });
 
-test('the country shows population and vehicles with a note; a unit shows none', () => {
-  const docs = {population: readJSON(populationFile('')), vehicles};
+test('the country shows population, vehicles and businesses with a note; a unit shows none', () => {
+  const docs = {population: readJSON(populationFile('')), vehicles, companies};
   const html = renderCountry(ctxFor('country', '', -1, docs));
-  assert.ok(html.includes('id="trend-population"') && html.includes('id="trend-vehicles"'));
+  assert.ok(html.includes('id="trend-population"') && html.includes('id="trend-vehicles"') && html.includes('id="trend-companies"'));
   assert.ok(!html.includes('id="trend-visitors"') && !html.includes('id="trend-revenue"'));
   assert.match(text(html), /ไม่มียอดประเทศ/);
   const {index} = load();
@@ -150,7 +154,115 @@ test('the country shows population and vehicles with a note; a unit shows none',
 });
 
 test('English: the section speaks English and years are Christian era', () => {
-  const html = trendSection({population: readJSON(populationFile('KKN')), visitors, vehicles, revenue}, 'KKN', {lang: 'en', nameOf: a => (a === 'TH' ? 'Thailand' : 'Khon Kaen')});
+  const html = trendSection({population: readJSON(populationFile('KKN')), visitors, vehicles, companies, revenue}, 'KKN', {lang: 'en', nameOf: a => (a === 'TH' ? 'Thailand' : 'Khon Kaen')});
   assert.match(text(html), /Over time/);
   assert.ok(!/[ก-๙]/.test(text(html).replace(/Khon Kaen/g, '')), 'no Thai left in the English section');
+});
+
+/* ---------- TS-66 ---------- */
+const measured = q => q[2] === 'measured' || q[2] === 'measured_zero';
+const at = (doc, a, p, part) => doc.areas[a].find(q => q[0] === p && (!part || q[3] === part));
+
+test('TS-66 files: the contract, the ids, the months and the places', () => {
+  for (const [doc, id, start, end, places] of [[visitors, 'visitors', '2022-01', '2026-10', 77], [visitorsYear, 'visitors-year', '2019', '2026', 77],
+    [motorcycles, 'vehicles-new-motorcycle', '2022-01', '2026-02', 78], [allTypes, 'vehicles-new-all', '2022-01', '2026-02', 78],
+    [companies, 'companies', '2020-01', '2026-11', 78], [capital, 'companies-capital', '2020-01', '2026-11', 78]]) {
+    assert.ok(validTrend(doc, id), id);
+    assert.deepEqual([doc.time.start, doc.time.end, Object.keys(doc.areas).length], [start, end, places], id);
+    for (const seg of doc.segments) assert.ok(seg.definitionEn && !/[฀-๿]/.test(seg.definitionEn), `${id}: an English definition`);
+    assert.ok(!JSON.stringify(doc.source).includes('docs.google.com'), `${id}: no private sheet link`);
+  }
+  assert.deepEqual(companies.measure.parts.map(p => [p.id, p.sign]), [['new', 1], ['dissolved', -1]]);
+  assert.equal(companies.measure.kind, 'S3');
+});
+
+test('TS-66 visitors: from January 2022, the latest 24 months as before, the years agree with the months', () => {
+  assert.ok(Object.values(visitors.areas).every(row => row.length === 58 && row.every(measured)), 'every province every month');
+  assert.equal(at(visitors, 'BKK', '2024-11')[1], 4990842);
+  for (const [a, row] of Object.entries(visitorsYear.areas)) {
+    for (const y of ['2022', '2023', '2024', '2025']) {
+      const months = visitors.areas[a].filter(q => q[0].startsWith(y));
+      assert.equal(at(visitorsYear, a, y)[1], months.reduce((s, q) => s + q[1], 0), `${a} ${y}: the year = its months`);
+    }
+    assert.deepEqual(row.at(-1), ['2026', null, 'not_yet'], `${a}: 2026 is not a whole year yet`);
+    assert.ok(row.slice(0, -1).every(measured), a);
+  }
+  assert.deepEqual(['2019', '2020', '2021', '2025'].map(y => at(visitorsYear, 'BKK', y)[1]), [66966562, 23637361, 13706439, 56940639]);
+  const d = direction(visitorsYear, 'PKT');
+  assert.deepEqual([d.state, d.base.value, d.latest.value], ['down', 14576466, 14248853], 'Phuket 2025 against 2019');
+});
+
+test('TS-66 vehicles: motorcycles and every type, the country the sum of the provinces, July 2024 without a file', () => {
+  for (const doc of [motorcycles, allTypes]) {
+    const provinces = Object.keys(doc.areas).filter(a => a !== 'TH');
+    doc.areas.TH.forEach((q, i) => {
+      const rows = provinces.map(a => doc.areas[a][i]);
+      if (rows.every(measured)) assert.equal(q[1], rows.reduce((s, r) => s + r[1], 0), `${doc.measure.id} ${q[0]}`);
+      else assert.equal(q[2], 'no_data', `${doc.measure.id} ${q[0]}`);
+    });
+    assert.deepEqual(at(doc, 'TH', '2024-07'), ['2024-07', null, 'no_data']);
+    assert.ok(doc.areas.TH.every(q => q[0] === '2024-07' || measured(q)), doc.measure.id);
+  }
+  for (const [a, row] of Object.entries(allTypes.areas)) {
+    row.forEach((q, i) => { if (measured(q) && measured(motorcycles.areas[a][i])) assert.ok(q[1] >= motorcycles.areas[a][i][1], `${a} ${q[0]}: every type holds the motorcycles`); });
+  }
+  const year = (doc, y) => doc.areas.TH.filter(q => q[0].startsWith(y)).reduce((s, q) => s + q[1], 0);
+  assert.deepEqual([year(motorcycles, '2025'), year(allTypes, '2025'), year(vehicles, '2025')], [1735366, 2388621, 600373]);
+});
+
+test('TS-66 businesses: parts per month, the country the sum of the provinces, the department’s published figures', () => {
+  const provinces = Object.keys(companies.areas).filter(a => a !== 'TH');
+  for (const part of ['new', 'dissolved']) {
+    for (const q of companies.areas.TH.filter(r => r[3] === part)) {
+      const rows = provinces.map(a => at(companies, a, q[0], part));
+      if (rows.every(measured)) assert.equal(q[1], rows.reduce((s, r) => s + r[1], 0), `${part} ${q[0]}`);
+      else assert.equal(q[2], 'no_data', `${part} ${q[0]}`);
+    }
+  }
+  assert.deepEqual(at(companies, 'PTN', '2024-03', 'dissolved').slice(0, 3), ['2024-03', null, 'no_data'], 'a blank in the source is no_data, never 0');
+  assert.deepEqual(at(companies, 'TH', '2024-03', 'dissolved').slice(0, 3), ['2024-03', null, 'no_data']);
+  // as the Department of Business Development published them (monthly and yearly releases)
+  const th = (p, part) => at(companies, 'TH', p, part)[1];
+  assert.deepEqual([th('2024-12', 'new'), th('2025-01', 'new'), th('2025-11', 'new'), th('2025-12', 'new'), th('2025-12', 'dissolved'), th('2024-12', 'dissolved')],
+    [4377, 8862, 5554, 5187, 6112, 6065]);
+  const year = (doc, part, y) => doc.areas.TH.filter(q => q[0].startsWith(y) && (!part || q[3] === part)).reduce((s, q) => s + q[1], 0);
+  assert.deepEqual([year(companies, 'new', '2025'), year(companies, 'dissolved', '2025'), year(companies, 'dissolved', '2023')], [85251, 22783, 23380]);
+  assert.equal(Math.round(year(capital, null, '2025')), 264237);
+});
+
+test('TS-66 views: a block switches between its files, says when a view is loading or failed, and never loses the switch', () => {
+  const block = TREND_BLOCKS.find(b => b.key === 'vehicles');
+  const all = trendBlock(block, allTypes, 'KKN', {variant: 'vehicles-new-all'});
+  assert.match(text(all), /ทุกประเภท รวมจักรยานยนต์/);
+  assert.equal((all.match(/data-trend-variant=/g) || []).length, 3);
+  assert.match(all, /data-trend-variant="vehicles-new-all" aria-pressed="true"/);
+  assert.match(all, /data-trend-variant="vehicles-new" aria-pressed="false"/);
+  assert.match(text(trendBlock(block, undefined, 'KKN', {variant: 'vehicles-new-motorcycle', pending: true})), /กำลังโหลด/);
+  assert.match(text(trendBlock(block, undefined, 'KKN', {variant: 'vehicles-new-motorcycle'})), /โหลดมุมมองนี้ไม่สำเร็จ/);
+  assert.equal(trendBlock(block, undefined, 'KKN', {}), '', 'the default view without its file is left out');
+  assert.equal(trendBlock(block, motorcycles, 'KKN', {variant: 'vehicles-new'}), '', 'a file of another view is never drawn under this one');
+  const visitorsBlock = trendBlock(TREND_BLOCKS.find(b => b.key === 'visitors'), visitorsYear, 'PKT', {variant: 'visitors-year'});
+  assert.match(text(visitorsBlock), /ผู้เยี่ยมเยือนรายปี/);
+  assert.match(text(visitorsBlock), /2562/, 'Buddhist-era years on a Thai page');
+  assert.equal(trendBlock(TREND_BLOCKS.find(b => b.key === 'population'), readJSON(populationFile('KKN')), 'KKN', {}).includes('data-trend-variant'), false, 'one view, no switch');
+});
+
+test('TS-66 businesses are read part by part: a sentence and a badge per part, the definition of “เลิก”, no percent of the net', () => {
+  const block = TREND_BLOCKS.find(b => b.key === 'companies');
+  const html = trendBlock(block, companies, 'TH', {nameOf: () => 'ประเทศไทย'});
+  assert.equal((html.match(/class="trend-summary" data-part=/g) || []).length, 2);
+  assert.equal((html.match(/class="trend-part-badge"/g) || []).length, 2);
+  assert.equal(html.split(DISSOLVED_LINE.th).length - 1, 2, 'under the chart and in the table');
+  assert.ok(!/สุทธิ \(/.test(text(html)) && !/\(สุทธิ\)/.test(text(html)), 'no sentence about the net');
+  const capitalBlock = trendBlock(block, capital, 'TH', {variant: 'companies-capital', nameOf: () => 'ประเทศไทย'});
+  assert.match(text(capitalBlock), /ทุนจดทะเบียนของนิติบุคคลจดใหม่รายเดือน ล้านบาท/);
+  const en = trendBlock(block, companies, 'KKN', {lang: 'en', nameOf: () => 'Khon Kaen'});
+  assert.ok(!/[ก-๙]/.test(text(en).replace(/Khon Kaen/g, '')), 'no Thai left in English');
+  assert.match(text(en), /Dissolved = businesses/);
+});
+
+test('TS-66 sources: the provenance part names each source of the views shown', () => {
+  assert.match(trendSources({vehicles: allTypes, companies}, {country: true}), /กรมการขนส่งทางบก อ่าน .* · กรมพัฒนาธุรกิจการค้า อ่าน /);
+  assert.match(trendSources({vehicles}, {country: true}), /กรมการขนส่งทางบก ผ่าน thai-auto-data/);
+  assert.match(trendSources({visitors: visitorsYear}, {country: false, lang: 'en'}), /Ministry of Tourism and Sports/);
 });
