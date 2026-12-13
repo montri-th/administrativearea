@@ -1,7 +1,7 @@
 {
   "artifact": "CityMETER Administrative Area — a 2D-first map that drills down from the 77 provinces to the 7,774 local governments (อปท.) with an outline and the 180 แขวง of Bangkok, filled by the area type, one of 46 point layers of the research sheet “Administrative area” or a province indicator; every unit read against the units of its own type",
-  "productVersion": "0.3.6",
-  "updatedOn": "2026-12-02",
+  "productVersion": "0.4.0",
+  "updatedOn": "2026-12-13",
   "ldsVersion": "0.9.7",
   "release": "v0.9.7-owner.1",
   "revision": "standalone-0.9.7-r1",
@@ -29,6 +29,7 @@
   "drilldown": "country (provinces) → province (its อปท.; Bangkok: its แขวง, data/frames/{CODE}.json on demand) → unit; address at=CODE · CODE/M/<lao_code> · BKK/S/<khwaeng code> (citymeter-shell 0.6.7, production grammar); browser back goes up a level",
   "accessibility": [
     "table equivalent of every map view (รายชื่อทั้งหมด)",
+    "trend charts (0.4.0, citymeter-shell 0.7.2 trend.js + trend.css): series colours only from the theme tokens of landometer-series-10-v8, each line also told apart by its dash and marker and named in the legend; every chart has its table behind ดูเป็นตาราง; range chips are 44 px targets; no text inside the SVG, so nothing under the caption size on a 393 px screen",
     "search with arrow keys",
     "visible focus",
     "reduced motion respected",

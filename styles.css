@@ -1084,3 +1084,14 @@ td.num, th.num { text-align: right; }
   .li-kpi { padding: 8px; }
   .li-kpi-value b { font-size: 17px; }
 }
+
+/* Over time (TS-12, TS-13, release 0.4.0): the trend section holds one block per measure, each with its own chart and
+   unit (js/trend-view.js); the shared trend.css draws the pieces inside. A card's link opens its block. */
+.trend-section { gap: 4px; }
+.trend-block { display: grid; gap: 6px; min-width: 0; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-hairline); scroll-margin-top: 12px; }
+.trend-section .li-title + .trend-block { margin-top: 2px; padding-top: 0; border-top: 0; }
+.trend-head { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-size: 14px; line-height: 1.4; }
+.trend-head .pictogram { width: 17px; height: 17px; font-size: 17px; vertical-align: -3px; color: var(--text-primary); }
+.trend-head small { font-size: 12px; font-weight: 400; color: var(--text-secondary); }
+.trend-section .trend-split { margin: 8px 0 0; font-size: 12px; }
+.li-kpi-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; font-size: 12.5px; }

@@ -60,7 +60,9 @@ export function stateText(state) {
 export function provenanceLine(m, ctx) {
   const p = provenance(m, ctx);
   if (!p) return '';
-  return `<p class="provenance hint">${esc(L('ชุดข้อมูล', 'Dataset'))}: ${part(p.dataset)} · ${esc(L('แหล่ง', 'Source'))}: ${part(p.source)} · ${esc(L('วันที่', 'Date'))}: ${part(p.date)} · ${esc(L('ขอบเขต', 'Boundary'))}: ${part(p.boundary)} · <button type="button" class="link-button" data-action="open-help" data-section="method">${esc(L('วิธีนับ', 'How it is counted'))}</button></p>`;
+  // Over time (TS-12, TS-13): the trend section's own sources join the source part, so the view keeps one line.
+  const source = ctx?.trend ? `${p.source} · ${ctx.trend}` : p.source;
+  return `<p class="provenance hint">${esc(L('ชุดข้อมูล', 'Dataset'))}: ${part(p.dataset)} · ${esc(L('แหล่ง', 'Source'))}: ${part(source)} · ${esc(L('วันที่', 'Date'))}: ${part(p.date)} · ${esc(L('ขอบเขต', 'Boundary'))}: ${part(p.boundary)} · <button type="button" class="link-button" data-action="open-help" data-section="method">${esc(L('วิธีนับ', 'How it is counted'))}</button></p>`;
 }
 
 /* ---------------- findings ---------------- */
@@ -139,8 +141,9 @@ export function renderCountry(ctx) {
     }));
   }
   parts.push(countryInsight(ctx, {character: ctx.character}));
+  if (ctx.trend?.html) parts.push(ctx.trend.html);
   parts.push(rankSection(ctx, 'country'));
-  parts.push(provenanceLine(m, {level: 'country', index}));
+  parts.push(provenanceLine(m, {level: 'country', index, trend: ctx.trend?.sources}));
   return parts.join('');
 }
 
@@ -209,8 +212,9 @@ export function renderProvince(ctx, code) {
   }
   if (m.kind === 'layer' && inScope(m.layer, code)) parts.push(unitRankSection(ctx, list));
   parts.push(provinceInsight(ctx, code, {character: ctx.character || {}, figureLevels: ctx.figureLevels || {}}));
+  if (ctx.trend?.html) parts.push(ctx.trend.html);
   parts.push(linksSection(ctx, {province: code}));
-  parts.push(provenanceLine(m, {level: 'province', index}));
+  parts.push(provenanceLine(m, {level: 'province', index, trend: ctx.trend?.sources}));
   return parts.join('');
 }
 
