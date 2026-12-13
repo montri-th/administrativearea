@@ -340,17 +340,19 @@ function characterBlock(code, character) {
 
 function kpiCards(code, d, character, levelsOf) {
   if (!d) return '';
-  const card = ({role, label, value, unit, level, sub = '', chart = ''}) => `<li class="li-kpi">${pic(role)}<p class="li-kpi-label">${esc(label)}</p><p class="li-kpi-value"><b class="data-number">${esc(value)}</b> <span>${esc(unit)}</span></p>${meter(level)}${chart}${sub ? `<p class="li-kpi-sub">${sub}</p>` : ''}</li>`;
+  // Over time (TS-12): a card whose figure has a series in the panel's trend section links to its chart.
+  const link = key => `<button type="button" class="link-button li-kpi-link" data-action="trend-jump" data-id="${key}">${esc(key === 'revenue' ? L('ดูกราฟรายปี', 'See it by year') : L('ดูกราฟรายเดือน', 'See it by month'))}</button>`;
+  const card = ({role, label, value, unit, level, sub = '', chart = '', series = ''}) => `<li class="li-kpi">${pic(role)}<p class="li-kpi-label">${esc(label)}</p><p class="li-kpi-value"><b class="data-number">${esc(value)}</b> <span>${esc(unit)}</span></p>${meter(level)}${chart}${sub ? `<p class="li-kpi-sub">${sub}</p>` : ''}${series ? link(series) : ''}</li>`;
   const cards = [];
   cards.push(card({role: 'people', label: L('คนในทะเบียนราษฎร', 'Registered population'), value: compact(d.population?.['2026-10']), unit: L('คน', 'people'), level: levelsOf.pop[code],
-    sub: `${trend(d.population?.yoyPct, {digits: 2})} ${esc(L('เทียบ ต.ค. 2568', 'on Oct 2025'))}`}));
+    sub: `${trend(d.population?.yoyPct, {digits: 2})} ${esc(L('เทียบ ต.ค. 2568', 'on Oct 2025'))}`, series: 'population'}));
   const v = d.visitors || {};
   cards.push(card({role: 'luggage', label: L('ผู้เยี่ยมเยือน 12 เดือน', 'Visitors, 12 months'), value: compact(v.twelve), unit: L('คน', ''), level: levelsOf.vis[code],
     chart: `${spark(d.monthly?.visitors?.slice(-12))}${partsBar([{label: L('ไทย', 'Thai'), value: v.thai, color: 'var(--series-7-fill)'}, {label: L('ต่างชาติ', 'foreign'), value: v.foreign, color: 'var(--series-2-fill)'}], {label: L(`ผู้เยี่ยมเยือนไทยและต่างชาติ ไทย ${num(v.thai)} ต่างชาติ ${num(v.foreign)} คน`, `Thai and foreign visitors, Thai ${num(v.thai)}, foreign ${num(v.foreign)}`), caption: L('สัดส่วนเดือน ต.ค. 2569', 'split in Oct 2026')})}`,
-    sub: `${trend(Number.isFinite(v.twelve) && v.twelvePrev ? (100 * (v.twelve - v.twelvePrev)) / v.twelvePrev : NaN)} ${esc(L('เทียบ 12 เดือนก่อนหน้า · ข้อมูลเบื้องต้น', 'on the 12 months before · preliminary'))}`}));
+    sub: `${trend(Number.isFinite(v.twelve) && v.twelvePrev ? (100 * (v.twelve - v.twelvePrev)) / v.twelvePrev : NaN)} ${esc(L('เทียบ 12 เดือนก่อนหน้า · ข้อมูลเบื้องต้น', 'on the 12 months before · preliminary'))}`, series: 'visitors'}));
   const c = d.cars || {};
   cards.push(card({role: 'vehicle', label: L('รถจดทะเบียนใหม่ ม.ค.–ต.ค.', 'New vehicles, Jan–Oct'), value: compact(c.janOct2026), unit: L('คัน', 'vehicles'), level: levelsOf.cars[code],
-    chart: spark(d.monthly?.cars?.slice(-24)), sub: `${trend(c.janOctYoyPct)} ${esc(L('เทียบปี 2568', 'on 2025'))}`}));
+    chart: spark(d.monthly?.cars?.slice(-24)), sub: `${trend(c.janOctYoyPct)} ${esc(L('เทียบปี 2568', 'on 2025'))}`, series: 'vehicles'}));
   const g = d.gpp || {};
   cards.push(card({role: 'economy', label: L('GPP ปี 2567', 'GPP 2024'), value: compact(Number.isFinite(g.million) ? g.million * 1e6 : NaN), unit: L('บาท', 'baht'), level: levelsOf.gpp[code],
     sub: `${pic('people')}${esc(L(`ต่อหัว ${num(g.perCapita)} บาท`, `${num(g.perCapita)} baht per person`))}`}));
@@ -362,7 +364,7 @@ function kpiCards(code, d, character, levelsOf) {
     const max = Math.max(...years.map(([, y]) => y.total), 1);
     const bars = years.length > 2 ? `<span class="li-cols" aria-hidden="true">${years.map(([yr, y]) => `<i style="height:${Math.max(6, (100 * y.total) / max).toFixed(0)}%" title="${esc(`${yr} ${num(y.total, 0)}`)}"></i>`).join('')}</span><span class="li-cols-axis" aria-hidden="true"><span>${esc(years[0][0])}</span><span>${esc(years.at(-1)[0])}</span></span>` : '';
     cards.push(card({role: 'wallet', label: L('รายได้ อปท. ปีงบ 2567', 'Local-government revenue, FY2024'), value: compact(Number.isFinite(inc.fy2024Million) ? inc.fy2024Million * 1e6 : NaN), unit: L('บาท', 'baht'), level: levelsOf.inc[code], chart: bars,
-      sub: partsBar([{label: L('จัดเก็บเอง', 'own'), value: inc.years?.['2024']?.self, color: 'var(--series-4-fill)'}, {label: L('รัฐจัดสรร', 'allocated'), value: inc.years?.['2024']?.allocated, color: 'var(--series-7-fill)'}, {label: L('เงินอุดหนุน', 'grants'), value: inc.years?.['2024']?.grants, color: 'var(--series-3-fill)'}], {label: L('สัดส่วนรายได้ปี 2567', 'Revenue parts, 2024')})}));
+      sub: partsBar([{label: L('จัดเก็บเอง', 'own'), value: inc.years?.['2024']?.self, color: 'var(--series-4-fill)'}, {label: L('รัฐจัดสรร', 'allocated'), value: inc.years?.['2024']?.allocated, color: 'var(--series-7-fill)'}, {label: L('เงินอุดหนุน', 'grants'), value: inc.years?.['2024']?.grants, color: 'var(--series-3-fill)'}], {label: L('สัดส่วนรายได้ปี 2567', 'Revenue parts, 2024')}), series: 'revenue'}));
   }
   const r = d.roads || {};
   if (r.status === 'outside_source_scope') {

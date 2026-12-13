@@ -1,0 +1,1172 @@
+{
+ "schema": "citymeter-population-trend-receipts/1",
+ "task": "TS-13",
+ "routeHostless": true,
+ "lv0": {
+  "endpoint": "population/info/lv0",
+  "query": null,
+  "bytes": 13817722,
+  "sha256": "55d116f458177f13030b6ad33494c427b48b4a6348cc0ccdfb2436ed98c17377",
+  "retrievedAt": "2026-12-13T16:01:42+07:00"
+ },
+ "lv1": [
+  {
+   "province": "ACR",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1138464,
+   "sha256": "05288f25663c6f95e26b828ac5a8233d125101f5d2dbffcdf18fd42f66edbbdc",
+   "retrievedAt": "2026-12-13T16:01:43+07:00"
+  },
+  {
+   "province": "ATG",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1130937,
+   "sha256": "432b0414b90ebd72d2ce8c136c35717dfd36c5dc2f20f876faace4d902d07fdc",
+   "retrievedAt": "2026-12-13T16:01:45+07:00"
+  },
+  {
+   "province": "AYA",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 2379773,
+   "sha256": "12074185013ba056f0f2a766505aa4d75db31144e522fb04ae81adf57ce1a8c1",
+   "retrievedAt": "2026-12-13T16:01:48+07:00"
+  },
+  {
+   "province": "BKK",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 7518568,
+   "sha256": "13e4d0334140e18fa0a3e1ae9e16b05413e001f1559779fb3b87a55dc8d9c7d6",
+   "retrievedAt": "2026-12-13T16:01:53+07:00"
+  },
+  {
+   "province": "BKN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1251281,
+   "sha256": "183fd280522bb1547f790431892dd0c7493ac35c6bcc2ae1e44bbe2653ee53a2",
+   "retrievedAt": "2026-12-13T16:01:55+07:00"
+  },
+  {
+   "province": "BRM",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 3417017,
+   "sha256": "b8cdb5c79d769e325043633475aeb67dd67ab5a7e1ef60fef42509efdc36d329",
+   "retrievedAt": "2026-12-13T16:01:56+07:00"
+  },
+  {
+   "province": "CBI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1796630,
+   "sha256": "0d048ad0402ce40f4618f358be7122d37776ff6eb437a363f890216cceda801b",
+   "retrievedAt": "2026-12-13T16:01:58+07:00"
+  },
+  {
+   "province": "CCO",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1691570,
+   "sha256": "935e4304f2d16bfdc5a02703f5fc400b3eb5efc84d3845c0274d7a661d209ee5",
+   "retrievedAt": "2026-12-13T16:01:59+07:00"
+  },
+  {
+   "province": "CMI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 3680996,
+   "sha256": "6ff80386fabc43af68bc9e2197b87560b8893492bfc63e92f9b91d606a77e183",
+   "retrievedAt": "2026-12-13T16:02:01+07:00"
+  },
+  {
+   "province": "CNT",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1265272,
+   "sha256": "e2200b09fd7e03498037c8d0f895cb96720b4c33bd917744e31a6b261299064c",
+   "retrievedAt": "2026-12-13T16:02:02+07:00"
+  },
+  {
+   "province": "CPM",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 2421543,
+   "sha256": "3905c11c235aa683d4531546b87ac3fea981d3f5083bdcc80ed26551f064f9e5",
+   "retrievedAt": "2026-12-13T16:02:04+07:00"
+  },
+  {
+   "province": "CPN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1277158,
+   "sha256": "2088ed7a8a0c505c1439005c6f3fb44f6fdd573afa1ece3ca6ab2093403542c8",
+   "retrievedAt": "2026-12-13T16:02:05+07:00"
+  },
+  {
+   "province": "CRI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 2693571,
+   "sha256": "40cabd03f9fe2f846121ba306faaf016ac954cf8ed55ed825df14e57795323be",
+   "retrievedAt": "2026-12-13T16:02:06+07:00"
+  },
+  {
+   "province": "CTI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1566804,
+   "sha256": "80015ebd5b6b1125b1835e55282ec1c0117bb61844073e851e9094b6aa48fe1c",
+   "retrievedAt": "2026-12-13T16:02:08+07:00"
+  },
+  {
+   "province": "KBI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1246752,
+   "sha256": "5867138d99dbd934b0f7aa52aa7e120d329f58fad64131b74390304a0031938c",
+   "retrievedAt": "2026-12-13T16:02:09+07:00"
+  },
+  {
+   "province": "KKN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 3809310,
+   "sha256": "203a365d38363f912f15b7561150a42b060fb96a86c999123e476f69099696e1",
+   "retrievedAt": "2026-12-13T16:02:10+07:00"
+  },
+  {
+   "province": "KPT",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1707589,
+   "sha256": "0a12b3801b83c5e2ec453164227e15b6b29da5920bcb1a1ddf32c4fbe258a14c",
+   "retrievedAt": "2026-12-13T16:02:12+07:00"
+  },
+  {
+   "province": "KRI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1950505,
+   "sha256": "beaf4b975d7d3bb8a986fcd27ebfaf546943f8f22ae9b01c3401d5e33fb73cfa",
+   "retrievedAt": "2026-12-13T16:02:14+07:00"
+  },
+  {
+   "province": "KSN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 2645176,
+   "sha256": "ee941bb98aede0c87aa8e5d717891860c7699398635a9a4fa07e9f1274d73e96",
+   "retrievedAt": "2026-12-13T16:02:16+07:00"
+  },
+  {
+   "province": "LEI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 2069892,
+   "sha256": "ca50c1a5157e897776cb39196fab0d92106ffbd0fa0e304e9ee6aeafb7b1c92e",
+   "retrievedAt": "2026-12-13T16:02:17+07:00"
+  },
+  {
+   "province": "LPG",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1988229,
+   "sha256": "ada00703ca7ecc9c70581aacfb52166abe844016c86f6a050000fec03ab58435",
+   "retrievedAt": "2026-12-13T16:02:19+07:00"
+  },
+  {
+   "province": "LPN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1269052,
+   "sha256": "42bbd97bb384f058bd5c14fbd35f5d41a95526b09129c55ddb6d4f8d823bc1c9",
+   "retrievedAt": "2026-12-13T16:02:20+07:00"
+  },
+  {
+   "province": "LRI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1725641,
+   "sha256": "dc033e1937415e3602dcc2200a3dad67c4a93d304a916013497cdc1a2543bddb",
+   "retrievedAt": "2026-12-13T16:02:22+07:00"
+  },
+  {
+   "province": "MDH",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1127859,
+   "sha256": "9d550fc932fb0fb3e2241bb6fa6f19699039a04ca876f2b7e4af08b677c1c3ff",
+   "retrievedAt": "2026-12-13T16:02:24+07:00"
+  },
+  {
+   "province": "MKM",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1995144,
+   "sha256": "2656eb6b8a10f51d4952c0c5f4aa4767982558f19de71cb7916c82fc9393d063",
+   "retrievedAt": "2026-12-13T16:02:26+07:00"
+  },
+  {
+   "province": "MSN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1109240,
+   "sha256": "fd42e9392efdad761eb0f43fe6967f2e7aaa7cfcb21276f2515cadaa446cfc03",
+   "retrievedAt": "2026-12-13T16:02:27+07:00"
+  },
+  {
+   "province": "NAN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 2104801,
+   "sha256": "2d84381803c8f36dee0924a68415be3978d6d07b5ecae7959343e6b881c3498d",
+   "retrievedAt": "2026-12-13T16:02:28+07:00"
+  },
+  {
+   "province": "NBI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1139226,
+   "sha256": "561be36e3b66be31fff162c0ca134854c73d391e8b5917bc4362f349d61af5ec",
+   "retrievedAt": "2026-12-13T16:02:31+07:00"
+  },
+  {
+   "province": "NBP",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1015892,
+   "sha256": "46fe4bd5f294d25e3ffa062ed7595735333c0f4b3d29d9a4620e248706e8a557",
+   "retrievedAt": "2026-12-13T16:02:32+07:00"
+  },
+  {
+   "province": "NKI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1408512,
+   "sha256": "96e95bb344431ac756167ce463b49a68aa497832f5340e59feae88c5482d7c16",
+   "retrievedAt": "2026-12-13T16:02:34+07:00"
+  },
+  {
+   "province": "NMA",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 4729001,
+   "sha256": "b3a72cae8f6525d0fe761654051c1c813274baa27e9e100642e4de52824e2b3e",
+   "retrievedAt": "2026-12-13T16:02:35+07:00"
+  },
+  {
+   "province": "NPM",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1825162,
+   "sha256": "e69d53593d940133aca5825044b1278460337b9476dee0cd07d5f354d368a03d",
+   "retrievedAt": "2026-12-13T16:02:37+07:00"
+  },
+  {
+   "province": "NPT",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1200887,
+   "sha256": "87c5120c199469cf40cd810d5133276528109f06168b9f9e1b7cb7cf4fb143d5",
+   "retrievedAt": "2026-12-13T16:02:39+07:00"
+  },
+  {
+   "province": "NSN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 2298988,
+   "sha256": "711e1008656c476d082e0d9e07ea5bec8449dacdce8b84fd465e1fdb70901439",
+   "retrievedAt": "2026-12-13T16:02:40+07:00"
+  },
+  {
+   "province": "NST",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 3382934,
+   "sha256": "b6cf7a315dce9670fda4dbfe9cd65f5d83ddcf2ef8dca11f84cd54d020302887",
+   "retrievedAt": "2026-12-13T16:02:42+07:00"
+  },
+  {
+   "province": "NWT",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1936296,
+   "sha256": "89f4a830721b088b1dcd621ff7e7aad89dd6b1c47fa5c04b7db90cc1d5df0971",
+   "retrievedAt": "2026-12-13T16:02:43+07:00"
+  },
+  {
+   "province": "NYK",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 732348,
+   "sha256": "aa09f7f672f927e2491e7c82d11dcb5758a647687535865c9a147747a59ae5d6",
+   "retrievedAt": "2026-12-13T16:02:45+07:00"
+  },
+  {
+   "province": "PBI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1261741,
+   "sha256": "36f8c2f7f0be4719a3004365fb245e79e93fd6393420cd0563f6eea023160b85",
+   "retrievedAt": "2026-12-13T16:02:46+07:00"
+  },
+  {
+   "province": "PCT",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1798644,
+   "sha256": "7075d8b5a5f5815a7debfccdb69940a4abe3cb05b28a977a97faa42802bea56c",
+   "retrievedAt": "2026-12-13T16:02:48+07:00"
+  },
+  {
+   "province": "PKN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1279972,
+   "sha256": "54d0ade58d8f7cb8a6d08b9bc86606a78b50962ea769ef71f9a8a18336ab0d4e",
+   "retrievedAt": "2026-12-13T16:02:49+07:00"
+  },
+  {
+   "province": "PKT",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 602057,
+   "sha256": "f0afabc52239536c616d072b39f6944ceee96a3aa61e537e5737fa7fefd9183d",
+   "retrievedAt": "2026-12-13T16:02:50+07:00"
+  },
+  {
+   "province": "PLG",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1658123,
+   "sha256": "3b363882d765a72676d861ecae1f6f8f78e8376016f7e8fbb45956e3176c598c",
+   "retrievedAt": "2026-12-13T16:02:53+07:00"
+  },
+  {
+   "province": "PLK",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1452601,
+   "sha256": "61de3714d09fef3a253cbccd6943ce9edecc8109fc7194b9feba99ee229e0418",
+   "retrievedAt": "2026-12-13T16:02:54+07:00"
+  },
+  {
+   "province": "PNA",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1211902,
+   "sha256": "1610e0de5ed4862b8eddb70de6260963bc9831f551f636be9aa8367556c5a4b5",
+   "retrievedAt": "2026-12-13T16:02:56+07:00"
+  },
+  {
+   "province": "PNB",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1727444,
+   "sha256": "a3e47b62ccbaef194baf1a6d2e523e5951fa646640f3ef1606c09ce937026c5d",
+   "retrievedAt": "2026-12-13T16:02:57+07:00"
+  },
+  {
+   "province": "PRE",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1276747,
+   "sha256": "449da44e23b4ceffb9493a21254e794a1857c377abaf204c3ee51b220fe9c015",
+   "retrievedAt": "2026-12-13T16:02:58+07:00"
+  },
+  {
+   "province": "PRI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1162225,
+   "sha256": "118b214266849f04eccb91263900f6af83654a0bb22f3ebea97254286337a91e",
+   "retrievedAt": "2026-12-13T16:02:59+07:00"
+  },
+  {
+   "province": "PTE",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1259634,
+   "sha256": "24f71c38b71aff8dc284d93a0d7837959039adbf6ff1594ac3126cfc57c9ca8e",
+   "retrievedAt": "2026-12-13T16:03:01+07:00"
+  },
+  {
+   "province": "PTN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1781621,
+   "sha256": "9da96dade4687e95fd7c05a6111e9a1acb685bce5e8005fa1364d1d8a0ab5dda",
+   "retrievedAt": "2026-12-13T16:03:02+07:00"
+  },
+  {
+   "province": "PYO",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1402636,
+   "sha256": "64e09a9cd50c90700afd42bf4d08574c2e4ca8f72c90dfed85f0a54731eca1d5",
+   "retrievedAt": "2026-12-13T16:03:03+07:00"
+  },
+  {
+   "province": "RBR",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1577107,
+   "sha256": "84a78676f8e556405c4c5d30cfffbd9b4734cfd63b1b402bcef951b3c930d7fb",
+   "retrievedAt": "2026-12-13T16:03:05+07:00"
+  },
+  {
+   "province": "RET",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 2960122,
+   "sha256": "a8cd459cc255fe261519256e8603b721821297dee8540ff65a0236e7aa7253e6",
+   "retrievedAt": "2026-12-13T16:03:07+07:00"
+  },
+  {
+   "province": "RNG",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 806453,
+   "sha256": "bfeae5d44be3bb3295f2b27f78edfff1ea1bf9b1f0bb904f7ea8ccf1078ca4c2",
+   "retrievedAt": "2026-12-13T16:03:08+07:00"
+  },
+  {
+   "province": "RYG",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1308862,
+   "sha256": "a0d7011fa80bc395223a89c32e58a0fd69a3f47a603a36289ef3d84c97a838b0",
+   "retrievedAt": "2026-12-13T16:03:09+07:00"
+  },
+  {
+   "province": "SBR",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 975352,
+   "sha256": "80e7a4116bd8b7aa7a6158f233fd7d65b8316d5fb2935983e1f3ef5fe78fa09e",
+   "retrievedAt": "2026-12-13T16:03:10+07:00"
+  },
+  {
+   "province": "SKA",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 2418872,
+   "sha256": "2ce331545c3518ef558c602cfcb17c7e093e02649f63ab67238d1ce9c007ee39",
+   "retrievedAt": "2026-12-13T16:03:12+07:00"
+  },
+  {
+   "province": "SKM",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 578493,
+   "sha256": "bae3f0ffc14a6a98cad143d5b9163ad65425347ef718ee22550c634df6dadef5",
+   "retrievedAt": "2026-12-13T16:03:13+07:00"
+  },
+  {
+   "province": "SKN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 637776,
+   "sha256": "fff063346b057908080db855dceb88b105b4be2b8bb53864e28bdd9bd76d743d",
+   "retrievedAt": "2026-12-13T16:03:14+07:00"
+  },
+  {
+   "province": "SKW",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1419042,
+   "sha256": "b50a58992b7d40bded315189df10942ebcfd87d16744eb507fe2427d9326bcbe",
+   "retrievedAt": "2026-12-13T16:03:15+07:00"
+  },
+  {
+   "province": "SNI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 2751811,
+   "sha256": "3da18b7f7588cf3172b0222f9ff33998f1b51cd8a56b2b25b5df529147434c5b",
+   "retrievedAt": "2026-12-13T16:03:16+07:00"
+  },
+  {
+   "province": "SNK",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 2668407,
+   "sha256": "27072d5013e1fa25cfdd0ce23624cc30fe3940c15f4f9d76cb406e12190bb780",
+   "retrievedAt": "2026-12-13T16:03:18+07:00"
+  },
+  {
+   "province": "SPB",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1586647,
+   "sha256": "064863516d4b4a6c5c040fc461e402ad33a0e4b8f4eb9f8bbf25f73978368f5f",
+   "retrievedAt": "2026-12-13T16:03:20+07:00"
+  },
+  {
+   "province": "SPK",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1126526,
+   "sha256": "7c3f27d85a1194ad9ac10078cdf7992b52cdee1ce9747a63072c5eb4025e41b6",
+   "retrievedAt": "2026-12-13T16:03:21+07:00"
+  },
+  {
+   "province": "SRI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1915009,
+   "sha256": "824fdb061866dceb3847b3ca10e96d5dc3186b59e7437d529ea58683a6f8b262",
+   "retrievedAt": "2026-12-13T16:03:22+07:00"
+  },
+  {
+   "province": "SRN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 2609886,
+   "sha256": "bedcf6bc9ba86baa3e0d3e6b6f0ca3ea7b55fb05ac2d590310f9adde4ca1815b",
+   "retrievedAt": "2026-12-13T16:03:24+07:00"
+  },
+  {
+   "province": "SSK",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 3237678,
+   "sha256": "be90086df033af71518c288b06ff31d40eea821a0b85ffbcf7599266b1fb8666",
+   "retrievedAt": "2026-12-13T16:03:26+07:00"
+  },
+  {
+   "province": "STI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1418055,
+   "sha256": "d3901fc0c8dfd83019e65529fe2919bc9af3765d6d0d7c683a1a2f98a8aa0bcf",
+   "retrievedAt": "2026-12-13T16:03:28+07:00"
+  },
+  {
+   "province": "STN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1092071,
+   "sha256": "a6c5dadf660aa4035a27b73dadbec2b4209938699f92d91617fe9f910209fc3e",
+   "retrievedAt": "2026-12-13T16:03:29+07:00"
+  },
+  {
+   "province": "TAK",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1393433,
+   "sha256": "291549de990f8c1510f06b7bc92d92b882d6143a5ea7db2b445e7f3f9a405307",
+   "retrievedAt": "2026-12-13T16:03:30+07:00"
+  },
+  {
+   "province": "TRG",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1545575,
+   "sha256": "316c765f9dd3d70e24193a3a9dea3ed691defb49c3517104cb6dac12d68f8ba1",
+   "retrievedAt": "2026-12-13T16:03:31+07:00"
+  },
+  {
+   "province": "TRT",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1059381,
+   "sha256": "541085e1571ff2670cbcbb6af2fb2455b32db6d26f30a4575f761fc55f62a4b8",
+   "retrievedAt": "2026-12-13T16:03:33+07:00"
+  },
+  {
+   "province": "UBN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 3718108,
+   "sha256": "a1be9b19b9a73d1ef10c4b3c677b66380587896b8abdd23d4f9c40515db09774",
+   "retrievedAt": "2026-12-13T16:03:35+07:00"
+  },
+  {
+   "province": "UDN",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 2974552,
+   "sha256": "3269d41504611fc9b1d81e5c387bfb233e38522fe1c5613bdf50ef2ba1b99504",
+   "retrievedAt": "2026-12-13T16:03:36+07:00"
+  },
+  {
+   "province": "UTI",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1260716,
+   "sha256": "d05237d357f3bf6f04ff5be4cd5866f4326e166ef308613faf0f2851547b5640",
+   "retrievedAt": "2026-12-13T16:03:37+07:00"
+  },
+  {
+   "province": "UTT",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1396946,
+   "sha256": "f020e45aaba3cb9d8476d65c7b81fbf44f5b85d5f3263aca3919a4f8627b2a21",
+   "retrievedAt": "2026-12-13T16:03:39+07:00"
+  },
+  {
+   "province": "YLA",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1262923,
+   "sha256": "ef5a67a71448b915856a8b8e1e30cb1cc09971a83e8f1bafd3c9ba5a2e257b47",
+   "retrievedAt": "2026-12-13T16:03:40+07:00"
+  },
+  {
+   "province": "YST",
+   "endpoint": "population/info/lv1/{province uuid}",
+   "query": "currentDetailType=D",
+   "bytes": 1419462,
+   "sha256": "15f023423ae86a1494eb84686fe8c6240286efd4ef80bfdc0dc095aff396b472",
+   "retrievedAt": "2026-12-13T16:03:41+07:00"
+  }
+ ],
+ "months": {
+  "from": "2013-01",
+  "to": "2026-11",
+  "count": 167
+ },
+ "areas": {
+  "country": 1,
+  "provinces": 77,
+  "districts": 928
+ },
+ "evidence": {
+  "registered": 928
+ },
+ "incompleteMonths": {
+  "2018-06": [
+   "CPN",
+   "KBI",
+   "KPT",
+   "KRI",
+   "NPT",
+   "NST",
+   "NWT",
+   "PBI",
+   "PCT",
+   "PKN",
+   "PKT",
+   "PLG",
+   "PLK",
+   "PNA",
+   "PNB",
+   "PTN",
+   "RBR",
+   "RNG",
+   "SKA",
+   "SKM",
+   "SKN",
+   "SNI",
+   "SPB",
+   "STI",
+   "STN",
+   "TAK",
+   "TRG",
+   "YLA"
+  ],
+  "2018-08": [
+   "CPN",
+   "KBI",
+   "KRI",
+   "NPT",
+   "NST",
+   "NWT",
+   "PBI",
+   "PCT",
+   "PKN",
+   "PKT",
+   "PLG",
+   "PLK",
+   "PNA",
+   "PNB",
+   "PTN",
+   "RBR",
+   "RNG",
+   "SKA",
+   "SKM",
+   "SKN",
+   "SNI",
+   "SPB",
+   "STI",
+   "STN",
+   "TAK",
+   "TRG",
+   "YLA"
+  ],
+  "2018-11": [
+   "CPN",
+   "KBI",
+   "KRI",
+   "NPT",
+   "NST",
+   "NWT",
+   "PBI",
+   "PKN",
+   "PKT",
+   "PLG",
+   "PNA",
+   "PNB",
+   "PTN",
+   "RBR",
+   "RNG",
+   "SKA",
+   "SKM",
+   "SKN",
+   "SNI",
+   "SPB",
+   "STN",
+   "TRG",
+   "YLA"
+  ]
+ },
+ "split": {
+  "BKK": {
+   "from": "2017-10",
+   "late": {
+    "BKK/D/1047": "2017-09",
+    "BKK/D/1050": "2017-10"
+   }
+  }
+ },
+ "shortProvinceMonths": {
+  "KPT": {
+   "2018-08": "off both neighbours"
+  },
+  "PCT": {
+   "2018-11": "districts missing"
+  },
+  "UTI": {
+   "2018-06": "districts missing"
+  }
+ },
+ "totalBreak": "2015-10",
+ "suppressed": {
+  "AYA/D/1404": [
+   "2014-06",
+   "2015-02"
+  ],
+  "AYA/D/1405": [
+   "2014-06",
+   "2015-02"
+  ],
+  "AYA/D/1406": [
+   "2014-06",
+   "2015-02"
+  ],
+  "AYA/D/1415": [
+   "2014-06",
+   "2015-02"
+  ],
+  "BKK/D/1047": [
+   "2017-09"
+  ],
+  "BRM/D/3103": [
+   "2014-06",
+   "2015-02"
+  ],
+  "BRM/D/3104": [
+   "2014-06",
+   "2015-02"
+  ],
+  "BRM/D/3106": [
+   "2014-06",
+   "2015-02"
+  ],
+  "BRM/D/3115": [
+   "2014-06",
+   "2015-02"
+  ],
+  "BRM/D/3119": [
+   "2014-06",
+   "2015-02"
+  ],
+  "CMI/D/5011": [
+   "2014-06",
+   "2015-02"
+  ],
+  "CMI/D/5015": [
+   "2014-06",
+   "2015-02"
+  ],
+  "CMI/D/5016": [
+   "2014-06",
+   "2015-02"
+  ],
+  "CPM/D/3603": [
+   "2014-06",
+   "2015-02"
+  ],
+  "CPM/D/3607": [
+   "2014-06",
+   "2015-02"
+  ],
+  "CPM/D/3610": [
+   "2014-06",
+   "2015-02"
+  ],
+  "CPM/D/3612": [
+   "2014-06",
+   "2015-02"
+  ],
+  "CPN/D/8601": [
+   "2014-06",
+   "2015-02"
+  ],
+  "CPN/D/8604": [
+   "2014-06",
+   "2015-02"
+  ],
+  "CRI/D/5701": [
+   "2014-06",
+   "2015-02"
+  ],
+  "CRI/D/5703": [
+   "2014-06",
+   "2015-02"
+  ],
+  "CRI/D/5704": [
+   "2014-06",
+   "2015-02"
+  ],
+  "CRI/D/5708": [
+   "2014-06",
+   "2015-02"
+  ],
+  "CRI/D/5711": [
+   "2014-06",
+   "2015-02"
+  ],
+  "KKN/D/4001": [
+   "2014-06",
+   "2015-02"
+  ],
+  "KKN/D/4010": [
+   "2014-06",
+   "2015-02"
+  ],
+  "KPT/D/6201": [
+   "2018-08"
+  ],
+  "KPT/D/6202": [
+   "2018-08"
+  ],
+  "KPT/D/6204": [
+   "2018-08"
+  ],
+  "NBI/D/1203": [
+   "2014-06",
+   "2015-02"
+  ],
+  "NBI/D/1206": [
+   "2014-06",
+   "2015-02"
+  ],
+  "NMA/D/3011": [
+   "2015-02"
+  ],
+  "NMA/D/3015": [
+   "2014-06",
+   "2015-02"
+  ],
+  "NMA/D/3016": [
+   "2014-06",
+   "2015-02"
+  ],
+  "NPM/D/4804": [
+   "2014-06",
+   "2015-02"
+  ],
+  "NPM/D/4806": [
+   "2014-06",
+   "2015-02"
+  ],
+  "NPM/D/4809": [
+   "2014-06",
+   "2015-02"
+  ],
+  "PCT/D/6601": [
+   "2018-11"
+  ],
+  "PCT/D/6602": [
+   "2018-11"
+  ],
+  "PCT/D/6603": [
+   "2018-11"
+  ],
+  "PCT/D/6604": [
+   "2018-11"
+  ],
+  "PCT/D/6605": [
+   "2018-11"
+  ],
+  "PCT/D/6606": [
+   "2018-11"
+  ],
+  "PLG/D/9303": [
+   "2014-06",
+   "2015-02"
+  ],
+  "PYO/D/5601": [
+   "2014-06",
+   "2015-02"
+  ],
+  "PYO/D/5603": [
+   "2014-06",
+   "2015-02"
+  ],
+  "RBR/D/7002": [
+   "2014-06",
+   "2015-02"
+  ],
+  "RBR/D/7005": [
+   "2014-06",
+   "2015-02"
+  ],
+  "RET/D/4504": [
+   "2014-06",
+   "2015-02"
+  ],
+  "RET/D/4505": [
+   "2014-06",
+   "2015-02"
+  ],
+  "RET/D/4509": [
+   "2014-06",
+   "2015-02"
+  ],
+  "RET/D/4512": [
+   "2014-06",
+   "2015-02"
+  ],
+  "UBN/D/3410": [
+   "2014-06",
+   "2015-02"
+  ],
+  "UBN/D/3421": [
+   "2014-06",
+   "2015-02"
+  ],
+  "UDN/D/4102": [
+   "2014-06",
+   "2015-02"
+  ],
+  "UDN/D/4104": [
+   "2014-06",
+   "2015-02"
+  ],
+  "UDN/D/4106": [
+   "2014-06",
+   "2015-02"
+  ],
+  "UDN/D/4110": [
+   "2014-06",
+   "2015-02"
+  ],
+  "UTI/D/6101": [
+   "2018-06"
+  ],
+  "UTI/D/6102": [
+   "2018-06"
+  ],
+  "UTI/D/6103": [
+   "2018-06"
+  ],
+  "UTI/D/6104": [
+   "2018-06"
+  ],
+  "UTT/D/5304": [
+   "2014-06"
+  ]
+ },
+ "shifts": [
+  [
+   "BKK/D/1004",
+   "2020-09",
+   -3.9
+  ],
+  [
+   "BKK/D/1007",
+   "2020-06",
+   -4.5
+  ],
+  [
+   "BKK/D/1013",
+   "2019-12",
+   -3.0
+  ],
+  [
+   "BKK/D/1031",
+   "2020-06",
+   -3.2
+  ],
+  [
+   "BKK/D/1033",
+   "2020-09",
+   -4.8
+  ],
+  [
+   "BKK/D/1037",
+   "2020-06",
+   -3.5
+  ],
+  [
+   "BKK/D/1039",
+   "2020-08",
+   -7.0
+  ],
+  [
+   "CBI/D/2004",
+   "2023-07",
+   5.2
+  ],
+  [
+   "CBI/D/2007",
+   "2023-07",
+   -4.6
+  ],
+  [
+   "CMI/D/5009",
+   "2014-06",
+   3.1
+  ],
+  [
+   "CMI/D/5018",
+   "2020-08",
+   -3.4
+  ],
+  [
+   "CMI/D/5020",
+   "2018-08",
+   3.8
+  ],
+  [
+   "MKM/D/4401",
+   "2013-06",
+   3.2
+  ],
+  [
+   "NSN/D/6015",
+   "2020-07",
+   -5.1
+  ],
+  [
+   "NST/D/8016",
+   "2020-09",
+   -3.5
+  ],
+  [
+   "NST/D/8022",
+   "2020-09",
+   -4.4
+  ],
+  [
+   "PBI/D/7608",
+   "2015-10",
+   4.9
+  ],
+  [
+   "PKN/D/7702",
+   "2023-07",
+   3.3
+  ],
+  [
+   "PLG/D/9304",
+   "2020-06",
+   24.2
+  ],
+  [
+   "PLG/D/9309",
+   "2020-06",
+   -19.4
+  ],
+  [
+   "RYG/D/2108",
+   "2023-07",
+   4.9
+  ],
+  [
+   "SKW/D/2704",
+   "2020-06",
+   -3.7
+  ],
+  [
+   "SNK/D/4718",
+   "2020-09",
+   -3.2
+  ],
+  [
+   "SSK/D/3319",
+   "2020-09",
+   -3.6
+  ],
+  [
+   "TAK/D/6303",
+   "2020-09",
+   -3.9
+  ],
+  [
+   "TRT/D/2306",
+   "2024-10",
+   3.5
+  ],
+  [
+   "UBN/D/3403",
+   "2015-10",
+   3.1
+  ],
+  [
+   "UTT/D/5304",
+   "2015-02",
+   -9.8
+  ],
+  [
+   "UTT/D/5304",
+   "2015-03",
+   25.9
+  ]
+ ],
+ "checks": {
+  "districtsSumToProvince": true,
+  "provincesSumToCountry": true,
+  "maxFileBytes": 265812,
+  "acceptance": [
+   {
+    "measure": "population",
+    "area": "TH",
+    "month": "2026-11",
+    "value": 65627487
+   },
+   {
+    "measure": "age-60-plus",
+    "area": "KKN",
+    "month": "2026-11",
+    "value": 408363
+   },
+   {
+    "measure": "population",
+    "area": "TH",
+    "month": "2013-01",
+    "value": 64280604
+   },
+   {
+    "measure": "age-60-plus",
+    "area": "TH",
+    "month": "2026-11",
+    "value": 14535580
+   },
+   {
+    "measure": "age-60-plus",
+    "area": "TH",
+    "month": "2016-11",
+    "value": 9681394
+   }
+  ]
+ }
+}

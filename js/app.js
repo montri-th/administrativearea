@@ -26,7 +26,9 @@ import {loadMapLibrary} from './shell/vendors.js';
 import {buildMapStyle} from './shell/map-style.js';
 import {guardRetainedTiles, guardElevationFreeze, mapBudget, budgetPixelRatio, watchContext} from './shell/maplibre-guard.js';
 import {buildBreadcrumb, renderBreadcrumb} from './shell/breadcrumb.js';
-import {createCodec, createNavigator} from './shell/url.js';
+import {createCodec, createNavigator, parseTime} from './shell/url.js';
+import {TREND_FILES, TREND_BLOCKS, populationFile, trendSection, trendSources, validTrend} from './trend-view.js';
+import {pic} from './insight.js';
 import {pageTitle} from './shell/title.js';
 
 const $ = id => document.getElementById(id);
@@ -44,6 +46,9 @@ const state = {
   map: null, loaded: false, mapTheme: '', view3d: false, budget: mapBudget(),
   provinceLabels: null, unitLabels: null, hoverProvince: null, hoverUnit: null, selProvince: null, selUnit: null, openProvince: null,
   tableOpen: false, page: 0, lastFit: '',
+  // Over time (TS-12, TS-13): trend files by name, loaded the first time a view shows them; the range chip of each block;
+  // `t`, the period the address names (yyyy or yyyy-mm, Christian era), kept in the address and marked on the charts.
+  trend: {docs: new Map(), loading: new Set(), failed: new Set()}, trendChips: {}, t: '',
 };
 
 /* ---------- address ---------- */
@@ -62,6 +67,7 @@ function ownParams() {
   if (state.measure !== DEFAULT_MEASURE) p.set('metric', state.measure);
   if (state.view3d) p.set('view3d', '1');
   if (state.tableOpen) p.set('view', 'table');
+  if (state.t) p.set('t', state.t);
   return p;
 }
 function save() { nav.commit(ownParams()); }
@@ -80,6 +86,7 @@ function restore(own) {
   state.measure = m && resolveMeasure(m, state.metrics) ? m : DEFAULT_MEASURE;
   state.view3d = own.get('view3d') === '1';
   state.tableOpen = own.get('view') === 'table';
+  state.t = own.get('t') && parseTime(own.get('t')) ? own.get('t') : '';
   state.page = 0;
 }
 
@@ -87,7 +94,66 @@ function restore(own) {
 const measure = () => resolveMeasure(state.measure, state.metrics);
 const ctx = () => ({index: state.index, metrics: state.metrics, pdata: state.pdata, measure: measure(), level: state.level, province: state.province, unit: state.unit,
   levels: state.levels, character: state.character, figureLevels: state.figureLevels, provincesGeo: state.provincesGeo,
-  provinceFeature: code => state.provinceFeatures?.get(code) || null, frameOf: code => state.frames.get(code) || null});
+  provinceFeature: code => state.provinceFeatures?.get(code) || null, frameOf: code => state.frames.get(code) || null, trend: trendCtx()});
+
+/* ---------- over time (TS-12, TS-13) ---------- */
+/** The trend files a level reads: the country reads population (TH) and vehicles; a province all four; a unit none. */
+function trendNeeds() {
+  if (state.level === 'unit' || !state.index) return null;
+  const at = state.level === 'province' ? state.province : 'TH';
+  return {at, files: {population: populationFile(at === 'TH' ? '' : at), vehicles: TREND_FILES.vehicles,
+    ...(at === 'TH' ? {} : {visitors: TREND_FILES.visitors, revenue: TREND_FILES.revenue})}};
+}
+/** The name a trend area reads under: ประเทศไทย / Thailand, or the province. */
+function trendName(at) {
+  if (at === 'TH') return L('ประเทศไทย', 'Thailand');
+  const p = state.index.provinceById.get(at.split('/')[0]);
+  return p ? provinceName(p) : at;
+}
+/** The section of the view and its sources for the provenance line; starts the loads it still needs. */
+function trendCtx() {
+  const need = trendNeeds();
+  if (!need) return null;
+  const docs = {};
+  for (const [key, file] of Object.entries(need.files)) {
+    const doc = state.trend.docs.get(file);
+    if (doc) docs[key] = doc; else loadTrend(file, key);
+  }
+  const html = trendSection(docs, need.at, {chips: state.trendChips, t: state.t, nameOf: trendName, lang: EN ? 'en' : 'th', pic});
+  return html ? {html, sources: trendSources(docs, {country: need.at === 'TH', lang: EN ? 'en' : 'th'})} : null;
+}
+/** Fetch one file once; a failure is said once (`trend`) and the views go on without that block. */
+function loadTrend(file, key) {
+  const t = state.trend;
+  if (t.docs.has(file) || t.loading.has(file) || t.failed.has(file)) return;
+  t.loading.add(file);
+  const id = TREND_BLOCKS.find(b => b.key === key)?.id;
+  fetchJSON(`${file}${RELEASE ? `?v=${RELEASE}` : ''}`, {timeout: 90000})
+    .then(doc => {
+      if (!validTrend(doc, id)) throw new Error(`Invalid trend file ${file}`);
+      t.docs.set(file, doc);
+      renderPanelView();
+    })
+    .catch(e => { t.failed.add(file); partial('trend'); console.warn('trend', e); })
+    .finally(() => t.loading.delete(file));
+}
+/** Redraw the panel alone (a trend file arrived, or a range chip was pressed), keeping its scroll position. */
+function renderPanelView(focusChip) {
+  const view = $('panel-view');
+  const scroller = view.closest('.panel-scroll') || view.parentElement;
+  const top = scroller?.scrollTop;
+  const c = ctx();
+  view.innerHTML = state.level === 'unit' ? renderUnit(c, state.unit) : state.level === 'province' ? renderProvince(c, state.province) : renderCountry(c);
+  if (scroller && top != null) scroller.scrollTop = top;
+  if (focusChip) view.querySelector(`[data-trend-key="${CSS.escape(focusChip.key)}"] [data-trend-chip="${CSS.escape(focusChip.chip)}"]`)?.focus({preventScroll: true});
+}
+/** A card's “ดูกราฟ” link: open the block in the panel (loading it first when needed). */
+function jumpToTrend(key) {
+  const go = () => document.getElementById(`trend-${key}`)?.scrollIntoView?.({block: 'start', behavior: reduced() ? 'auto' : 'smooth'});
+  if (document.getElementById(`trend-${key}`)) { go(); return; }
+  const wait = setInterval(() => { if (document.getElementById(`trend-${key}`)) { clearInterval(wait); go(); } }, 200);
+  setTimeout(() => clearInterval(wait), 15000);
+}
 
 /* ---------- theme ---------- */
 const theme = () => document.documentElement.dataset.theme;
@@ -528,6 +594,12 @@ function fillMeasureSelect() {
 }
 
 function onAction(e) {
+  const chip = e.target.closest('[data-trend-chip]');
+  if (chip) {
+    const key = chip.closest('[data-trend-key]')?.dataset.trendKey;
+    if (key) { state.trendChips[key] = chip.dataset.trendChip; renderPanelView({key, chip: chip.dataset.trendChip}); }
+    return;
+  }
   const b = e.target.closest('[data-action]');
   if (!b) return;
   const id = b.dataset.id;
@@ -537,6 +609,7 @@ function onAction(e) {
     case 'measure': setMeasure(id); break;
     case 'open-table': openTable(); break;
     case 'open-help': openHelp(b.dataset.section); break;
+    case 'trend-jump': jumpToTrend(id); break;
     case 'crumb-country': openCountry(); break;
     case 'crumb-province': openProvince(id); break;
     case 'crumb-area': openProvince(state.province); break;
@@ -640,6 +713,7 @@ const PARTIAL = {
   'data/provinces.geojson': ['ขอบจังหวัด', 'แผนที่ไม่แสดงขอบจังหวัด ตารางและแผงข้อมูลยังใช้ได้', 'Province outlines', 'The map shows no province outlines; the table and the panel still work'],
   'data/provinces-data.json': ['ตัวชี้วัดจังหวัด', 'แผงจังหวัดไม่แสดงตัวชี้วัด', 'Province indicators', 'The province panel shows no indicators'],
   frames: ['ขอบ อปท./แขวง', 'บางจังหวัดไม่แสดงขอบ อปท./แขวงบนแผนที่ ตารางยังใช้ได้', 'Unit outlines', 'Some provinces show no unit outlines on the map; the table still works'],
+  trend: ['แนวโน้ม', 'บางกราฟแนวโน้มไม่แสดง ตัวเลขในการ์ดยังครบ', 'Over time', 'Some trend charts are not shown; the figures on the cards are complete'],
 };
 function partial(key) {
   const w = PARTIAL[key];
@@ -697,6 +771,6 @@ async function startMap() {
 }
 
 // Developer hook for live checks in a browser console (not an API; may change without notice).
-window.__citymeter = {state, get map() { return state.map; }, update, openProvince, openUnit, openCountry, setMeasure, fitView};
+window.__citymeter = {state, get map() { return state.map; }, update, openProvince, openUnit, openCountry, setMeasure, fitView, jumpToTrend};
 
 init();
