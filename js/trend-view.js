@@ -29,6 +29,7 @@
  * section adds.
  */
 import {summaryText, chartHtml, badgeHtml, tableHtml, chipsHtml, chipsOf, direction, dateLabel, isMeasured, TREND_SCHEMA} from './shell/trend.js';
+import {PROJECTION_BLOCK, projectionFile, projectionBlock, projectionSource, validProjection} from './projection-view.js';
 
 export const TREND_FILES = Object.freeze({
   visitors: 'data/trend/visitors.json', visitorsYear: 'data/trend/visitors-year.json',
@@ -47,6 +48,7 @@ export const TREND_BLOCKS = Object.freeze([
   {key: 'population', icon: 'people', country: true, variants: [
     {id: 'population', file: null, label: ['', ''], th: 'คนในทะเบียนรายเดือน', en: 'Registered population by month', unit: ['คน', 'people']},
   ]},
+  PROJECTION_BLOCK, // TS-50: people with an age in the register five Decembers ahead (js/projection-view.js)
   {key: 'visitors', icon: 'luggage', country: false, variants: [
     {id: 'visitors', file: TREND_FILES.visitors, label: ['รายเดือน', 'By month'], th: 'ผู้เยี่ยมเยือนรายเดือน', en: 'Visitors by month', unit: ['คน-ครั้ง', 'visits']},
     {id: 'visitors-year', file: TREND_FILES.visitorsYear, label: ['รายปี เทียบก่อนโควิด', 'By year, against before COVID'], th: 'ผู้เยี่ยมเยือนรายปี', en: 'Visitors by year', unit: ['คน-ครั้ง', 'visits']},
@@ -76,10 +78,13 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 /** A block's view by id, else its first (the default). */
 export const variantOf = (block, id) => block.variants.find(v => v.id === id) || block.variants[0];
 /** The file a block reads at a place in a view: the population file follows the place, the others are one file each. */
-export const fileOf = (block, variant, at) => (block.key === 'population' ? populationFile(at === 'TH' ? '' : at) : variant.file);
+export const fileOf = (block, variant, at) => (block.key === 'population' ? populationFile(at === 'TH' ? '' : at)
+  : block.key === 'projection' ? projectionFile(at === 'TH' ? '' : at) : variant.file);
 
 /** A file is usable when it is the contract and names the measure the view expects. */
 export const validTrend = (doc, id) => doc?.schema === TREND_SCHEMA && doc.measure?.id === id && doc.areas && typeof doc.areas === 'object';
+/** The check a block's file must pass: the projection has its own contract (citymeter-projection/1, one file, four views). */
+export const validFor = (key, doc, id) => (key === 'projection' ? validProjection(doc) : validTrend(doc, id));
 
 /** The reader's chip where this place offers it, else ten years where the file holds them, else everything. */
 export function chipFor(doc, at, chip) {
@@ -120,6 +125,7 @@ export function variantsHtml(block, variant, lang = 'th') {
  * figure for the place, so the switch back is always there.
  */
 export function trendBlock(block, doc, at, {variant: id = '', chip = '', t = '', nameOf = a => a, lang = 'th', pic = () => '', pending = false} = {}) {
+  if (block.key === 'projection') return projectionBlock(block, doc, at, {variant: id, lang, pic, pending, variantsHtml});
   const variant = variantOf(block, id);
   const e = lang === 'en';
   const usable = validTrend(doc, variant.id) && has(doc, at);
@@ -172,6 +178,7 @@ export function trendSources(docs, {country = false, lang = 'th'} = {}) {
   const e = lang === 'en';
   const out = [];
   if (docs?.population) out.push(e ? `civil register (CityMETER production), read ${dateLabel(docs.population.source.retrievedAt, lang)}` : `ทะเบียนราษฎร (CityMETER production) อ่าน ${dateLabel(docs.population.source.retrievedAt, lang)}`);
+  if (docs?.projection) out.push(projectionSource(docs.projection, lang));
   if (docs?.visitors && !country) out.push(e ? 'Ministry of Tourism and Sports' : 'กระทรวงการท่องเที่ยวและกีฬา');
   if (docs?.vehicles) {
     const viaThaiAuto = docs.vehicles.measure?.id === 'vehicles-new';

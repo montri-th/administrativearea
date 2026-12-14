@@ -12,6 +12,10 @@
   --surface-canvas: #F6F7F3;
   --surface-alt: #EEF1EE;
   --surface-card: #FCFCFA;
+  /* the projection (TS-50): LDS `confidence` canvas of the light record, LUT samples 3 and 40 (js/scales.js CONFIDENCE_SCALE) */
+  --proj-canvas: #F6F7F3;
+  --proj-band: #DAEAEA;
+  --proj-line: #236A5E;
   --surface-raised: #FFFFFF;
   --surface-soft: #E5E9E6;
   --surface-blue-tint: #E2E9ED;
@@ -142,6 +146,10 @@
   --surface-canvas: #11191D;
   --surface-alt: #172126;
   --surface-card: #20292D;
+  /* the projection: the dark record's canvas; the band and the line keep the light record's samples (themePolicy) */
+  --proj-canvas: #11191D;
+  --proj-band: #DAEAEA;
+  --proj-line: #236A5E;
   --surface-raised: #293337;
   --surface-soft: #2B3534;
   --surface-blue-tint: #18333E;

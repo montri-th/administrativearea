@@ -100,6 +100,26 @@ export const DELTA_SCALE = freeze({
   themePolicy: 'identical-light-values-on-both-themes',
 });
 
+/**
+ * `confidence` (light record; the dark record holds the same LUT — themePolicy): the 80% band of the population
+ * projection (time-series plan TS-50, js/projection-view.js). Sample 3 fills the band, sample 40 draws the projected
+ * line; the projected zone sits on the record's canvas (light #F6F7F3, dark #11191D — assets/theme.css `--proj-*`).
+ * Confidence is not truth: the block says how the band was tested (data/trend/population-projection-backtest.json).
+ */
+export const CONFIDENCE_SCALE = freeze({
+  scaleId: 'confidence', kind: 'sequential', labelTh: 'ความเชื่อมั่น',
+  anchors: freeze(['#EEF4EB', '#66AEDF', '#236A5E']),
+  lut: freeze(['#EEF4EB', '#E7F1EB', '#E1EDEA', '#DAEAEA', '#D4E6EA', '#CDE3E9', '#C6DFE9', '#C0DCE8', '#B9D8E8', '#B2D5E7',
+    '#ACD1E6', '#A5CEE6', '#9ECAE5', '#97C7E4', '#91C3E4', '#8AC0E3', '#83BCE2', '#7CB9E1', '#75B5E1', '#6DB2E0', '#66AEDF',
+    '#63ABD8', '#5FA7D1', '#5CA4CB', '#58A0C4', '#559DBD', '#5299B7', '#4E96B0', '#4B93AA', '#488FA3', '#448C9D', '#418896',
+    '#3E8590', '#3A828A', '#377E83', '#347B7D', '#307777', '#2D7470', '#2A716A', '#266D64', '#236A5E']),
+  canvas: freeze({light: '#F6F7F3', dark: '#11191D'}),
+  noData: '#D5DAD6', zeroOutline: '#7D877F',
+  scaleVersion: '9cba2ee7c73f4370ec3efa23bce9ababe31ea46a5767b0cef3b05dbdf2bd2756',
+  themePolicy: 'identical-light-values-on-both-themes',
+  bandIndex: 3, lineIndex: 40,
+});
+
 export const SCALES = Object.freeze({count: COUNT_SCALE, price: PRICE_SCALE, 'density.capita': CAPITA_SCALE, delta: DELTA_SCALE});
 
 /** The family of a measure (js/measures.js names it): `count` unless the measure says otherwise. */

@@ -16,6 +16,8 @@
  *    scaleVersion = js/scales.js#SUPPLY_SCALE
  *  - assets/theme.css: foundation (17 roles), map roles (6), dataState noData/zero, series 1–10 fill + ink,
  *    each for light and dark; the five count classes (light only — analytical values have no dark override)
+ *  - confidence (the projection band, TS-50), light AND dark records: LUT, anchors, scaleVersion, classes, canvas =
+ *    js/scales.js#CONFIDENCE_SCALE; assets/theme.css --proj-canvas / --proj-band / --proj-line on both themes
  *  - js/cues.js: the ten cue shapes in the LDS order (series.01 … series.10)
  * Exits non-zero on any mismatch.
  */
@@ -23,7 +25,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {join, resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {COUNT_SCALE, SUPPLY_SCALE, PRICE_SCALE, CAPITA_SCALE, DELTA_SCALE, classColors} from '../js/scales.js';
+import {COUNT_SCALE, SUPPLY_SCALE, PRICE_SCALE, CAPITA_SCALE, DELTA_SCALE, CONFIDENCE_SCALE, classColors} from '../js/scales.js';
 import {CUES} from '../js/cues.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -51,7 +53,7 @@ const machine = JSON.parse(text.slice(open, text.indexOf('\n```', open)));
 check('lds.machine.release', ['0.9.7', 'v0.9.7-owner.1', 'color-srgb-10'], [machine.release.dsVersion, machine.analyticalScales.releaseRef, machine.analyticalScales.colorSetId]);
 
 // Analytical families: both theme records, compared with the shipped constants.
-for (const shipped of [COUNT_SCALE, PRICE_SCALE, CAPITA_SCALE, DELTA_SCALE]) {
+for (const shipped of [COUNT_SCALE, PRICE_SCALE, CAPITA_SCALE, DELTA_SCALE, CONFIDENCE_SCALE]) {
   for (const theme of ['light', 'dark']) {
     const rec = machine.analyticalScales.scales.find(s => s.scaleId === shipped.scaleId && s.theme === theme);
     const id = `${shipped.scaleId}.${theme}`;
@@ -63,6 +65,11 @@ for (const shipped of [COUNT_SCALE, PRICE_SCALE, CAPITA_SCALE, DELTA_SCALE]) {
   const light = machine.analyticalScales.scales.find(s => s.scaleId === shipped.scaleId && s.theme === 'light');
   check(`${shipped.scaleId}.light.noData+zeroOutline`, [shipped.noData, shipped.zeroOutline], [light.noData, light.zeroOutline]);
   check(`${shipped.scaleId}.kind`, shipped.kind, light.kind);
+}
+// The projection (TS-50): each record's canvas, and the two samples the band and the line take.
+for (const theme of ['light', 'dark']) {
+  const rec = machine.analyticalScales.scales.find(r => r.scaleId === 'confidence' && r.theme === theme);
+  check(`confidence.${theme}.canvas`, CONFIDENCE_SCALE.canvas[theme], rec?.canvas);
 }
 // The diverging pivot: zero change sits on the middle sample, the anchor the LDS names as the neutral one.
 check('delta.pivot.sample20', DELTA_SCALE.anchors[1], DELTA_SCALE.lut[DELTA_SCALE.pivotIndex]);
@@ -113,6 +120,11 @@ series.values.forEach((s, i) => {
   }
 });
 check('cues.order', series.values.map(s => s.cue), [...CUES]);
+for (const [theme, block] of [['light', lightCss], ['dark', darkCss]]) {
+  check(`theme.proj-canvas.${theme}`, CONFIDENCE_SCALE.canvas[theme], cssValue(block, 'proj-canvas'));
+  check(`theme.proj-band.${theme}`, CONFIDENCE_SCALE.lut[CONFIDENCE_SCALE.bandIndex], cssValue(block, 'proj-band'));
+  check(`theme.proj-line.${theme}`, CONFIDENCE_SCALE.lut[CONFIDENCE_SCALE.lineIndex], cssValue(block, 'proj-line'));
+}
 classColors(5, COUNT_SCALE).forEach((hex, i) => check(`theme.scale-count-${i + 1}`, hex, cssValue(lightCss, `scale-count-${i + 1}`)));
 check('theme.no-dark-analytical-override', false, /--scale-/.test(darkCss));
 
