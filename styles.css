@@ -1102,3 +1102,20 @@ td.num, th.num { text-align: right; }
 .trend-part-badges { display: grid; gap: 8px; }
 .trend-part-name { display: block; margin: 0 0 4px; font-size: .75rem; font-weight: 600; color: var(--text-secondary); }
 .li-kpi-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; font-size: 12.5px; }
+/* The projection (TS-50, release 0.6.0, js/projection-view.js): the label first, then one sentence, the chart and the
+   table. The projected years sit on their own ground (--proj-canvas, the LDS `confidence` canvas of each theme), the
+   band and the dashed line take the `confidence` samples 3 and 40 (--proj-band, --proj-line: the same on both themes;
+   the line rides on a band-coloured halo so it reads where the band is thin). No opacity anywhere. */
+.proj-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; font-size: .75rem; line-height: 1.5; color: var(--text-secondary); overflow-wrap: anywhere; }
+.proj-tag { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border: 1px solid var(--text-secondary); border-radius: 999px; color: var(--text-primary); font-weight: 600; white-space: nowrap; }
+.proj-zone { fill: var(--proj-canvas); }
+.proj-band { fill: var(--proj-band); }
+.proj-halo { fill: none; stroke: var(--proj-band); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.proj-line { fill: none; stroke: var(--proj-line); stroke-width: 2; stroke-dasharray: 6 4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.proj-base { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+.proj-x { position: relative; grid-column: 2; height: 1.4em; font-size: .75rem; line-height: 1.4; color: var(--text-metadata); }
+.proj-x span { position: absolute; top: 0; white-space: nowrap; }
+.proj-x .proj-x-start { left: 0; }
+.proj-x .proj-x-base { transform: translateX(-50%); }
+.proj-x .proj-x-end { right: 0; }
+.proj-table tr[data-state="modelled"] th { font-style: italic; }

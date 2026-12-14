@@ -3,7 +3,8 @@
  *   files    citymeter-trend/1 · every province and district of production placed by code · districts add up to the
  *            province and provinces to the country where production holds them · missing is null, never 0 · the cards
  *            print the figures the files hold · the plan's acceptance
- *   section  five blocks for a province, three and a note for the country, none for a unit; one provenance line
+ *   section  six blocks for a province (TS-50 adds the projection, tests/projection.test.js), four and a note for the
+ *            country, none for a unit; one provenance line
  *   TS-66    visitors from 2022 and by year, motorcycles and every type, businesses registered and dissolved and their
  *            capital; the views of a block; a flow read part by part
  */
@@ -18,6 +19,7 @@ import {renderProvince, renderCountry, renderUnit} from '../js/panel.js';
 import {resolveMeasure, DEFAULT_MEASURE} from '../js/measures.js';
 import {provinceCharacter, provinceFigureLevels} from '../js/insight.js';
 import {unitLevels} from '../js/levels.js';
+import {projectionFile} from '../js/projection-view.js';
 
 const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ');
 const visitors = readJSON(TREND_FILES.visitors), vehicles = readJSON(TREND_FILES.vehicles), revenue = readJSON(TREND_FILES.revenue);
@@ -132,8 +134,8 @@ function ctxFor(level, province = '', unit = -1, docs = {}) {
     trend: level === 'unit' ? null : (html ? {html, sources: trendSources(docs, {country: at === 'TH', lang: 'th'})} : null)};
 }
 
-test('a province shows five blocks, each its own unit, the cards link to them, one provenance line', () => {
-  const docs = {population: readJSON(populationFile('KKN')), visitors, vehicles, companies, revenue};
+test('a province shows six blocks (TS-50 adds the projection), each its own unit, the cards link to them, one provenance line', () => {
+  const docs = {population: readJSON(populationFile('KKN')), projection: readJSON(projectionFile('KKN')), visitors, vehicles, companies, revenue};
   const html = renderProvince(ctxFor('province', 'KKN', -1, docs), 'KKN');
   for (const b of TREND_BLOCKS) assert.ok(html.includes(`id="trend-${b.key}"`), b.key);
   for (const key of ['population', 'visitors', 'vehicles', 'revenue']) assert.ok(html.includes(`data-action="trend-jump" data-id="${key}"`), key);

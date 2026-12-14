@@ -27,7 +27,7 @@ import {buildMapStyle} from './shell/map-style.js';
 import {guardRetainedTiles, guardElevationFreeze, mapBudget, budgetPixelRatio, watchContext} from './shell/maplibre-guard.js';
 import {buildBreadcrumb, renderBreadcrumb} from './shell/breadcrumb.js';
 import {createCodec, createNavigator, parseTime} from './shell/url.js';
-import {blocksAt, variantOf, fileOf, trendSection, trendSources, validTrend} from './trend-view.js';
+import {blocksAt, variantOf, fileOf, trendSection, trendSources, validFor} from './trend-view.js';
 import {pic} from './insight.js';
 import {pageTitle} from './shell/title.js';
 
@@ -126,19 +126,19 @@ function trendCtx() {
   for (const [key, {file, id}] of Object.entries(need.files)) {
     const doc = state.trend.docs.get(file);
     if (doc) docs[key] = doc;
-    else if (!state.trend.failed.has(file)) { pending.add(key); loadTrend(file, id); }
+    else if (!state.trend.failed.has(file)) { pending.add(key); loadTrend(file, id, key); }
   }
   const html = trendSection(docs, need.at, {chips: state.trendChips, variants: state.trendVariants, pending, t: state.t, nameOf: trendName, lang: EN ? 'en' : 'th', pic});
   return html ? {html, sources: trendSources(docs, {country: need.at === 'TH', lang: EN ? 'en' : 'th'})} : null;
 }
 /** Fetch one file once; a failure is said once (`trend`) and the views go on without that block. */
-function loadTrend(file, id) {
+function loadTrend(file, id, key) {
   const t = state.trend;
   if (t.docs.has(file) || t.loading.has(file) || t.failed.has(file)) return;
   t.loading.add(file);
   fetchJSON(`${file}${RELEASE ? `?v=${RELEASE}` : ''}`, {timeout: 90000})
     .then(doc => {
-      if (!validTrend(doc, id)) throw new Error(`Invalid trend file ${file}`);
+      if (!validFor(key, doc, id)) throw new Error(`Invalid trend file ${file}`);
       t.docs.set(file, doc);
       renderPanelView();
     })
