@@ -16,7 +16,7 @@
  * and `--proj-line` (its LUT samples 3 and 40, the same on both themes — js/scales.js CONFIDENCE_SCALE), checked by
  * scripts/check-lds-parity.mjs; no opacity; the line also differs by its dash, so colour is never the only cue.
  */
-import {periodLabel} from './shell/trend.js';
+import {periodLabel, axisY, gridSvg, yAxisHtml, hitsSvg, plotAttrs, TIP_HTML, FRAME} from './shell/trend.js';
 
 export const PROJECTION_SCHEMA = 'citymeter-projection/1';
 /** The file of a place: the country alone (TH), or a province with its districts and the country. */
@@ -91,7 +91,7 @@ export function projectionSentence(doc, at, key, lang = 'th') {
     : `${end} ราว ${people(projectedText([v], lang))} (ช่วง 80% ${projectedText([lo, hi], lang)}) เทียบกับที่วัดได้ ${people(measuredText(base, lang))} เมื่อ ${start} (${signed})`;
 }
 
-const W = 600, H = 180, PAD = 10;
+const {W, H, PAD} = FRAME;
 /** The chart: measured Decembers then the projected ones over the band, on the projection's own ground. */
 export function projectionChart(doc, at, key, lang = 'th') {
   const s = seriesOf(doc, at, key);
@@ -99,34 +99,39 @@ export function projectionChart(doc, at, key, lang = 'th') {
   const e = lang === 'en';
   const hist = s.history, proj = s.projection;
   const n = hist.length + proj.length;
-  const all = [...hist, ...proj.flat()];
-  let lo = Math.min(...all), hi = Math.max(...all);
-  const pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.02 || 1;
-  lo -= pad; hi += pad;
+  // the shared axis (citymeter-shell 0.7.3): round values on hairlines over the measured Decembers and the band
+  const axis = axisY([...hist, ...proj.flat()], {integer: true});
+  const {y} = axis;
   const x = i => PAD + (i * (W - 2 * PAD)) / (n - 1);
-  const y = v => H - PAD - ((v - lo) * (H - 2 * PAD)) / (hi - lo);
   const b = hist.length - 1;
   const pt = (i, v) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`;
   const measured = hist.map((v, i) => pt(i, v)).join(' ');
   const ahead = [pt(b, hist[b]), ...proj.map((r, j) => pt(b + 1 + j, r[0]))].join(' ');
   const band = [pt(b, hist[b]), ...proj.map((r, j) => pt(b + 1 + j, r[1])), ...proj.map((r, j) => pt(b + 1 + j, r[2])).reverse()].join(' ');
   const zone = `<rect class="proj-zone" x="${x(b).toFixed(1)}" y="0" width="${(W - x(b)).toFixed(1)}" height="${H}"/>`;
-  const svg = zone
+  const svg = zone + gridSvg(axis)
     + `<polygon class="proj-band" points="${band}"/>`
     + `<line class="proj-base" x1="${x(b).toFixed(1)}" y1="0" x2="${x(b).toFixed(1)}" y2="${H}"/>`
     + `<g class="trend-s1"><polyline class="trend-line" points="${measured}"/>${hist.map((v, i) => `<circle class="trend-marker" cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3"/>`).join('')}</g>`
     + `<polyline class="proj-halo" points="${ahead}"/><polyline class="proj-line" points="${ahead}"/>`;
-  const scale = scaleOf([hi, lo]);
-  const yText = v => inScale(round3(v), scale, lang) + (e ? scale.en : scale.th);
   const label = projectionSentence(doc, at, key, lang);
+  // one column per December for a pointer, a tap or the arrow keys: measured in full, projected rounded with its band
+  const half = (W - 2 * PAD) / (2 * (n - 1));
+  const cells = [
+    ...hist.map((v, i) => ({a: x(i) - half, b: x(i) + half, tip: [periodLabel(doc.time.history[i], lang), `${fmt(v, lang)} ${e ? UNIT[1] : UNIT[0]}`]})),
+    ...proj.map(([v, low, high], j) => ({a: x(b + 1 + j) - half, b: x(b + 1 + j) + half, tip: [
+      `${periodLabel(doc.time.projection[j], lang)} · ${e ? 'projected' : 'ประมาณการ'}`,
+      e ? `about ${projectedText([v], lang)} people` : `ราว ${people(projectedText([v], lang))}`,
+      `${e ? '80% band' : 'ช่วง 80%'} ${projectedText([low, high], lang)}`]})),
+  ];
   const basePct = ((x(b) / W) * 100).toFixed(1);
   const legend = [
     `<li><svg class="trend-key trend-s1" viewBox="0 0 28 12" aria-hidden="true"><line class="trend-line" x1="2" y1="6" x2="26" y2="6"/></svg><span>${e ? 'measured, December' : 'วัดจริง เดือนธันวาคม'}</span></li>`,
     `<li><svg class="trend-key" viewBox="0 0 28 12" aria-hidden="true"><line class="proj-halo" x1="2" y1="6" x2="26" y2="6"/><line class="proj-line" x1="2" y1="6" x2="26" y2="6"/></svg><span>${e ? 'projected' : 'ประมาณการ'}</span></li>`,
     `<li><svg class="trend-key" viewBox="0 0 28 12" aria-hidden="true"><rect class="proj-band" x="2" y="1" width="24" height="10" rx="2"/></svg><span>${e ? '80% band' : 'ช่วง 80%'}</span></li>`,
   ].join('');
-  return `<figure class="trend-figure proj-figure" data-chart="projection"><div class="trend-plot"><div class="trend-y" aria-hidden="true"><span>${esc(yText(hi))}</span><span>${esc(yText(lo))}</span></div>`
-    + `<svg class="trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" focusable="false">${svg}</svg>`
+  return `<figure class="trend-figure proj-figure" data-chart="projection"><div ${plotAttrs(lang)}>${yAxisHtml(axis, lang)}`
+    + `<svg class="trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" focusable="false">${svg}${hitsSvg(cells)}</svg>${TIP_HTML}`
     + `<div class="proj-x" aria-hidden="true"><span class="proj-x-start">${esc(periodLabel(doc.time.history[0], lang))}</span>`
     + `<span class="proj-x-base" style="left:${basePct}%">${esc(periodLabel(doc.time.history[b], lang))}</span>`
     + `<span class="proj-x-end">${esc(periodLabel(doc.time.projection[proj.length - 1], lang))}</span></div></div>`

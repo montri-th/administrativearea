@@ -10,13 +10,15 @@
  *   block    after population in the country and province views, never in a unit's; the label «ประมาณการ», the
  *            sentence, the chart and the table; nothing after the last projected December; no colour value written;
  *            English without Thai; one provenance line
+ *   chart    (0.6.1, citymeter-shell 0.7.3) the shared axis on round values with its hairlines, and a tip for every
+ *            December: measured in full, projected rounded with its 80% band, in the page's language
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {ROOT, load, readJSON} from './helpers.js';
-import {PROJECTION_SCHEMA, PROJECTION_BLOCK, projectionFile, projectionBlock, seriesOf, round3, validProjection} from '../js/projection-view.js';
+import {PROJECTION_SCHEMA, PROJECTION_BLOCK, projectionFile, projectionBlock, projectionChart, seriesOf, round3, validProjection} from '../js/projection-view.js';
 import {TREND_BLOCKS, TREND_FILES, populationFile, trendSection, trendSources, trendBlock} from '../js/trend-view.js';
 import {renderProvince, renderCountry, renderUnit} from '../js/panel.js';
 import {resolveMeasure, DEFAULT_MEASURE} from '../js/measures.js';
@@ -162,4 +164,31 @@ test('English: the block speaks English and years are Christian era', () => {
     assert.match(text(html), /Dec 2030/);
     assert.ok(!/[ก-๙]/.test(text(html)), `${v.id}: no Thai left`);
   }
+});
+
+test('the chart: the shared axis on round values, and a tip for every December — measured in full, projected rounded with its band (0.6.1)', () => {
+  const doc = docOf('KKN');
+  const s = seriesOf(doc, 'KKN', 'tot');
+  const tipsOf = html => [...html.matchAll(/<rect class="trend-hit" x="([\d.]+)" y="0" width="([\d.]+)" height="180" data-tip="([^"]*)"\/>/g)]
+    .map(m => ({x: Number(m[1]), w: Number(m[2]), lines: m[3].split('\n')}));
+  const th = projectionChart(doc, 'KKN', 'tot', 'th');
+  const labels = [...th.matchAll(/<span class="trend-tick"><span>([^<]*)<\/span><\/span>/g)].map(m => m[1]);
+  assert.ok(labels.length >= 2 && labels.length <= 4, labels.join(' | '));
+  assert.ok(labels.every(l => / ล้าน$/.test(l)), `a Khon Kaen axis reads in millions: ${labels}`);
+  const values = labels.map(l => Number(l.replace(' ล้าน', '')));
+  assert.ok(values.every((v, i) => i === 0 || v < values[i - 1]), 'largest at the top');
+  const lowest = Math.min(...s.history, ...s.projection.flat()), highest = Math.max(...s.history, ...s.projection.flat());
+  assert.ok(values.at(-1) * 1e6 <= lowest && values[0] * 1e6 >= highest, 'the axis covers every December and the band');
+  assert.equal((th.match(/<g class="trend-grid">[\s\S]*?<\/g>/)[0].match(/<line /g) || []).length, labels.length, 'a hairline per label');
+  const tips = tipsOf(th);
+  assert.equal(tips.length, doc.time.history.length + doc.time.projection.length, 'one column per December');
+  assert.ok(tips.every((t, i) => i === 0 || Math.abs(tips[i - 1].x + tips[i - 1].w - t.x) < 0.11), 'the columns tile the chart');
+  assert.deepEqual(tips[doc.time.history.length - 1].lines, ['ธ.ค. 2568', `${s.history.at(-1).toLocaleString('en-US')} คน`], 'a measured December in full');
+  assert.deepEqual(tips.at(-1).lines, ['ธ.ค. 2573 · ประมาณการ', 'ราว 1.70 ล้านคน', 'ช่วง 80% 1.69–1.72 ล้าน'], 'a projected one rounded, with its band');
+  assert.match(th, /<div class="trend-plot" data-tips tabindex="0" role="group" aria-label="ค่ารายช่วงเวลา: ชี้หรือแตะที่กราฟ หรือกดลูกศรซ้ายขวา">/);
+  assert.match(th, /<div class="trend-tip" role="status" aria-live="polite"><div class="trend-tip-body"><\/div><\/div>/);
+  const en = projectionChart(doc, 'KKN', 'tot', 'en');
+  assert.deepEqual(tipsOf(en).at(-1).lines, ['Dec 2030 · projected', 'about 1.70 million people', '80% band 1.69–1.72 million']);
+  assert.ok([...en.matchAll(/(?:data-tip|aria-label)="([^"]*)"/g)].every(m => !/[ก-๙]/.test(m[1])), 'no Thai in an English tip or label');
+  assert.ok([...en.matchAll(/<span class="trend-tick"><span>([^<]*)<\/span>/g)].every(m => /^[\d.]+M$/.test(m[1])), 'English labels read 1.80M');
 });
