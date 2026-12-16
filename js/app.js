@@ -28,6 +28,7 @@ import {guardRetainedTiles, guardElevationFreeze, mapBudget, budgetPixelRatio, w
 import {buildBreadcrumb, renderBreadcrumb} from './shell/breadcrumb.js';
 import {createCodec, createNavigator, parseTime} from './shell/url.js';
 import {blocksAt, variantOf, fileOf, trendSection, trendSources, validFor} from './trend-view.js';
+import {trendFromPack} from './shell/trend.js';
 import {pic} from './insight.js';
 import {pageTitle} from './shell/title.js';
 
@@ -137,7 +138,8 @@ function loadTrend(file, id, key) {
   if (t.docs.has(file) || t.loading.has(file) || t.failed.has(file)) return;
   t.loading.add(file);
   fetchJSON(`${file}${RELEASE ? `?v=${RELEASE}` : ''}`, {timeout: 90000})
-    .then(doc => {
+    .then(json => {
+      const doc = trendFromPack(json, id);   // the population pack holds five measures; any other file is itself
       if (!validFor(key, doc, id)) throw new Error(`Invalid trend file ${file}`);
       t.docs.set(file, doc);
       renderPanelView();

@@ -17,7 +17,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {ROOT, load, readJSON} from './helpers.js';
+import {ROOT, load, readJSON, popDoc} from './helpers.js';
 import {PROJECTION_SCHEMA, PROJECTION_BLOCK, projectionFile, projectionBlock, projectionChart, seriesOf, round3, validProjection} from '../js/projection-view.js';
 import {TREND_BLOCKS, TREND_FILES, populationFile, trendSection, trendSources, trendBlock} from '../js/trend-view.js';
 import {renderProvince, renderCountry, renderUnit} from '../js/panel.js';
@@ -86,7 +86,7 @@ test('the measured Decembers are the published age-group files’ own figures (K
     const places = code ? [code, 'TH', Object.keys(doc.areas).find(a => a.includes('/D/'))] : ['TH'];
     for (const at of places) {
       for (const [k, suffix] of Object.entries(AGE_FILES)) {
-        const trend = readJSON(populationFile(code).replace('.json', `.${suffix}.json`));
+        const trend = popDoc(code, `population-${suffix}`);
         const byMonth = new Map(trend.areas[at].map(p => [p[0], p[1]]));
         assert.deepEqual(doc.areas[at][k].history, doc.time.history.map(p => byMonth.get(p)), `${code} ${at} ${k}`);
       }
@@ -145,12 +145,12 @@ function ctxFor(level, province = '', unit = -1, docs = {}) {
 test('the views: after population in a province and the country, none in a unit; one provenance line names it', () => {
   const order = TREND_BLOCKS.map(b => b.key);
   assert.equal(order.indexOf('projection'), order.indexOf('population') + 1);
-  const docs = {population: readJSON(populationFile('KKN')), projection: docOf('KKN'), visitors: readJSON(TREND_FILES.visitors)};
+  const docs = {population: popDoc('KKN'), projection: docOf('KKN'), visitors: readJSON(TREND_FILES.visitors)};
   const html = renderProvince(ctxFor('province', 'KKN', -1, docs), 'KKN');
   assert.ok(html.indexOf('id="trend-population"') < html.indexOf('id="trend-projection"'));
   assert.equal((html.match(/class="provenance hint"/g) || []).length, 1);
   assert.match(text(html), /ประมาณการจากแบบจำลองกลุ่มรุ่นอายุของ CityMETER \(ฐาน ธ\.ค\. 2568/);
-  const country = renderCountry(ctxFor('country', '', -1, {population: readJSON(populationFile('')), projection: docOf('')}));
+  const country = renderCountry(ctxFor('country', '', -1, {population: popDoc(''), projection: docOf('')}));
   assert.ok(country.includes('id="trend-projection"'));
   const {index} = load();
   const unit = index.unitsByProvince.get('KKN')[0];
