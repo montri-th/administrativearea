@@ -164,6 +164,24 @@ Since release 0.6.2 (time-series plan OD-T33 ข, 16 December 2026) the populati
 - **Businesses.** Registered and dissolved are the department's monthly counts by province; the country is the sum of the 77 provinces in a month every province has (March 2024: Pattani's dissolutions are blank in the source, so the country's are `no_data`). They equal the department's published national figures where checked (registered: December 2024 4,377, January 2025 8,862, November 2025 5,554, December 2025 5,187, the year 2025 85,251; dissolved: December 2024 6,065, December 2025 6,112, the years 2023 23,380 and 2025 22,783; capital of the new businesses in 2025 264,237 million baht). A flow is read part by part — a sentence and a badge for the registered and for the dissolved — while the chart keeps the net line: a percent of a net that changes sign says nothing (P-T36). “เลิก” here is the department's registered dissolution: its own series, never compared with the dissolutions or closures of another dataset. Registered capital is not money invested, revenue or a sign of size; one large registration can lift a month.
 - **Checks that stop the build (TS-66).** The snapshot record; one row per province and period; the months run on without a gap; the quarters agree with the months; RY1–3 agree with thai-auto-data; every country figure is the sum of its provinces or `no_data`. `--check` rebuilds the 400 files byte for byte; the hub's `scripts/check-trend.mjs` passes every trend file (run it by its real path).
 
+### TS-68 (release 0.7.0)
+
+At the owner's request (16 December 2026) the province view reads four more series from research tabs 31–33 of the province sheet, read the same way as TS-66 (CSV snapshots, never committed, each checked against its record in `.cache/sources/sources-read.json`; `data/trend/sources-receipts.json` keeps the record):
+
+| File | Measure | Years | Places | Source (as the tab records it) |
+|---|---|---|---|---|
+| `births-deaths.json` | births and deaths notified to the civil register, a flow (`births` +, `deaths` −) | 2011–2025 | country + 77 | DOPA, published by NSO (SDMX `DF_01POP_BD`) |
+| `moves.json` | moves into and out of house registers, a flow (`in` +, `out` −) | 2021–2025 | 77, no national figure | the same |
+| `employment.json` | people aged 15 and over in work, women and men, the mean of the year's four quarters, thousand people | 2020–2024 (2025 `not_yet`) | country + 77 | NSO Labour Force Survey (SDMX `DF_02TSUP`) |
+| `electricity-residential.json` | electricity sold to the residential class, GWh | 2018–2023 | country + 77 | Ministry of Energy, from PEA and MEA |
+| `electricity-business.json` | electricity sold to small, medium, large general service and specific business service together, GWh | 2018–2023 | country + 77 | the same |
+
+- Births and deaths start in 2011, the year Bueng Kan was made a province, so every province keeps one outline in the file (Nong Khai held Bueng Kan before). The national figure is the sum of the 77 provinces and equals DOPA's published totals (2021: 544,570 births and 563,650 deaths · 2024: 462,240 and 571,646; the build stops if not).
+- Moves are notifications to house registers, not people who live in a place; someone who comes to work or study without moving their registration is not in them. The source has moves from 1998, but no moves-in for 2019–2020; a reading needs every year of its window, so the file starts in 2021. Moves between provinces cancel out, so there is no national figure (the country view leaves the block out).
+- Employment is a survey estimate: small provinces carry larger sampling error, and a change of a few percent can come from the sample. A year is the mean of its four quarters; 2025 has three quarters in the source and is `not_yet`. The national figure is the sum of the provinces, which can differ from NSO's own national estimate.
+- Electricity keeps the classes with a figure in every province and year: public lighting changed class in 2020 (its national share rose from 0.3 % to 2 %), and standby, interruptible, government, water pumping and EV charging have gaps or start later, so they are left out of both views.
+- Figures are rounded to whole units of the file (people, moves, thousand people, GWh) and read with the shared module's yearly rule (the latest year against the first of the window, ±2 % is flat).
+
 ## 17. Projection (0.6.0, time-series plan TS-50)
 
 A projection of the people with an age in the register, five Decembers ahead, with an 80 % band from a backtest. It is a model result (`state: modelled`), never a measured figure, an official figure or a count of residents; the block says «ประมาณการ» / “Projection” wherever it prints one. The country and province views show it after the population block; a unit shows none.

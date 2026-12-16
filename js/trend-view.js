@@ -22,6 +22,15 @@
  *               data/trend/companies-capital.json       the registered capital of the new businesses (TS-66)
  *   revenue     data/trend/local-revenue.json           revenue of the local governments in the province by fiscal
  *               year; Bangkok is outside the source, so there is no national sum either
+ * TS-68 (research tabs 31–33 of the province sheet) adds the province beyond its population:
+ *   births      data/trend/births-deaths.json           births and deaths in the civil register by year, 2011–2025, a
+ *               flow read part by part (the chart keeps the natural change); country + 77
+ *   moves       data/trend/moves.json                   moves into and out of house registers by year from 2021, a flow;
+ *               provinces only — moves between provinces cancel out, so there is no national figure
+ *   employment  data/trend/employment.json              people employed by year, the mean of the labour force survey's
+ *               four quarters (thousand people, an estimate)
+ *   electricity data/trend/electricity-residential.json electricity used by homes by year (GWh, PEA and MEA)
+ *               data/trend/electricity-business.json    the same for businesses (small, medium, large, specific)
  *
  * A province view shows the five; the country view shows population, vehicles and companies and says where the other
  * two are read; a unit (อปท. or แขวง) shows none — a province figure is never spread over its units. Each block is the
@@ -36,6 +45,8 @@ export const TREND_FILES = Object.freeze({
   visitors: 'data/trend/visitors.json', visitorsYear: 'data/trend/visitors-year.json',
   vehicles: 'data/trend/vehicles-new.json', vehiclesMotorcycle: 'data/trend/vehicles-new-motorcycle.json', vehiclesAll: 'data/trend/vehicles-new-all.json',
   companies: 'data/trend/companies.json', capital: 'data/trend/companies-capital.json',
+  birthsDeaths: 'data/trend/births-deaths.json', moves: 'data/trend/moves.json', employment: 'data/trend/employment.json',
+  electricityHome: 'data/trend/electricity-residential.json', electricityBusiness: 'data/trend/electricity-business.json',
   revenue: 'data/trend/local-revenue.json',
 });
 /**
@@ -53,6 +64,12 @@ export const TREND_BLOCKS = Object.freeze([
     {id: 'population', file: null, label: ['', ''], th: 'คนในทะเบียนรายเดือน', en: 'Registered population by month', unit: ['คน', 'people']},
   ]},
   PROJECTION_BLOCK, // TS-50: people with an age in the register five Decembers ahead (js/projection-view.js)
+  {key: 'births', icon: 'family', country: true, variants: [
+    {id: 'births-deaths', file: TREND_FILES.birthsDeaths, label: ['', ''], th: 'คนเกิดและคนตายรายปี', en: 'Births and deaths by year', unit: ['คน', 'people']},
+  ]},
+  {key: 'moves', icon: 'home', country: false, variants: [
+    {id: 'moves', file: TREND_FILES.moves, label: ['', ''], th: 'การย้ายทะเบียนเข้าและออกรายปี', en: 'Registered moves in and out by year', unit: ['ครั้ง', 'moves']},
+  ]},
   {key: 'visitors', icon: 'luggage', country: false, variants: [
     {id: 'visitors', file: TREND_FILES.visitors, label: ['รายเดือน', 'By month'], th: 'ผู้เยี่ยมเยือนรายเดือน', en: 'Visitors by month', unit: ['คน-ครั้ง', 'visits']},
     {id: 'visitors-year', file: TREND_FILES.visitorsYear, label: ['รายปี เทียบก่อนโควิด', 'By year, against before COVID'], th: 'ผู้เยี่ยมเยือนรายปี', en: 'Visitors by year', unit: ['คน-ครั้ง', 'visits']},
@@ -66,6 +83,13 @@ export const TREND_BLOCKS = Object.freeze([
     {id: 'companies', file: TREND_FILES.companies, label: ['จดใหม่และเลิก', 'Registered and dissolved'], th: 'นิติบุคคลจดใหม่และเลิกรายเดือน', en: 'Businesses registered and dissolved by month', unit: ['ราย', 'businesses']},
     {id: 'companies-capital', file: TREND_FILES.capital, label: ['ทุนจดทะเบียน', 'Registered capital'], th: 'ทุนจดทะเบียนของนิติบุคคลจดใหม่รายเดือน', en: 'Registered capital of new businesses by month', unit: ['ล้านบาท', 'million baht']},
   ]},
+  {key: 'employment', icon: 'office', country: true, variants: [
+    {id: 'employment', file: TREND_FILES.employment, label: ['', ''], th: 'ผู้มีงานทำรายปี · เฉลี่ย 4 ไตรมาส', en: 'People employed by year · mean of four quarters', unit: ['พันคน', 'thousand people']},
+  ]},
+  {key: 'electricity', icon: 'services', country: true, variants: [
+    {id: 'electricity-residential', file: TREND_FILES.electricityHome, label: ['บ้านอยู่อาศัย', 'Homes'], th: 'ไฟฟ้าที่บ้านอยู่อาศัยใช้รายปี', en: 'Electricity used by homes by year', unit: ['ล้านหน่วย', 'GWh']},
+    {id: 'electricity-business', file: TREND_FILES.electricityBusiness, label: ['กิจการ', 'Businesses'], th: 'ไฟฟ้าที่กิจการใช้รายปี', en: 'Electricity used by businesses by year', unit: ['ล้านหน่วย', 'GWh']},
+  ]},
   {key: 'revenue', icon: 'wallet', country: false, variants: [
     {id: 'local-revenue', file: TREND_FILES.revenue, label: ['', ''], th: 'รายได้ อปท. รายปีงบประมาณ', en: 'Local-government revenue by fiscal year', unit: ['ล้านบาท', 'million baht']},
   ]},
@@ -76,6 +100,13 @@ export const DISSOLVED_LINE = Object.freeze({
   th: 'เลิก = นิติบุคคลที่จดทะเบียนเลิกกับกรมพัฒนาธุรกิจการค้าในเดือนนั้น',
   en: 'Dissolved = businesses whose dissolution was registered with the Department of Business Development that month',
 });
+/** What a registered move is, under the chart and table of the moves (TS-68): a notification, not a person who lives there. */
+export const MOVES_LINE = Object.freeze({
+  th: 'ย้ายเข้า ย้ายออก = การแจ้งย้ายตามทะเบียนบ้าน ไม่ใช่จำนวนคนที่อยู่จริง',
+  en: 'Moved in, moved out = moves notified to house registers, not the people who live there',
+});
+/** The definition line a flow carries under its chart and table, by measure id. */
+export const DEFINE_LINES = Object.freeze({companies: DISSOLVED_LINE, moves: MOVES_LINE});
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
@@ -145,7 +176,8 @@ export function trendBlock(block, doc, at, {variant: id = '', chip = '', t = '',
   }
   const c = chipFor(doc, at, chip);
   const question = e ? doc.display?.questionEn : doc.display?.question;
-  const define = partsOf(doc) ? `<p class="hint trend-define">${esc(e ? DISSOLVED_LINE.en : DISSOLVED_LINE.th)}</p>` : '';
+  const line = DEFINE_LINES[doc.measure?.id];
+  const define = line ? `<p class="hint trend-define">${esc(e ? line.en : line.th)}</p>` : '';
   const read = readings(doc, at, {chip: c, lang, nameOf});
   return open + head
     + `<div class="trend" data-schema="${TREND_SCHEMA}" data-measure="${esc(doc.measure.id)}" data-scale="${esc(doc.display?.scale || 'landometer-series-10-v8')}">`
@@ -173,7 +205,7 @@ export function trendSection(docs, at, {chips = {}, variants = {}, pending = new
   const blocks = blocksAt(at)
     .map(b => trendBlock(b, docs?.[b.key], at, {variant: variants[b.key], chip: chips[b.key], t, nameOf, lang, pic, pending: pending.has(b.key)})).filter(Boolean);
   if (!blocks.length) return '';
-  const note = country ? `<p class="hint trend-split">${esc(e ? 'Visitors and local-government revenue are read per province: a visitor to two provinces counts twice, and Bangkok is outside the revenue source, so neither has a national total.' : 'ผู้เยี่ยมเยือนและรายได้ อปท. ดูรายจังหวัด: คนเที่ยวสองจังหวัดนับสองครั้ง และกรุงเทพฯ อยู่นอกแหล่งรายได้ อปท. จึงไม่มียอดประเทศ')}</p>` : '';
+  const note = country ? `<p class="hint trend-split">${esc(e ? 'Visitors, registered moves and local-government revenue are read per province: a visitor to two provinces counts twice, moves between provinces cancel out, and Bangkok is outside the revenue source, so none has a national total.' : 'ผู้เยี่ยมเยือน การย้ายทะเบียน และรายได้ อปท. ดูรายจังหวัด: คนเที่ยวสองจังหวัดนับสองครั้ง การย้ายระหว่างจังหวัดหักกันเอง และกรุงเทพฯ อยู่นอกแหล่งรายได้ อปท. จึงไม่มียอดประเทศ')}</p>` : '';
   return `<section class="li-block trend-section" aria-labelledby="li-trend-title"><h3 id="li-trend-title" class="li-title">${pic('history')}${esc(e ? 'Over time' : 'แนวโน้ม')} <small>${esc(e ? 'each chart keeps its own unit' : 'แต่ละกราฟใช้หน่วยของตัวเอง')}</small></h3>${blocks.join('')}${note}</section>`;
 }
 
@@ -189,6 +221,9 @@ export function trendSources(docs, {country = false, lang = 'th'} = {}) {
     out.push(e ? `Department of Land Transport${viaThaiAuto ? ' via thai-auto-data' : `, read ${dateLabel(docs.vehicles.source.retrievedAt, lang)}`}` : `กรมการขนส่งทางบก${viaThaiAuto ? ' ผ่าน thai-auto-data' : ` อ่าน ${dateLabel(docs.vehicles.source.retrievedAt, lang)}`}`);
   }
   if (docs?.companies) out.push(e ? `Department of Business Development, read ${dateLabel(docs.companies.source.retrievedAt, lang)}` : `กรมพัฒนาธุรกิจการค้า อ่าน ${dateLabel(docs.companies.source.retrievedAt, lang)}`);
+  if (docs?.births || (docs?.moves && !country)) out.push(e ? `Department of Provincial Administration via the National Statistical Office, read ${dateLabel((docs.births || docs.moves).source.retrievedAt, lang)}` : `กรมการปกครอง ผ่านสำนักงานสถิติแห่งชาติ อ่าน ${dateLabel((docs.births || docs.moves).source.retrievedAt, lang)}`);
+  if (docs?.employment) out.push(e ? 'National Statistical Office labour force survey' : 'สำนักงานสถิติแห่งชาติ การสำรวจภาวะการทำงาน');
+  if (docs?.electricity) out.push(e ? 'Ministry of Energy (PEA and MEA)' : 'สำนักงานปลัดกระทรวงพลังงาน (ฐาน กฟภ. และ กฟน.)');
   if (docs?.revenue && !country) out.push(e ? 'Department of Local Administration' : 'กรมส่งเสริมการปกครองท้องถิ่น');
   return out.length ? (e ? `over time: ${out.join(' · ')}` : `แนวโน้ม: ${out.join(' · ')}`) : '';
 }

@@ -7,11 +7,14 @@
  *            country, none for a unit; one provenance line
  *   TS-66    visitors from 2022 and by year, motorcycles and every type, businesses registered and dissolved and their
  *            capital; the views of a block; a flow read part by part
+ *   TS-68    births and deaths, registered moves, people employed and electricity from research tabs 31–33: the
+ *            contract, the years, the places, DOPA's published totals, the gaps the source has, the chip each block
+ *            opens on, the definition line of each flow, the country without the moves, the sources
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load, readJSON, popDoc, popPacks} from './helpers.js';
-import {TREND_FILES, TREND_BLOCKS, populationFile, trendSection, trendSources, trendBlock, validTrend, DISSOLVED_LINE} from '../js/trend-view.js';
+import {TREND_FILES, TREND_BLOCKS, populationFile, trendSection, trendSources, trendBlock, validTrend, chipFor, DISSOLVED_LINE, MOVES_LINE} from '../js/trend-view.js';
 import {direction, summaryText, TREND_SCHEMA, TREND_PACK_SCHEMA} from '../js/shell/trend.js';
 import {renderProvince, renderCountry, renderUnit} from '../js/panel.js';
 import {resolveMeasure, DEFAULT_MEASURE} from '../js/measures.js';
@@ -23,6 +26,8 @@ const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replac
 const visitors = readJSON(TREND_FILES.visitors), vehicles = readJSON(TREND_FILES.vehicles), revenue = readJSON(TREND_FILES.revenue);
 const visitorsYear = readJSON(TREND_FILES.visitorsYear), motorcycles = readJSON(TREND_FILES.vehiclesMotorcycle), allTypes = readJSON(TREND_FILES.vehiclesAll);
 const companies = readJSON(TREND_FILES.companies), capital = readJSON(TREND_FILES.capital);
+const birthsDeaths = readJSON(TREND_FILES.birthsDeaths), moves = readJSON(TREND_FILES.moves), employment = readJSON(TREND_FILES.employment);
+const homes = readJSON(TREND_FILES.electricityHome), business = readJSON(TREND_FILES.electricityBusiness);
 const POP_IDS = ['population', 'population-age-0-14', 'population-age-15-59', 'population-age-60-plus', 'population-female-15-59'];
 /** Every measure of every place, [`<CODE> <measure id>`, trend file]: 78 packs × 5 (OD-T33 ข). */
 const popAll = popPacks().flatMap(([code, pack]) => pack.measures.map(id => [`${code} ${id}`, pack.docs[id]]));
@@ -140,8 +145,9 @@ function ctxFor(level, province = '', unit = -1, docs = {}) {
     trend: level === 'unit' ? null : (html ? {html, sources: trendSources(docs, {country: at === 'TH', lang: 'th'})} : null)};
 }
 
-test('a province shows six blocks (TS-50 adds the projection), each its own unit, the cards link to them, one provenance line', () => {
-  const docs = {population: popDoc('KKN'), projection: readJSON(projectionFile('KKN')), visitors, vehicles, companies, revenue};
+test('a province shows ten blocks (TS-50 adds the projection, TS-68 four more), each its own unit, the cards link to them, one provenance line', () => {
+  const docs = {population: popDoc('KKN'), projection: readJSON(projectionFile('KKN')), visitors, vehicles, companies, revenue,
+    births: birthsDeaths, moves, employment, electricity: homes};
   const html = renderProvince(ctxFor('province', 'KKN', -1, docs), 'KKN');
   for (const b of TREND_BLOCKS) assert.ok(html.includes(`id="trend-${b.key}"`), b.key);
   for (const key of ['population', 'visitors', 'vehicles', 'revenue']) assert.ok(html.includes(`data-action="trend-jump" data-id="${key}"`), key);
@@ -273,4 +279,75 @@ test('TS-66 sources: the provenance part names each source of the views shown', 
   assert.match(trendSources({vehicles: allTypes, companies}, {country: true}), /กรมการขนส่งทางบก อ่าน .* · กรมพัฒนาธุรกิจการค้า อ่าน /);
   assert.match(trendSources({vehicles}, {country: true}), /กรมการขนส่งทางบก ผ่าน thai-auto-data/);
   assert.match(trendSources({visitors: visitorsYear}, {country: false, lang: 'en'}), /Ministry of Tourism and Sports/);
+});
+
+/* ---------- TS-68 ---------- */
+test('TS-68 files: the contract, the ids, the years and the places', () => {
+  for (const [doc, id, start, end, country] of [[birthsDeaths, 'births-deaths', '2011', '2025', true], [moves, 'moves', '2021', '2025', false],
+    [employment, 'employment', '2020', '2025', true], [homes, 'electricity-residential', '2018', '2023', true], [business, 'electricity-business', '2018', '2023', true]]) {
+    assert.ok(validTrend(doc, id), id);
+    assert.deepEqual([doc.time.grain, doc.time.start, doc.time.end], ['year', start, end], id);
+    const provinces = Object.keys(doc.areas).filter(a => a !== 'TH');
+    assert.equal(provinces.length, 77, id);
+    assert.equal('TH' in doc.areas, country, `${id}: national figure`);
+    assert.ok(doc.areas[provinces[0]].every(q => q[1] === null || Number.isFinite(q[1])), id);
+  }
+});
+
+test('TS-68 births and deaths: DOPA’s published national totals, the country the sum of the provinces, every province every year', () => {
+  const at = (a, y, part) => birthsDeaths.areas[a].find(q => q[0] === y && q[3] === part)[1];
+  assert.deepEqual([at('TH', '2021', 'births'), at('TH', '2021', 'deaths'), at('TH', '2024', 'births'), at('TH', '2024', 'deaths')], [544570, 563650, 462240, 571646]);
+  const provinces = Object.keys(birthsDeaths.areas).filter(a => a !== 'TH');
+  for (const y of ['2011', '2019', '2025']) for (const part of ['births', 'deaths']) {
+    assert.equal(provinces.reduce((sum, a) => sum + at(a, y, part), 0), at('TH', y, part), `${y} ${part}`);
+  }
+  assert.ok(provinces.every(a => birthsDeaths.areas[a].every(q => q[2] === 'measured')), 'no gap in births or deaths');
+  const d = direction(birthsDeaths, 'TH', {chip: '10y', part: 'births'});
+  assert.deepEqual([d.state, d.base.value, d.latest.value], ['down', 736352, 416574]);
+});
+
+test('TS-68 moves: no national figure, from 2021 because the source lacks moves-in for 2019–2020, every year read', () => {
+  for (const a of Object.keys(moves.areas)) assert.ok(moves.areas[a].every(q => q[2] === 'measured' || q[2] === 'measured_zero'), a);
+  assert.match(moves.notes.join(' '), /ไม่มีตัวเลขย้ายเข้าปี 2562–2563/);
+  assert.equal(chipFor(moves, 'KKN', ''), 'all');
+  assert.equal(chipFor(birthsDeaths, 'KKN', ''), '10y');
+  assert.equal(chipFor(employment, 'KKN', ''), 'all');
+  for (const part of ['in', 'out']) assert.notEqual(direction(moves, 'KKN', {chip: 'all', part}).state, 'insufficient', part);
+});
+
+test('TS-68 employment: the mean of four quarters, the last year not yet, an estimate; electricity: homes and businesses', () => {
+  const kkn = employment.areas.KKN;
+  assert.deepEqual(kkn.map(q => q[2]), ['measured', 'measured', 'measured', 'measured', 'measured', 'not_yet']);
+  const provinces = Object.keys(employment.areas).filter(a => a !== 'TH');
+  for (const y of ['2020', '2024']) {
+    const sum = provinces.reduce((s, a) => s + employment.areas[a].find(q => q[0] === y)[1], 0);
+    assert.equal(sum, employment.areas.TH.find(q => q[0] === y)[1], y);
+  }
+  assert.match(employment.notes.join(' '), /ค่าประมาณจากการสำรวจตัวอย่าง/);
+  for (const doc of [homes, business]) {
+    assert.ok(Object.values(doc.areas).every(pts => pts.every(q => q[2] === 'measured')), doc.measure.id);
+    assert.match(doc.notes.join(' '), /ไม่รวมไฟสาธารณะ/);
+  }
+});
+
+test('TS-68 blocks: births and moves read part by part, each with its own definition line; the country leaves the moves out', () => {
+  const births = TREND_BLOCKS.find(b => b.key === 'births'), moveBlock = TREND_BLOCKS.find(b => b.key === 'moves');
+  const b = trendBlock(births, birthsDeaths, 'KKN', {nameOf: a => (a === 'TH' ? 'ประเทศไทย' : 'ขอนแก่น')});
+  assert.equal((b.match(/class="trend-summary" data-part=/g) || []).length, 2);
+  assert.ok(!b.includes(DISSOLVED_LINE.th) && !b.includes(MOVES_LINE.th), 'births carry no definition line of another flow');
+  const m = trendBlock(moveBlock, moves, 'KKN', {nameOf: a => (a === 'TH' ? 'ประเทศไทย' : 'ขอนแก่น')});
+  assert.equal(m.split(MOVES_LINE.th).length - 1, 2, 'under the chart and in the table');
+  const country = trendSection({population: popDoc(''), births: birthsDeaths, moves, employment, electricity: homes}, 'TH', {lang: 'th'});
+  assert.ok(country.includes('id="trend-births"') && country.includes('id="trend-employment"') && country.includes('id="trend-electricity"'));
+  assert.ok(!country.includes('id="trend-moves"'));
+  assert.match(text(country), /การย้ายระหว่างจังหวัดหักกันเอง/);
+  const en = trendSection({births: birthsDeaths, moves, employment, electricity: business}, 'KKN', {lang: 'en', nameOf: a => (a === 'TH' ? 'Thailand' : 'Khon Kaen')});
+  assert.ok(!/[ก-๙]/.test(text(en).replace(/Khon Kaen/g, '')), 'no Thai left in English');
+});
+
+test('TS-68 sources: the provenance part names the register, the survey and the ministry', () => {
+  const line = trendSources({births: birthsDeaths, employment, electricity: homes}, {country: false});
+  assert.match(line, /กรมการปกครอง ผ่านสำนักงานสถิติแห่งชาติ อ่าน .* · สำนักงานสถิติแห่งชาติ การสำรวจภาวะการทำงาน · สำนักงานปลัดกระทรวงพลังงาน/);
+  assert.match(trendSources({moves}, {country: false, lang: 'en'}), /Department of Provincial Administration via the National Statistical Office/);
+  assert.equal(trendSources({moves}, {country: true}), '', 'the country does not show the moves');
 });
