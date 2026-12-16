@@ -4,8 +4,9 @@
  *
  * Five measures, each its own chart and unit, never on one axis (scripts/build-trend.py). A block can offer views of
  * its measure (`variants`, the first is the default), each its own file — never two series on one axis:
- *   population  data/trend/population/<PROVINCE>.json  people in the civil register by month, the province against the
- *               country (TS-13: the shared context file other demos read too; TH.json for the country alone)
+ *   population  data/trend/population-pack/<PROVINCE>.json  people in the civil register by month, the province against
+ *               the country (TS-13: the shared context set other demos read too; TH.json for the country alone) — one
+ *               pack per place holding five measures (citymeter-trend-pack/1, OD-T33 ข); this demo reads `population`
  *   visitors    data/trend/visitors.json                person-visits by month (MOTS) from January 2022, the latest 12
  *               months against the same months a year earlier; provinces only — a person who visits two provinces
  *               counts twice, so the provinces are never added into a national count
@@ -37,8 +38,11 @@ export const TREND_FILES = Object.freeze({
   companies: 'data/trend/companies.json', capital: 'data/trend/companies-capital.json',
   revenue: 'data/trend/local-revenue.json',
 });
-/** The population file of a province (the province, its districts and the country) or of the country alone. */
-export const populationFile = code => `data/trend/population/${code || 'TH'}.json`;
+/**
+ * The population pack of a province (the province, its districts and the country) or of the country alone: five
+ * measures in one file (citymeter-trend-pack/1); the loader takes the block's measure out with trendFromPack.
+ */
+export const populationFile = code => `data/trend/population-pack/${code || 'TH'}.json`;
 
 /**
  * The blocks in reading order: key, pictogram, whether the country view shows it, and its views — the measure id the

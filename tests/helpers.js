@@ -11,6 +11,14 @@ export const readJSON = path => { if (!cache.has(path)) cache.set(path, JSON.par
 export const readText = path => readFileSync(join(ROOT, path), 'utf8');
 export const sha256 = buffer => createHash('sha256').update(buffer).digest('hex');
 export const frameFiles = () => readdirSync(join(ROOT, 'data/frames')).filter(f => f.endsWith('.json')).sort();
+/**
+ * One population measure of a place out of its pack (time-series plan OD-T33 ข: data/trend/population-pack/<CODE>.json
+ * holds the five measures of a place): code '' or 'TH' for the country; id 'population' or 'population-<group>'.
+ */
+export const popDoc = (code, id = 'population') => readJSON(`data/trend/population-pack/${code || 'TH'}.json`).docs[id];
+/** Every place's pack, [[code, pack], …] in code order. */
+export const popPacks = () => readdirSync(join(ROOT, 'data/trend/population-pack')).filter(f => f.endsWith('.json')).sort()
+  .map(f => [f.slice(0, -5), readJSON(`data/trend/population-pack/${f}`)]);
 let loaded = null;
 /** The shipped data, decoded exactly as the browser does. */
 export function load() {

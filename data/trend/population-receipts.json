@@ -1136,6 +1136,11 @@
   "districtsSumToProvince": true,
   "provincesSumToCountry": true,
   "maxFileBytes": 265812,
+  "pack": {
+   "schema": "citymeter-trend-pack/1",
+   "files": 78,
+   "maxBytes": 1302204
+  },
   "acceptance": [
    {
     "measure": "population",

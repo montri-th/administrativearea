@@ -2,15 +2,18 @@
 # -*- coding: utf-8 -*-
 """Administrative Area · trend files (time-series plan TS-13 and TS-12) in the citymeter-trend/1 contract.
 
-TS-13 · monthly registered population, the shared context file set other demos read by URL:
-  data/trend/population/<PROVINCE>.json               people in the register (production `tot`)
-  data/trend/population/<PROVINCE>.age-0-14.json      people aged 0–14 (male + female)
-  data/trend/population/<PROVINCE>.age-15-59.json     people aged 15–59
-  data/trend/population/<PROVINCE>.age-60-plus.json   people aged 60 and over
-  data/trend/population/<PROVINCE>.female-15-59.json  women aged 15–59 (rounds B–C of the new demos)
-  data/trend/population/TH*.json                      the same five for the country alone
-Each province file holds the country, the province and its districts (district → province → country), January 2013 to
-the latest month production holds. One measure per file, as the contract asks; the three age groups add up to the
+TS-13 · monthly registered population, the shared context file set other demos read by URL — one pack per place
+(citymeter-trend-pack/1, time-series plan OD-T33 ข, 16 December 2026: 78 files where there were 390):
+  data/trend/population-pack/<PROVINCE>.json  {schema, area, measures, docs}: five citymeter-trend/1 files by measure id —
+      population               people in the register (production `tot`)
+      population-age-0-14      people aged 0–14 (male + female)
+      population-age-15-59     people aged 15–59
+      population-age-60-plus   people aged 60 and over
+      population-female-15-59  women aged 15–59 (rounds B–C of the new demos)
+  data/trend/population-pack/TH.json          the same five for the country alone
+Each measure of a province pack holds the country, the province and its districts (district → province → country),
+January 2013 to the latest month production holds. Each measure is a whole trend file of its own, exactly what the five
+files per place held before the pack (a reader takes it out with trendFromPack of the shared module); the three age groups add up to the
 people with an age in the register (`ms` + `fs`), the denominator of a share, which is smaller than `tot` because `tot`
 also counts non-Thai nationals, the central house register and people moving register.
 
@@ -67,12 +70,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data/trend'
-POP = OUT / 'population'
+POP = OUT / 'population-pack'
 RAW = ROOT / '.cache/population-trend'
 SRC = ROOT / '.cache/sources'
 ICT = dt.timezone(dt.timedelta(hours=7))
 SCHEMA = 'citymeter-trend/1'
-MAX_BYTES = 300_000
+PACK_SCHEMA = 'citymeter-trend-pack/1'
+MAX_BYTES = 300_000  # one measure of one place
+MAX_PACK_BYTES = 1_600_000  # the five measures of one place (Bangkok, 50 districts, about 1.3 MB)
 ACCEPT = [('population', 'TH', '2026-11', 65627487), ('age-60-plus', 'KKN', '2026-11', 408363),
           ('population', 'TH', '2013-01', 64280604), ('age-60-plus', 'TH', '2026-11', 14535580),
           ('age-60-plus', 'TH', '2016-11', 9681394)]
@@ -337,6 +342,7 @@ def population(raw, crosswalk):
                 out.append(point(p, get(rows[a][p])))
         return out
     files = {}
+    measure_bytes = []
     for code in ['TH'] + provinces:
         receipt = meta['lv0'] if code == 'TH' else meta['lv1'][code]
         source = {'name': 'CityMETER production · population (ทะเบียนราษฎร)', 'endpoint': receipt['endpoint'] + (f'?{receipt["query"]}' if receipt.get('query') else ''),
@@ -345,6 +351,7 @@ def population(raw, crosswalk):
             source['reads'] = [{'endpoint': meta['lv0']['endpoint'], 'retrievedAt': meta['lv0']['retrievedAt'], 'sha256': meta['lv0']['sha256']}]
         areas = ['TH'] if code == 'TH' else ['TH', code] + districts[code]
         parents = {} if code == 'TH' else {code: 'TH', **{d: code for d in districts[code]}}
+        pack = {'schema': PACK_SCHEMA, 'area': code, 'measures': [], 'docs': {}}
         for mid, (suffix, mth, men, get, definition, q, qen) in MEASURES.items():
             segments = segments_of(mid, code, definition, DEFINITION_EN[mid], months, split, th)
             doc = {
@@ -362,11 +369,17 @@ def population(raw, crosswalk):
             doc.update({'display': {'chart': 'line', 'transform': 'index', 'scale': SERIES, 'question': q, 'questionEn': qen, 'table': True},
                         'direction': MONTHLY,
                         'notes': notes_common + (total_notes if mid == 'population' else [age_note])})
-            text = dump(doc)
-            name = f'population/{code}{suffix}.json'
-            if len(text.encode('utf-8')) > MAX_BYTES:
-                problems.append(f'{name}: {len(text.encode("utf-8")):,} bytes > {MAX_BYTES:,}')
-            files[name] = text
+            size = len(dump(doc).encode('utf-8'))
+            measure_bytes.append(size)
+            if size > MAX_BYTES:
+                problems.append(f'{code} {doc["measure"]["id"]}: {size:,} bytes > {MAX_BYTES:,}')
+            pack['measures'].append(doc['measure']['id'])
+            pack['docs'][doc['measure']['id']] = doc
+        name = f'population-pack/{code}.json'
+        text = dump(pack)
+        if len(text.encode('utf-8')) > MAX_PACK_BYTES:
+            problems.append(f'{name}: {len(text.encode("utf-8")):,} bytes > {MAX_PACK_BYTES:,}')
+        files[name] = text
     receipts = {'schema': 'citymeter-population-trend-receipts/1', 'task': 'TS-13', 'routeHostless': True,
                 'lv0': meta['lv0'], 'lv1': [{'province': c, **meta['lv1'][c]} for c in sorted(meta['lv1'])],
                 'months': {'from': months[0], 'to': months[-1], 'count': len(months)},
@@ -375,7 +388,8 @@ def population(raw, crosswalk):
                 'suppressed': {d: v for d, v in sorted(suppressed.items())}, 'shifts': shifts,
                 'checks': {'districtsSumToProvince': not [p for p in problems if 'districts' in p],
                            'provincesSumToCountry': not [p for p in problems if 'provinces ≠' in p],
-                           'maxFileBytes': max(len(t.encode('utf-8')) for t in files.values()),
+                           'maxFileBytes': max(measure_bytes),
+                           'pack': {'schema': PACK_SCHEMA, 'files': len(files), 'maxBytes': max(len(t.encode('utf-8')) for t in files.values())},
                            'acceptance': [{'measure': m, 'area': a, 'month': p, 'value': v} for m, a, p, v in ACCEPT]}}
     files['population-receipts.json'] = json.dumps(receipts, ensure_ascii=False, indent=1) + '\n'
     return files, problems, placed
@@ -885,7 +899,7 @@ def main():
     # the population card (BORA, October 2025 and 2026) prints the very values of the monthly file
     cards = json.loads((ROOT / 'data/provinces-data.json').read_text('utf-8'))['provinces']
     for code, d in cards.items():
-        pts = {p: v for p, v, _ in json.loads(files[f'population/{code}.json'])['areas'][code]}
+        pts = {p: v for p, v, _ in json.loads(files[f'population-pack/{code}.json'])['docs']['population']['areas'][code]}
         for m in ('2025-10', '2026-10'):
             if pts.get(m) != d['population'].get(m):
                 problems.append(f'{code}: registered population on the card ({m}) ≠ the monthly file')

@@ -132,11 +132,13 @@ npm test
 
 The shared trend panel (citymeter-shell 0.7.2 `js/shell/trend.js`) reads files in the hub's `citymeter-trend/1` format; `js/trend-view.js` chooses the blocks of a view and `scripts/build-trend.py` builds every file.
 
+Since release 0.6.2 (time-series plan OD-T33 ข, 16 December 2026) the population measures of a place are one pack, `data/trend/population-pack/<CODE>.json` (`citymeter-trend-pack/1`: `area`, `measures`, `docs` by measure id), where there were five files: 78 files instead of 390 on the CityMETER Pages site, which counts files against a limit. Each measure inside is the whole `citymeter-trend/1` file it was before, equal to it value for value (checked on all 390 when the pack was made); a reader takes its measure out with `trendFromPack` of the shared module (citymeter-shell 0.7.4). What a reader sees does not change; a page that shows only the total now downloads the five measures (Bangkok's pack is about 1.3 MB, the total alone about 270 KB, before compression).
+
 | File | Measure | Areas | Periods | Source |
 | --- | --- | --- | --- | --- |
-| `data/trend/population/<CODE>.json` | people in the register, total (a level) | the country, the province, its districts | Jan 2013 – 2026-11 (167 months) | CityMETER production population, read 2026-12-13 |
-| `data/trend/population/<CODE>.age-0-14.json` · `.age-15-59` · `.age-60-plus` | people with an age in the register, by age group | same | same | same (men + women by single year of age) |
-| `data/trend/population/<CODE>.female-15-59.json` | women aged 15–59 with an age in the register | same | same | same |
+| `data/trend/population-pack/<CODE>.json` measure `population` | people in the register, total (a level) | the country, the province, its districts | Jan 2013 – 2026-11 (167 months) | CityMETER production population, read 2026-12-13 |
+| same pack, measures `population-age-0-14` · `population-age-15-59` · `population-age-60-plus` | people with an age in the register, by age group | same | same | same (men + women by single year of age) |
+| same pack, measure `population-female-15-59` | women aged 15–59 with an age in the register | same | same | same |
 | `data/trend/visitors.json` | visitors per month (person-visits) | 77 provinces, no national sum | Jan 2022 – Oct 2026 (58 months; since 0.5.0, 24 before), preliminary from Apr 2026 | the visitors research sheet, tab `01_VISITORS` (the ministry's files: 2022 not marked, 2023 and Jan–Oct 2024 revised), to Oct 2024; `data/provinces-data.json` (tab 16) from Nov 2024 (Ministry of Tourism and Sports) |
 | `data/trend/visitors-year.json` | visitors per calendar year (person-visits) | 77 provinces, no national sum | 2019–2025; 2026 `not_yet` | the ministry's quarterly files (tab `02_VISITORS_OTHER_PERIODS`) for 2019–2023; the months of `visitors.json` added up from 2024 |
 | `data/trend/vehicles-new.json` | new registrations of vehicle types 1–3 per month | the country and 77 provinces | Jan 2021 – Oct 2026 | `data/provinces-data.json` (Department of Land Transport via thai-auto-data) |
