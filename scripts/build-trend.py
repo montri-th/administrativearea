@@ -39,6 +39,20 @@ git-excluded, each checked against .cache/sources/sources-read.json before it is
   data/trend/companies-capital.json         the registered capital of the new businesses, million baht, same months
 The RY1–3 of tab 24 must equal vehicles-new.json in every province-month both hold (the build stops if not).
 
+TS-68 · the province over time beyond its population, read the same way from tabs 31–33 (snapshot 16 December 2026):
+  data/trend/births-deaths.json             births and deaths notified to the civil register per calendar year (DOPA,
+                                            published by NSO), 2011–2025, country + 77: a flow (S3), read part by part
+  data/trend/moves.json                     moves into and out of house registers per year from 2021, 77 provinces and
+                                            no national sum (moves between provinces cancel out): the source has no
+                                            moves-in figure for 2019–2020, and a reading needs every year of its window
+  data/trend/employment.json                people employed (NSO labour force survey), the mean of a year's four
+                                            quarters, thousand people, 2020–2024; a year with fewer quarters is not_yet
+  data/trend/electricity-residential.json   electricity sold to homes per year (Ministry of Energy, PEA and MEA), GWh,
+                                            2018–2023, country + 77
+  data/trend/electricity-business.json      the same for small, medium, large and specific business service together
+Every province must have a figure in every year of each file, and the national births and
+deaths must equal DOPA's published totals (2021: 544,570 and 563,650 · 2024: 462,240 and 571,646).
+
   CITYMETER_API_BASE=<api base> python3 -I scripts/build-trend.py --fetch   # read production population (GET only)
   python3 -I scripts/build-trend.py                                          # build every file
   python3 -I scripts/build-trend.py --check                                  # rebuild and compare byte for byte
@@ -761,6 +775,213 @@ def company_files(codes, boundary):
     return files, problems
 
 
+NSO_URL = 'https://ns2-stathub.nso.go.th/'
+ENERGY_URL = 'https://gdcatalog.energy.go.th/dataset/7fc9e90f-0433-4612-81ab-7f1d689f9271'
+REGISTRY_FROM = '2011'  # Bueng Kan's first year: from here every province keeps one outline
+MOVES_FROM = '2021'  # the source has no moves-in for 2019–2020, and a reading needs every year of its window
+BUSINESS_CLASSES = ('electricity_use_small_general_service', 'electricity_use_medium_general_service',
+                    'electricity_use_large_general_service', 'electricity_use_specific_business_service')
+ACCEPT_TS68 = [('births-deaths', 'TH', '2024', 'births', 462240), ('births-deaths', 'TH', '2024', 'deaths', 571646),
+               ('births-deaths', 'TH', '2021', 'births', 544570), ('births-deaths', 'TH', '2021', 'deaths', 563650)]
+
+
+def context_files(codes, boundary):
+    """TS-68 · the province over time beyond its population, from research tabs 31–33 (CSV snapshots in .cache/sources):
+    births and deaths and registered moves by year (DOPA via NSO), people employed by year (NSO labour force survey,
+    the mean of a year's four quarters), electricity used by homes and by businesses by year (Ministry of Energy)."""
+    code_of = province_codes()
+    problems, files = [], {}
+
+    def cells_of(key, metrics):
+        rows, rec = snapshot(key)
+        cells = {}
+        for r in rows:
+            if r['unit_type'] != 'province' or r['match_status'] != 'matched':
+                problems.append(f"{key}: a row that is not a matched province ({r['unit_type']} · {r['match_status']})")
+                continue
+            c = code_of.get(r['province_code'])
+            if not c:
+                problems.append(f"{key}: unknown province code {r['province_code']}")
+                continue
+            if r['metric'] not in metrics:
+                if not r['metric'].startswith('electricity_use_'):
+                    problems.append(f"{key}: unknown metric {r['metric']}")
+                continue
+            k = (c, r['metric'], r['period'])
+            if k in cells:
+                problems.append(f'{key}: {k} twice')
+            cells[k] = r
+        return cells, rec
+
+    def value_of(cells, c, metric, period):
+        """A cell as a point: measured or measured_zero with its value, else the state the tab gives (missing = no_data)."""
+        r = cells.get((c, metric, period))
+        if not r or r['value_status'] not in ('measured', 'measured_zero') or num(r['value']) is None:
+            return None
+        return num(r['value'])
+
+    def sum_point(period, values, digits=None):
+        if any(v is None for v in values):
+            return [period, None, 'no_data']
+        total = sum(values)
+        return point(period, round(total, digits) if digits is not None else whole(total))
+
+    # -------------------------------------------------- births and deaths · registered moves (tab 33)
+    metrics33 = ('registered_births', 'registered_deaths', 'registered_moves_in', 'registered_moves_out')
+    cells, rec33 = cells_of('tab33', metrics33)
+    years = [str(y) for y in range(int(REGISTRY_FROM), max(int(p) for _, _, p in cells) + 1)]
+    move_years = [y for y in years if y >= MOVES_FROM]
+    for c in codes:
+        for m in metrics33:
+            gaps = [y for y in (move_years if m == 'registered_moves_in' else years) if value_of(cells, c, m, y) is None]
+            if gaps:
+                problems.append(f'tab33: {c} {m} has no figure in {gaps}')
+    src33 = snap_source(rec33, 'กรมการปกครอง ผ่านสำนักงานสถิติแห่งชาติ · สถิติการเกิด การตาย และการย้ายตามทะเบียนบ้าน รายจังหวัดรายปี (ชีตวิจัย Administrative area แท็บ 33_REGISTRY_FLOWS_PROVINCE_ANNU)',
+                        url=NSO_URL, rights='ข้อมูลเปิด อ้างกรมการปกครองและสำนักงานสถิติแห่งชาติ (Open Data Common ตามชีตวิจัย)')
+
+    def flow(parts, with_country, years=years):
+        areas = {}
+        def cell(c, m, y):
+            v = value_of(cells, c, m, y)
+            return point(y, whole(v)) if v is not None else [y, None, 'no_data']
+        for c in codes:
+            areas[c] = [cell(c, m, y) + [pid] for m, pid in parts for y in years]
+        if with_country:
+            areas = {'TH': [sum_point(y, [value_of(cells, c, m, y) for c in codes]) + [pid] for m, pid in parts for y in years], **areas}
+        return areas
+
+    births = flow([('registered_births', 'births'), ('registered_deaths', 'deaths')], True)
+    seg = 'คนเกิดและคนตายที่แจ้งตามทะเบียนราษฎรในปีปฏิทินนั้น นับตามจังหวัดของทะเบียนบ้าน'
+    seg_en = 'Births and deaths notified to the civil register in the calendar year, by the province of the house register'
+    files['births-deaths.json'] = dump({
+        'schema': SCHEMA,
+        'measure': {'id': 'births-deaths', 'th': 'คนเกิดและคนตาย', 'en': 'Births and deaths', 'unit': 'คน', 'unitEn': 'people', 'denominator': None,
+                    'kind': 'S3', 'additive': True,
+                    'parts': [{'id': 'births', 'th': 'เกิด', 'en': 'Births', 'sign': 1}, {'id': 'deaths', 'th': 'ตาย', 'en': 'Deaths', 'sign': -1}]},
+        'source': src33,
+        'time': {'mode': 'YEAR', 'grain': 'year', 'start': years[0], 'end': years[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
+        'boundary': boundary,
+        'segments': [{'id': 'dopa', 'from': years[0], 'to': years[-1], 'definition': seg, 'definitionEn': seg_en}],
+        'areas': births,
+        'parents': {c: 'TH' for c in codes},
+        'display': {'chart': 'inout', 'transform': 'none', 'scale': SERIES, 'question': 'จังหวัดนี้มีคนเกิดมากกว่าหรือน้อยกว่าคนตาย และต่างกันมากขึ้นหรือน้อยลง',
+                    'questionEn': 'Are more people born than die in this province, and is the gap growing or shrinking', 'table': True},
+        'direction': YEARLY,
+        'notes': ['ตามทะเบียนราษฎร ไม่ใช่การสำรวจ · ส่วนต่างคือการเพิ่มตามธรรมชาติ ไม่รวมการย้าย',
+                  'เริ่มปี 2554 ปีที่ตั้งจังหวัดบึงกาฬ ขอบเขตจังหวัดจึงเท่ากันทุกปีในไฟล์',
+                  'ยอดประเทศคือผลรวม 77 จังหวัด'],
+    })
+    moves = flow([('registered_moves_in', 'in'), ('registered_moves_out', 'out')], False, move_years)
+    seg = 'การแจ้งย้ายเข้าและย้ายออกตามทะเบียนบ้านในปีปฏิทินนั้น นับครั้งที่แจ้ง ไม่ใช่จำนวนคนที่อยู่จริง'
+    seg_en = 'Moves into and out of house registers notified in the calendar year: notifications, not the people who live there'
+    files['moves.json'] = dump({
+        'schema': SCHEMA,
+        'measure': {'id': 'moves', 'th': 'การย้ายเข้าและย้ายออกตามทะเบียนบ้าน', 'en': 'Registered moves in and out', 'unit': 'ครั้ง', 'unitEn': 'moves', 'denominator': None,
+                    'kind': 'S3', 'additive': True,
+                    'parts': [{'id': 'in', 'th': 'ย้ายเข้า', 'en': 'Moved in', 'sign': 1}, {'id': 'out', 'th': 'ย้ายออก', 'en': 'Moved out', 'sign': -1}]},
+        'source': src33,
+        'time': {'mode': 'YEAR', 'grain': 'year', 'start': move_years[0], 'end': move_years[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
+        'boundary': boundary,
+        'segments': [{'id': 'dopa', 'from': move_years[0], 'to': move_years[-1], 'definition': seg, 'definitionEn': seg_en}],
+        'areas': moves,
+        'display': {'chart': 'inout', 'transform': 'none', 'scale': SERIES, 'question': 'มีคนย้ายทะเบียนเข้าจังหวัดนี้มากกว่าหรือน้อยกว่าที่ย้ายออก',
+                    'questionEn': 'Do more people move their registration into this province than out of it', 'table': True},
+        'direction': YEARLY,
+        'notes': ['ไม่มียอดประเทศ: การย้ายระหว่างจังหวัดหักกันเองเกือบหมด',
+                  'ต้นทางมีตัวเลขตั้งแต่ปี 2541 แต่ไม่มีตัวเลขย้ายเข้าปี 2562–2563 การอ่านทิศทางต้องมีตัวเลขครบทุกปีในช่วง ไฟล์จึงเริ่มปี 2564',
+                  'ย้ายทะเบียนไม่เท่ากับย้ายที่อยู่จริง คนที่มาทำงานหรือเรียนโดยไม่ย้ายทะเบียนไม่อยู่ในตัวเลขนี้'],
+    })
+
+    # -------------------------------------------------- people employed (tab 32): the mean of a year's four quarters
+    cells, rec32 = cells_of('tab32', ('employed_female', 'employed_male'))
+    quarters = sorted({p for _, _, p in cells})
+    qyears = sorted({q[:4] for q in quarters})
+    emp, th = {c: [] for c in codes}, {}
+    for y in qyears:
+        qs = [f'{y}-{m:02d}' for m in (3, 6, 9, 12)]
+        present = [q for q in qs if q in quarters]
+        for c in codes:
+            vals = [value_of(cells, c, m, q) for q in present for m in ('employed_female', 'employed_male')]
+            if len(present) == 4 and all(v is not None for v in vals):
+                emp[c].append(point(y, whole(round(sum(vals) / 4))))
+            elif y == qyears[-1] and len(present) < 4 and all(v is not None for v in vals):
+                emp[c].append([y, None, 'not_yet'])  # the year's last quarters are not published yet
+            else:
+                emp[c].append([y, None, 'no_data'])
+                problems.append(f'tab32: {c} {y} misses a quarter')
+        pts = [emp[c][-1] for c in codes]
+        if all(q[2] in ('measured', 'measured_zero') for q in pts):
+            th[y] = point(y, sum(q[1] for q in pts))
+        else:
+            th[y] = [y, None, 'not_yet' if all(q[2] == 'not_yet' for q in pts) else 'no_data']
+    partial = [q for q in quarters if q.startswith(qyears[-1])]
+    files['employment.json'] = dump({
+        'schema': SCHEMA,
+        'measure': {'id': 'employment', 'th': 'ผู้มีงานทำ (เฉลี่ยทั้งปี)', 'en': 'People employed (mean of the year)', 'unit': 'พันคน', 'unitEn': 'thousand people', 'denominator': None,
+                    'kind': 'S1', 'additive': True, 'stock': True},
+        'source': snap_source(rec32, 'สำนักงานสถิติแห่งชาติ · การสำรวจภาวะการทำงานของประชากร ผู้มีงานทำอายุ 15 ปีขึ้นไป รายจังหวัดรายไตรมาส (ชีตวิจัย Administrative area แท็บ 32_EMPLOYMENT_PROVINCE_QUARTERL)',
+                              url=NSO_URL, rights='ข้อมูลเปิด อ้างสำนักงานสถิติแห่งชาติ (Open Data Common ตามชีตวิจัย)'),
+        'time': {'mode': 'YEAR', 'grain': 'year', 'start': qyears[0], 'end': qyears[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
+        'boundary': boundary,
+        'segments': [{'id': 'lfs', 'from': qyears[0], 'to': qyears[-1],
+                      'definition': 'ผู้มีงานทำอายุ 15 ปีขึ้นไป หญิงและชาย ค่าเฉลี่ยของ 4 ไตรมาสในปี จากการสำรวจภาวะการทำงานของประชากร (ค่าประมาณ ไม่ใช่การนับทุกคน)',
+                      'definitionEn': 'People aged 15 and over in work, women and men, the mean of the year’s four quarters, from the Labour Force Survey (an estimate, not a count)'}],
+        'areas': {'TH': [th[y] for y in qyears], **emp},
+        'parents': {c: 'TH' for c in codes},
+        'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES, 'question': 'คนมีงานทำในจังหวัดนี้มากขึ้นหรือน้อยลง',
+                    'questionEn': 'Are more people in work in this province than before', 'table': True},
+        'direction': YEARLY,
+        'notes': ['ค่าประมาณจากการสำรวจตัวอย่าง จังหวัดเล็กคลาดเคลื่อนได้มากกว่า การเปลี่ยนไม่กี่เปอร์เซ็นต์อาจมาจากการสุ่มตัวอย่าง',
+                  f'ปี {int(qyears[-1]) + 543} ต้นทางมีแค่ {len(partial)} ไตรมาส จึงยังไม่นับเป็นค่าทั้งปี' if len(partial) < 4 else 'ทุกปีมีครบ 4 ไตรมาส',
+                  'ยอดประเทศคือผลรวม 77 จังหวัด ซึ่งอาจต่างจากตัวเลขระดับประเทศที่สำนักงานสถิติแห่งชาติประมาณแยก'],
+    })
+
+    # -------------------------------------------------- electricity used by homes and by businesses (tab 31)
+    cells, rec31 = cells_of('tab31', ('electricity_use_residential',) + BUSINESS_CLASSES)
+    eyears = sorted({p for _, _, p in cells})
+    src31 = snap_source(rec31, 'สำนักงานปลัดกระทรวงพลังงาน · การใช้ไฟฟ้ารายจังหวัดตามประเภทผู้ใช้ รายปี ฐาน กฟภ. และ กฟน. (ชีตวิจัย Administrative area แท็บ 31_ELECTRICITY_USE_PROVINCE_ANN)',
+                        url=ENERGY_URL, rights='ข้อมูลเปิด อ้างสำนักงานปลัดกระทรวงพลังงาน (Open Data Common ตามชีตวิจัย)')
+    for fid, metrics, th_, en_, seg, seg_en, q, q_en in [
+        ('electricity-residential', ('electricity_use_residential',), 'ไฟฟ้าที่บ้านอยู่อาศัยใช้', 'Electricity used by homes',
+         'หน่วยไฟฟ้าที่ผู้ใช้ประเภทบ้านอยู่อาศัยใช้ทั้งปี ตามข้อมูลการจำหน่ายของ กฟภ. และ กฟน.',
+         'Units of electricity sold to the residential class in the year, from the PEA and MEA figures',
+         'บ้านในจังหวัดนี้ใช้ไฟฟ้ามากขึ้นหรือน้อยลง', 'Do homes in this province use more electricity than before'),
+        ('electricity-business', BUSINESS_CLASSES, 'ไฟฟ้าที่กิจการใช้', 'Electricity used by businesses',
+         'หน่วยไฟฟ้าที่ผู้ใช้ประเภทกิจการขนาดเล็ก กลาง ใหญ่ และกิจการเฉพาะอย่างใช้ทั้งปี รวมกัน ตามข้อมูลการจำหน่ายของ กฟภ. และ กฟน.',
+         'Units of electricity sold to small, medium and large general service and specific business service together in the year, from the PEA and MEA figures',
+         'กิจการในจังหวัดนี้ใช้ไฟฟ้ามากขึ้นหรือน้อยลง', 'Do businesses in this province use more electricity than before'),
+    ]:
+        areas = {c: [sum_point(y, [value_of(cells, c, m, y) for m in metrics], 1) for y in eyears] for c in codes}
+        areas = {c: [[p[0], whole(round(p[1] / 1e6)), p[2]] if p[1] is not None else p for p in pts] for c, pts in areas.items()}
+        for c in codes:
+            if any(p[1] is None for p in areas[c]):
+                problems.append(f'tab31: {c} {fid} misses a year')
+        th = [sum_point(y, [areas[c][i][1] for c in codes]) for i, y in enumerate(eyears)]
+        files[f'{fid}.json'] = dump({
+            'schema': SCHEMA,
+            'measure': {'id': fid, 'th': th_, 'en': en_, 'unit': 'ล้านหน่วย', 'unitEn': 'GWh', 'denominator': None, 'kind': 'S1', 'additive': True},
+            'source': src31,
+            'time': {'mode': 'YEAR', 'grain': 'year', 'start': eyears[0], 'end': eyears[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
+            'boundary': boundary,
+            'segments': [{'id': 'moen', 'from': eyears[0], 'to': eyears[-1], 'definition': seg, 'definitionEn': seg_en}],
+            'areas': {'TH': th, **areas},
+            'parents': {c: 'TH' for c in codes},
+            'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES, 'question': q, 'questionEn': q_en, 'table': True},
+            'direction': YEARLY,
+            'notes': ['1 หน่วย = 1 กิโลวัตต์ชั่วโมง · ล้านหน่วย = กิกะวัตต์ชั่วโมง',
+                      'ไม่รวมไฟสาธารณะ ส่วนราชการ สูบน้ำ ไฟสำรอง ไฟชั่วคราว และสถานีอัดประจุ: ไฟสาธารณะเปลี่ยนการจัดประเภทในปี 2563 และบางประเภทมีช่องว่างในปี 2561',
+                      'ยอดประเทศคือผลรวม 77 จังหวัด'],
+        })
+
+    # acceptance: the national births and deaths DOPA publishes
+    bd = json.loads(files['births-deaths.json'])['areas']['TH']
+    for _, _, y, part, want in ACCEPT_TS68:
+        got = next((p[1] for p in bd if p[0] == y and p[3] == part), None)
+        if got != want:
+            problems.append(f'acceptance: Thailand {part} {y} = {got}, expected {want}')
+    return files, problems
+
+
 def sources_receipts():
     """The read record of the snapshots, for data/trend/sources-receipts.json: what was read, when, and its SHA-256."""
     record = json.loads((SRC / 'sources-read.json').read_text('utf-8'))
@@ -829,6 +1050,9 @@ def province_files():
     files.update(more)
     problems += bad
     more, bad = company_files(codes, boundary)
+    files.update(more)
+    problems += bad
+    more, bad = context_files(codes, boundary)
     files.update(more)
     problems += bad
     files['sources-receipts.json'] = sources_receipts()
