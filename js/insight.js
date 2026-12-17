@@ -403,6 +403,21 @@ export function provinceHighlights(ctx, code, {limit = 6} = {}) {
   return out.sort((a, b) => b.level - a.level || b.value - a.value).slice(0, limit);
 }
 
+/**
+ * Each type of the province's units opens the list of its units (owner 2026-12-17 16:25: a chart's parts open the areas
+ * they count): a disclosure per type, its swatch and count beside its name, the units by name, each a button that opens
+ * the unit. The list is the reading of the parts bar that is not a picture.
+ */
+function typeLists(u, list, types, color) {
+  const title = i => (EN && u.nameEn[i] ? u.nameEn[i] : u.name[i]);
+  const thaiOnly = i => (EN && !u.nameEn[i] ? ' lang="th" translate="no"' : '');
+  return `<div class="li-type-lists">${types.map(x => {
+    const ids = list.filter(i => u.type[i] === x.ti).sort((a, b) => title(a).localeCompare(title(b), EN ? 'en' : 'th'));
+    const names = ids.map(i => `<button type="button" class="link-button" data-action="open-unit" data-id="${i}"${thaiOnly(i)}>${esc(title(i))}</button>`).join(', ');
+    return `<details class="li-mix-more li-type-list"><summary><i class="li-type-swatch" style="background:${color(x.t)}" aria-hidden="true"></i>${esc(L(`${x.t.th} ${num(x.n)} แห่ง · ดูรายชื่อ`, `${x.t.en}: ${num(x.n)} · see the list`))}</summary><span class="li-mix-eg">${names}</span></details>`;
+  }).join('')}</div>`;
+}
+
 export function provinceInsight(ctx, code, {character, figureLevels, locator = ''} = {}) {
   const {index, metrics, pdata} = ctx;
   const p = index.provinceById.get(code);
@@ -419,12 +434,12 @@ export function provinceInsight(ctx, code, {character, figureLevels, locator = '
     ${tile('dataset', num(metrics.layers.filter(l => l.province?.[code] > 0).length), L('ชั้นที่มีระเบียน', 'layers with a record'), L(`จาก ${metrics.layers.length}`, `of ${metrics.layers.length}`))}
   </div></div>`);
   // composition: units by type, in counts and in area
-  const types = index.types.map((t, ti) => ({t, n: list.filter(i => u.type[i] === ti).length, area: list.filter(i => u.type[i] === ti).reduce((s, i) => s + (u.areaSqm[i] || 0), 0)})).filter(x => x.n);
+  const types = index.types.map((t, ti) => ({t, ti, n: list.filter(i => u.type[i] === ti).length, area: list.filter(i => u.type[i] === ti).reduce((s, i) => s + (u.areaSqm[i] || 0), 0)})).filter(x => x.n);
   if (types.length > 1) {
     const color = t => `var(--series-${t.series}-fill)`;
     parts.push(`<section class="li-block" aria-labelledby="li-cmp-title"><h3 id="li-cmp-title" class="li-title">${pic('gov')}${esc(bkk ? L('แขวงในจังหวัด', 'Khwaeng of the province') : L('อปท. ในจังหวัด', 'Local governments in the province'))}</h3>
       <p class="li-sub">${esc(L('จำนวน', 'By count'))}</p>${partsBar(types.map(x => ({label: L(x.t.th, x.t.en), value: x.n, color: color(x.t)})), {label: L('จำนวนตามชนิด', 'Count by type'), show: v => num(v)})}
-      <p class="li-sub">${esc(L('พื้นที่', 'By area'))}</p>${partsBar(types.map(x => ({label: L(x.t.th, x.t.en), value: x.area, color: color(x.t)})), {label: L('พื้นที่ตามชนิด', 'Area by type')})}</section>`);
+      <p class="li-sub">${esc(L('พื้นที่', 'By area'))}</p>${partsBar(types.map(x => ({label: L(x.t.th, x.t.en), value: x.area, color: color(x.t)})), {label: L('พื้นที่ตามชนิด', 'Area by type')})}${typeLists(u, list, types, color)}</section>`);
   }
   parts.push(characterBlock(code, character));
   parts.push(kpiCards(code, d, character, figureLevels));
