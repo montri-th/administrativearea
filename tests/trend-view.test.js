@@ -179,7 +179,7 @@ const at = (doc, a, p, part) => doc.areas[a].find(q => q[0] === p && (!part || q
 
 test('TS-66 files: the contract, the ids, the months and the places', () => {
   for (const [doc, id, start, end, places] of [[visitors, 'visitors', '2022-01', '2026-10', 77], [visitorsYear, 'visitors-year', '2019', '2026', 77],
-    [motorcycles, 'vehicles-new-motorcycle', '2022-01', '2026-02', 78], [allTypes, 'vehicles-new-all', '2022-01', '2026-02', 78],
+    [motorcycles, 'vehicles-new-motorcycle', '2022-01', '2026-10', 78], [allTypes, 'vehicles-new-all', '2022-01', '2026-10', 78],
     [companies, 'companies', '2020-01', '2026-11', 78], [capital, 'companies-capital', '2020-01', '2026-11', 78]]) {
     assert.ok(validTrend(doc, id), id);
     assert.deepEqual([doc.time.start, doc.time.end, Object.keys(doc.areas).length], [start, end, places], id);
@@ -206,7 +206,7 @@ test('TS-66 visitors: from January 2022, the latest 24 months as before, the yea
   assert.deepEqual([d.state, d.base.value, d.latest.value], ['down', 14576466, 14248853], 'Phuket 2025 against 2019');
 });
 
-test('TS-66 vehicles: motorcycles and every type, the country the sum of the provinces, July 2024 without a file', () => {
+test('TS-66 vehicles: motorcycles and every type, the country the sum of the provinces, every month measured', () => {
   for (const doc of [motorcycles, allTypes]) {
     const provinces = Object.keys(doc.areas).filter(a => a !== 'TH');
     doc.areas.TH.forEach((q, i) => {
@@ -214,9 +214,12 @@ test('TS-66 vehicles: motorcycles and every type, the country the sum of the pro
       if (rows.every(measured)) assert.equal(q[1], rows.reduce((s, r) => s + r[1], 0), `${doc.measure.id} ${q[0]}`);
       else assert.equal(q[2], 'no_data', `${doc.measure.id} ${q[0]}`);
     });
-    assert.deepEqual(at(doc, 'TH', '2024-07'), ['2024-07', null, 'no_data']);
-    assert.ok(doc.areas.TH.every(q => q[0] === '2024-07' || measured(q)), doc.measure.id);
+    assert.ok(doc.areas.TH.every(measured), doc.measure.id);
+    assert.ok(doc.notes.some(n => /ก\.ค\. 2567 · มี\.ค\.–ต\.ค\. 2569: .*ฐานข้อมูล CityMETER/.test(n)), `${doc.measure.id}: the months from the CityMETER database are named`);
   }
+  // July 2024 and March–October 2026 come from the CityMETER database (the DLT's open files lack them)
+  assert.deepEqual([at(allTypes, 'TH', '2024-07'), at(motorcycles, 'TH', '2024-07')], [['2024-07', 200405, 'measured'], ['2024-07', 143966, 'measured']]);
+  assert.deepEqual([at(allTypes, 'TH', '2026-10'), at(motorcycles, 'TH', '2026-10')], [['2026-10', 196315, 'measured'], ['2026-10', 139877, 'measured']]);
   for (const [a, row] of Object.entries(allTypes.areas)) {
     row.forEach((q, i) => { if (measured(q) && measured(motorcycles.areas[a][i])) assert.ok(q[1] >= motorcycles.areas[a][i][1], `${a} ${q[0]}: every type holds the motorcycles`); });
   }
