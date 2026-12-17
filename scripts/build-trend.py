@@ -39,14 +39,14 @@ git-excluded, each checked against .cache/sources/sources-read.json before it is
   data/trend/companies-capital.json         the registered capital of the new businesses, million baht, same months
 The RY1–3 of tab 24 must equal vehicles-new.json in every province-month both hold (the build stops if not).
 
-TS-68 · the province over time beyond its population, read the same way from tabs 31–33 (snapshot 16 December 2026):
+TS-68 · the province over time beyond its population, read the same way from tabs 31–33 (snapshots 16 December 2026; tabs 32–33 again 17 December 2026):
   data/trend/births-deaths.json             births and deaths notified to the civil register per calendar year (DOPA,
                                             published by NSO), 2011–2025, country + 77: a flow (S3), read part by part
-  data/trend/moves.json                     moves into and out of house registers per year from 2021, 77 provinces and
+  data/trend/moves.json                     moves into and out of house registers per year from 2012, 77 provinces and
                                             no national sum (moves between provinces cancel out): the source has no
-                                            moves-in figure for 2019–2020, and a reading needs every year of its window
+                                            moves-in figure for 2019–2020: those two years come from DOPA's tables NSO publishes as Excel, which equal the tab in every province and year from 2012
   data/trend/employment.json                people employed (NSO labour force survey), the mean of a year's four
-                                            quarters, thousand people, 2020–2024; a year with fewer quarters is not_yet
+                                            quarters, thousand people, 2020–2025; a year with fewer quarters is not_yet
   data/trend/electricity-residential.json   electricity sold to homes per year (Ministry of Energy, PEA and MEA), GWh,
                                             2018–2023, country + 77
   data/trend/electricity-business.json      the same for small, medium, large and specific business service together
@@ -778,7 +778,7 @@ def company_files(codes, boundary):
 NSO_URL = 'https://ns2-stathub.nso.go.th/'
 ENERGY_URL = 'https://gdcatalog.energy.go.th/dataset/7fc9e90f-0433-4612-81ab-7f1d689f9271'
 REGISTRY_FROM = '2011'  # Bueng Kan's first year: from here every province keeps one outline
-MOVES_FROM = '2021'  # the source has no moves-in for 2019–2020, and a reading needs every year of its window
+MOVES_FROM = '2012'  # every province-year from 2012 equals DOPA's tables NSO publishes as Excel (moves-in 2019–2020 taken from them, 17 Dec 2026); a reading needs every year of its window
 BUSINESS_CLASSES = ('electricity_use_small_general_service', 'electricity_use_medium_general_service',
                     'electricity_use_large_general_service', 'electricity_use_specific_business_service')
 ACCEPT_TS68 = [('births-deaths', 'TH', '2024', 'births', 462240), ('births-deaths', 'TH', '2024', 'deaths', 571646),
@@ -888,7 +888,7 @@ def context_files(codes, boundary):
                     'questionEn': 'Do more people move their registration into this province than out of it', 'table': True},
         'direction': YEARLY,
         'notes': ['ไม่มียอดประเทศ: การย้ายระหว่างจังหวัดหักกันเองเกือบหมด',
-                  'ต้นทางมีตัวเลขตั้งแต่ปี 2541 แต่ไม่มีตัวเลขย้ายเข้าปี 2562–2563 การอ่านทิศทางต้องมีตัวเลขครบทุกปีในช่วง ไฟล์จึงเริ่มปี 2564',
+                  'เริ่มปี 2555: ทุกจังหวัดทุกปีตั้งแต่ปีนี้ตรงกับตารางของกรมการปกครองที่สำนักงานสถิติแห่งชาติเผยแพร่เป็น Excel ย้ายเข้าปี 2562–2563 นำมาจากตารางนั้นเพราะชุดหลักไม่มี',
                   'ย้ายทะเบียนไม่เท่ากับย้ายที่อยู่จริง คนที่มาทำงานหรือเรียนโดยไม่ย้ายทะเบียนไม่อยู่ในตัวเลขนี้'],
     })
 

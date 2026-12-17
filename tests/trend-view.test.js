@@ -283,7 +283,7 @@ test('TS-66 sources: the provenance part names each source of the views shown', 
 
 /* ---------- TS-68 ---------- */
 test('TS-68 files: the contract, the ids, the years and the places', () => {
-  for (const [doc, id, start, end, country] of [[birthsDeaths, 'births-deaths', '2011', '2025', true], [moves, 'moves', '2021', '2025', false],
+  for (const [doc, id, start, end, country] of [[birthsDeaths, 'births-deaths', '2011', '2025', true], [moves, 'moves', '2012', '2025', false],
     [employment, 'employment', '2020', '2025', true], [homes, 'electricity-residential', '2018', '2023', true], [business, 'electricity-business', '2018', '2023', true]]) {
     assert.ok(validTrend(doc, id), id);
     assert.deepEqual([doc.time.grain, doc.time.start, doc.time.end], ['year', start, end], id);
@@ -306,20 +306,20 @@ test('TS-68 births and deaths: DOPA’s published national totals, the country t
   assert.deepEqual([d.state, d.base.value, d.latest.value], ['down', 736352, 416574]);
 });
 
-test('TS-68 moves: no national figure, from 2021 because the source lacks moves-in for 2019–2020, every year read', () => {
+test('TS-68 moves: no national figure, from 2012 with moves-in for 2019–2020 from the Excel tables, every year read', () => {
   for (const a of Object.keys(moves.areas)) assert.ok(moves.areas[a].every(q => q[2] === 'measured' || q[2] === 'measured_zero'), a);
-  assert.match(moves.notes.join(' '), /ไม่มีตัวเลขย้ายเข้าปี 2562–2563/);
-  assert.equal(chipFor(moves, 'KKN', ''), 'all');
+  assert.match(moves.notes.join(' '), /ย้ายเข้าปี 2562–2563 นำมาจากตารางนั้น/);
+  assert.equal(chipFor(moves, 'KKN', ''), '10y', 'fourteen years open on ten');
   assert.equal(chipFor(birthsDeaths, 'KKN', ''), '10y');
   assert.equal(chipFor(employment, 'KKN', ''), 'all');
   for (const part of ['in', 'out']) assert.notEqual(direction(moves, 'KKN', {chip: 'all', part}).state, 'insufficient', part);
 });
 
-test('TS-68 employment: the mean of four quarters, the last year not yet, an estimate; electricity: homes and businesses', () => {
+test('TS-68 employment: the mean of four quarters, every year whole to 2025, an estimate; electricity: homes and businesses', () => {
   const kkn = employment.areas.KKN;
-  assert.deepEqual(kkn.map(q => q[2]), ['measured', 'measured', 'measured', 'measured', 'measured', 'not_yet']);
+  assert.deepEqual(kkn.map(q => q[2]), ['measured', 'measured', 'measured', 'measured', 'measured', 'measured']);
   const provinces = Object.keys(employment.areas).filter(a => a !== 'TH');
-  for (const y of ['2020', '2024']) {
+  for (const y of ['2020', '2024', '2025']) {
     const sum = provinces.reduce((s, a) => s + employment.areas[a].find(q => q[0] === y)[1], 0);
     assert.equal(sum, employment.areas.TH.find(q => q[0] === y)[1], y);
   }
