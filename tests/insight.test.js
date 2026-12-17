@@ -218,3 +218,18 @@ test('Thailand (0.3.0): every province reachable from its type group; sums of th
   for (const id of ['li-mix-title', 'li-ckpi-title', 'li-conc-title', 'li-ccmp-title']) assert.ok(country.includes(`id="${id}"`), id);
 });
 
+
+test('a province lists the units of each type behind its own disclosure, each a button to the unit (owner 2026-12-17)', () => {
+  const ctx = withMeasure(context(), 'l:hotel');
+  const {index} = ctx;
+  for (const code of ['KKN', 'CMI', 'NMA']) {
+    const html = renderProvince(ctx, code);
+    const list = index.unitsByProvince.get(code) || [];
+    const lists = html.slice(html.indexOf('<div class="li-type-lists">'));
+    const types = new Set(list.map(i => index.units.type[i]));
+    assert.equal((lists.match(/<details class="li-mix-more li-type-list">/g) || []).length, types.size, code);
+    const ids = [...lists.matchAll(/data-action="open-unit" data-id="(\d+)"/g)].map(m => Number(m[1]));
+    assert.deepEqual([...ids].sort((a, b) => a - b), [...list].sort((a, b) => a - b), `${code}: every unit once`);
+    assert.doesNotMatch(lists, BROKEN);
+  }
+});

@@ -31,8 +31,9 @@ git-excluded, each checked against .cache/sources/sources-read.json before it is
                                             2019–2023 (tab 02_VISITORS_OTHER_PERIODS), the months added up from 2024; a
                                             quarter is never split into months, and the two agree on every quarter of
                                             2022–2023 (the build stops if not)
-  data/trend/vehicles-new-motorcycle.json   new motorcycles (RY12) per month, January 2022 – February 2026 (tab 24, the
-                                            DLT's monthly files), country + 77
+  data/trend/vehicles-new-motorcycle.json   new motorcycles (RY12) per month, January 2022 – October 2026 (tab 24: the
+                                            DLT's monthly files, and the CityMETER database for July 2024 and March –
+                                            October 2026, which the files lack), country + 77
   data/trend/vehicles-new-all.json          every Motor Vehicle Act type the file lists, added up, same months
   data/trend/companies.json                 businesses registered and dissolved per month (DBD, tab 23), January 2020 –
                                             November 2026, country + 77: a flow (S3), read part by part
@@ -621,6 +622,15 @@ def vehicle_type_files(cars, codes, boundary):
         if key in cells:
             problems.append(f'tab24: {key} twice')
         cells[key] = whole(num(r['new_red_plate']))
+    # A month comes from the DLT's open files or, where the files lack it, from the CityMETER database: never both
+    db_mark = 'ฐานข้อมูล CityMETER'
+    by_src = {}
+    for r in rows:
+        by_src.setdefault(r['period'], set()).add(r['source_file'].startswith(db_mark))
+    mixed = sorted(p for p, s in by_src.items() if len(s) > 1)
+    if mixed:
+        problems.append(f"tab24: {mixed} mix the DLT's files and the CityMETER database")
+    db_months = sorted(p for p, s in by_src.items() if s == {True})
     # RY1–3 of the DLT files = thai-auto-data in every province-month both hold
     same = 0
     for c in codes:
@@ -659,12 +669,26 @@ def vehicle_type_files(cars, codes, boundary):
     if same < 3700:
         problems.append(f'tab24: only {same} province-months agree with vehicles-new')
     gap = [p for p in months if cover[p] != 'measured']
-    gap_th = ' · '.join(f"{['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'][int(p[5:7]) - 1]} {int(p[:4]) + 543}" for p in gap)
+    th_month = lambda p: f"{['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'][int(p[5:7]) - 1]} {int(p[:4]) + 543}"
+    gap_th = ' · '.join(th_month(p) for p in gap)
+
+    def spans(ps):
+        out = []
+        for p in ps:
+            if out and months_between(out[-1][1], p)[1:2] == [p]:
+                out[-1][1] = p
+            else:
+                out.append([p, p])
+        return ' · '.join(th_month(a) if a == b else (f"{th_month(a).split()[0]}–{th_month(b)}" if a[:4] == b[:4] else f'{th_month(a)}–{th_month(b)}') for a, b in out)
     common = ['นับตามจังหวัดที่จดทะเบียน ไม่ใช่ที่ใช้รถ · รถใหม่ป้ายแดง',
               f'{gap_th}: ไฟล์ของกรมการขนส่งทางบกที่ลิงก์ชื่อเดือนนี้เป็นข้อมูลของปีก่อน จึงไม่มีข้อมูลเดือนนี้' if gap else None,
-              'รย.1–3 ในไฟล์ของกรมการขนส่งทางบกเท่ากับชุด รย.1–3 จาก thai-auto-data ทุกจังหวัดทุกเดือนที่มีทั้งสองแหล่ง']
-    src = snap_source(rec, 'กรมการขนส่งทางบก · สถิติรถจดทะเบียนใหม่รายเดือนรายจังหวัด (ชีตวิจัย Administrative area แท็บ 24_DLT_NEW_REGISTRATIONS_BY_TYPE)', url=DLT_URL,
-                      rights='ไฟล์ข้อมูลเปิดของกรมการขนส่งทางบก (gdcatalog.dlt.go.th)')
+              (f'{spans(db_months)}: ไฟล์เปิดของกรมการขนส่งทางบกไม่มีข้อมูลเดือนเหล่านี้ จึงใช้ฐานข้อมูล CityMETER ซึ่งนำเข้าสถิติรถจดทะเบียนใหม่ชุดเดียวกันจากเว็บของกรม · '
+               'อ่านเมื่อ 17 ธ.ค. 2569 ตรงกับไฟล์เปิดทุกจังหวัด ทุกประเภท ทุกเดือนที่มีทั้งสองแหล่ง') if db_months else None,
+              'รย.1–3 ในแท็บนี้เท่ากับชุด รย.1–3 จาก thai-auto-data ทุกจังหวัดทุกเดือนที่มีทั้งสองแหล่ง']
+    src = snap_source(rec, 'กรมการขนส่งทางบก · สถิติรถจดทะเบียนใหม่รายเดือนรายจังหวัด (ชีตวิจัย Administrative area แท็บ 24_DLT_NEW_REGISTRATIONS_BY_TYPE'
+                      + (': ไฟล์เปิดของกรม และฐานข้อมูล CityMETER ในเดือนที่ไฟล์เปิดไม่มี)' if db_months else ')'), url=DLT_URL,
+                      rights='ไฟล์ข้อมูลเปิดของกรมการขนส่งทางบก (gdcatalog.dlt.go.th)'
+                      + (' · เดือนที่ไฟล์เปิดไม่มี: สถิติที่กรมเผยแพร่บนเว็บ นำเข้าโดยฐานข้อมูล CityMETER' if db_months else ''))
 
     def doc(mid, th, en, seg_th, seg_en, areas, question, question_en, notes):
         return {
