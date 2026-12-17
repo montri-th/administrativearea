@@ -982,6 +982,185 @@ def context_files(codes, boundary):
     return files, problems
 
 
+HEALTH_URL = 'https://spd.moph.go.th/'
+HEALTH_SECTORS = ('ministry_of_public_health', 'other_ministries', 'state_enterprise', 'independent_organization',
+                  'local_government', 'private', 'other')
+
+
+def health_files(codes, boundary):
+    """Doctors and nurses by province and year (the Ministry of Public Health's health-resource reports, GIS Health):
+    the people the responding service units report, research tab 26 of the hospital sheet. The tab (10k rows, every
+    sector) is too large for the Drive export, so the snapshot tab26h keeps its province totals (sector all_reported)
+    read through the sheet's CSV view; its record names the whole tab's rows and SHA-256 and the check made then
+    (the sectors add up to the total in every province, profession and year). One file per profession; the nurses
+    change definition in 2022 (registered and technical nurses together)."""
+    code_of = province_codes()
+    problems, files = [], {}
+    rows, rec = snapshot('tab26h')
+    if rec.get('checks', {}).get('sectorsAddUp') is not True:
+        problems.append('tab26h: the record does not say the sectors add up to the totals')
+    cells = {}
+    for r in rows:
+        c = code_of.get(r['province_code'])
+        if not c:
+            problems.append(f"tab26h: unknown province code {r['province_code']}")
+            continue
+        k = (c, r['staff_type'], 'all_reported', r['period'])
+        if k in cells:
+            problems.append(f'tab26h: {k} twice')
+        cells[k] = r
+
+    def value(c, staff, sector, y):
+        r = cells.get((c, staff, sector, y))
+        if not r or r['status'] not in ('measured', 'measured_zero') or num(r['value']) is None:
+            return None
+        return num(r['value'])
+
+    years = sorted({k[3] for k in cells})
+    src = {'name': 'สำนักงานปลัดกระทรวงสาธารณสุข · รายงานทรัพยากรสาธารณสุข (GIS Health) แพทย์และพยาบาลรายจังหวัดรายปี (ชีตวิจัย Hospital แท็บ 26_HEALTH_WORKFORCE_YEAR)',
+           'url': HEALTH_URL,
+           'file': f"{rec['workbook']} · แท็บ {rec['tab']} · {rec['fullTab']['rows']:,} แถว อ่านยอดรวมทุกสังกัดรายจังหวัด {rec['rows']:,} แถว",
+           'retrievedAt': rec['exportSavedAt'], 'sha256': rec['fullTab']['csvSha256'],
+           'rights': 'เอกสารเผยแพร่ของสำนักงานปลัดกระทรวงสาธารณสุข อ้างแหล่งทุกครั้ง · ชีตวิจัยไม่ได้บันทึกสัญญาอนุญาตแยก'}
+    common = ['นับคนที่หน่วยบริการตอบแบบสำรวจทรัพยากรสาธารณสุข ไม่ใช่ทะเบียนผู้ประกอบวิชาชีพทั้งหมด จำนวนจึงขึ้นลงตามจำนวนหน่วยที่ตอบด้วย',
+              f'ยอดประเทศคือผลรวม {len(codes)} จังหวัด ปีที่บางจังหวัดไม่มีตัวเลขไม่มียอดประเทศ']
+    for fid, staff_by_year, th_, en_, segs, extra in [
+        ('health-doctors', lambda y: 'doctor', 'แพทย์ (ตามหน่วยบริการที่ตอบสำรวจ)', 'Doctors (as responding units report them)',
+         [('doctor', 'แพทย์ทุกสังกัดที่หน่วยบริการในจังหวัดรายงานในปีนั้น', 'Doctors of every sector the service units of the province report for the year', None)], []),
+        ('health-nurses', lambda y: 'registered_nurse' if y < '2022' else 'registered_nurse_and_technical_nurse',
+         'พยาบาล (ตามหน่วยบริการที่ตอบสำรวจ)', 'Nurses (as responding units report them)',
+         [('registered_nurse', 'พยาบาลวิชาชีพทุกสังกัดที่หน่วยบริการในจังหวัดรายงานในปีนั้น', 'Registered nurses of every sector the service units of the province report for the year', '2021'),
+          ('registered_nurse_and_technical_nurse', 'พยาบาลวิชาชีพรวมพยาบาลเทคนิค ตามที่ต้นทางรวมไว้ตั้งแต่ปี 2565', 'Registered and technical nurses together, as the source counts them from 2022', None)],
+         ['ตั้งแต่ปี 2565 ต้นทางนับพยาบาลวิชาชีพรวมพยาบาลเทคนิค จึงแยกเส้นที่ปี 2565 ห้ามอ่านส่วนต่างข้ามรอยต่อเป็นพยาบาลที่เพิ่มขึ้น']),
+    ]:
+        areas = {c: [] for c in codes}
+        th = []
+        for y in years:
+            staff = staff_by_year(y)
+            vals = []
+            for c in codes:
+                v = value(c, staff, 'all_reported', y)
+                areas[c].append(point(y, whole(v)) if v is not None else [y, None, 'no_data'])
+                vals.append(v)
+            th.append(point(y, whole(sum(vals))) if all(v is not None for v in vals) else [y, None, 'no_data'])
+        short = [(i, y, sum(1 for c in codes if areas[c][i][1] is not None)) for i, y in enumerate(years)]
+        short = [(y, n) for _, y, n in short if n < len(codes)]
+        gap_note = ('ปีที่ต้นทางมีตัวเลขไม่ครบทุกจังหวัด: ' + ' · '.join(f'{int(y) + 543} มี {n} จาก {len(codes)} จังหวัด' for y, n in short)
+                    + ' จังหวัดที่ไม่มีเป็นช่องว่าง ไม่ใช่ศูนย์') if short else None
+        segments, start = [], years[0]
+        for sid, d, d_en, until in segs:
+            end = until or years[-1]
+            segments.append({'id': sid.replace('_', '-'), 'from': start, 'to': end, 'definition': d, 'definitionEn': d_en})
+            start = str(int(end) + 1)
+        files[f'{fid}.json'] = dump({
+            'schema': SCHEMA,
+            'measure': {'id': fid, 'th': th_, 'en': en_, 'unit': 'คน', 'unitEn': 'people', 'denominator': None,
+                        'kind': 'S1', 'additive': True, 'stock': True},
+            'source': src,
+            'time': {'mode': 'YEAR', 'grain': 'year', 'start': years[0], 'end': years[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
+            'boundary': boundary,
+            'segments': segments,
+            'areas': {'TH': th, **areas},
+            'parents': {c: 'TH' for c in codes},
+            'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES,
+                        'question': f"{th_.split(' (')[0]}ในจังหวัดนี้มากขึ้นหรือน้อยลง",
+                        'questionEn': f"Does this province have more or fewer {en_.split(' (')[0].lower()} than before", 'table': True},
+            'direction': YEARLY,
+            'notes': common + ([gap_note] if gap_note else []) + extra,
+        })
+    return files, problems
+
+
+HSTAFF_ACCEPT = {'KKN': (321, 1717, 57, 663, 5766, 289), 'TH': (12516, 45099, 2049, 40856, 197130, 11169)}  # production province sums read on 17 Dec 2026 (facilities, full-time doctors and the units with them, part-time doctors, registered nurses and the units with them)
+
+
+def health_latest_file(codes):
+    """Doctors and nurses at each service unit's latest personnel round (GIS Health of the Ministry of Public Health),
+    added up by district, province and the country: at the owner's request the figure of an area is our sum of its
+    facilities, beside the ministry's yearly provincial tables (health-doctors.json, health-nurses.json). Snapshot hstaff
+    is the facility tab of the hospital research sheet; its record says the tab equals the snapshot row for row. Every
+    unit reports on its own date, so a sum is the latest round of each unit, never the figure of one year; a blank is
+    no figure, never 0."""
+    problems = []
+    rows, rec = snapshot('hstaff')
+    if rec.get('checks', {}).get('sheetParity') is not True:
+        problems.append('hstaff: the record does not say the research tab equals the snapshot')
+    known, acc, seen = set(codes), {}, set()
+
+    def add(key, r):
+        a = acc.setdefault(key, {'facilities': 0, 'withDoctors': 0, 'doctorsFullTime': 0, 'doctorsPartTime': 0, 'withNurses': 0,
+                                 'registeredNurses': 0, 'withTechnicalNurses': 0, 'technicalNurses': 0, 'snaps': []})
+        a['facilities'] += 1
+        has = False
+        if r['doctors_full_time'] != '':
+            a['withDoctors'] += 1
+            a['doctorsFullTime'] += int(r['doctors_full_time'])
+            a['doctorsPartTime'] += int(r['doctors_part_time'] or 0)
+            has = True
+        if r['registered_nurses'] != '':
+            a['withNurses'] += 1
+            a['registeredNurses'] += int(r['registered_nurses'])
+            has = True
+        if r['technical_nurses_status'] == 'listed' and r['technical_nurses'] != '':
+            a['withTechnicalNurses'] += 1
+            a['technicalNurses'] += int(r['technical_nurses'])
+        if has and r['personnel_snap_date']:
+            a['snaps'].append(r['personnel_snap_date'][:7])
+
+    for r in rows:
+        if r['main_code'] in seen:
+            problems.append(f"hstaff: {r['main_code']} twice")
+        seen.add(r['main_code'])
+        p, d = r['province_id'], r['district_code']
+        if p not in known or len(d) != 4 or d[:2] != r['province_code']:
+            problems.append(f"hstaff: {r['main_code']} has no province or district of this demo")
+            continue
+        for key in ('TH', p, f'{p}/D/{d}'):
+            add(key, r)
+    areas = {}
+    for key in sorted(acc, key=lambda k: (k != 'TH', k)):
+        a = acc[key]
+        snaps = sorted(a['snaps'])
+        areas[key] = {'facilities': a['facilities'],
+                      'withDoctors': a['withDoctors'], 'doctorsFullTime': a['doctorsFullTime'] if a['withDoctors'] else None,
+                      'doctorsPartTime': a['doctorsPartTime'] if a['withDoctors'] else None,
+                      'withNurses': a['withNurses'], 'registeredNurses': a['registeredNurses'] if a['withNurses'] else None,
+                      'withTechnicalNurses': a['withTechnicalNurses'],
+                      'technicalNurses': a['technicalNurses'] if a['withTechnicalNurses'] else None,
+                      'snapFrom': snaps[0] if snaps else None, 'snapTo': snaps[-1] if snaps else None}
+    for c, want in HSTAFF_ACCEPT.items():
+        a = areas.get(c) or {}
+        got = (a.get('facilities'), a.get('doctorsFullTime'), a.get('withDoctors'), a.get('doctorsPartTime'), a.get('registeredNurses'), a.get('withNurses'))
+        if got != want:
+            problems.append(f'hstaff: {c} {got} differs from the production province sums {want}')
+    missing = [c for c in codes if c not in areas]
+    if missing:
+        problems.append(f'hstaff: provinces without a facility {missing}')
+    src = {'name': f"กระทรวงสาธารณสุข · GIS Health หน้าบุคลากรรายสถานพยาบาล รอบล่าสุดของแต่ละแห่ง (ชีตวิจัย Hospital แท็บ {rec['tab']})",
+           'nameEn': "Ministry of Public Health · GIS Health, the personnel page of each service unit at its latest round (hospital research sheet)",
+           'url': 'https://gis-health.moph.go.th/healthmap/',
+           'file': f"{rec['workbook']} · แท็บ {rec['tab']} · {rec['rows']:,} แห่ง",
+           'retrievedAt': rec['exportSavedAt'], 'sha256': rec['csvSha256'],
+           'rights': 'ข้อมูลเผยแพร่ของกระทรวงสาธารณสุข อ้างแหล่งทุกครั้ง',
+           'note': 'รวมเองจากรายสถานพยาบาล รอบล่าสุดของแต่ละแห่ง (วันที่ต่างกันรายแห่ง)',
+           'noteEn': 'Our sum of the service units, each at its own latest round (dates differ by unit)'}
+    return {'health-latest.json': dump({
+        'schema': 'citymeter-health-latest/1',
+        'source': src,
+        'boundary': {'level': 'D', 'version': 'อำเภอตามรหัส 4 หลักของสถานพยาบาลในเดโม Hospital · 77 จังหวัด'},
+        'fields': {'facilities': 'สถานพยาบาลทั้งหมดในพื้นที่', 'withDoctors': 'แห่งที่มีตัวเลขแพทย์', 'withNurses': 'แห่งที่มีตัวเลขพยาบาลวิชาชีพ',
+                   'withTechnicalNurses': 'แห่งที่หน้าบุคลากรแสดงพยาบาลเทคนิค', 'snapFrom': 'เดือนของรอบที่เก่าที่สุดในยอดนี้',
+                   'snapTo': 'เดือนของรอบที่ใหม่ที่สุดในยอดนี้'},
+        'areas': areas,
+        'notes': ['ยอดของพื้นที่รวมเองจากรายสถานพยาบาล แต่ละแห่งรายงานคนละวัน จึงเป็นรอบล่าสุดของแต่ละแห่ง ไม่ใช่ตัวเลขของปีใดปีหนึ่ง และห้ามเทียบกับกราฟรายปีของกระทรวงเป็นปีเดียวกัน',
+                  'แพทย์ไม่เต็มเวลาอาจนับซ้ำข้ามแห่ง · พยาบาลวิชาชีพและพยาบาลเทคนิคอ่านตามชื่อแถวในหน้าบุคลากร (เลขตำแหน่งต่างกันตามประเภทสถานพยาบาล) · พยาบาลเทคนิครวมเฉพาะแห่งที่หน้าแสดงแถวนี้',
+                  'ช่องว่างคือไม่มีตัวเลข ไม่ใช่ศูนย์'],
+        'notesEn': ['An area figure is our sum of its service units; each unit reports on its own date, so it is the latest round of each unit, never one year, and never compared with the ministry yearly chart as the same year.',
+                    'Part-time doctors may count twice across units. Registered and technical nurses are read by the name of their row on the personnel page (the row number differs by type of unit); technical nurses are summed only where the page lists them.',
+                    'A blank is no figure, never 0.'],
+    })}, problems
+
+
 def sources_receipts():
     """The read record of the snapshots, for data/trend/sources-receipts.json: what was read, when, and its SHA-256."""
     record = json.loads((SRC / 'sources-read.json').read_text('utf-8'))
@@ -1053,6 +1232,12 @@ def province_files():
     files.update(more)
     problems += bad
     more, bad = context_files(codes, boundary)
+    files.update(more)
+    problems += bad
+    more, bad = health_files(codes, boundary)
+    files.update(more)
+    problems += bad
+    more, bad = health_latest_file(codes)
     files.update(more)
     problems += bad
     files['sources-receipts.json'] = sources_receipts()

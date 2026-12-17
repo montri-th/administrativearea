@@ -201,3 +201,19 @@ A projection of the people with an age in the register, five Decembers ahead, wi
 - **Display.** A projected figure is printed to three significant figures with «ราว» / “about”, a measured one in full. The chart draws the measured Decembers as the series line and the projected ones dashed over the band, on the projection's own ground: assets/theme.css `--proj-canvas` (the LDS `confidence` canvas of each theme), `--proj-band` and `--proj-line` (its 41-sample LUT, samples 3 and 40, the same on both themes; `js/scales.js` CONFIDENCE_SCALE, checked by `scripts/check-lds-parity.mjs`). Nothing is drawn after December 2030.
 - **Rebuild.** `python3 -I scripts/build-projection.py --crosswalk <hub>/.cache/crosswalk` after `scripts/build-trend.py` (it reads the same `.cache/population-trend`), then `--check` (byte for byte). Needs numpy. A new December in production moves the base and the backtest by one year.
 - **Limits.** The register counts where people are registered, not where they live. Every start of the backtest lies across COVID-19, and five years ahead rests on one start. Children have been projected high in most starts (births fell faster than the damped trend). The band is a record of past misses, not a promise. A projection is no proof of spending, a market, sales or footfall.
+
+## 18. Doctors and nurses (0.7.2, time-series plan TS-99)
+
+Two sources, two files each with its own label; they are never joined into one line and never read as the same year.
+
+| File | What it holds | Source | Boundary |
+| --- | --- | --- | --- |
+| `data/trend/health-doctors.json` | doctors by province and year, 2015–2024 | Ministry of Public Health, health-resource reports (GIS Health), research tab 26 of the hospital sheet | 77 provinces; the country is their sum only in a year every province has a figure |
+| `data/trend/health-nurses.json` | registered nurses 2015–2021; registered and technical nurses together 2022–2024 (two segments) | the same | the same |
+| `data/trend/health-latest.json` | our sum of each service unit's latest personnel round: full-time and part-time doctors, registered and technical nurses, with the number of units behind each figure and the months of the oldest and newest round | GIS Health personnel page of each unit, read from CityMETER production on 17 Dec 2026 and arranged in research tab 27 of the hospital sheet (12,516 units) | the 928 districts by the unit's district code, the 77 provinces and the country |
+
+- The yearly tables count the people the responding service units report, so a year can rise or fall with the number of units that answered. 2019 has figures for 4 provinces only; nurses miss 2 provinces in 2015. A missing figure is `no_data`, never 0.
+- The sectors of tab 26 add up to the total in every province, profession and year (read 17 Dec 2026, 10,160 rows); the snapshot keeps the totals (`sector = all_reported`, 1,392 cells).
+- The latest sums: each unit reports on its own date (2015–2026, most in 2025–2026), so the sum is the latest round of each unit, never one year's figure. Part-time doctors can count at more than one unit. Registered and technical nurses are read by the name of their row on the unit's personnel page, because the row number differs by type of unit; technical nurses are summed only where the page lists them.
+- Checks: the research tab equals the snapshot cell for cell; the country and Khon Kaen equal production's own sums of the same rounds. Production places a unit in a district by its point while this file uses the unit's district code, so 40 provinces differ from production by a few units (the country is the same).
+
