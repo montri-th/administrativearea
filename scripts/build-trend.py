@@ -1185,6 +1185,87 @@ def health_latest_file(codes):
     })}, problems
 
 
+CONDO_URL = 'https://www.dol.go.th/'
+CONDO_ACT_YEAR = 1979  # the Condominium Act B.E. 2522: a registration dated before it is left out and counted in a note
+# read on 18 Dec 2026 from the snapshot by a separate script: registrations, with a date, dated before the Act, and the
+# country's registrations in 2020–2024 (every dated row, a province named or not)
+CONDO_ACCEPT = {'registrations': 7181, 'dated': 7170, 'beforeAct': 6, 'TH': {'2020': 206, '2021': 130, '2022': 149, '2023': 186, '2024': 143}}
+
+
+def condo_files(codes, boundary):
+    """Condominiums registered with the Department of Lands by year, by province and in the country (at the owner's
+    request, 18 Dec 2026): one row per condominium on the department's page for it (research tab 16 of the condominium
+    sheet), counted in the year of its registration date. A registration whose page names no province counts in the
+    country only, so the country is more than the sum of the provinces by that many; a date before the Condominium Act is
+    left out. The latest registration read ends the series: its year is not complete, so it is not_yet."""
+    code_of = province_codes()
+    problems, files = [], {}
+    rows, rec = snapshot('dolcondo16')
+    reg = [r for r in rows if r['measure'] == 'condominium_registration']
+    if len({r['place_key'] for r in reg}) != len(reg):
+        problems.append('dolcondo16: a condominium twice')
+    dated, before, uncoded = [], 0, 0
+    for r in reg:
+        if r['value_status'] != 'measured':
+            continue
+        d = r['period']
+        if not (len(d) == 10 and d[4] == d[7] == '-' and (d[:4] + d[5:7] + d[8:]).isdigit()):
+            problems.append(f'dolcondo16: registration date {d!r}')
+            continue
+        if int(d[:4]) < CONDO_ACT_YEAR:
+            before += 1
+            continue
+        c = code_of.get(r['province_code']) if r['province_code'] else None
+        if r['province_code'] and not c:
+            problems.append(f"dolcondo16: unknown province code {r['province_code']}")
+            continue
+        uncoded += c is None
+        dated.append((d, c))
+    no_date = len(reg) - len(dated) - before
+    last = max(d for d, _ in dated)
+    years = [str(y) for y in range(int(min(d for d, _ in dated)[:4]), int(last[:4]) + 1)]
+    open_year = last[:4] if last[5:] != '12-31' else None
+    by_area, th_n = {}, {}
+    for d, c in dated:
+        th_n[d[:4]] = th_n.get(d[:4], 0) + 1
+        if c:
+            by_area[(c, d[:4])] = by_area.get((c, d[:4]), 0) + 1
+    got = {'registrations': len(reg), 'dated': len(dated) + before, 'beforeAct': before, 'TH': {y: th_n.get(y, 0) for y in CONDO_ACCEPT['TH']}}
+    if got != CONDO_ACCEPT:
+        problems.append(f'condo: the acceptance figures moved {got}')
+    if sum(by_area.values()) + uncoded != len(dated):
+        problems.append('condo: the provinces and the unnamed do not add up to the country')
+
+    def series(get):
+        return [[y, None, 'not_yet'] if y == open_year else point(y, get(y)) for y in years]
+    th_month = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
+    notes = ['นับจากหน้าข้อมูลอาคารชุดรายแห่งบนเว็บกรมที่ดิน หนึ่งรายการต่อการจดทะเบียนอาคารชุดหนึ่งครั้ง ตามวันจดทะเบียน ไม่ใช่จำนวนห้องชุดหรือโครงการที่เปิดขาย',
+             'รายการคืออาคารชุดที่หน้าเว็บของกรมที่ดินแสดงอยู่ อาคารชุดที่เลิกไปแล้วอาจไม่อยู่ในรายการ',
+             f'{uncoded:,} รายการต้นทางไม่ระบุจังหวัด นับในยอดประเทศเท่านั้น ยอดประเทศจึงมากกว่าผลรวมรายจังหวัด',
+             f'{before:,} รายการลงวันจดทะเบียนก่อนมีพระราชบัญญัติอาคารชุด พ.ศ. 2522 และ {no_date:,} รายการต้นทางไม่แสดงวันจดทะเบียน ไม่นับทั้งสองกลุ่ม']
+    if open_year:
+        notes.append(f'วันจดทะเบียนล่าสุดที่อ่านได้คือ {int(last[8:])} {th_month[int(last[5:7]) - 1]} {int(last[:4]) + 543} ปี {int(open_year) + 543} จึงยังไม่ครบปีและยังไม่แสดงตัวเลข')
+    files['condo-registrations.json'] = dump({
+        'schema': SCHEMA,
+        'measure': {'id': 'condo-registrations', 'th': 'อาคารชุดจดทะเบียนใหม่', 'en': 'Condominiums registered', 'unit': 'แห่ง', 'unitEn': 'condominiums',
+                    'denominator': None, 'kind': 'S1', 'additive': True},
+        'source': snap_source(rec, 'กรมที่ดิน · ข้อมูลอาคารชุดรายแห่ง วันจดทะเบียนอาคารชุด (ชีตวิจัย Condominium แท็บ 16_PLACE_HISTORY_DOL_CONDO)', CONDO_URL,
+                              'หน้าเผยแพร่สาธารณะของกรมที่ดิน อ้างแหล่งทุกครั้ง · ชีตวิจัยไม่ได้บันทึกสัญญาอนุญาตแยก'),
+        'time': {'mode': 'YEAR', 'grain': 'year', 'start': years[0], 'end': years[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
+        'boundary': boundary,
+        'segments': [{'id': 'dol-condominium-pages', 'from': years[0], 'to': years[-1],
+                      'definition': 'อาคารชุดที่จดทะเบียนกับกรมที่ดินในปีนั้น ตามวันจดทะเบียนในหน้าข้อมูลอาคารชุดรายแห่งของกรมที่ดิน และจังหวัดที่หน้านั้นระบุ',
+                      'definitionEn': 'Condominiums registered with the Department of Lands that year, by the registration date and the province on the department’s page for each condominium'}],
+        'areas': {'TH': series(lambda y: th_n.get(y, 0)), **{c: series(lambda y, c=c: by_area.get((c, y), 0)) for c in codes}},
+        'parents': {c: 'TH' for c in codes},
+        'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES, 'question': 'อาคารชุดจดทะเบียนใหม่ในจังหวัดนี้มากขึ้นหรือน้อยลง',
+                    'questionEn': 'Are more or fewer condominiums registered in this province than before', 'table': True},
+        'direction': YEARLY,
+        'notes': notes,
+    })
+    return files, problems
+
+
 def sources_receipts():
     """The read record of the snapshots, for data/trend/sources-receipts.json: what was read, when, and its SHA-256."""
     record = json.loads((SRC / 'sources-read.json').read_text('utf-8'))
@@ -1262,6 +1343,9 @@ def province_files():
     files.update(more)
     problems += bad
     more, bad = health_latest_file(codes)
+    files.update(more)
+    problems += bad
+    more, bad = condo_files(codes, boundary)
     files.update(more)
     problems += bad
     files['sources-receipts.json'] = sources_receipts()
