@@ -47,6 +47,7 @@ export const TREND_FILES = Object.freeze({
   companies: 'data/trend/companies.json', capital: 'data/trend/companies-capital.json',
   birthsDeaths: 'data/trend/births-deaths.json', moves: 'data/trend/moves.json', employment: 'data/trend/employment.json',
   electricityHome: 'data/trend/electricity-residential.json', electricityBusiness: 'data/trend/electricity-business.json',
+  condo: 'data/trend/condo-registrations.json',
   revenue: 'data/trend/local-revenue.json',
 });
 /**
@@ -93,6 +94,9 @@ export const TREND_BLOCKS = Object.freeze([
   {key: 'revenue', icon: 'wallet', country: false, variants: [
     {id: 'local-revenue', file: TREND_FILES.revenue, label: ['', ''], th: 'รายได้ อปท. รายปีงบประมาณ', en: 'Local-government revenue by fiscal year', unit: ['ล้านบาท', 'million baht']},
   ]},
+  {key: 'condo', icon: 'building', country: true, variants: [
+    {id: 'condo-registrations', file: TREND_FILES.condo, label: ['', ''], th: 'อาคารชุดจดทะเบียนใหม่รายปี', en: 'Condominiums registered by year', unit: ['แห่ง', 'condominiums']},
+  ]},
 ]);
 
 /** “เลิก” as the source counts it, under every chart and table of the businesses (a definition, not a caveat). */
@@ -105,8 +109,13 @@ export const MOVES_LINE = Object.freeze({
   th: 'ย้ายเข้า ย้ายออก = การแจ้งย้ายตามทะเบียนบ้าน ไม่ใช่จำนวนคนที่อยู่จริง',
   en: 'Moved in, moved out = moves notified to house registers, not the people who live there',
 });
+/** What a registration is, under the chart and table of the condominiums: one registration, not units for sale. */
+export const CONDO_LINE = Object.freeze({
+  th: 'จดทะเบียน = อาคารชุดที่จดทะเบียนกับกรมที่ดินในปีนั้น นับหนึ่งรายการต่อการจดทะเบียน ไม่ใช่จำนวนห้องชุดหรือโครงการที่เปิดขาย',
+  en: 'Registered = condominiums registered with the Department of Lands that year, one per registration, not units or projects on sale',
+});
 /** The definition line a flow carries under its chart and table, by measure id. */
-export const DEFINE_LINES = Object.freeze({companies: DISSOLVED_LINE, moves: MOVES_LINE});
+export const DEFINE_LINES = Object.freeze({companies: DISSOLVED_LINE, moves: MOVES_LINE, 'condo-registrations': CONDO_LINE});
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
@@ -225,5 +234,6 @@ export function trendSources(docs, {country = false, lang = 'th'} = {}) {
   if (docs?.employment) out.push(e ? 'National Statistical Office labour force survey' : 'สำนักงานสถิติแห่งชาติ การสำรวจภาวะการทำงาน');
   if (docs?.electricity) out.push(e ? 'Ministry of Energy (PEA and MEA)' : 'สำนักงานปลัดกระทรวงพลังงาน (ฐาน กฟภ. และ กฟน.)');
   if (docs?.revenue && !country) out.push(e ? 'Department of Local Administration' : 'กรมส่งเสริมการปกครองท้องถิ่น');
+  if (docs?.condo) out.push(e ? `Department of Lands condominium pages, read ${dateLabel(docs.condo.source.retrievedAt, lang)}` : `กรมที่ดิน ข้อมูลอาคารชุดรายแห่ง อ่าน ${dateLabel(docs.condo.source.retrievedAt, lang)}`);
   return out.length ? (e ? `over time: ${out.join(' · ')}` : `แนวโน้ม: ${out.join(' · ')}`) : '';
 }

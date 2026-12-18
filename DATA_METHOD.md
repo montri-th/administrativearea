@@ -217,3 +217,14 @@ Two sources, two files each with its own label; they are never joined into one l
 - The latest sums: each unit reports on its own date (2015–2026, most in 2025–2026), so the sum is the latest round of each unit, never one year's figure. Part-time doctors can count at more than one unit. Registered and technical nurses are read by the name of their row on the unit's personnel page, because the row number differs by type of unit; technical nurses are summed only where the page lists them.
 - Checks: the research tab equals the snapshot cell for cell; the country and Khon Kaen equal production's own sums of the same rounds. Production places a unit in a district by its point while this file uses the unit's district code, so 40 provinces differ from production by a few units (the country is the same).
 
+## 19. Condominiums registered (0.8.0)
+
+| File | What it holds | Source | Boundary |
+| --- | --- | --- | --- |
+| `data/trend/condo-registrations.json` | condominiums registered by year, 1980 to the year of the latest registration read (a flow, one bar a year) | Department of Lands, the page for each condominium on www.dol.go.th, arranged in research tab 16 of the condominium sheet (7,181 condominiums, read by the research team on 17 Dec 2026) | 77 provinces by the province the page names; the country is every dated registration |
+
+- One registration counts once, in the year of its registration date. It is not the number of units, and not projects launched or on sale.
+- 38 pages name no province: they count in the country only, so the country is more than the sum of the provinces by that many. 6 pages carry a date before the Condominium Act of 1979 and 11 show no date: neither counts.
+- The latest registration read is 30 Sep 2025, so 2025 is `not_yet`, never a low year. A province with no registration in a year is a measured 0 (the pages are the whole list the department shows), but a condominium that has ended may no longer have a page.
+- Checks: the snapshot equals its read record (bytes, rows, columns); the build stops when the registrations (7,181), the dated ones (7,170), those before the Act (6) or the country's 2020–2024 figures (206 · 130 · 149 · 186 · 143) move.
+

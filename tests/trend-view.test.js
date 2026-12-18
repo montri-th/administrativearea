@@ -145,9 +145,9 @@ function ctxFor(level, province = '', unit = -1, docs = {}) {
     trend: level === 'unit' ? null : (html ? {html, sources: trendSources(docs, {country: at === 'TH', lang: 'th'})} : null)};
 }
 
-test('a province shows ten blocks (TS-50 adds the projection, TS-68 four more), each its own unit, the cards link to them, one provenance line', () => {
+test('a province shows eleven blocks (TS-50 adds the projection, TS-68 four more, the condominiums one), each its own unit, the cards link to them, one provenance line', () => {
   const docs = {population: popDoc('KKN'), projection: readJSON(projectionFile('KKN')), visitors, vehicles, companies, revenue,
-    births: birthsDeaths, moves, employment, electricity: homes};
+    births: birthsDeaths, moves, employment, electricity: homes, condo: readJSON(TREND_FILES.condo)};
   const html = renderProvince(ctxFor('province', 'KKN', -1, docs), 'KKN');
   for (const b of TREND_BLOCKS) assert.ok(html.includes(`id="trend-${b.key}"`), b.key);
   for (const key of ['population', 'visitors', 'vehicles', 'revenue']) assert.ok(html.includes(`data-action="trend-jump" data-id="${key}"`), key);
@@ -171,6 +171,27 @@ test('English: the section speaks English and years are Christian era', () => {
   const html = trendSection({population: popDoc('KKN'), visitors, vehicles, companies, revenue}, 'KKN', {lang: 'en', nameOf: a => (a === 'TH' ? 'Thailand' : 'Khon Kaen')});
   assert.match(text(html), /Over time/);
   assert.ok(!/[ก-๙]/.test(text(html).replace(/Khon Kaen/g, '')), 'no Thai left in the English section');
+});
+
+test('condominiums: registrations by year from the land department, the open year not yet, the definition under the chart, the country holds the unnamed', () => {
+  const condo = readJSON(TREND_FILES.condo);
+  assert.ok(validTrend(condo, 'condo-registrations'));
+  assert.equal(condo.measure.kind, 'S1');
+  assert.ok(!condo.measure.stock, 'a flow: years are summed, never averaged');
+  assert.deepEqual(condo.areas.TH.at(-1).slice(1), [null, 'not_yet'], 'the year of the latest registration read is not complete');
+  for (const y of ['2020', '2024']) {
+    const provinces = Object.keys(condo.parents).reduce((s, c) => s + condo.areas[c].find(q => q[0] === y)[1], 0);
+    assert.ok(condo.areas.TH.find(q => q[0] === y)[1] >= provinces, y);
+  }
+  const block = TREND_BLOCKS.find(b => b.key === 'condo');
+  assert.ok(block.country, 'the country view shows it too');
+  const th = text(trendBlock(block, condo, 'KKN', {}));
+  assert.match(th, /จดทะเบียน = อาคารชุดที่จดทะเบียนกับกรมที่ดินในปีนั้น/);
+  const en = text(trendBlock(block, condo, 'KKN', {lang: 'en', nameOf: () => 'Khon Kaen'}));
+  assert.match(en, /Registered = condominiums registered with the Department of Lands/);
+  assert.ok(!/[ก-๙]/.test(en), 'no Thai left in the English block');
+  assert.match(trendSources({condo}, {lang: 'th'}), /กรมที่ดิน ข้อมูลอาคารชุดรายแห่ง อ่าน/);
+  assert.ok(!/[ก-๙]/.test(trendSources({condo}, {country: true, lang: 'en'})), 'the English provenance part is English');
 });
 
 /* ---------- TS-66 ---------- */
