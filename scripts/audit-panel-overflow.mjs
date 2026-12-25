@@ -115,10 +115,13 @@ for (const v of views) {
   await page.evaluate(() => document.querySelectorAll('#panel-view details').forEach(d => { d.open = true; }));
   for (const f of await page.evaluate(() => window.__auditPanel())) issues.push({view: `${v.level}:${v.id ?? ''}:${v.m}`, ...f});
 }
+// (0.15.2) on the English page, every sentence the dictionary could not turn into English while the views were open
+const untranslated = cfg.lang === 'en' ? await page.evaluate(() => [...(window.__citymeterI18n?.missing || [])]) : [];
 await browser.close();
-const report = {checkedAt: new Date().toISOString(), base: BASE, config: cfg, views: views.length, issues: issues.length, pageErrors: errors, found: issues.slice(0, 500)};
+const report = {checkedAt: new Date().toISOString(), base: BASE, config: cfg, views: views.length, issues: issues.length, untranslated: untranslated.length, pageErrors: errors, found: issues.slice(0, 500), words: untranslated.slice(0, 200)};
 mkdirSync(dirname(out), {recursive: true});
 writeFileSync(out, JSON.stringify(report, null, 1));
-console.log(`layout audit ${cfg.lang} ${cfg.viewport.width}×${cfg.viewport.height}: ${views.length} views, ${issues.length} issues → ${out}`);
+console.log(`layout audit ${cfg.lang} ${cfg.viewport.width}×${cfg.viewport.height}: ${views.length} views, ${issues.length} issues${cfg.lang === 'en' ? `, ${untranslated.length} untranslated` : ''} → ${out}`);
+for (const w of untranslated.slice(0, 10)) console.log(`  untranslated: ${w.slice(0, 160)}`);
 for (const f of issues.slice(0, 10)) console.log(`  ${f.view} ${f.k} ${f.card || ''} ${f.el || ''} ${f.by ?? ''}`);
-process.exit(issues.length || errors.length ? 1 : 0);
+process.exit(issues.length || errors.length || untranslated.length ? 1 : 0);

@@ -54,6 +54,10 @@ test('the block: bars where a year reaches 1 %, a sentence always, the limits al
   assert.ok(!rangsit.includes('trend-svg') && rangsit.includes('ดูเป็นตาราง'), 'an empty chart is not drawn; the table stays');
   assert.match(text(rangsit), /พื้นที่ใหญ่กว่าที่หน่วยนี้อยู่: จังหวัดปทุมธานี มากสุดปี 2554/);
   for (const at of ['PTE', 'PTE/M/03130301', 'BKK/S/100703']) assert.ok(!/[ก-๙]/.test(text(floodBlock(FLOOD_BLOCK, doc, at, {lang: 'en', nameOf: () => 'Here', larger: [{at: 'PTE', name: 'Pathum Thani'}]}))), at);
+  // a local government has no English name: on the English page it stays Thai inside its own span, never loose in the sentence
+  const named = floodBlock(FLOOD_BLOCK, doc, 'AYA/M/06140803', {lang: 'en', nameOf: () => 'อบต.กุฎี', larger: [{at: 'AYA/D/1408', name: 'อำเภอผักไห่'}]});
+  assert.equal((named.match(/<p class="trend-summary[^"]*">[^<]*<span lang="th" translate="no">[^<]+<\/span>/g) || []).length, 2);
+  assert.ok(!/[ก-๙]/.test(named.replace(/<span lang="th" translate="no">[^<]*<\/span>/g, '').replace(/<[^>]*>/g, m => m.replace(/[ก-๙.]/g, '')).split('trend-legend')[0].split('<svg')[0]));
   assert.ok(!/[ก-๙]/.test(floodSource(doc, 'en')));
   assert.equal(floodBlock(FLOOD_BLOCK, null, 'PTE'), '', 'without the file the block is left out');
 });

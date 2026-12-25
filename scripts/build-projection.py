@@ -74,7 +74,7 @@ GATE = {
     # the criteria are the owner's figures, unchanged; what the coverage is counted on changed with the wider bands, and the owner decides it too
     'coverageBasis': {'on': 'every start since December 2010 (data/trend/population-projection-record.json)', 'was': 'the starts December 2020 – 2023',
                       'why': 'four starts, all across COVID-19, made the bands too narrow: over every start since December 2010 they held 55–83 % of the actual figures by age group and horizon, 60 and over 55–65 %',
-                      'status': 'proposed', 'setBy': None, 'setAt': None},
+                      'status': 'owner-set', 'setBy': 'owner', 'setAt': '2026-12-25T17:37:00+07:00'},
     'criteria': [
         {'id': 'district-total-mdape', 'th': 'อำเภอ ยอดรวม คลาดกลาง ≤ 1.5%', 'max': 0.015},
         {'id': 'province-total-mdape', 'th': 'จังหวัด ยอดรวม คลาดกลาง ≤ 1%', 'max': 0.01},
