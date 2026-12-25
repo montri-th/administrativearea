@@ -228,3 +228,12 @@ Two sources, two files each with its own label; they are never joined into one l
 - The latest registration read is 30 Sep 2025, so 2025 is `not_yet`, never a low year. A province with no registration in a year is a measured 0 (the pages are the whole list the department shows), but a condominium that has ended may no longer have a page.
 - Checks: the snapshot equals its read record (bytes, rows, columns); the build stops when the registrations (7,181), the dated ones (7,170), those before the Act (6) or the country's 2020–2024 figures (206 · 130 · 149 · 186 · 143) move.
 
+## 20. Subdistrict outlines for the family (citymeter-shell 0.8.0)
+
+`data/subdistricts/<CODE>.json` is a shared set: the other demos read one province by URL on the same site when a reader opens a district (`js/shell/subareas.js`). This page does not read it.
+
+- What a file holds: the code, Thai name, English name, area and label point of every district and subdistrict of the province, and the outline of every subdistrict. 77 provinces, 928 districts, 7,436 subdistricts. The first four digits of a subdistrict code are its district; the edge of a district is the outer edge of its subdistricts, so it has no outline of its own.
+- Source: the outlines CityMETER · Pharmacy publishes (`data/frames/`, commit `d23ef7d`, read from the CityMETER boundaries on 23 Oct 2026, simplified once for the whole country with shared edges kept shared). The coordinates are the same, rounded to whole numbers of 0.00001 degree and written as steps from the point before, about a quarter of the GeoJSON. The area is the value of the CityMETER base, never computed from the simplified outline.
+- English names: all district names and 267 subdistrict names come from CityMETER · Population (commit `d1a74b3`), each only where the code and the Thai name are the same. 23 subdistricts have no English name in either and keep their Thai name: never a translation made here.
+- An outline is for navigation and for counting points, never an official boundary certificate.
+- Rebuild: `scripts/build-subdistricts.py` (the command is at the top of the file; `--check` compares every byte). It writes nothing when a province, a district or a subdistrict is missing. `tests/subdistricts.test.js` checks the counts, the codes, that every outline closes and that a label stands in its own subdistrict.
