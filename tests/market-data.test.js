@@ -30,7 +30,7 @@ test('the files: one index, the country with its 77 provinces, and an area pack 
   for (const folder of ['areas', 'points']) assert.deepEqual(readdirSync(join(ROOT, DIR, folder)).sort(), codes.map(c => `${c}.json`));
   assert.ok(size(`${DIR}/index.json`) <= 400_000, 'index.json');
   for (const c of codes) {
-    assert.ok(size(`${DIR}/areas/${c}.json`) <= 300_000, `areas/${c}`);
+    assert.ok(size(`${DIR}/areas/${c}.json`) <= 320_000, `areas/${c}`);
     assert.ok(size(`${DIR}/points/${c}.json`) <= 1_200_000, `points/${c}`);
     assert.deepEqual([pack(c).schema, pack(c).province, points(c).schema, points(c).province], ['citymeter-market/1', c, 'citymeter-market/1', c]);
   }
@@ -175,11 +175,10 @@ test('similar areas and the range among them: twenty of the same level, a range 
   assert.equal(area('BKK').sx, 1);
   // the neighbours of a district exist, in their own province's pack
   for (const s of area('KKN/D/4001').s) assert.ok(area(s)?.n, s);
-  // the first three are also written by name, Thai and English, on provinces and districts: a page that holds no file of
-  // another province can still print them; subdistricts carry none (the pack of Nakhon Ratchasima would pass its limit)
-  assert.deepEqual(index.similar.named, {P: 3, D: 3, S: 0});
+  // the first three are also written by name, Thai and English, at every level: a page that holds no file of another
+  // province can still print them
+  assert.deepEqual(index.similar.named, {P: 3, D: 3, S: 3});
   for (const c of codes) for (const [address, r] of Object.entries(pack(c).areas)) {
-    if (address.includes('/S/')) { assert.equal(r.sn, undefined, address); continue; }
     const a = area(address);
     assert.deepEqual(r.sn, a.s.slice(0, 3).map(s => [area(s).n, area(s).e ?? null]), `${address}: the names of its first three similar areas`);
   }

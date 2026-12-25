@@ -9,9 +9,9 @@ from pack import tidy
 
 dumps = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
 DAY = ['st', 'un', 'fw', 'op', 'bd', 'rm', 'of', 'tr', 'tp', 'vi']
-# How many of an area's similar areas are also written by name (`sn`: [Thai, English]). Subdistricts carry none: with three
-# names on each of them the pack of Nakhon Ratchasima would be 316,117 bytes, over the 300,000 an area pack may be.
-NAMED = {'P': 3, 'D': 3, 'S': 0}
+# How many of an area's similar areas are also written by name (`sn`: [Thai, English]): three at every level. With the names
+# on its subdistricts the largest area pack (Nakhon Ratchasima) is about 316 KB, so an area pack may be 320,000 bytes.
+NAMED = {'P': 3, 'D': 3, 'S': 3}
 
 
 def record(b, i):

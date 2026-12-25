@@ -8,7 +8,7 @@ import near as N
 import points as Pt
 import signals as S
 
-W_NAMED = {'P': 3, 'D': 3, 'S': 0}       # write.NAMED, repeated here because write imports this module
+W_NAMED = {'P': 3, 'D': 3, 'S': 3}       # write.NAMED, repeated here because write imports this module
 SITE = 'CityMETER · '
 
 

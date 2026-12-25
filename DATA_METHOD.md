@@ -256,7 +256,7 @@ One question for a shop owner: who is in this area, by day and by night, what pr
 | --- | --- | --- |
 | `index.json` | the vocabulary: the 47 datasets with their words, grade, mode, hours and what stands near them; the percentile tables; the hour rules; household spending; sources and dates | 400 KB (310 KB) |
 | `TH.json` | the country and the 77 provinces | 300 KB |
-| `areas/<CODE>.json` | a province, its districts and its subdistricts (77 files; 8,442 areas with the country) | 300 KB (Nakhon Ratchasima 280 KB) |
+| `areas/<CODE>.json` | a province, its districts and its subdistricts (77 files; 8,442 areas with the country) | 320 KB (Nakhon Ratchasima 316 KB) |
 | `points/<CODE>.json` | the points the demos already publish, the neighbourhoods and the centres with a shop list (77 files, 304,872 points in 40 sets) | 1.2 MB (Bangkok 979 KB) |
 
 The records are written small (counts as a list in the order of `index.order`, ranges by threes in the order of `index.ranged`, areas by code, points as steps of 0.00001 degree); `scripts/market/decode.mjs` gives back the record of the contract and is what the tests read through.
@@ -293,7 +293,7 @@ The records are written small (counts as a list in the order of `index.order`, r
 - Each feature is scaled by its median and interquartile range within the level, clipped at ±5 and weighted (residents 2.2 · rooms 1.6 · density 1.3 · malls 1.3 · workers 1.2 · distance 1.0 · students 0.8 · older people 0.5 · private students 0.5 · children 0.4 · home price 0.4 · room price 0.4); a price nobody records is read as the middle of the same density class. The 20 nearest by Euclidean distance are kept, looked for only in the density classes that touch the area's own (cuts at 60, 150, 400, 1,500 and 5,000 people per km²), so a Bangkok district is read among dense urban districts.
 - The weights are a judgement, tuned on two tests: how well the count of nine registers in an area is met by the median of its 20 areas (mean absolute log10 error: districts 0.140 against 0.190 with residents alone, subdistricts 0.103 against 0.145), and reading twenty results by eye. Where the 20th area is farther than 6.7 (provinces), 4.9 (districts) or 3.9 (subdistricts), the error doubles: the area gets `sx` and no range (8 provinces, 19 districts of which 10 in Bangkok, 152 subdistricts).
 - `x` is the 25th percentile, the median and the 75th percentile of a dataset's count among the similar areas the dataset covers (at least 10), for datasets of grade A or B outside the base mode, at the levels the dataset can be compared. It is an Inference, and it names its 20 peers.
-- `sn` gives the first three of them by name, Thai and English, on provinces and districts, so that a page that holds no file of another province can print them. Subdistricts carry none: with three names on each of them the pack of Nakhon Ratchasima would be 316,117 bytes, over the 300,000 an area pack may be (`NAMED` in `scripts/market/write.py`).
+- `sn` gives the first three of them by name, Thai and English, at every level (provinces, districts and subdistricts), so that a page that holds no file of another province can print them (`NAMED` in `scripts/market/write.py`).
 - Percentile tables (`index.scale`): 41 samples (0, 2.5, … 100 %) of a field or of a count (`c:` the count, `c10k:` per 10,000 residents) among the areas of a level, at least 10 of them; a level is the mid-rank percentile of a value in its table.
 
 ### 21.6 What stands near what (`near`)
