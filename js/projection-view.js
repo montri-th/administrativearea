@@ -1,17 +1,23 @@
 /**
  * Administrative Area · the projection (time-series plan TS-50, gate G-T5): people with an age in the register, five
- * Decembers ahead, with the 80% band of the backtest. Files: data/trend/population-projection/<CODE>.json (schema
- * citymeter-projection/1, `state: modelled`, `assumption_set_id`), built by scripts/build-projection.py; the evidence
- * of the band and of the gate is data/trend/population-projection-backtest.json.
+ * Decembers ahead, with the range the actual figure should fall in. Files: data/trend/population-projection/<CODE>.json
+ * (schema citymeter-projection/1, `state: modelled`, `assumption_set_id`), built by scripts/build-projection.py; how the
+ * method did on past years is data/trend/population-projection-backtest.json (starts since December 2020) and
+ * population-projection-record.json (every start since December 2010).
  *
  * One block after the population block, in the country and province views, never in a unit's (a province figure is
- * never spread over its units). Its pieces: the label «ประมาณการ» with one sentence on what the band is, one sentence
- * with the figure, the chart — the December values measured (solid line, the series ink) then projected (dashed line
- * over the band, on the projection's own ground) — and the table behind «ดูเป็นตาราง». Four views of the same file:
- * the people with an age in the register (default) and the three age groups that add up to them.
+ * never spread over its units). Its pieces: the label «ประมาณการ» with one sentence on what the range is, one sentence
+ * with the figure, the chart — the actual Decembers (solid line, the series ink) then the projected ones (dashed line
+ * over the range, on the projection's own ground) — and the table behind «ดูเป็นตาราง», with the Decembers that hold
+ * people the system had not counted (`adjusted` in the file). Four views of the same file: all ages (default) and the
+ * three age groups that add up to them.
  *
- * Rules: nothing after the last projected December (the backtest tested five years); a projected figure is printed to
- * three significant figures with «ราว» / “about”, a measured one in full; the projection is labelled as such wherever
+ * Words: everyday ones, the same as the Population page's — ตัวเลขจริง, ประมาณการ, ช่วงที่น่าจะเป็น, น่าจะอยู่ระหว่าง;
+ * never «ช่วง 80%», «วัดจริง» or a statistical term. When the last actual figure lies inside the range, the sentence says
+ * it is not clear whether the number will rise or fall.
+ *
+ * Rules: nothing after the last projected December (the method was tried five years ahead); a projected figure is printed
+ * to three significant figures with «ราว» / “about”, an actual one in full; the projection is labelled as such wherever
  * it is printed. Colour: assets/theme.css `--proj-canvas` (the LDS `confidence` canvas of each theme), `--proj-band`
  * and `--proj-line` (its LUT samples 3 and 40, the same on both themes — js/scales.js CONFIDENCE_SCALE), checked by
  * scripts/check-lds-parity.mjs; no opacity; the line also differs by its dash, so colour is never the only cue.
@@ -24,7 +30,7 @@ export const projectionFile = code => `data/trend/population-projection/${code |
 const UNIT = Object.freeze(['คน', 'people']);
 export const PROJECTION_BLOCK = Object.freeze({
   key: 'projection', icon: 'people', country: true, variants: Object.freeze([
-    {id: 'tot', label: ['ทุกอายุ', 'All ages'], th: 'ประมาณการคนที่มีอายุในทะเบียน', en: 'People with an age in the register, projected', unit: UNIT},
+    {id: 'tot', label: ['ทุกอายุ', 'All ages'], th: 'ประมาณการคนในทะเบียน', en: 'Registered people, projected', unit: UNIT},
     {id: 'g0_14', label: ['เด็ก 0–14 ปี', 'Aged 0–14'], th: 'ประมาณการเด็กอายุ 0–14 ปี', en: 'Children aged 0–14, projected', unit: UNIT},
     {id: 'g15_59', label: ['15–59 ปี', 'Aged 15–59'], th: 'ประมาณการคนอายุ 15–59 ปี', en: 'People aged 15–59, projected', unit: UNIT},
     {id: 'g60', label: ['60 ปีขึ้นไป', '60 and over'], th: 'ประมาณการคนอายุ 60 ปีขึ้นไป', en: 'People aged 60 and over, projected', unit: UNIT},
@@ -75,31 +81,48 @@ export function measuredText(v, lang = 'th') {
 
 /** «1.70 ล้าน» → «1.70 ล้านคน»; «411,000» → «411,000 คน» (Thai writes the counting word straight after ล้าน). */
 const people = text => (text.endsWith('ล้าน') ? `${text}คน ` : `${text} คน `).trimEnd();
-/** The sentence: the last projected December with its band, against the last measured one. */
+/** A range in words: «1.69–1.72 ล้าน» · “1.69 and 1.72 million”. */
+const between = (values, lang) => (lang === 'en' ? projectedText(values, lang).replace('–', ' and ') : projectedText(values, lang));
+/** The sentence: the last projected December and its range, against the last actual one. */
 export function projectionSentence(doc, at, key, lang = 'th') {
   const s = seriesOf(doc, at, key);
   if (!s) return '';
-  const e = lang === 'en';
   const [v, lo, hi] = s.projection[s.projection.length - 1];
   const base = s.history[s.history.length - 1];
   const end = periodLabel(doc.time.projection[doc.time.projection.length - 1], lang);
   const start = periodLabel(doc.time.history[doc.time.history.length - 1], lang);
-  const change = (v / base - 1) * 100;
-  const signed = `${change > 0 ? '+' : change < 0 ? '−' : ''}${fmt(Math.abs(change), lang, 1)}%`;
-  return e
-    ? `${end}: about ${projectedText([v], lang)} people (80% band ${projectedText([lo, hi], lang)}), against ${measuredText(base, lang)} measured in ${start} (${signed})`
-    : `${end} ราว ${people(projectedText([v], lang))} (ช่วง 80% ${projectedText([lo, hi], lang)}) เทียบกับที่วัดได้ ${people(measuredText(base, lang))} เมื่อ ${start} (${signed})`;
+  const change = (v / base - 1) * 100, by = `${fmt(Math.abs(change), lang, 1)}%`;
+  const unclear = lo <= base && base <= hi; // today's figure is a likely one too
+  if (lang === 'en') {
+    const about = `about ${projectedText([v], lang)} people (likely between ${between([lo, hi], lang)})`, was = `${measuredText(base, lang)} in ${start}`;
+    return unclear ? `${end}: ${about}, too close to ${was} to say whether the number will rise or fall` : `${end}: ${change < 0 ? 'down' : 'up'} ${by} to ${about}, from ${was}`;
+  }
+  const about = `ราว ${people(projectedText([v], lang))} (น่าจะอยู่ระหว่าง ${between([lo, hi], lang)})`, was = `${people(measuredText(base, lang))}เมื่อ ${start}`;
+  return unclear ? `${end} จะมี${about} ใกล้เคียง ${was} ยังไม่ชัดว่าเพิ่มหรือลด`
+    : `${end} จะ${change < 0 ? 'เหลือ' : 'เพิ่มเป็น'}${about} ${change < 0 ? 'ลดลง' : 'เพิ่มขึ้น'} ${by} จาก ${was}`;
+}
+/** The Decembers that hold people the system had not counted, by the register's own files: «ธ.ค. 2560–2565 …» — '' when none does. */
+export function filledNote(doc, at, lang = 'th') {
+  const parts = (doc?.adjusted?.parts || []).filter(p => p.kind === 'missing' && p.to.includes(at));
+  const months = [...new Set(parts.flatMap(p => Object.keys(p.people)))].sort();
+  const per = months.map(m => [m, parts.reduce((n, p) => n + (p.people[m] || 0), 0)]).filter(([, n]) => n >= 10); // a handful is in the file, not in the note
+  if (!per.length) return '';
+  const e = lang === 'en', counts = per.map(([, n]) => n), lo = Math.min(...counts), hi = Math.max(...counts);
+  const years = [per[0][0], per.at(-1)[0]].map(m => periodLabel(m, lang)), span = years[0] === years[1] ? years[0] : e ? `${years[0]} – ${years[1]}` : `${years[0]}–${years[1].split(' ').at(-1)}`;
+  const many = lo === hi ? fmt(lo, lang) : `${fmt(lo, lang)}–${fmt(hi, lang)}`;
+  return e ? `${span}: ${lo === hi ? 'includes' : 'each December includes'} ${many} people the system had not counted, from the Department of Provincial Administration's own files.`
+    : `${span} รวมคนที่ระบบยังไม่ได้นับไว้แล้ว ${lo === hi ? '' : 'แต่ละปี '}${many} คน จากไฟล์ของกรมการปกครอง`;
 }
 
 const {W, H, PAD} = FRAME;
-/** The chart: measured Decembers then the projected ones over the band, on the projection's own ground. */
+/** The chart: the actual Decembers then the projected ones over the range, on the projection's own ground. */
 export function projectionChart(doc, at, key, lang = 'th') {
   const s = seriesOf(doc, at, key);
   if (!s) return '';
   const e = lang === 'en';
   const hist = s.history, proj = s.projection;
   const n = hist.length + proj.length;
-  // the shared axis (citymeter-shell 0.7.3): round values on hairlines over the measured Decembers and the band
+  // the shared axis (citymeter-shell 0.7.3): round values on hairlines over the actual Decembers and the range
   const axis = axisY([...hist, ...proj.flat()], {integer: true});
   const {y} = axis;
   const x = i => PAD + (i * (W - 2 * PAD)) / (n - 1);
@@ -115,20 +138,20 @@ export function projectionChart(doc, at, key, lang = 'th') {
     + `<g class="trend-s1"><polyline class="trend-line" points="${measured}"/>${hist.map((v, i) => `<circle class="trend-marker" cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3"/>`).join('')}</g>`
     + `<polyline class="proj-halo" points="${ahead}"/><polyline class="proj-line" points="${ahead}"/>`;
   const label = projectionSentence(doc, at, key, lang);
-  // one column per December for a pointer, a tap or the arrow keys: measured in full, projected rounded with its band
+  // one column per December for a pointer, a tap or the arrow keys: actual in full, projected rounded with its range
   const half = (W - 2 * PAD) / (2 * (n - 1));
   const cells = [
-    ...hist.map((v, i) => ({a: x(i) - half, b: x(i) + half, tip: [periodLabel(doc.time.history[i], lang), `${fmt(v, lang)} ${e ? UNIT[1] : UNIT[0]}`]})),
+    ...hist.map((v, i) => ({a: x(i) - half, b: x(i) + half, tip: [`${periodLabel(doc.time.history[i], lang)} · ${e ? 'actual' : 'ตัวเลขจริง'}`, `${fmt(v, lang)} ${e ? UNIT[1] : UNIT[0]}`]})),
     ...proj.map(([v, low, high], j) => ({a: x(b + 1 + j) - half, b: x(b + 1 + j) + half, tip: [
       `${periodLabel(doc.time.projection[j], lang)} · ${e ? 'projected' : 'ประมาณการ'}`,
       e ? `about ${projectedText([v], lang)} people` : `ราว ${people(projectedText([v], lang))}`,
-      `${e ? '80% band' : 'ช่วง 80%'} ${projectedText([low, high], lang)}`]})),
+      `${e ? 'likely between' : 'น่าจะอยู่ระหว่าง'} ${between([low, high], lang)}`]})),
   ];
   const basePct = ((x(b) / W) * 100).toFixed(1);
   const legend = [
-    `<li><svg class="trend-key trend-s1" viewBox="0 0 28 12" aria-hidden="true"><line class="trend-line" x1="2" y1="6" x2="26" y2="6"/></svg><span>${e ? 'measured, December' : 'วัดจริง เดือนธันวาคม'}</span></li>`,
+    `<li><svg class="trend-key trend-s1" viewBox="0 0 28 12" aria-hidden="true"><line class="trend-line" x1="2" y1="6" x2="26" y2="6"/></svg><span>${e ? 'actual, December' : 'ตัวเลขจริง เดือนธันวาคม'}</span></li>`,
     `<li><svg class="trend-key" viewBox="0 0 28 12" aria-hidden="true"><line class="proj-halo" x1="2" y1="6" x2="26" y2="6"/><line class="proj-line" x1="2" y1="6" x2="26" y2="6"/></svg><span>${e ? 'projected' : 'ประมาณการ'}</span></li>`,
-    `<li><svg class="trend-key" viewBox="0 0 28 12" aria-hidden="true"><rect class="proj-band" x="2" y="1" width="24" height="10" rx="2"/></svg><span>${e ? '80% band' : 'ช่วง 80%'}</span></li>`,
+    `<li><svg class="trend-key" viewBox="0 0 28 12" aria-hidden="true"><rect class="proj-band" x="2" y="1" width="24" height="10" rx="2"/></svg><span>${e ? 'likely range' : 'ช่วงที่น่าจะเป็น'}</span></li>`,
   ].join('');
   return `<figure class="trend-figure proj-figure" data-chart="projection"><div ${plotAttrs(lang)}>${yAxisHtml(axis, lang)}`
     + `<svg class="trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" focusable="false">${svg}${hitsSvg(cells)}</svg>${TIP_HTML}`
@@ -138,16 +161,16 @@ export function projectionChart(doc, at, key, lang = 'th') {
     + `<ul class="trend-legend">${legend}</ul></figure>`;
 }
 
-/** The table behind «ดูเป็นตาราง»: every December, measured in full, projected rounded with its band. */
+/** The table behind «ดูเป็นตาราง»: every December, the actual ones in full, the projected ones rounded with their range. */
 export function projectionTable(doc, at, key, lang = 'th') {
   const s = seriesOf(doc, at, key);
   if (!s) return '';
   const e = lang === 'en';
-  const head = e ? ['December', 'People', '80% band, low', 'high', ''] : ['ธันวาคม', 'คน', 'ช่วง 80% ต่ำ', 'สูง', ''];
-  const rows = s.history.map((v, i) => `<tr><th scope="row">${esc(periodLabel(doc.time.history[i], lang))}</th><td data-state="measured">${esc(fmt(v, lang))}</td><td>—</td><td>—</td><td>${e ? 'measured' : 'วัดจริง'}</td></tr>`)
-    .concat(s.projection.map((r, j) => `<tr data-state="modelled"><th scope="row">${esc(periodLabel(doc.time.projection[j], lang))}</th>`
-      + r.map(v => `<td data-state="modelled">${esc(fmt(round3(v), lang))}</td>`).join('') + `<td>${e ? 'projected' : 'ประมาณการ'}</td></tr>`));
-  return `<table class="trend-table proj-table"><caption>${e ? 'December of each year · people · projected figures rounded to three significant figures' : 'เดือนธันวาคมของแต่ละปี · คน · ค่าประมาณการปัดเป็นเลขนัยสำคัญสามตัว'}</caption>`
+  const head = e ? ['December', 'People', 'Likely range', ''] : ['ธันวาคม', 'คน', 'ช่วงที่น่าจะเป็น', ''];
+  const rows = s.history.map((v, i) => `<tr><th scope="row">${esc(periodLabel(doc.time.history[i], lang))}</th><td data-state="measured">${esc(fmt(v, lang))}</td><td>—</td><td>${e ? 'actual' : 'ตัวเลขจริง'}</td></tr>`)
+    .concat(s.projection.map(([v, low, high], j) => `<tr data-state="modelled"><th scope="row">${esc(periodLabel(doc.time.projection[j], lang))}</th>`
+      + `<td data-state="modelled">${esc(fmt(round3(v), lang))}</td><td data-state="modelled">${esc(`${fmt(round3(low), lang)}–${fmt(round3(high), lang)}`)}</td><td>${e ? 'projected' : 'ประมาณการ'}</td></tr>`));
+  return `<table class="trend-table proj-table"><caption>${e ? 'People in December of each year who have an age in the register · projections are rounded' : 'คนที่ระบุอายุในทะเบียน ณ ธ.ค. ของแต่ละปี · ตัวเลขประมาณการปัดให้อ่านง่าย'}</caption>`
     + `<thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
 
@@ -170,12 +193,13 @@ export function projectionBlock(block, doc, at, {variant: id = '', lang = 'th', 
         : (e ? 'This view could not be loaded' : 'โหลดมุมมองนี้ไม่สำเร็จ');
     return `${open}${head}<p class="hint trend-wait" role="status">${line}</p></section>`;
   }
+  const note = filledNote(doc, at, lang);
   return open + head
     + `<div class="trend proj" data-schema="${PROJECTION_SCHEMA}" data-state="modelled" data-assumption="${esc(doc.assumption_set_id)}" data-measure="${esc(variant.id)}">`
-    + `<p class="proj-label"><span class="proj-tag">${e ? 'Projection' : 'ประมาณการ'}</span><span>${e ? 'not a measured figure; the band is where the actual value fell 8 times in 10 when the method was tested on past years' : 'ไม่ใช่ค่าที่วัดได้ · แถบคือช่วงที่ค่าจริงตก 8 ใน 10 ครั้งเมื่อทดสอบวิธีนี้กับปีที่ผ่านมา'}</span></p>`
+    + `<p class="proj-label"><span class="proj-tag">${e ? 'Projection' : 'ประมาณการ'}</span><span>${e ? 'not an actual figure · the shaded range is the likely one: tried on the years since 2010, it held the actual figure 8 times in 10' : 'ยังไม่ใช่ตัวเลขจริง · แถบสีคือช่วงที่น่าจะเป็น: ลองทายอดีตตั้งแต่ปี 2553 ตัวเลขจริงอยู่ในช่วงนี้ 8 ใน 10 ครั้ง'}</span></p>`
     + `<p class="trend-summary">${esc(projectionSentence(doc, at, variant.id, lang))}</p>`
     + projectionChart(doc, at, variant.id, lang)
-    + `<details class="trend-table-fold"><summary>${e ? 'Show as a table' : 'ดูเป็นตาราง'}</summary>${projectionTable(doc, at, variant.id, lang)}</details>`
+    + `<details class="trend-table-fold"><summary>${e ? 'Show as a table' : 'ดูเป็นตาราง'}</summary>${projectionTable(doc, at, variant.id, lang)}${note ? `<p class="hint">${esc(note)}</p>` : ''}</details>`
     + '</div></section>';
 }
 
@@ -184,6 +208,6 @@ export function projectionSource(doc, lang = 'th') {
   if (!validProjection(doc)) return '';
   const base = periodLabel(doc.method?.base || doc.time.history[doc.time.history.length - 1], lang);
   return lang === 'en'
-    ? `projection by CityMETER's cohort model (base ${base}, tested on past years)`
-    : `ประมาณการจากแบบจำลองกลุ่มรุ่นอายุของ CityMETER (ฐาน ${base} ทดสอบกับปีที่ผ่านมาแล้ว)`;
+    ? `projection by CityMETER from the people of each age in ${base}, tried on past years since 2010`
+    : `ประมาณการโดย CityMETER จากคนแต่ละวัยเมื่อ ${base} ลองทายอดีตตั้งแต่ปี 2553 แล้ว`;
 }

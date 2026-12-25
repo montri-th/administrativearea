@@ -1,0 +1,533 @@
+{
+ "about": "Lines of the register's December files (one per office and ตำบล) that a name alone does not place: two ตำบล of one name in the province, a line under another name, or a line production has counted somewhere else. Every other line goes to the ตำบล of its name in its office's district, or to the only one of that name in the province. `today` is where production counts the line since December 2023, proved by equal figures at every single age and sex; `production` is where it counted the line before, when that differs (null = nowhere).",
+ "lines": [
+  {
+   "province": "AYA",
+   "office": "เทศบาลเมืองเสนา",
+   "line": "ตำบลเสนา",
+   "today": "141201"
+  },
+  {
+   "province": "BRM",
+   "office": "เทศบาลตำบลกระสัง",
+   "line": "ตำบลกระสัง",
+   "today": "310301"
+  },
+  {
+   "province": "BRM",
+   "office": "เทศบาลตำบลตลาดนิคมปราสาท",
+   "line": "ตำบลปราสาท",
+   "today": "310804"
+  },
+  {
+   "province": "BRM",
+   "office": "เทศบาลตำบลพลับพลาชัย",
+   "line": "ตำบลสะเดา",
+   "today": "311504"
+  },
+  {
+   "province": "BRM",
+   "office": "เทศบาลตำบลหนองแวง",
+   "line": "ตำบลหนองแวง",
+   "today": "310607"
+  },
+  {
+   "province": "CBI",
+   "office": "เทศบาลเมืองหนองปรือ",
+   "line": "ตำบลหนองปรือ",
+   "today": "200402"
+  },
+  {
+   "province": "CMI",
+   "office": "อำเภออมก๋อย",
+   "line": "ตำบลแม่หลอง",
+   "today": "501805"
+  },
+  {
+   "province": "CMI",
+   "office": "เทศบาลตำบลท่าข้าม",
+   "line": "ตำบลหางดง",
+   "today": "501601"
+  },
+  {
+   "province": "CMI",
+   "office": "เทศบาลตำบลหางดง",
+   "line": "ตำบลหางดง",
+   "today": "501501"
+  },
+  {
+   "province": "CMI",
+   "office": "เทศบาลตำบลเวียงฝาง",
+   "line": "ตำบลเวียง",
+   "today": "500901"
+  },
+  {
+   "province": "CPM",
+   "office": "เทศบาลตำบลบ้านเพชร",
+   "line": "ตำบลบ้านเพชร",
+   "today": "360702"
+  },
+  {
+   "province": "CPM",
+   "office": "เทศบาลตำบลบ้านเพชรภูเขียว",
+   "line": "ตำบลบ้านเพชร",
+   "today": "361006"
+  },
+  {
+   "province": "CPM",
+   "office": "เทศบาลตำบลแก้งคร้อ",
+   "line": "ตำบลช่องสามหมอ",
+   "today": "361201"
+  },
+  {
+   "province": "CPM",
+   "office": "เทศบาลตำบลแก้งคร้อ",
+   "line": "ตำบลหนองไผ่",
+   "today": "361210"
+  },
+  {
+   "province": "CPN",
+   "office": "เทศบาลตำบลปากน้ำชุมพร",
+   "line": "ตำบลปากน้ำ",
+   "today": "860102"
+  },
+  {
+   "province": "CPN",
+   "office": "เทศบาลตำบลปากน้ำหลังสวน",
+   "line": "ตำบลปากน้ำ",
+   "today": "860409"
+  },
+  {
+   "province": "CRI",
+   "office": "เทศบาลตำบลป่าซาง",
+   "line": "ตำบลป่าซาง",
+   "today": "570704"
+  },
+  {
+   "province": "CRI",
+   "office": "เทศบาลตำบลป่าแดด",
+   "line": "ตำบลป่าแดด",
+   "today": "570601"
+  },
+  {
+   "province": "CRI",
+   "office": "เทศบาลตำบลสันทราย",
+   "line": "ตำบลสันทราย",
+   "today": "570705"
+  },
+  {
+   "province": "CRI",
+   "office": "เทศบาลตำบลเวียงป่าเป้า",
+   "line": "ตำบลเวียง",
+   "today": "571102"
+  },
+  {
+   "province": "CRI",
+   "office": "เทศบาลตำบลเวียงเชียงแสน",
+   "line": "ตำบลเวียง",
+   "today": "570801"
+  },
+  {
+   "province": "CRI",
+   "office": "เทศบาลตำบลเวียงเทิง",
+   "line": "ตำบลเวียง",
+   "today": "570401"
+  },
+  {
+   "province": "KKN",
+   "office": "เทศบาลตำบลบ้านฝาง",
+   "line": "ตำบลบ้านฝาง",
+   "today": "400206"
+  },
+  {
+   "province": "KKN",
+   "office": "เทศบาลตำบลบ้านโคก",
+   "line": "ตำบลบ้านโคก",
+   "today": "402201"
+  },
+  {
+   "province": "KKN",
+   "office": "เทศบาลตำบลโนนสมบูรณ์",
+   "line": "ตำบลโนนสมบูรณ์",
+   "today": "401904"
+  },
+  {
+   "province": "KKN",
+   "office": "เทศบาลนครขอนแก่น",
+   "line": "ตำบลในเมือง",
+   "today": "400101"
+  },
+  {
+   "province": "KRI",
+   "office": "เทศบาลตำบลน้ำตกไทรโยคน้อย",
+   "line": "ตำบลท่าเสา",
+   "today": "710202"
+  },
+  {
+   "province": "KRI",
+   "office": "เทศบาลตำบลสำรอง",
+   "line": "ตำบลพังตรุ",
+   "today": "710610"
+  },
+  {
+   "province": "NMA",
+   "office": "เทศบาลตำบลพิมาย",
+   "line": "ตำบลในเมือง",
+   "today": "301501"
+  },
+  {
+   "province": "NMA",
+   "office": "เทศบาลตำบลมะค่า",
+   "line": "ตำบลมะค่า",
+   "today": "301008"
+  },
+  {
+   "province": "NMA",
+   "office": "เทศบาลตำบลหินดาด",
+   "line": "ตำบลหินดาด",
+   "today": "301605"
+  },
+  {
+   "province": "NMA",
+   "office": "เทศบาลนครนครราชสีมา",
+   "line": "ตำบลในเมือง",
+   "today": "300101"
+  },
+  {
+   "province": "NPT",
+   "office": "อำเภอนครชัยศรี",
+   "line": "ตำบลศรีษะทอง",
+   "today": "730312"
+  },
+  {
+   "province": "NST",
+   "office": "เทศบาลเมืองทุ่งสง",
+   "line": "ตำบลปากแพรก",
+   "today": "800901"
+  },
+  {
+   "province": "PKN",
+   "office": "เทศบาลตำบลไร่ใหม่",
+   "line": "ตำบล--",
+   "today": "770206",
+   "production": {
+    "until": 2022,
+    "code": null
+   },
+   "note": "a part of ตำบลสามกระทาย; the file gives it no name in most years"
+  },
+  {
+   "province": "PLG",
+   "office": "เทศบาลตำบลควนขนุน",
+   "line": "ตำบลควนขนุน",
+   "today": "930501"
+  },
+  {
+   "province": "PRE",
+   "office": "เทศบาลตำบลแม่คำมี",
+   "line": "ตำบลแม่คำมี",
+   "today": "540114"
+  },
+  {
+   "province": "PYO",
+   "office": "เทศบาลตำบลเวียง",
+   "line": "ตำบลเวียง",
+   "today": "560307"
+  },
+  {
+   "province": "RBR",
+   "office": "เทศบาลตำบลดอนทราย",
+   "line": "ตำบลดอนทราย",
+   "today": "700708"
+  },
+  {
+   "province": "RBR",
+   "office": "เทศบาลตำบลบ้านไร่",
+   "line": "ตำบลบ้านไร่",
+   "today": "700408"
+  },
+  {
+   "province": "RBR",
+   "office": "เทศบาลตำบลเบิกไพร",
+   "line": "ตำบลเบิกไพร",
+   "today": "700514"
+  },
+  {
+   "province": "RET",
+   "office": "เทศบาลตำบลหนองพอก",
+   "line": "ตำบลรอบเมือง",
+   "today": "450907"
+  },
+  {
+   "province": "RET",
+   "office": "เทศบาลตำบลหนองพอก",
+   "line": "ตำบลหนองพอก",
+   "today": "450901"
+  },
+  {
+   "province": "TRT",
+   "office": "เทศบาลตำบลคลองใหญ่",
+   "line": "ตำบลคลองใหญ่",
+   "today": "230201"
+  },
+  {
+   "province": "UBN",
+   "office": "เทศบาลตำบลขามป้อม",
+   "line": "ตำบลขามป้อม",
+   "today": "340503"
+  },
+  {
+   "province": "UBN",
+   "office": "เทศบาลตำบลบัวงาม",
+   "line": "ตำบลบัวงาม",
+   "today": "340715"
+  },
+  {
+   "province": "UBN",
+   "office": "เทศบาลตำบลบุณฑริก",
+   "line": "ตำบลบัวงาม",
+   "today": "341007"
+  },
+  {
+   "province": "UBN",
+   "office": "เทศบาลตำบลบุณฑริก",
+   "line": "ตำบลโพนงาม",
+   "today": "341001"
+  },
+  {
+   "province": "UBN",
+   "office": "เทศบาลตำบลโพธิ์ไทร",
+   "line": "ตำบลโพธิ์ไทร",
+   "today": "342101"
+  },
+  {
+   "province": "UBN",
+   "office": "เทศบาลตำบลโพนงาม",
+   "line": "ตำบลโพนงาม",
+   "today": "340720"
+  },
+  {
+   "province": "UDN",
+   "office": "เทศบาลตำบลปะโค",
+   "line": "ตำบลปะโค",
+   "today": "410411"
+  },
+  {
+   "province": "UDN",
+   "office": "เทศบาลตำบลผาสุก",
+   "line": "ตำบลผาสุก",
+   "today": "411004"
+  },
+  {
+   "province": "UDN",
+   "office": "เทศบาลตำบลหนองไผ่",
+   "line": "ตำบลหนองไผ่",
+   "today": "410614"
+  },
+  {
+   "province": "UDN",
+   "office": "เทศบาลตำบลหนองไผ่",
+   "line": "ตำบลหนองไผ่",
+   "n": 1,
+   "today": "410121"
+  },
+  {
+   "province": "UDN",
+   "office": "เทศบาลตำบลโพนสูง",
+   "line": "ตำบลโพนสูง",
+   "today": "410804"
+  },
+  {
+   "province": "UTT",
+   "office": "เทศบาลตำบลน้ำปาด",
+   "line": "ตำบลแสนตอ",
+   "today": "530401"
+  },
+  {
+   "province": "AYA",
+   "office": "เทศบาลตำบลเชียงรากน้อย",
+   "line": "ตำบลเชียงรากน้อย",
+   "today": "140602"
+  },
+  {
+   "province": "AYA",
+   "office": "เทศบาลตำบลพระอินทราชา",
+   "line": "ตำบลเชียงรากน้อย",
+   "today": "140602"
+  },
+  {
+   "province": "CRI",
+   "office": "เทศบาลตำบลเวียง",
+   "line": "ตำบลเวียง",
+   "today": "570301"
+  },
+  {
+   "province": "CRI",
+   "office": "เทศบาลตำบลเวียงเชียงของ",
+   "line": "ตำบลเวียง",
+   "today": "570301"
+  },
+  {
+   "province": "NSN",
+   "office": "อำเภอเมืองนครสวรรค์",
+   "line": "ตำบลวัดไทร",
+   "today": "600113"
+  },
+  {
+   "province": "NSN",
+   "office": "เทศบาลนครนครสวรรค์",
+   "line": "ตำบลวัดไทร",
+   "today": "600113"
+  },
+  {
+   "province": "RET",
+   "office": "เทศบาลตำบลหัวช้าง",
+   "line": "ตำบลหัวช้าง",
+   "today": "450401"
+  },
+  {
+   "province": "RET",
+   "office": "เทศบาลตำบลจตุรพักตรพิมาน",
+   "line": "ตำบลหัวช้าง",
+   "today": "450401"
+  },
+  {
+   "province": "BKK",
+   "office": "เขตบางนา",
+   "line": "แขวงบางนา",
+   "today": "1047",
+   "production": {
+    "until": 2025,
+    "code": null
+   },
+   "note": "one แขวง until 2017; three since"
+  },
+  {
+   "province": "BKK",
+   "office": "เขตบางบอน",
+   "line": "แขวงบางบอน",
+   "today": "1050",
+   "production": {
+    "until": 2025,
+    "code": null
+   },
+   "note": "one แขวง until 2017; four since"
+  },
+  {
+   "province": "PKN",
+   "office": "เทศบาลตำบลไร่ใหม่",
+   "line": "ตำบลสามกระทาย",
+   "today": "770206",
+   "production": {
+    "until": 2022,
+    "code": null
+   },
+   "note": "the same line, named in December 2016"
+  },
+  {
+   "province": "PKN",
+   "office": "เทศบาลตำบลไร่ใหม่",
+   "line": "ตำบลสามกระหาย",
+   "today": "770206",
+   "production": {
+    "until": 2022,
+    "code": null
+   },
+   "note": "the same line, misspelt in December 2018"
+  },
+  {
+   "province": "CBI",
+   "office": "เทศบาลนครแหลมฉบัง",
+   "line": "ตำบลศรีราชา",
+   "today": "200401",
+   "production": {
+    "until": 2022,
+    "code": "200701"
+   },
+   "note": "the municipality's part of ตำบลบางละมุง"
+  },
+  {
+   "province": "RYG",
+   "office": "เทศบาลเมืองมาบตาพุด",
+   "line": "ตำบลเชิงเนิน",
+   "today": "210802",
+   "production": {
+    "until": 2022,
+    "code": "210102"
+   },
+   "note": "the municipality's part of ตำบลมาบข่า"
+  },
+  {
+   "province": "RYG",
+   "office": "เทศบาลนครมาบตาพุด",
+   "line": "ตำบลเชิงเนิน",
+   "today": "210802",
+   "note": "the same line since the municipality was raised"
+  },
+  {
+   "province": "PLG",
+   "office": "เทศบาลตำบลแม่ขรี",
+   "line": "ตำบลท่ามะเดื่อ",
+   "today": "930401",
+   "production": {
+    "until": 2019,
+    "code": "930901"
+   },
+   "note": "the municipality's part of ตำบลแม่ขรี, under its right name from December 2021"
+  },
+  {
+   "province": "PLG",
+   "office": "เทศบาลตำบลแม่ขรี",
+   "line": "ตำบลโคกสัก",
+   "today": "930903",
+   "production": {
+    "from": 2020,
+    "until": 2022,
+    "code": "930403"
+   }
+  },
+  {
+   "province": "PLG",
+   "office": "เทศบาลตำบลแม่ขรี",
+   "line": "ตำบลคลองใหญ่",
+   "today": "930903",
+   "production": {
+    "from": 2020,
+    "until": 2022,
+    "code": "930403"
+   },
+   "note": "the same line under another name from December 2021"
+  },
+  {
+   "province": "UTT",
+   "office": "อำเภอท่าปลา",
+   "line": "ตำบลท่าแฝก",
+   "today": "530407",
+   "production": {
+    "until": 2014,
+    "code": null
+   },
+   "note": "moved to อำเภอน้ำปาด in 2015"
+  },
+  {
+   "province": "BRM",
+   "office": "เทศบาลตำบลบ้านใหม่ไชยพจน์",
+   "line": "ตำบลหนองแวง",
+   "today": "311901"
+  },
+  {
+   "province": "NKI",
+   "office": "เทศบาลตำบลหนองเข็ง",
+   "line": "ตำบลหนองเข็ง",
+   "today": "380103",
+   "note": "renamed ตำบลโนนสว่าง in 2011"
+  },
+  {
+   "province": "NKI",
+   "office": "อำเภอบึงกาฬ",
+   "line": "ตำบลหนองเข็ง",
+   "today": "380103",
+   "note": "renamed ตำบลโนนสว่าง in 2011"
+  }
+ ]
+}
