@@ -1,7 +1,8 @@
 /**
- * (0.10.0 · VP-01) data/context/province-figures.json: the province cards' figures and levels for the other demos
- * (Shopping Center and Commercial District read it by URL for «จังหวัดนี้เทียบ 77 จังหวัด»). The file must be what the
- * build writes from data/provinces-data.json, and every level must be the one this page's own cards show.
+ * (0.11.0 · VP-01) data/context/province-figures.json: every province figure this demo holds against the 77 provinces,
+ * for the other demos' «จังหวัดนี้เทียบ 77 จังหวัด» (Shopping Center and Commercial District read it by URL). The file must
+ * be what the build writes; the cards' figures keep the cards' levels; a per-head figure is its numerator over the
+ * registered people of the same period, recomputed here from the files the page's own trend blocks read.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,31 +15,87 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = f => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 const doc = read('data/context/province-figures.json');
 const pdata = read('data/provinces-data.json').provinces;
+const OK = new Set(['measured', 'measured_zero']);
+const series = (name, code, part = '') => new Map(read(`data/trend/${name}.json`).areas[code].filter(r => OK.has(r[2]) && (part ? r[3] === part : !r[3])).map(r => [r[0], r[1]]));
+const pack = (code, measure) => new Map(read(`data/trend/population-pack/${code}.json`).docs[measure].areas[code].filter(r => OK.has(r[2])).map(r => [r[0], r[1]]));
+const yearMean = (s, y) => { const v = [...s].filter(([p]) => p.startsWith(`${y}-`)).map(([, x]) => x); return v.reduce((a, b) => a + b, 0) / v.length; };
+const near = (a, b, msg) => assert.ok(Math.abs(a - b) <= 0.006, `${msg}: ${a} against ${b}`);
 
-test('the file is what the build writes from the province data', () => {
-  assert.equal(doc.schema, 'citymeter-province-figures/1');
+test('the file is what the build writes, in four groups, and every figure names its period, unit and source', () => {
+  assert.equal(doc.schema, 'citymeter-province-figures/2');
   const out = execFileSync(process.execPath, ['scripts/build-province-figures.mjs', '--check'], {cwd: ROOT, encoding: 'utf8'});
   assert.match(out, /^same /);
   assert.equal(Object.keys(doc.provinces).length, 77);
-  assert.deepEqual(doc.measures.map(m => m.id), ['pop', 'vis', 'cars', 'gpp', 'gppPc', 'inc', 'roads']);
+  assert.deepEqual(doc.groups.map(g => g.id), ['size', 'power', 'people', 'trend']);
+  assert.deepEqual(doc.fields, ['value', 'level', 'rank', 'of', 'ties']);
+  const groups = new Set(doc.groups.map(g => g.id));
   for (const m of doc.measures) {
-    for (const k of ['th', 'en', 'period', 'periodEn', 'unit', 'unitEn']) assert.ok(m[k], `${m.id}.${k}`);
-    assert.ok(m.source?.name, `${m.id} names its source`);
+    for (const k of ['th', 'en', 'period', 'periodEn', 'unit', 'unitEn', 'fmt']) assert.ok(m[k], `${m.id}.${k}`);
+    assert.ok(groups.has(m.group), `${m.id} has a group`);
+    assert.ok(m.by?.th && m.by?.en, `${m.id} names who the figure is from`);
+    assert.ok(m.sources?.length && m.sources.every(Boolean), `${m.id} names its sources`);
+    if (m.lead) assert.ok(m.short?.th && m.short?.en, `${m.id} has short words for the lead`);
+    if (/ต่อ/.test(m.unit) && !['gppPc'].includes(m.id)) assert.ok(m.den?.th && m.den?.en, `${m.id} names its denominator`);
+    assert.ok(m.n >= 76, `${m.id}: ${m.n} provinces`);
   }
+  assert.ok(doc.measures.length >= 25);
+  assert.match(doc.rule.th, /ตัวชี้วัดแทน ไม่ใช่รายได้ รายจ่าย หรือยอดขาย/);
+  assert.match(doc.rule.th, /คนอยู่จริงมากกว่าทะเบียน/);
 });
 
-test('every level is the level of the province cards, and the values are the cards’ values', () => {
+test('the cards’ figures keep the cards’ values and levels; ranks and ties count the provinces with a value', () => {
   const cards = provinceFigureLevels(pdata);
-  const key = {pop: 'pop', vis: 'vis', cars: 'cars', gpp: 'gpp', inc: 'inc', roads: 'roads'};
-  for (const [code, p] of Object.entries(doc.provinces)) {
-    for (const [id, card] of Object.entries(key)) {
+  for (const [id, card] of Object.entries({pop: 'pop', vis: 'vis', cars: 'cars', gpp: 'gpp', inc: 'inc'})) {
+    assert.ok(doc.measures.find(m => m.id === id).card, `${id} is a card figure`);
+    for (const [code, p] of Object.entries(doc.provinces)) {
       const v = p[id];
       if (!Array.isArray(v)) { assert.ok(v === 'outside' || v === null, `${code}.${id}`); continue; }
       assert.equal(v[1], Math.round(cards[card][code] * 10) / 10, `${code}.${id} level`);
-      assert.ok(v[2] >= 1 && v[2] <= v[3], `${code}.${id} rank`);
     }
   }
   assert.equal(doc.provinces.PTE.pop[0], pdata.PTE.population['2026-10']);
-  assert.equal(doc.provinces.BKK.inc, 'outside');
-  assert.ok(doc.measures.find(m => m.id === 'cars').note.th.includes('จังหวัดที่จดทะเบียน'), 'the vehicles say how they are counted');
+  assert.equal(doc.provinces.PTE.gppPc[0], pdata.PTE.gpp.perCapita);
+  for (const m of doc.measures) {
+    const rows = Object.values(doc.provinces).map(p => p[m.id]).filter(Array.isArray);
+    assert.equal(rows.length, m.n, m.id);
+    // ranks and ties are counted on the unrounded values: a whole-number figure can be recounted from the file, and
+    // every figure keeps its order (a larger printed value never has a later rank)
+    const whole = rows.every(v => Number.isInteger(v[0]));
+    for (const v of rows) {
+      if (whole) {
+        assert.equal(v[2], rows.filter(w => w[0] > v[0]).length + 1, `${m.id} rank`);
+        assert.equal(v[4], rows.filter(w => w[0] === v[0]).length, `${m.id} ties`);
+      }
+      assert.ok(rows.every(w => !(w[0] > v[0] && w[2] > v[2])), `${m.id} order`);
+      assert.ok(v[2] >= 1 && v[2] <= m.n && v[4] >= 1, `${m.id} rank in range`);
+      assert.equal(v[3], m.n, `${m.id} of`);
+      assert.ok(v[1] >= 0 && v[1] <= 100, `${m.id} level`);
+    }
+  }
+});
+
+test('per-head figures are the numerator over the registered people of the same period (Pathum Thani and Chiang Mai)', () => {
+  const co12 = ['2025-12', ...Array.from({length: 11}, (_, i) => `2026-${String(i + 1).padStart(2, '0')}`)];
+  for (const code of ['PTE', 'CMI']) {
+    const p = doc.provinces[code];
+    const pop = pack(code, 'population');
+    near(p.elecResPc[0], (series('electricity-residential', code).get('2023') * 1e6) / yearMean(pop, 2023), `${code} electricity per person`);
+    const coNew = series('companies', code, 'new');
+    near(p.coNewPk[0], (1000 * co12.reduce((a, m) => a + coNew.get(m), 0)) / pop.get('2026-11'), `${code} businesses per 1,000`);
+    near(p.empRatio[0], (100 * 1000 * series('employment', code).get('2025')) / yearMean(pack(code, 'population-age-15-59'), 2025), `${code} employed per 100`);
+    near(p.docPk[0], (1e4 * series('health-doctors', code).get('2024')) / yearMean(pop, 2024), `${code} doctors per 10,000`);
+    near(p.netMoves[0], (1000 * (series('moves', code, 'in').get('2025') - series('moves', code, 'out').get('2025'))) / yearMean(pop, 2025), `${code} net moves`);
+    const ages = ['population-age-0-14', 'population-age-15-59', 'population-age-60-plus'].map(m => pack(code, m).get('2026-11'));
+    near(p.age60[0], (100 * ages[2]) / (ages[0] + ages[1] + ages[2]), `${code} aged 60 and over`);
+  }
+});
+
+test('outside a source’s scope is said, never 0; the vehicles say how they are counted', () => {
+  for (const id of ['inc', 'incPc', 'incYoy']) assert.equal(doc.provinces.BKK[id], 'outside', id);
+  const cars = doc.measures.find(m => m.id === 'cars');
+  assert.match(cars.th, /จดทะเบียนในจังหวัดนี้/);
+  assert.equal(cars.basis.th, 'นับตามจังหวัดที่จดทะเบียน');
+  assert.ok(!cars.lead, 'a figure with a known basis problem never leads');
+  assert.ok(!doc.measures.some(m => /carsPk|intl|coCapAvg/.test(m.id)), 'no per-head vehicles, no unverified school flag, no average capital');
+  assert.equal(doc.provinces.MSN.condo5y[0], 0, 'a measured zero is a value');
 });
