@@ -1,0 +1,481 @@
+{
+ "builtOn": "2026-12-25",
+ "note": "The published commit of each sibling demo this layer was built from (origin/main of its repository, read 2026-12-25). A new commit is a new build of this layer.",
+ "demos": {
+  "condominium": {
+   "commit": "91baaa4f173f59e8b5be10bf489acd0f8a479e36",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/condos.json",
+    "data/records.json",
+    "data/record-points.json",
+    "data/build-report.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "hotel": {
+   "commit": "d4b3fea26f49ae44b8adaa2cb6f1435f91f37b7a",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/hotels.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "housingestate": {
+   "commit": "7ad6457e3a8c7aee2f7b4a336b0f638d44d75d04",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/estates.json",
+    "data/records.json",
+    "data/record-points.json",
+    "data/extents.json",
+    "data/record-extents.json",
+    "data/portfolio.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "industrialestate": {
+   "commit": "6b3a35089b4655f63e72650dff4b4fc0ccebc628",
+   "inside": "factory",
+   "path": "industrialestate/",
+   "files": [
+    "js",
+    "data/estates.json",
+    "data/area-index.json"
+   ]
+  },
+  "landexpropriation": {
+   "commit": "d9f1d06abc3a4aef494ba467b2275dee0a64144f",
+   "files": [
+    "js",
+    "package.json",
+    "data/landexpropriation.json"
+   ]
+  },
+  "office": {
+   "commit": "95c65d43eff136699e3d28f666ff2cdefc78ce8e",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/offices.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "shophouserent": {
+   "commit": "f5193674f755a1a21139cbe56431d5dd46d9414c",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/listings.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "shophousesale": {
+   "commit": "9a81aec2a3ac35b6e2a7982790c55a2125aeb955",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/listings.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "shoppingcenter": {
+   "commit": "90a5aab52fd526e7d94c0c235306d9d7e4f34372",
+   "files": [
+    "js",
+    "package.json",
+    "data/venues.json",
+    "data/tenant-index.json",
+    "data/locale"
+   ]
+  },
+  "apparel": {
+   "commit": "7d8b584dce6f5d761c0effb2681faf3d03890ed1",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "bank": {
+   "commit": "e8d8731c6fb87eb64ba9f41bc9e1f11a57679be5",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "beautyclinic": {
+   "commit": "c8461f643bf5cb978d0bc6dae10bccc9beb84099",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "beautystores": {
+   "commit": "ccdcf98ecb0b5724f7d2be07b1a4a1a73b997e02",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "camera": {
+   "commit": "ba9d195f6f15b0829ec646a9920b6b1381e160b5",
+   "files": [
+    "js",
+    "package.json",
+    "data/camera.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "carservice": {
+   "commit": "51e7d488cd0b954f2024a886d8bfd9e23ff9d5e0",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "cinematheatre": {
+   "commit": "1513decb0c7258069c5b13bf8adb5e293b79321d",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "commercialdistrict": {
+   "commit": "caaf235cf72d7a1858f2afe95b2689b43592f750",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/neighborhoods.json",
+    "data/profile.json",
+    "data/hood-districts.json",
+    "data/hood"
+   ]
+  },
+  "company": {
+   "commit": "1b398e456f56929b0ca8f8cd69321948aa0a0a4a",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/index.json"
+   ]
+  },
+  "factory": {
+   "commit": "6b3a35089b4655f63e72650dff4b4fc0ccebc628",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/factories.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "fitness": {
+   "commit": "0b2669a81a4458d650f12da83c622556fbd56b20",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/fitness.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "furniture": {
+   "commit": "4f011ec5971eb3c9f6cd6277b32bb0541f830fa2",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "goldshops": {
+   "commit": "4bef35ea2e0c86e9400f45ad67b85cf0896a4408",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "grocery": {
+   "commit": "d370963d8be44f3c3879288e283633226567822e",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/grocery.json",
+    "data/areas.json",
+    "data/retail-refresh.json"
+   ]
+  },
+  "hobbystores": {
+   "commit": "82593e07f42b9c3c945f40b56a7fbf1c303f447b",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "luxurybrands": {
+   "commit": "98380a67372aeaba254184408f42e5051fb0b92e",
+   "files": [
+    "js",
+    "package.json",
+    "data/luxury.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "marketfoodcourt": {
+   "commit": "1ad48e18892a950cd8e1183bc3be377016391507",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/markets.json",
+    "data/areas.json"
+   ]
+  },
+  "massagespa": {
+   "commit": "9b61e5af26d2802415b9da1613dfa5789454d5e9",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "nail": {
+   "commit": "1b5325dcf2b583a975eaef22cca30515de68ee4b",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "opticalshops": {
+   "commit": "7ef49fabad6705284360003be3daf257421fbffa",
+   "files": [
+    "js",
+    "package.json",
+    "data/optical.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "pet": {
+   "commit": "8feb5132446e3c4a5fd4d71ee102a7e16a9f756c",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "pharmacy": {
+   "commit": "d23ef7d0b05f9051e04055f073dd75bc6e73fcc8",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/pharmacies.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "playground": {
+   "commit": "5d1a16b3c2e6b2a7e7170dcde730346fd34c730d",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "restaurant": {
+   "commit": "1a14d5134f4c7e6c38fd97132a63c14021538fbf",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/restaurants.json",
+    "data/chains.json",
+    "data/segments.json",
+    "data/release.json",
+    "data/areas.geojson",
+    "data/districts.geojson",
+    "data/provinces.geojson"
+   ]
+  },
+  "salonbarber": {
+   "commit": "de3015db17e2ce06907cd31a7b57857639cd1fc5",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "sportstores": {
+   "commit": "949b260744456cc3b19615ef3e1717cb0222da13",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "touristdestination": {
+   "commit": "2243150d0c33e4eed2caaa23ec21c42d716bbbfd",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/tourism.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "artsedutainment": {
+   "commit": "34092bc34c047a7d3d005dbefeddbe17d9dcf23a",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/arts-edutainment.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "governmentoffice": {
+   "commit": "2a0b13505ff8632f46bd4b4b85142fec5b5e1879",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/offices.json",
+    "data/groups",
+    "data/sites.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "hospital": {
+   "commit": "06e5cd53d4b85176b09875b6f9ad0847e3628208",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    ":(glob)data/*.json",
+    "data/trend/opd-visits-facilities.json"
+   ]
+  },
+  "park": {
+   "commit": "09052a51ddfbf58706384a192e3b6baa1926b932",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/parks.json",
+    "data/provinces.geojson",
+    "data/build-report.json"
+   ]
+  },
+  "population": {
+   "commit": "d1a74b394fd6426795c39b1479eaaca4869bc381",
+   "files": [
+    "js",
+    "package.json",
+    "data/subdistricts",
+    "data/projection"
+   ]
+  },
+  "road": {
+   "commit": "9b9f60ac12a5c62a7d9508338b491c3015208e8b",
+   "files": [
+    "js",
+    "package.json",
+    "data/road.json"
+   ]
+  },
+  "school": {
+   "commit": "a9cdefb7782f2237d1d1b46abc59096f4760f688",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/schools.json",
+    "data/learning.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  },
+  "temple": {
+   "commit": "0161615026d3de1cf33b46656e4d141e3f52b2c4",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/places.json",
+    "data/areas.json"
+   ]
+  },
+  "transit": {
+   "commit": "5ccddefa9020b423ada501ead2c06f01de9e05c1",
+   "files": [
+    "js",
+    "package.json",
+    "data/transit.json"
+   ]
+  },
+  "university": {
+   "commit": "d320588d0c5e0252ce6e709f8066071b84ca94b3",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/universities.json",
+    "data/campus.json",
+    "data/tuition.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  }
+ },
+ "subdistricts": {
+  "commit": "e8f72c478c695e5d98ba57c9aea91e842a50cc45",
+  "schema": "citymeter-subdistricts/1",
+  "files": 77
+ }
+}

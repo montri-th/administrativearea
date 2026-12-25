@@ -54,6 +54,18 @@ TS-68 · the province over time beyond its population, read the same way from ta
 Every province must have a figure in every year of each file, and the national births and
 deaths must equal DOPA's published totals (2021: 544,570 and 563,650 · 2024: 462,240 and 571,646).
 
+Condominiums (18 Dec 2026; the monthly reports 25 Dec 2026) and household income (25 Dec 2026):
+  data/trend/condo-registrations.json              condominiums registered per year from 1980, two segments: the Department
+                                                   of Lands' page for each condominium to 2023, its monthly registration
+                                                   reports from 2024 (by the date of each registration); never joined
+  data/trend/condo-registrations-month.json        the condominiums of each monthly report, January 2024 – November 2026,
+                                                   by the month of the report, country + 77
+  data/trend/condo-registrations-month-units.json  the homes registered in them, the same months
+  data/trend/household-income.json                 average monthly household income in the survey rounds 2017–2025 (NSO,
+                                                   every second year, no year filled in, no direction claimed), country + 77
+`--only condo` and `--only household` rebuild these alone, where only their inputs are kept (the two snapshots of
+scripts/snapshot-condo-registrations.py; scripts/market/household.json).
+
   CITYMETER_API_BASE=<api base> python3 -I scripts/build-trend.py --fetch   # read production population (GET only)
   python3 -I scripts/build-trend.py                                          # build every file
   python3 -I scripts/build-trend.py --check                                  # rebuild and compare byte for byte
@@ -1197,98 +1209,283 @@ def health_latest_file(codes):
 
 
 CONDO_URL = 'https://www.dol.go.th/'
+CONDO_LIST_URL = 'https://www.dol.go.th/real-estate/real-estate-info/?cate=condominium-registration'
 CONDO_ACT_YEAR = 1979  # the Condominium Act B.E. 2522: a registration dated before it is left out and counted in a note
 # read on 18 Dec 2026 from the snapshot by a separate script: registrations, with a date, dated before the Act, and the
 # country's registrations in 2020–2024 (every dated row, a province named or not)
 CONDO_ACCEPT = {'registrations': 7181, 'dated': 7170, 'beforeAct': 6, 'TH': {'2020': 206, '2021': 130, '2022': 149, '2023': 186, '2024': 143}}
+# From this year the department's monthly registration reports are read (25 Dec 2026); the years before it stay as the
+# pages of 18 Dec 2026 gave them. The pages' snapshot (dolcondo16, 13 MB) is not kept with every working copy: where it
+# is missing, 1980–2023 are taken from the published file itself, whose series must still carry this SHA-256 (the
+# areas' points before 2024 as compact JSON with sorted keys), and the read record below is the one that file carried.
+CONDO_SPLIT = '2024'
+CONDO_PAGES_SHA = '80370251258e555a99b1f3c4ba1011e9a609939f7de1848f4fe732a546a4976b'
+CONDO_PAGES_READ = {'file': 'ชีตวิจัย Condominium · แท็บ 16_PLACE_HISTORY_DOL_CONDO · สำเนา CSV 26 คอลัมน์ 21,536 แถว', 'retrievedAt': '2026-12-18T18:40:21+07:00',
+                    'sha256': '9553e240b82f0995798c8989b3693a53ae6cd32d549fbfb8d4df980394e05285'}
+CONDO_PAGES_LEFT_OUT = {'beforeAct': 6, 'noDate': 11}  # of the pages read on 18 Dec 2026: dated before the Act, and without a date
+# the monthly reports read on 25 Dec 2026: rows, rows the research marks as a second report of the same registration
+# (counted once, in the first report), registrations by the year of their date, and the homes in all of them
+CONDO_LIST_ACCEPT = {'rows': 391, 'repeated': 5, 'registrations': 386, 'years': {'2024': 148, '2025': 129}, 'units': 150788, 'months': ['2024-01', '2026-11']}
+# One registration (no. 5/2568 of Bangkok, 9 Jul 2025, 254 homes) stands in the reports of August and of September 2025
+# under the same name and is not marked as repeated in the research list: it is counted in both until the list says
+# otherwise, and the files say so. Any other unmarked pair like it stops the build.
+CONDO_SAME_UNMARKED = [('5/2568', '10', '2025-07-09', '254')]
+TH_MONTH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
+
+
+def has_snapshot(name):
+    record = SRC / 'sources-read.json'
+    return record.exists() and any(r['file'] == f'{name}.csv.gz' for r in json.loads(record.read_text('utf-8'))['reads']) and (SRC / f'{name}.csv.gz').exists()
+
+
+def condo_pages(codes):
+    """1980–2023: one row per condominium on the department's page for it (research tab 16 of the condominium sheet),
+    counted in the year of its registration date. A registration whose page names no province counts in the country
+    only; a date before the Condominium Act is left out. Read from the snapshot where it is kept, else from the
+    published file; either way the series must be the one published on 18 Dec 2026 (CONDO_PAGES_SHA)."""
+    problems = []
+    if has_snapshot('dolcondo16'):
+        code_of = province_codes()
+        rows, rec = snapshot('dolcondo16')
+        if rec['csvSha256'] != CONDO_PAGES_READ['sha256']:
+            problems.append('dolcondo16: not the snapshot of 18 Dec 2026')
+        reg = [r for r in rows if r['measure'] == 'condominium_registration']
+        if len({r['place_key'] for r in reg}) != len(reg):
+            problems.append('dolcondo16: a condominium twice')
+        dated, before = [], 0
+        for r in reg:
+            if r['value_status'] != 'measured':
+                continue
+            d = r['period']
+            if not (len(d) == 10 and d[4] == d[7] == '-' and (d[:4] + d[5:7] + d[8:]).isdigit()):
+                problems.append(f'dolcondo16: registration date {d!r}')
+                continue
+            if int(d[:4]) < CONDO_ACT_YEAR:
+                before += 1
+                continue
+            c = code_of.get(r['province_code']) if r['province_code'] else None
+            if r['province_code'] and not c:
+                problems.append(f"dolcondo16: unknown province code {r['province_code']}")
+                continue
+            dated.append((d, c))
+        th_n, by_area = {}, {}
+        for d, c in dated:
+            th_n[d[:4]] = th_n.get(d[:4], 0) + 1
+            if c:
+                by_area[(c, d[:4])] = by_area.get((c, d[:4]), 0) + 1
+        got = {'registrations': len(reg), 'dated': len(dated) + before, 'beforeAct': before, 'TH': {y: th_n.get(y, 0) for y in CONDO_ACCEPT['TH']}}
+        if got != CONDO_ACCEPT:
+            problems.append(f'condo: the acceptance figures moved {got}')
+        years = [str(y) for y in range(int(min(d for d, _ in dated)[:4]), int(CONDO_SPLIT))]
+        first = {'TH': [point(y, th_n.get(y, 0)) for y in years], **{c: [point(y, by_area.get((c, y), 0)) for y in years] for c in codes}}
+    else:
+        published = json.loads((OUT / 'condo-registrations.json').read_text('utf-8'))
+        first = {a: [p for p in pts if p[0] < CONDO_SPLIT] for a, pts in published['areas'].items()}
+    if sha(json.dumps(first, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')) != CONDO_PAGES_SHA or sorted(first) != sorted(['TH', *codes]):
+        problems.append('condo: the years before 2024 differ from the series published on 18 Dec 2026')
+    return first, problems
 
 
 def condo_files(codes, boundary):
-    """Condominiums registered with the Department of Lands by year, by province and in the country (at the owner's
-    request, 18 Dec 2026): one row per condominium on the department's page for it (research tab 16 of the condominium
-    sheet), counted in the year of its registration date. A registration whose page names no province counts in the
-    country only, so the country is more than the sum of the provinces by that many; a date before the Condominium Act is
-    left out. The latest registration read ends the series: its year is not complete, so it is not_yet."""
-    code_of = province_codes()
-    problems, files = [], {}
-    rows, rec = snapshot('dolcondo16')
-    reg = [r for r in rows if r['measure'] == 'condominium_registration']
-    if len({r['place_key'] for r in reg}) != len(reg):
-        problems.append('dolcondo16: a condominium twice')
-    dated, before, uncoded = [], 0, 0
-    for r in reg:
-        if r['value_status'] != 'measured':
-            continue
-        d = r['period']
-        if not (len(d) == 10 and d[4] == d[7] == '-' and (d[:4] + d[5:7] + d[8:]).isdigit()):
-            problems.append(f'dolcondo16: registration date {d!r}')
-            continue
-        if int(d[:4]) < CONDO_ACT_YEAR:
-            before += 1
-            continue
-        c = code_of.get(r['province_code']) if r['province_code'] else None
-        if r['province_code'] and not c:
-            problems.append(f"dolcondo16: unknown province code {r['province_code']}")
-            continue
-        uncoded += c is None
-        dated.append((d, c))
-    no_date = len(reg) - len(dated) - before
-    last = max(d for d, _ in dated)
-    years = [str(y) for y in range(int(min(d for d, _ in dated)[:4]), int(last[:4]) + 1)]
-    open_year = last[:4] if last[5:] != '12-31' else None
-    by_area, th_n = {}, {}
-    for d, c in dated:
-        th_n[d[:4]] = th_n.get(d[:4], 0) + 1
-        if c:
-            by_area[(c, d[:4])] = by_area.get((c, d[:4]), 0) + 1
-    got = {'registrations': len(reg), 'dated': len(dated) + before, 'beforeAct': before, 'TH': {y: th_n.get(y, 0) for y in CONDO_ACCEPT['TH']}}
-    if got != CONDO_ACCEPT:
-        problems.append(f'condo: the acceptance figures moved {got}')
-    if sum(by_area.values()) + uncoded != len(dated):
-        problems.append('condo: the provinces and the unnamed do not add up to the country')
+    """Condominiums registered with the Department of Lands, by province and in the country (at the owner's request,
+    18 Dec 2026; the monthly reports added 25 Dec 2026).
 
-    def series(get):
-        return [[y, None, 'not_yet'] if y == open_year else point(y, get(y)) for y in years]
-    th_month = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
-    notes = ['นับจากหน้าข้อมูลอาคารชุดรายแห่งบนเว็บกรมที่ดิน หนึ่งรายการต่อการจดทะเบียนอาคารชุดหนึ่งครั้ง ตามวันจดทะเบียน ไม่ใช่จำนวนห้องชุดหรือโครงการที่เปิดขาย',
-             'รายการคืออาคารชุดที่หน้าเว็บของกรมที่ดินแสดงอยู่ อาคารชุดที่เลิกไปแล้วอาจไม่อยู่ในรายการ',
-             f'{uncoded:,} รายการต้นทางไม่ระบุจังหวัด นับในยอดประเทศเท่านั้น ยอดประเทศจึงมากกว่าผลรวมรายจังหวัด',
-             f'{before:,} รายการลงวันจดทะเบียนก่อนมีพระราชบัญญัติอาคารชุด พ.ศ. 2522 และ {no_date:,} รายการต้นทางไม่แสดงวันจดทะเบียน ไม่นับทั้งสองกลุ่ม']
+    condo-registrations.json              by year. To 2023 from the department's page for each condominium (condo_pages);
+                                          from 2024 from the department's monthly registration reports, by the date of
+                                          each registration: another source and another definition, so a second segment
+                                          that is never joined to the first. The year of the latest registration read
+                                          is not complete: not_yet.
+    condo-registrations-month.json        condominiums in each monthly report, January 2024 – November 2026, by the
+                                          month of the report (most registrations stand in the report of their own or of
+                                          the next month, some a year later), never by the month of registration.
+    condo-registrations-month-units.json  the homes (ห้องชุด) of those condominiums, the same months.
+    A registration the research list marks as reported a second time counts once, in its first report. Every report
+    month must equal the department's own printed totals (rows and homes, the second snapshot). A province without a
+    registration in a period is a measured 0: the reports cover the whole country."""
+    code_of = province_codes()
+    files = {}
+    first, problems = condo_pages(codes)
+    rows, rec = snapshot('dolcondoreg')
+    months_rows, months_rec = snapshot('dolcondomonths')
+    key = lambda r: (r['registration_no'], r['province_code'], r['registered_on'], r['units'])
+    marked = [r for r in rows if 'รายงานซ้ำกับเดือน' in r['note']]
+    once = [r for r in rows if r not in marked]
+    seen = {}
+    for r in once:
+        seen.setdefault((key(r), r['condo_name']), []).append(r['report_month'])
+    same = sorted(k[0] for k, m in seen.items() if len(set(m)) > 1)
+    if same != sorted(CONDO_SAME_UNMARKED):
+        problems.append(f'condo: a registration stands in two reports without being marked as repeated {same}')
+    for r in marked:
+        if not any(key(o) == key(r) and o['report_month'] < r['report_month'] for o in once):
+            problems.append(f"condo: {r['registration_no']} of {r['report_month']} is marked as repeated but its first report is not in the list")
+    listed = {}
+    for r in rows:
+        d = r['registered_on']
+        if r['value_status'] != 'measured' or not (len(d) == 10 and d[4] == d[7] == '-' and (d[:4] + d[5:7] + d[8:]).isdigit()) or not r['units'].isdigit() or r['province_code'] not in code_of:
+            problems.append(f"condo: a row of {r['report_month']} cannot be read ({r['registration_no']})")
+            continue
+        n = listed.setdefault(r['report_month'], [0, 0])
+        n[0], n[1] = n[0] + 1, n[1] + int(r['units'])
+    printed = {m['report_month']: m for m in months_rows}
+    for m, (n, units) in sorted(listed.items()):
+        p = printed.get(m)
+        if not p or p['check'] != 'match' or [int(p['listed_rows']), int(p['listed_units']), int(p['printed_units']), int(p['bangkok_count'] or 0) + int(p['region_count'] or 0)] != [n, units, units, n]:
+            problems.append(f'condo: the list of {m} differs from the totals the department prints')
+    months = months_between(*CONDO_LIST_ACCEPT['months'])
+    by_year, by_month, homes = {}, {}, {}
+    for r in once:
+        c, y, m = code_of.get(r['province_code']), r['registered_on'][:4], r['report_month']
+        for a in ('TH', c):
+            by_year[(a, y)] = by_year.get((a, y), 0) + 1
+            by_month[(a, m)] = by_month.get((a, m), 0) + 1
+            homes[(a, m)] = homes.get((a, m), 0) + int(r['units'])
+    last = max(r['registered_on'] for r in once)
+    early = sum(1 for r in once if r['registered_on'][:4] < CONDO_SPLIT)
+    got = {'rows': len(rows), 'repeated': len(marked), 'registrations': len(once), 'years': {y: by_year.get(('TH', y), 0) for y in CONDO_LIST_ACCEPT['years']},
+           'units': sum(int(r['units']) for r in once), 'months': [min(listed), max(listed)]}
+    if got != CONDO_LIST_ACCEPT or sorted(listed) != months:
+        problems.append(f'condo: the acceptance figures of the monthly reports moved {got}')
+    if problems:
+        return files, problems
+    open_year = last[:4] if last[5:] != '12-31' else None
+    years2 = [str(y) for y in range(int(CONDO_SPLIT), int(last[:4]) + 1)]
+    years = [p[0] for p in first['TH']] + years2
+    unnamed = sum(p[1] for p in first['TH']) - sum(p[1] for c in codes for p in first[c])
+
+    def yearly(a):
+        return first[a] + [[y, None, 'not_yet'] if y == open_year else point(y, by_year.get((a, y), 0)) for y in years2]
+    rights = 'หน้าเผยแพร่สาธารณะของกรมที่ดิน อ้างแหล่งทุกครั้ง · ชีตวิจัยไม่ได้บันทึกสัญญาอนุญาตแยก'
+    list_file = f"{rec['workbook']} · แท็บ {rec['tab']} · สำเนา CSV {len(rec['columns'])} คอลัมน์ {rec['rows']:,} แถว"
+    reads = [{'file': list_file, 'retrievedAt': rec['exportSavedAt'], 'sha256': rec['csvSha256']},
+             {'file': f"{months_rec['workbook']} · แท็บ {months_rec['tab']} · สำเนา CSV {len(months_rec['columns'])} คอลัมน์ {months_rec['rows']:,} แถว", 'retrievedAt': months_rec['exportSavedAt'], 'sha256': months_rec['csvSha256']}]
+    source = {'name': 'กรมที่ดิน · รายงานการจดทะเบียนอาคารชุดรายเดือน (กรุงเทพมหานครและภูมิภาค)', 'url': CONDO_LIST_URL, 'file': list_file, 'retrievedAt': rec['exportSavedAt'], 'sha256': rec['csvSha256'],
+              'rights': rights, 'reads': reads}
+    day = f'{int(last[8:])} {TH_MONTH[int(last[5:7]) - 1]} {int(last[:4]) + 543}'
+    again = ('อาคารชุดหนึ่งแห่ง (จดทะเบียน 9 ก.ค. 2568 จำนวน 254 ห้อง) อยู่ในรายงานทั้งเดือน ส.ค. และ ก.ย. 2568 และยังรอตรวจว่าเป็นรายการซ้ำหรือไม่ ระหว่างนี้นับทั้งสองครั้ง'
+             if CONDO_SAME_UNMARKED else None)
+    notes = ['ถึงปี 2566 นับจากหน้าข้อมูลอาคารชุดรายแห่งบนเว็บกรมที่ดิน หนึ่งรายการต่อการจดทะเบียนอาคารชุดหนึ่งครั้ง ตามวันจดทะเบียน ไม่ใช่จำนวนห้องชุดหรือโครงการที่เปิดขาย',
+             'ตั้งแต่ปี 2567 นับจากรายงานการจดทะเบียนอาคารชุดรายเดือนของกรมที่ดิน ตามวันจดทะเบียนของแต่ละรายการ เป็นคนละแหล่งกับช่วงก่อนหน้า จึงไม่ต่อเป็นเส้นเดียวกัน',
+             'รายการถึงปี 2566 คืออาคารชุดที่หน้าเว็บของกรมที่ดินแสดงอยู่ อาคารชุดที่เลิกไปแล้วอาจไม่อยู่ในรายการ',
+             f'ถึงปี 2566 มี {unnamed:,} รายการที่ต้นทางไม่ระบุจังหวัด นับในยอดประเทศเท่านั้น ยอดประเทศช่วงนั้นจึงมากกว่าผลรวมรายจังหวัด',
+             f"ในการอ่านหน้าอาคารชุดรายแห่ง {CONDO_PAGES_LEFT_OUT['beforeAct']:,} รายการลงวันจดทะเบียนก่อนมีพระราชบัญญัติอาคารชุด พ.ศ. 2522 และ {CONDO_PAGES_LEFT_OUT['noDate']:,} รายการต้นทางไม่แสดงวันจดทะเบียน ไม่นับทั้งสองกลุ่ม",
+             f"รายงานรายเดือนที่อ่านคือ ม.ค. 2567 – พ.ย. 2569 รวม {len(rows):,} รายการ · {len(marked):,} รายการที่รายงานซ้ำข้ามเดือนนับครั้งเดียว · {early:,} รายการในรายงานจดทะเบียนก่อนปี 2567 ไม่นับในช่วงนี้"]
     if open_year:
-        notes.append(f'วันจดทะเบียนล่าสุดที่อ่านได้คือ {int(last[8:])} {th_month[int(last[5:7]) - 1]} {int(last[:4]) + 543} ปี {int(open_year) + 543} จึงยังไม่ครบปีและยังไม่แสดงตัวเลข')
+        notes.append(f'วันจดทะเบียนล่าสุดที่อ่านได้คือ {day} ปี {int(open_year) + 543} จึงยังไม่ครบปีและยังไม่แสดงตัวเลข · รายการที่กรมที่ดินรายงานล่าช้าอาจทำให้ยอดปี {int(open_year) + 542} เพิ่มได้อีก')
+    if again:
+        notes.append(again + ' ยอดปี 2568 จึงอาจมากเกินจริงหนึ่งรายการ')
     files['condo-registrations.json'] = dump({
         'schema': SCHEMA,
         'measure': {'id': 'condo-registrations', 'th': 'อาคารชุดจดทะเบียนใหม่', 'en': 'Condominiums registered', 'unit': 'แห่ง', 'unitEn': 'condominiums',
                     'denominator': None, 'kind': 'S1', 'additive': True},
-        'source': snap_source(rec, 'กรมที่ดิน · ข้อมูลอาคารชุดรายแห่ง วันจดทะเบียนอาคารชุด (ชีตวิจัย Condominium แท็บ 16_PLACE_HISTORY_DOL_CONDO)', CONDO_URL,
-                              'หน้าเผยแพร่สาธารณะของกรมที่ดิน อ้างแหล่งทุกครั้ง · ชีตวิจัยไม่ได้บันทึกสัญญาอนุญาตแยก'),
+        'source': {**source, 'name': 'กรมที่ดิน · ข้อมูลอาคารชุดรายแห่ง (ถึงปี 2566) และรายงานการจดทะเบียนอาคารชุดรายเดือน (ตั้งแต่ปี 2567)', 'url': CONDO_URL, 'reads': [CONDO_PAGES_READ, *reads]},
         'time': {'mode': 'YEAR', 'grain': 'year', 'start': years[0], 'end': years[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
         'boundary': boundary,
-        'segments': [{'id': 'dol-condominium-pages', 'from': years[0], 'to': years[-1],
+        'segments': [{'id': 'dol-condominium-pages', 'from': years[0], 'to': str(int(CONDO_SPLIT) - 1),
                       'definition': 'อาคารชุดที่จดทะเบียนกับกรมที่ดินในปีนั้น ตามวันจดทะเบียนในหน้าข้อมูลอาคารชุดรายแห่งของกรมที่ดิน และจังหวัดที่หน้านั้นระบุ',
-                      'definitionEn': 'Condominiums registered with the Department of Lands that year, by the registration date and the province on the department’s page for each condominium'}],
-        'areas': {'TH': series(lambda y: th_n.get(y, 0)), **{c: series(lambda y, c=c: by_area.get((c, y), 0)) for c in codes}},
+                      'definitionEn': 'Condominiums registered with the Department of Lands that year, by the registration date and the province on the department’s page for each condominium'},
+                     {'id': 'dol-monthly-registration-reports', 'from': CONDO_SPLIT, 'to': years[-1],
+                      'definition': 'อาคารชุดในรายงานการจดทะเบียนอาคารชุดรายเดือนของกรมที่ดิน นับในปีของวันจดทะเบียน รายการที่รายงานซ้ำนับครั้งเดียว',
+                      'definitionEn': 'Condominiums in the Department of Lands’ monthly registration reports, counted in the year of their registration date; a registration reported twice counts once'}],
+        'areas': {a: yearly(a) for a in ['TH', *codes]},
         'parents': {c: 'TH' for c in codes},
         'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES, 'question': 'อาคารชุดจดทะเบียนใหม่ในจังหวัดนี้มากขึ้นหรือน้อยลง',
                     'questionEn': 'Are more or fewer condominiums registered in this province than before', 'table': True},
         'direction': YEARLY,
         'notes': notes,
     })
+    month_notes = ['นับตามเดือนของรายงานการจดทะเบียนอาคารชุดที่กรมที่ดินเผยแพร่ ไม่ใช่เดือนที่จดทะเบียน: รายการส่วนใหญ่อยู่ในรายงานของเดือนที่จดทะเบียนหรือเดือนถัดไป บางรายการช้ากว่านั้นเกินหนึ่งปี',
+                   f'{len(marked):,} รายการที่รายงานซ้ำข้ามเดือนนับเฉพาะเดือนแรกที่รายงาน ยอดของเดือนที่มีรายการซ้ำจึงน้อยกว่ายอดที่กรมที่ดินพิมพ์ไว้',
+                   'จังหวัดที่ไม่มีรายการในเดือนใด คือไม่มีอาคารชุดของจังหวัดนั้นในรายงานเดือนนั้น (ศูนย์ที่วัดได้) เพราะรายงานครอบคลุมทั้งกรุงเทพมหานครและภูมิภาค',
+                   f'ทุกเดือนตรวจกับยอดที่กรมที่ดินพิมพ์ไว้ท้ายรายงาน ทั้งจำนวนรายการและจำนวนห้องชุด ตรงกันทั้ง {len(months)} เดือน']
+    if again:
+        month_notes.append(again)
+    boundary_note = {**boundary}
+    for name, mid, th, en, unit, unit_en, get, definition, definition_en, question, question_en, more in (
+            ('condo-registrations-month.json', 'condo-registrations-month', 'อาคารชุดในรายงานจดทะเบียนรายเดือน', 'Condominiums in the monthly registration reports', 'แห่ง', 'condominiums', by_month,
+             'อาคารชุดในรายงานการจดทะเบียนอาคารชุดของกรมที่ดินประจำเดือนนั้น นับตามเดือนของรายงาน รายการที่รายงานซ้ำนับครั้งเดียวในเดือนแรก',
+             'Condominiums in the Department of Lands’ registration report of that month, counted by the month of the report; a registration reported twice counts once, in its first report',
+             'อาคารชุดที่กรมที่ดินรายงานการจดทะเบียนในจังหวัดนี้แต่ละเดือนมากหรือน้อยกว่าปีก่อน', 'Are more or fewer condominiums in the department’s monthly reports for this province than the year before', []),
+            ('condo-registrations-month-units.json', 'condo-registrations-month-units', 'ห้องชุดในอาคารชุดที่จดทะเบียน รายเดือน', 'Homes in the condominiums registered, by month', 'ห้อง', 'homes', homes,
+             'จำนวนห้องชุดของอาคารชุดในรายงานการจดทะเบียนอาคารชุดของกรมที่ดินประจำเดือนนั้น ตามที่จดทะเบียน นับตามเดือนของรายงาน',
+             'Homes of the condominiums in the Department of Lands’ registration report of that month, as registered, counted by the month of the report',
+             'ห้องชุดในอาคารชุดที่กรมที่ดินรายงานการจดทะเบียนในจังหวัดนี้แต่ละเดือนมากหรือน้อยกว่าปีก่อน', 'Are more or fewer homes in the condominiums of the department’s monthly reports for this province than the year before',
+             ['ห้องชุดคือจำนวนห้องที่จดทะเบียนในอาคารชุดนั้น ไม่ใช่ห้องที่ขายหรือโอนแล้ว และไม่ใช่ห้องที่เปิดขาย'])):
+        files[name] = dump({
+            'schema': SCHEMA,
+            'measure': {'id': mid, 'th': th, 'en': en, 'unit': unit, 'unitEn': unit_en, 'denominator': None, 'kind': 'S1', 'additive': True},
+            'source': source,
+            'time': {'mode': 'MONTH', 'grain': 'month', 'start': months[0], 'end': months[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
+            'boundary': boundary_note,
+            'segments': [{'id': 'dol-monthly-registration-reports', 'from': months[0], 'to': months[-1], 'definition': definition, 'definitionEn': definition_en}],
+            'areas': {a: [point(m, get.get((a, m), 0)) for m in months] for a in ['TH', *codes]},
+            'parents': {c: 'TH' for c in codes},
+            'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES, 'question': question, 'questionEn': question_en, 'table': True},
+            'direction': MONTHLY,
+            'notes': month_notes[:1] + more + month_notes[1:],
+        })
     return files, problems
 
 
+HOUSEHOLD = ROOT / 'scripts/market/household.json'  # the survey figures as scripts/market/read-household.py reads them from the research export
+
+
+def household_files(codes, boundary):
+    """Average monthly income per household by province and for the country, the five rounds 2017–2025 of the National
+    Statistical Office's Household Socio-Economic Survey (research tab 35 of the province sheet, 25 Dec 2026). The survey
+    asks income every second year: a year without a round has no point, and none is filled in. A sample survey: a small
+    province moves a lot between rounds, so the file gives no direction of its own (rule none); read the latest round
+    against the one before and against the first. Shared context: the market packs (data/market) name this file."""
+    h = json.loads(HOUSEHOLD.read_text('utf-8'))
+    problems = []
+    rounds = sorted(h['income'], key=int)
+    for r in rounds:
+        if sorted(h['income'][r]) != sorted(['TH', *codes]) or any(not isinstance(v, int) or v <= 0 for v in h['income'][r].values()):
+            problems.append(f'household income: round {r} does not hold the country and the 77 provinces')
+    if rounds != ['2560', '2562', '2564', '2566', '2568'] or [h['income'][r]['TH'] for r in ('2566', '2568') if r in h['income']] != [29030, 28308]:
+        problems.append('household income: the rounds or the country figures of 2566 and 2568 (29,030 and 28,308 baht) moved')
+    if problems:
+        return {}, problems
+    years = [str(int(r) - 543) for r in rounds]
+    return {'household-income.json': dump({
+        'schema': SCHEMA,
+        'measure': {'id': 'household-income', 'th': 'รายได้เฉลี่ยต่อเดือนของครัวเรือน', 'en': 'Average monthly household income', 'unit': 'บาทต่อเดือน', 'unitEn': 'baht a month',
+                    'denominator': 'ครัวเรือน', 'kind': 'S1', 'additive': False, 'stock': True},
+        'source': {'name': f"{h['source']['th']} · รายได้เฉลี่ยต่อเดือนต่อครัวเรือน รายจังหวัด (ชีตวิจัย Administrative area แท็บ {h['export']['tabs'][0]})", 'url': h['source']['tables']['income'],
+                   'file': f"ชีตวิจัย Administrative area · แท็บ {h['export']['tabs'][0]} · อ่านด้วย scripts/market/read-household.py", 'retrievedAt': h['export']['savedAt'], 'sha256': h['export']['sha256'],
+                   'rights': 'ตารางเผยแพร่สาธารณะของสำนักงานสถิติแห่งชาติ อ้างแหล่งทุกครั้ง'},
+        'time': {'mode': 'YEAR', 'grain': 'year', 'start': years[0], 'end': years[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
+        'boundary': boundary,
+        'segments': [{'id': 'nso-ses', 'from': years[0], 'to': years[-1],
+                      'definition': 'รายได้ทั้งสิ้นเฉลี่ยต่อเดือนต่อครัวเรือน จากการสำรวจภาวะเศรษฐกิจและสังคมของครัวเรือน สำรวจรายได้ทุกสองปี',
+                      'definitionEn': 'Average total monthly income per household, Household Socio-Economic Survey; income is asked every second year'}],
+        'areas': {a: [point(str(int(r) - 543), h['income'][r][a]) for r in rounds] for a in ['TH', *codes]},
+        'parents': {c: 'TH' for c in codes},
+        'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES, 'question': 'ครัวเรือนในจังหวัดนี้มีรายได้เฉลี่ยมากขึ้นหรือน้อยลง',
+                    'questionEn': 'Is the average household income in this province higher or lower than before', 'table': True},
+        'direction': {'rule': 'none', 'flatPct': 2},
+        'notes': ['ค่าประมาณจากการสำรวจตัวอย่าง สำรวจรายได้ทุกสองปี ปีที่ไม่มีการสำรวจไม่มีตัวเลขและไม่เติมค่า',
+                  'จังหวัดเล็กมีตัวอย่างน้อย ค่าจึงแกว่งได้มากระหว่างรอบ การเปลี่ยนแปลงรอบเดียวยังไม่ใช่แนวโน้ม ให้อ่านรอบล่าสุดเทียบกับรอบก่อนหน้าและรอบแรก',
+                  'เป็นค่าเฉลี่ยของครัวเรือนทั้งจังหวัด ไม่ใช่รายได้ของคนในอำเภอหรือตำบลใดโดยเฉพาะ และไม่ใช่กำลังซื้อของลูกค้าร้านใดร้านหนึ่ง',
+                  'ตัวเลขตามราคาของปีที่สำรวจ ไม่ได้ปรับเงินเฟ้อ · ยอดประเทศเป็นค่าเฉลี่ยของการสำรวจเอง ไม่ใช่ค่าเฉลี่ยของ 77 จังหวัด'],
+    })}, problems
+
+
 def sources_receipts():
-    """The read record of the snapshots, for data/trend/sources-receipts.json: what was read, when, and its SHA-256."""
+    """The read record of the snapshots, for data/trend/sources-receipts.json: what was read, when, and its SHA-256.
+    A snapshot that is not in .cache/sources keeps the receipt already published, so that the files of one source can
+    be rebuilt where only its snapshots are kept (--only condo)."""
+    path = OUT / 'sources-receipts.json'
+    reads = {r['file']: r for r in json.loads(path.read_text('utf-8'))['reads']} if path.exists() else {}
     record = json.loads((SRC / 'sources-read.json').read_text('utf-8'))
-    reads = []
     for rec in record['reads']:
         rows, _ = snapshot(rec['file'].removesuffix('.csv.gz'))
         fetched = sorted({r['fetched_at_ict'] for r in rows if r.get('fetched_at_ict')})
-        reads.append({**{k: rec[k] for k in ('file', 'workbook', 'workbookModified', 'exportSavedAt', 'tab', 'columns', 'rows', 'csvBytes', 'csvSha256')},
-                      'sourceReadFrom': fetched[0] if fetched else None, 'sourceReadTo': fetched[-1] if fetched else None})
+        reads[rec['file']] = {**{k: rec[k] for k in ('file', 'workbook', 'workbookModified', 'exportSavedAt', 'tab', 'columns', 'rows', 'csvBytes', 'csvSha256')},
+                              'sourceReadFrom': fetched[0] if fetched else None, 'sourceReadTo': fetched[-1] if fetched else None}
     return dump({'schema': 'citymeter-trend-sources/1',
                  'note': 'CSV snapshots of the research tabs the TS-66 files read (kept out of the repository in .cache/sources); sourceReadFrom/To is when the research team read the public sources',
-                 'reads': reads})
+                 'reads': list(reads.values())})
 
 
 def git_time(path):
@@ -1359,6 +1556,9 @@ def province_files():
     more, bad = condo_files(codes, boundary)
     files.update(more)
     problems += bad
+    more, bad = household_files(codes, boundary)
+    files.update(more)
+    problems += bad
     files['sources-receipts.json'] = sources_receipts()
 
     # local-government revenue: fiscal years, Bangkok outside the source
@@ -1407,7 +1607,28 @@ def main():
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--raw', type=Path, default=RAW)
     ap.add_argument('--crosswalk', type=Path, default=ROOT.parent / 'CityMETER/.cache/crosswalk')
+    ap.add_argument('--only', choices=['condo', 'household'], help='build only the files of one source (condo: the condominium registrations, from their two snapshots; household: household income, from scripts/market/household.json)')
     a = ap.parse_args()
+    if a.only:
+        codes = sorted(json.loads((ROOT / 'data/provinces-data.json').read_text('utf-8'))['provinces'])
+        boundary = {'level': 'province', 'version': 'CityMETER production base · 77 จังหวัด'}
+        files, problems = condo_files(codes, boundary) if a.only == 'condo' else household_files(codes, boundary)
+        for p in problems[:40]:
+            print('PROBLEM', p)
+        if problems:
+            raise SystemExit(f'{len(problems)} problems; nothing written')
+        if a.only == 'condo':
+            files['sources-receipts.json'] = sources_receipts()
+        if a.check:
+            bad = [n for n, text in files.items() if not (OUT / n).exists() or (OUT / n).read_text('utf-8') != text]
+            if bad:
+                raise SystemExit(f'differs from the committed files: {bad}')
+            print(f'OK: {len(files)} files rebuilt byte for byte')
+            return
+        for n, text in files.items():
+            (OUT / n).write_text(text, 'utf-8')
+        print(f'{len(files)} files · ' + ' · '.join(f'{n} {len(t.encode("utf-8")):,}' for n, t in files.items()))
+        return
     if a.fetch:
         base = os.environ.get('CITYMETER_API_BASE')
         if not base:
