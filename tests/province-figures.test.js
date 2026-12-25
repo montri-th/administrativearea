@@ -1,5 +1,5 @@
 /**
- * (0.11.0 · VP-01) data/context/province-figures.json: every province figure this demo holds against the 77 provinces,
+ * (0.11.0 · 0.13.0 · VP-01) data/context/province-figures.json: every province figure this demo holds against the 77 provinces,
  * for the other demos' «จังหวัดนี้เทียบ 77 จังหวัด» (Shopping Center and Commercial District read it by URL). The file must
  * be what the build writes; the cards' figures keep the cards' levels; a per-head figure is its numerator over the
  * registered people of the same period, recomputed here from the files the page's own trend blocks read.
@@ -21,12 +21,12 @@ const pack = (code, measure) => new Map(read(`data/trend/population-pack/${code}
 const yearMean = (s, y) => { const v = [...s].filter(([p]) => p.startsWith(`${y}-`)).map(([, x]) => x); return v.reduce((a, b) => a + b, 0) / v.length; };
 const near = (a, b, msg) => assert.ok(Math.abs(a - b) <= 0.006, `${msg}: ${a} against ${b}`);
 
-test('the file is what the build writes, in four groups, and every figure names its period, unit and source', () => {
+test('the file is what the build writes, in five groups, and every figure names its period, unit and source', () => {
   assert.equal(doc.schema, 'citymeter-province-figures/2');
   const out = execFileSync(process.execPath, ['scripts/build-province-figures.mjs', '--check'], {cwd: ROOT, encoding: 'utf8'});
   assert.match(out, /^same /);
   assert.equal(Object.keys(doc.provinces).length, 77);
-  assert.deepEqual(doc.groups.map(g => g.id), ['size', 'power', 'people', 'trend']);
+  assert.deepEqual(doc.groups.map(g => g.id), ['size', 'power', 'people', 'retail', 'trend']);
   assert.deepEqual(doc.fields, ['value', 'level', 'rank', 'of', 'ties']);
   const groups = new Set(doc.groups.map(g => g.id));
   for (const m of doc.measures) {
@@ -38,7 +38,8 @@ test('the file is what the build writes, in four groups, and every figure names 
     if (/ต่อ/.test(m.unit) && !['gppPc'].includes(m.id)) assert.ok(m.den?.th && m.den?.en, `${m.id} names its denominator`);
     assert.ok(m.n >= 76, `${m.id}: ${m.n} provinces`);
   }
-  assert.ok(doc.measures.length >= 25);
+  assert.ok(doc.measures.length >= 45);
+  assert.match(doc.rule.th, /ร้านและบริการต่อประชากรนับรายการที่ชุดข้อมูลของ CityMETER เก็บ ไม่ใช่สำมะโนและไม่ใช่ยอดขาย/);
   assert.match(doc.rule.th, /ตัวชี้วัดแทน ไม่ใช่รายได้ รายจ่าย หรือยอดขาย/);
   assert.match(doc.rule.th, /คนอยู่จริงมากกว่าทะเบียน/);
 });
@@ -88,6 +89,34 @@ test('per-head figures are the numerator over the registered people of the same 
     const ages = ['population-age-0-14', 'population-age-15-59', 'population-age-60-plus'].map(m => pack(code, m).get('2026-11'));
     near(p.age60[0], (100 * ages[2]) / (ages[0] + ages[1] + ages[2]), `${code} aged 60 and over`);
   }
+});
+
+test('what the sibling demos count: each set adds up to the demo’s own total, names its commit, and divides by the register', () => {
+  const fam = read('data/context/family-counts.json');
+  assert.equal(fam.schema, 'citymeter-family-counts/1');
+  for (const [id, set] of Object.entries(fam.sets)) {
+    assert.equal(Object.keys(set.p).length, 77, id);
+    assert.equal(Object.values(set.p).reduce((a, b) => a + b, 0) + set.unknown, set.total, `${id}: the provinces and the unknown make the total`);
+    assert.ok(set.unknown / set.total <= 0.05, `${id}: more than one record in twenty without a province`);
+    assert.match(set.source.commit, /^[0-9a-f]{40}$/, id);
+    assert.match(set.source.sha256, /^[0-9a-f]{64}$/, id);
+    assert.ok(set.date && set.th && set.en && set.by.startsWith('CityMETER '), id);
+  }
+  // the household survey: the trend file's 2025 round, and the market pack's households
+  const income = read('data/trend/household-income.json').areas, survey = read('data/market/TH.json').areas;
+  for (const code of ['BKK', 'PTE', 'CMI']) {
+    assert.equal(doc.provinces[code].hhInc[0], income[code].find(r => r[0] === '2025')[1], `${code} household income`);
+    assert.equal(doc.provinces[code].hh[0], survey[code].w.hh, `${code} households`);
+  }
+  assert.match(doc.measures.find(m => m.id === 'hhInc').period, /ค่าประมาณจากการสำรวจ/);
+  const pop = code => pack(code, 'population').get('2026-11');
+  for (const code of ['PTE', 'PKT']) {
+    near(doc.provinces[code].bankPk[0], (1e5 * fam.sets.bank.p[code]) / pop(code), `${code} bank branches`);
+    near(doc.provinces[code].facPk[0], (1000 * fam.sets.facwk.p[code]) / pop(code), `${code} factory workers`);
+    near(doc.provinces[code].rcptPv[0], (1e6 * pdata[code].visitors.twelveReceiptsMillion) / pdata[code].visitors.twelve, `${code} receipts per visit`);
+  }
+  for (const m of doc.measures.filter(x => x.group === 'retail')) assert.ok(!m.lead && m.den && /ต่อแสนคน$/.test(m.unit), m.id);
+  assert.ok(!doc.measures.some(m => /^(restPk|clinicPk|hobbyPk)$/.test(m.id)), 'a register without most provinces is never ranked');
 });
 
 test('outside a source’s scope is said, never 0; the vehicles say how they are counted', () => {
