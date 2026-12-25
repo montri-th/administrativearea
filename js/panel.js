@@ -11,6 +11,7 @@ import {shortName, rankAmong, areaKm2, areaRai, LAYER_GROUPS} from './model.js';
 import {productionHref} from './shell/area-path.js';
 import {esc, num, pct, signed, tg, countWord} from './format.js';
 import {unitInsight, provinceInsight, shareBars, locatorSVG, countryLocatorSVG, pic, countryInsight} from './insight.js';
+import {unitMembersBlock, provinceMembersBlock} from './members.js';
 
 export {esc, num, pct};
 
@@ -212,6 +213,9 @@ export function renderProvince(ctx, code) {
   }
   if (m.kind === 'layer' && inScope(m.layer, code)) parts.push(unitRankSection(ctx, list));
   parts.push(provinceInsight(ctx, code, {character: ctx.character || {}, figureLevels: ctx.figureLevels || {}}));
+  // (0.9.0 · VP-06) how many neighbourhoods and shopping centres stand in the province, with the two demos' views of it
+  const mb = ctx.members || {};
+  parts.push(provinceMembersBlock(mb.doc, code, {pending: mb.state === 'loading' || mb.state === 'idle', failed: mb.state === 'error'}));
   if (ctx.trend?.html) parts.push(ctx.trend.html);
   parts.push(linksSection(ctx, {province: code}));
   parts.push(provenanceLine(m, {level: 'province', index, trend: ctx.trend?.sources}));
@@ -274,6 +278,11 @@ export function renderUnit(ctx, i) {
     <p class="subtle">${districtText(index, i)} · ${esc(provinceName(p))} · ${esc(L('พื้นที่', 'area'))} ${num(areaKm2(u.areaSqm[i]), 2)} ${esc(L('ตร.กม.', 'km²'))} (${num(areaRai(u.areaSqm[i]))} ${esc(L('ไร่', 'rai'))})</p>
     ${evidence ? `<p class="hint">${esc(L(`ประกาศล่าสุดระบุเป็น ${evidence.currentType}`, `The latest notice names it ${evidence.currentType}`))}${evidence.evidence ? ` · <a href="${esc(evidence.evidence)}" target="_blank" rel="noopener">${esc(L('หลักฐาน', 'evidence'))}</a>` : ''}</p>` : ''}</div>${locator ? `<figure class="li-loc" data-locator>${locator}</figure>` : ''}</header>`);
   parts.push(unitInsight(ctx, i, {levels: ctx.levels}));
+  // (0.9.0 · VP-06) the neighbourhoods and shopping centres whose points stand in this unit, from the two demos' files
+  const mb = ctx.members || {};
+  const sheetLayer = ctx.metrics?.byKey?.get('shoppingcenter');
+  parts.push(unitMembersBlock(mb.doc, u.id[i], code, {pending: mb.state === 'loading' || mb.state === 'idle', failed: mb.state === 'error',
+    sheetCount: sheetLayer && !ctx.metrics.noResult.has(i) && Number.isFinite(sheetLayer.values[i]) ? sheetLayer.values[i] : null}));
   if (m.kind === 'layer') {
     const r = unitValue(m, i, ctx);
     const rp = rankAmong(m.layer.values, i, peersProv), rn = rankAmong(m.layer.values, i, peersAll);

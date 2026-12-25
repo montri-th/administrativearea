@@ -1125,3 +1125,24 @@ td.num, th.num { text-align: right; }
 .proj-x .proj-x-base { transform: translateX(-50%); }
 .proj-x .proj-x-end { right: 0; }
 .proj-table tr[data-state="modelled"] th { font-style: italic; }
+
+/* (0.9.0 · VP-06) The neighbourhoods and shopping centres in a unit or a province (js/members.js): two columns of named
+   links in a unit, two count tiles with links to the sibling demos in a province. Foundation tones only: the counts are
+   records the demos publish, never a level or a data colour. No decorative bracket, no coloured left rail. */
+.mb-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-width: 0; }
+.mb-col { min-width: 0; }
+.mb-sub { margin: 0 0 4px; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--text-primary); overflow-wrap: anywhere; }
+.mb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 13.5px; line-height: 1.45; }
+.mb-list li { min-width: 0; overflow-wrap: anywhere; }
+.mb-list a { color: var(--text-primary); }
+.mb-kind { font-size: 12px; color: var(--text-metadata); white-space: nowrap; }
+.mb-tag { display: inline-block; padding: 0 6px; border: 1px dashed var(--border-default); border-radius: 999px; font-size: 11.5px; color: var(--text-secondary); white-space: nowrap; }
+.mb-others { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+.mb-count { white-space: nowrap; }
+.mb-count b { color: var(--text-primary); font-weight: 600; }
+.mb-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.mb-tile { padding: 8px 9px; border-radius: var(--radius-sm); background: var(--surface-alt); min-width: 0; }
+.mb-tile-value { margin: 0; } .mb-tile-value b { font-size: 19px; font-weight: 600; color: var(--text-primary); }
+.mb-tile-label { margin: 1px 0 2px; font-size: 12px; line-height: 1.35; color: var(--text-secondary); overflow-wrap: anywhere; }
+.mb-tile-link { display: inline-flex; align-items: center; min-height: 24px; font-size: 12.5px; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .mb-cols { grid-template-columns: minmax(0, 1fr); } }
