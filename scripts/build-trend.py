@@ -753,6 +753,16 @@ def company_files(codes, boundary):
     new = {c: [cell(c, p, 'new_registrations', 'new_status') for p in months] for c in codes}
     gone = {c: [cell(c, p, 'dissolutions', 'dissolutions_status') for p in months] for c in codes}
     cap = {c: [cell(c, p, 'new_capital_million_thb_raw', 'capital_status', True) for p in months] for c in codes}
+    # April 2023: the tab held the new registrations of 46 provinces in each other's rows. The country's sum could not show
+    # it, so the table names both values of every such province: the snapshot must hold one of the two, the page the second.
+    fix = json.loads((ROOT / 'scripts/companies-corrections.json').read_text('utf-8'))
+    at = months.index(fix['period'])
+    for c, (before, after) in fix['values'].items():
+        if new[c][at][1] not in (before, after):
+            problems.append(f"tab23: {c} {fix['period']} holds {new[c][at][1]}, expected {before} (as read) or {after} (corrected)")
+        new[c][at] = point(fix['period'], after)
+    if sum(new[c][at][1] for c in codes) != fix['country']:
+        problems.append(f"tab23: the provinces of {fix['period']} no longer add up to {fix['country']}")
     th_new = [total([new[c] for c in codes], i, p) for i, p in enumerate(months)]
     th_gone = [total([gone[c] for c in codes], i, p) for i, p in enumerate(months)]
     th_cap = [total([cap[c] for c in codes], i, p, True) for i, p in enumerate(months)]
@@ -777,7 +787,8 @@ def company_files(codes, boundary):
                     'questionEn': 'Are more businesses registered and dissolved in this province than the year before', 'table': True},
         'direction': MONTHLY,
         'notes': ['เลิก = จดทะเบียนเลิกกับกรมพัฒนาธุรกิจการค้า เป็นชุดของแหล่งนี้ ไม่เทียบกับ “เลิก” ของชุดข้อมูลอื่น',
-                  'ยอดประเทศคือผลรวม 77 จังหวัดในเดือนที่ทุกจังหวัดมีตัวเลข'],
+                  'ยอดประเทศคือผลรวม 77 จังหวัดในเดือนที่ทุกจังหวัดมีตัวเลข',
+                  'เม.ย. 2566: จำนวนจดใหม่ของ 46 จังหวัดเป็นผลรวมรายอำเภอจากสถิติของกรม แทนค่าที่เคยวางสลับจังหวัด (แก้ 25 ธ.ค. 2569)'],
     })
     files['companies-capital.json'] = dump({
         'schema': SCHEMA,

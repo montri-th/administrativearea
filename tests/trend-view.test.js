@@ -259,6 +259,9 @@ test('TS-66 businesses: parts per month, the country the sum of the provinces, t
   }
   assert.deepEqual(at(companies, 'PTN', '2024-03', 'dissolved').slice(0, 3), ['2024-03', null, 'no_data'], 'a blank in the source is no_data, never 0');
   assert.deepEqual(at(companies, 'TH', '2024-03', 'dissolved').slice(0, 3), ['2024-03', null, 'no_data']);
+  // April 2023: the values of 46 provinces had stood in each other's rows (corrected 2026-12-25)
+  assert.deepEqual(['CBI', 'PKT', 'KSN', 'SRN'].map(a => at(companies, a, '2023-04', 'new')[1]), [511, 338, 19, 32]);
+  assert.equal(at(companies, 'TH', '2023-04', 'new')[1], 6041);
   // as the Department of Business Development published them (monthly and yearly releases)
   const th = (p, part) => at(companies, 'TH', p, part)[1];
   assert.deepEqual([th('2024-12', 'new'), th('2025-01', 'new'), th('2025-11', 'new'), th('2025-12', 'new'), th('2025-12', 'dissolved'), th('2024-12', 'dissolved')],
