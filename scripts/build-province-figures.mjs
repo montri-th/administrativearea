@@ -135,6 +135,7 @@ const packDay = d => (/^\d{4}-\d\d-\d\d$/.test(d) ? [dayTh(d), dayEn(d)] : /^\d{
 const packSource = (name, when) => `CityMETER ${name} ข้อมูลถึง ${when} · ชุดอ่านตลาดของ Administrative Area ${dayTh(market.builtOn)}`;
 const popNow = c => pack(c, 'population').get(END.pop);
 // the household survey (0.13.0): average income from the trend file, households and their size from the market pack's country file
+const REV = pdata.CMI.laoIncome.latestYear; // the newest fiscal year of local-government revenue
 const HH_ROUND = '2025', HH_FIRST = trend('household-income').time.start, survey = readJSON('data/market/TH.json').areas;
 const NSO = {th: 'สำนักงานสถิติแห่งชาติ', en: 'NSO'}, HH_SRC = 'สำนักงานสถิติแห่งชาติ การสำรวจภาวะเศรษฐกิจและสังคมของครัวเรือน 2568';
 const HH_NOTE = {th: 'ค่าประมาณจากการสำรวจตัวอย่างของทั้งจังหวัด จังหวัดเล็กแกว่งได้มากระหว่างรอบ', en: 'An estimate from a sample survey of the whole province; a small province moves a lot between rounds'};
@@ -223,8 +224,8 @@ const MEASURES = [
       en: 'Counted by the province of registration; a vehicle bought on credit is often registered where the lender is (mostly Bangkok), so this is not the vehicles the province’s people buy'}},
   {id: 'carStock', group: G.size, by: {th: 'กรมการขนส่งทางบก', en: 'DLT'}, basis: STOCK_BASIS, fmt: 'int', th: 'รถยนต์นั่งที่จดทะเบียนไว้ในจังหวัดนี้ (รย.1)', en: 'Cars in the register of this province (type 1)', period: `ณ ${dayTh(stock.asOf)}`, periodEn: dayEn(stock.asOf), unit: 'คัน', unitEn: 'cars',
     sources: [STOCK_SRC], value: c => stockOf(c, 'cars'), note: STOCK_NOTE},
-  {id: 'inc', group: G.size, by: {th: 'กรมส่งเสริมการปกครองท้องถิ่น', en: 'DLA'}, card: 'inc', fmt: 'int', th: 'รายได้ อปท. ในจังหวัด', en: 'Local-government revenue in the province', period: 'ปีงบ 2567', periodEn: 'FY2024', unit: 'ล้านบาท', unitEn: 'million baht',
-    sources: [src('lao_income_province_fy')], value: c => (outside(pdata[c]?.laoIncome) ? 'outside' : pdata[c]?.laoIncome?.fy2024Million)},
+  {id: 'inc', group: G.size, by: {th: 'กรมส่งเสริมการปกครองท้องถิ่น', en: 'DLA'}, card: 'inc', fmt: 'int', th: 'รายได้ อปท. ในจังหวัด', en: 'Local-government revenue in the province', period: `ปีงบ ${Number(REV) + 543}`, periodEn: `FY${REV}`, unit: 'ล้านบาท', unitEn: 'million baht',
+    sources: [src('lao_income_province_fy')], value: c => (outside(pdata[c]?.laoIncome) ? 'outside' : pdata[c]?.laoIncome?.latestMillion)},
 
   // —— spending-power signals (per head: proxies)
   {id: 'hhInc', group: G.power, by: NSO, short: {th: 'รายได้ครัวเรือน', en: 'Household income'}, lead: true, fmt: 'int', th: 'รายได้เฉลี่ยของครัวเรือนต่อเดือน', en: 'Average household income a month', period: 'ปี 2568 · ค่าประมาณจากการสำรวจ', periodEn: '2025 · survey estimate', unit: 'บาทต่อเดือน', unitEn: 'baht a month',
@@ -249,9 +250,9 @@ const MEASURES = [
     sources: [tsrc('companies'), POP], den: {th: `คนในทะเบียน ${monthTh(END.pop)}`, en: `registered people, ${monthEn(END.pop)}`},
     value: c => per(sumOf(series('companies', c, 'new'), CO12), pack(c, 'population').get(END.pop), 1000)},
   perHead('bizPk', 'company', 'Company', ['สถานประกอบการในทะเบียน VAT ', 'Businesses in the VAT register'], ['แห่ง', ''], {group: G.power, k: 1000, cover: {th: 'สำนักงานใหญ่และสาขานับแยกแห่ง เฉพาะกิจการที่จดทะเบียนภาษีมูลค่าเพิ่ม', en: 'head offices and branches count apart; only businesses registered for value added tax'}}),
-  {id: 'incPc', group: G.power, by: {th: 'กรมส่งเสริมการปกครองท้องถิ่น', en: 'DLA'}, fmt: 'int', th: 'รายได้ อปท. ต่อคน', en: 'Local-government revenue per person', period: 'ปีงบ 2567', periodEn: 'FY2024', unit: 'บาทต่อคน', unitEn: 'baht per person',
-    sources: [src('lao_income_province_fy'), POP], den: {th: 'คนในทะเบียนเฉลี่ย ปี 2567', en: 'registered people, mean of 2024'},
-    value: c => (outside(pdata[c]?.laoIncome) ? 'outside' : per(pdata[c]?.laoIncome?.fy2024Million, yearMean(pack(c, 'population'), '2024'), 1e6))},
+  {id: 'incPc', group: G.power, by: {th: 'กรมส่งเสริมการปกครองท้องถิ่น', en: 'DLA'}, fmt: 'int', th: 'รายได้ อปท. ต่อคน', en: 'Local-government revenue per person', period: `ปีงบ ${Number(REV) + 543}`, periodEn: `FY${REV}`, unit: 'บาทต่อคน', unitEn: 'baht per person',
+    sources: [src('lao_income_province_fy'), POP], den: {th: `คนในทะเบียนเฉลี่ย ปี ${Number(REV) + 543}`, en: `registered people, mean of ${REV}`},
+    value: c => (outside(pdata[c]?.laoIncome) ? 'outside' : per(pdata[c]?.laoIncome?.latestMillion, yearMean(pack(c, 'population'), REV), 1e6))},
   {id: 'bevShare', group: G.power, by: {th: 'กรมการขนส่งทางบก', en: 'DLT'}, basis: STOCK_BASIS, fmt: 'd2', th: 'รถไฟฟ้าล้วนในรถยนต์นั่งที่จดไว้ในจังหวัด', en: 'Battery cars among the cars registered here', period: `ณ ${dayTh(stock.asOf)}`, periodEn: dayEn(stock.asOf), unit: '%', unitEn: '%',
     sources: [STOCK_SRC], value: c => per(stockOf(c, 'batteryCars'), stockOf(c, 'cars'), 100), note: STOCK_NOTE},
   {id: 'docPk', group: G.power, by: {th: 'กระทรวงสาธารณสุข', en: 'MOPH'}, short: {th: 'แพทย์ต่อหมื่นคน', en: 'Doctors per 10,000'}, lead: true, fmt: 'd1', th: 'แพทย์ต่อคนหมื่นคน', en: 'Doctors per 10,000 people', period: yearTh(Y.doc), periodEn: Y.doc, unit: 'คนต่อหมื่นคน', unitEn: 'per 10,000 people',
@@ -328,8 +329,8 @@ const MEASURES = [
   {id: 'coDis', group: G.trend, by: {th: 'กรมพัฒนาธุรกิจการค้า', en: 'DBD'}, fmt: 'int', th: 'นิติบุคคลเลิกต่อจดใหม่ 100 ราย', en: 'Businesses dissolved per 100 registered', period: co12Th, periodEn: co12En, unit: 'ราย', unitEn: 'businesses',
     sources: [tsrc('companies')], den: {th: 'นิติบุคคลจดใหม่ใน 12 เดือนเดียวกัน', en: 'businesses registered in the same 12 months'}, value: c => per(sumOf(series('companies', c, 'dissolved'), CO12), sumOf(series('companies', c, 'new'), CO12), 100),
     note: {th: 'ค่ามากแปลว่าเลิกมากเมื่อเทียบกับจดใหม่', en: 'A higher value means more closures against new registrations'}},
-  {id: 'incYoy', group: G.trend, by: {th: 'กรมส่งเสริมการปกครองท้องถิ่น', en: 'DLA'}, fmt: 'spct', th: 'รายได้ อปท. ในจังหวัด', en: 'Local-government revenue', period: 'ปีงบ 2567 เทียบ 2566', periodEn: 'FY2024 on FY2023', unit: '%', unitEn: '%',
-    sources: [tsrc('local-revenue')], value: c => (outside(pdata[c]?.laoIncome) ? 'outside' : pct(series('local-revenue', c).get('2024'), series('local-revenue', c).get('2023')))},
+  {id: 'incYoy', group: G.trend, by: {th: 'กรมส่งเสริมการปกครองท้องถิ่น', en: 'DLA'}, fmt: 'spct', th: 'รายได้ อปท. ในจังหวัด', en: 'Local-government revenue', period: `ปีงบ ${Number(REV) + 543} เทียบ ${Number(REV) + 542}`, periodEn: `FY${REV} on FY${REV - 1}`, unit: '%', unitEn: '%',
+    sources: [tsrc('local-revenue')], value: c => (outside(pdata[c]?.laoIncome) ? 'outside' : pct(series('local-revenue', c).get(REV), series('local-revenue', c).get(String(REV - 1))))},
   {id: 'condo5y', group: G.trend, by: {th: 'กรมที่ดิน', en: 'DOL'}, fmt: 'int', th: 'อาคารชุดจดทะเบียนใหม่ 5 ปี', en: 'Condominiums registered in five years', period: 'ปี 2564–2568', periodEn: '2021–2025', unit: 'แห่ง', unitEn: 'condominiums',
     sources: [tsrc('condo-registrations')], value: c => sumOf(series('condo-registrations', c), CONDO),
     note: {th: 'การจดทะเบียนอาคารชุดตามหน้าและรายงานของกรมที่ดิน ไม่ใช่จำนวนห้องหรือโครงการที่เปิดขาย', en: 'Condominium registrations on the Department of Lands’ pages and reports, not units or projects on sale'}},

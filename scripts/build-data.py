@@ -440,8 +440,9 @@ def main():
                      'janOctYoyPct': num(i.get('dlt_ry1_ry2_ry3_jan_oct_yoy_pct')),
                      'fy': {str(y): v(i, f'dlt_ry1_ry2_ry3_fy_{y}_total') for y in (2021, 2022, 2023, 2024, 2025)}},
             'gpp': {'million': num(i.get('gpp_2024_current_price_million_thb')), 'perCapita': v(i, 'gpp_per_capita_2024_thb'), 'revision': text(i.get('gpp_revision'))},
-            'laoIncome': {'fy2024Million': num(i.get('lao_income_fy2024_million_thb')), 'rows': v(i, 'lao_fy2024_rows'), 'status': text(i.get('lao_fy2024_status')),
-                          'years': income},
+            # the newest year of tab 18; a year the sheet took from the department's document is in the tab too
+            'laoIncome': {'rows': v(i, 'lao_fy2024_rows'), 'status': text(i.get('lao_fy2024_status')), 'years': income, 'latestYear': max(income) if income else None,
+                          'latestMillion': income[max(income)]['total'] if income else None},
             'roads': {'km': num(i.get('reported_local_road_2024_km')), 'status': text(i.get('local_road_2024_status')),
                       'records': v(road, 'reported_local_route_records'), 'concrete': num(road.get('concrete_km')), 'asphalt': num(road.get('asphalt_km')),
                       'gravel': num(road.get('gravel_km'))},

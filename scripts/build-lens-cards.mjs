@@ -33,10 +33,13 @@ const FAMILY = path.resolve(opt('--family', path.join(ROOT, '../family')));
 const OUT = path.join(ROOT, 'data/lens-cards.json');
 process.chdir(ROOT);
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+const prior = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+const builtOn = opt('--built-on') || (prior ? JSON.parse(prior).builtOn : new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10));
 const sha = p => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 
 const {nearbyRules, aheadRules, peerRules, incomeRules, tightRules, accessRules, livingRules, floodRules, dayTh, dayEn} = await import(pathToFileURL(path.join(SHOPPING, 'scripts/nearby-cards.mjs')).href);
 const {provinceLeads, validProvinceFigures} = await import('../js/province-context.js');
+const {withoutLate} = await import('./late-figures.mjs');
 const {direction, trendFromPack, periodLabel} = await import('../js/shell/trend.js');
 const {midPctSorted} = await import('../js/levels.js');
 const {decodeIndex, decodeMetrics} = await import('../js/model.js');
@@ -67,8 +70,10 @@ const flood = readJSON('data/context/flood.json');
 const ground = readJSON('data/context/ground.json');
 if (ground.schema !== 'citymeter-ground/1') throw new Error('ground: schema');
 const income = readJSON('data/trend/household-income.json'), spending = readJSON('data/trend/household-spending.json'), survey = readJSON('data/market/TH.json').areas;
-const figures = readJSON('data/context/province-figures.json');
-if (!validProvinceFigures(figures)) throw new Error('province figures: schema');
+const allFigures = readJSON('data/context/province-figures.json');
+if (!validProvinceFigures(allFigures)) throw new Error('province figures: schema');
+// a source two rounds late before the next round ranks no province: its figure is in no card
+const {figures, leftOut} = withoutLate(allFigures, readJSON('data/freshness.json'), builtOn);
 const mindex = readJSON('data/market/index.json');
 const cache = new Map(), lazy = f => { if (!cache.has(f)) cache.set(f, fs.existsSync(f) ? readJSON(f) : null); return cache.get(f); };
 const marketOf = code => lazy(`data/market/areas/${code}.json`), packOf = code => lazy(`data/trend/population-pack/${code}.json`), projectionOf = code => lazy(`data/trend/population-projection/${code}.json`);
@@ -433,8 +438,6 @@ for (const [at, cards] of Object.entries(places)) for (const c of cards) {
 }
 const used = new Set();
 for (const cards of [...Object.values(places), ...Object.values(context)]) for (const c of cards) RULE[c[0]].args.forEach((type, k) => { if (type === 'label') used.add(c[k + 1]); if (type === 'list') for (const x of c[k + 1]) used.add(x[0]); });
-const prior = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
-const builtOn = opt('--built-on') || (prior ? JSON.parse(prior).builtOn : new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10));
 const files = ['data/index.json', 'data/metrics.json', 'data/context/members.json', 'data/context/nearby-proxies.json', 'data/context/flood.json', 'data/context/ground.json', 'data/context/province-figures.json', 'data/market/index.json', 'data/market/TH.json', 'data/trend/household-income.json', 'data/trend/household-spending.json'];
 const doc = {
   schema: 'citymeter-lens-cards/1',
@@ -455,6 +458,7 @@ const doc = {
   places, context,
   counts: {units: index.n, unitsWithCards: Object.keys(places).filter(at => /\/[MS]\//.test(at)).length, districtsWithCards: Object.keys(places).filter(at => at.includes('/D/')).length, provinces: provinceNames.size, cards: Object.values(level).reduce((a, b) => a + b, 0), byLevel: level, byRule: Object.fromEntries(RULES.map(r => [r.id, count[r.id] || 0]))},
   source: {
+    leftOut,                         // sources two rounds late before the next round, and the figures no card ranks by
     files: Object.fromEntries(files.map(f => [f, sha(f)])),
     packs: crypto.createHash('sha256').update([...provinceNames.keys()].sort().flatMap(c => [`data/market/areas/${c}.json`, `data/trend/population-pack/${c}.json`, `data/trend/population-projection/${c}.json`]).map(f => `${f}:${sha(f)}`).join('\n')).digest('hex'),
     transit: {repo: 'montri-th/transit', sha256: sha(path.join(FAMILY, 'transit/data/transit.json')), asOf: nearby.rail.asOf},

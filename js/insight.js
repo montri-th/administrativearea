@@ -356,15 +356,15 @@ function kpiCards(code, d, character, levelsOf) {
   const g = d.gpp || {};
   cards.push(card({role: 'economy', label: L('GPP ปี 2567', 'GPP 2024'), value: compact(Number.isFinite(g.million) ? g.million * 1e6 : NaN), unit: L('บาท', 'baht'), level: levelsOf.gpp[code],
     sub: `${pic('people')}${esc(L(`ต่อหัว ${num(g.perCapita)} บาท`, `${num(g.perCapita)} baht per person`))}`}));
-  const inc = d.laoIncome || {};
+  const inc = d.laoIncome || {}, fy = inc.latestYear, fyTh = Number(fy) + 543, parts = inc.years?.[fy];
   if (inc.status === 'outside_source_scope') {
     cards.push(card({role: 'wallet', label: L('รายได้ อปท.', 'Local-government revenue'), value: '—', unit: '', level: null, sub: esc(L('นอกขอบเขตของแหล่ง', 'outside the source’s scope'))}));
   } else {
     const years = Object.entries(inc.years || {}).filter(([, y]) => Number.isFinite(y.total)).sort(([a], [b]) => a.localeCompare(b));
     const max = Math.max(...years.map(([, y]) => y.total), 1);
     const bars = years.length > 2 ? `<span class="li-cols" aria-hidden="true">${years.map(([yr, y]) => `<i style="height:${Math.max(6, (100 * y.total) / max).toFixed(0)}%" title="${esc(`${yr} ${num(y.total, 0)}`)}"></i>`).join('')}</span><span class="li-cols-axis" aria-hidden="true"><span>${esc(years[0][0])}</span><span>${esc(years.at(-1)[0])}</span></span>` : '';
-    cards.push(card({role: 'wallet', label: L('รายได้ อปท. ปีงบ 2567', 'Local-government revenue, FY2024'), value: compact(Number.isFinite(inc.fy2024Million) ? inc.fy2024Million * 1e6 : NaN), unit: L('บาท', 'baht'), level: levelsOf.inc[code], chart: bars,
-      sub: partsBar([{label: L('จัดเก็บเอง', 'own'), value: inc.years?.['2024']?.self, color: 'var(--series-4-fill)'}, {label: L('รัฐจัดสรร', 'allocated'), value: inc.years?.['2024']?.allocated, color: 'var(--series-7-fill)'}, {label: L('เงินอุดหนุน', 'grants'), value: inc.years?.['2024']?.grants, color: 'var(--series-3-fill)'}], {label: L('สัดส่วนรายได้ปี 2567', 'Revenue parts, 2024')}), series: 'revenue'}));
+    cards.push(card({role: 'wallet', label: L(`รายได้ อปท. ปีงบ ${fyTh}`, `Local-government revenue, FY${fy}`), value: compact(Number.isFinite(inc.latestMillion) ? inc.latestMillion * 1e6 : NaN), unit: L('บาท', 'baht'), level: levelsOf.inc[code], chart: bars,
+      sub: partsBar([{label: L('จัดเก็บเอง', 'own'), value: parts?.self, color: 'var(--series-4-fill)'}, {label: L('รัฐจัดสรร', 'allocated'), value: parts?.allocated, color: 'var(--series-7-fill)'}, {label: L('เงินอุดหนุน', 'grants'), value: parts?.grants, color: 'var(--series-3-fill)'}], {label: L(`สัดส่วนรายได้ปีงบ ${fyTh}`, `Revenue parts, FY${fy}`)}), series: 'revenue'}));
   }
   const r = d.roads || {};
   if (r.status === 'outside_source_scope') {
@@ -382,7 +382,7 @@ export function provinceFigureLevels(pdata) {
   const pick = f => provinceLevels(Object.fromEntries(Object.entries(pdata || {}).map(([code, d]) => [code, f(d)])));
   return {
     pop: pick(d => d?.population?.['2026-10']), vis: pick(d => d?.visitors?.twelve), cars: pick(d => d?.cars?.janOct2026), gpp: pick(d => d?.gpp?.million),
-    inc: pick(d => (d?.laoIncome?.status === 'outside_source_scope' ? NaN : d?.laoIncome?.fy2024Million)), roads: pick(d => (d?.roads?.status === 'outside_source_scope' ? NaN : d?.roads?.km)),
+    inc: pick(d => (d?.laoIncome?.status === 'outside_source_scope' ? NaN : d?.laoIncome?.latestMillion)), roads: pick(d => (d?.roads?.status === 'outside_source_scope' ? NaN : d?.roads?.km)),
   };
 }
 
@@ -517,7 +517,7 @@ export function countryFigures(pdata, index) {
     vis: {now: spread(series(d => d?.visitors?.twelve)), before: sum(series(d => d?.visitors?.twelvePrev)), thai: sum(series(d => d?.visitors?.thai)), foreign: sum(series(d => d?.visitors?.foreign)), monthly: monthly('visitors')},
     cars: {now: spread(series(d => d?.cars?.janOct2026)), before: sum(series(d => d?.cars?.janOct2025)), monthly: monthly('cars')},
     gpp: {now: spread(series(d => d?.gpp?.million))},
-    inc: {now: spread(series(d => (scoped(d, 'laoIncome') ? d?.laoIncome?.fy2024Million : NaN))), years: Object.entries(years).filter(([, t]) => t.n === incomeProvinces).sort(([a], [b]) => a.localeCompare(b)), provinces: incomeProvinces},
+    inc: {now: spread(series(d => (scoped(d, 'laoIncome') ? d?.laoIncome?.latestMillion : NaN))), years: Object.entries(years).filter(([, t]) => t.n === incomeProvinces).sort(([a], [b]) => a.localeCompare(b)), provinces: incomeProvinces},
     roads: {now: spread(series(d => (scoped(d, 'roads') ? d?.roads?.km : NaN))), parts: {concrete: sum(series(d => (scoped(d, 'roads') ? d?.roads?.concrete : NaN))), asphalt: sum(series(d => (scoped(d, 'roads') ? d?.roads?.asphalt : NaN))), gravel: sum(series(d => (scoped(d, 'roads') ? d?.roads?.gravel : NaN)))}},
   };
 }
@@ -600,9 +600,9 @@ function countryCards(f) {
   const years = f.inc.years;
   const max = Math.max(...years.map(([, y]) => y.total), 1);
   const cols = years.length > 2 ? `<span class="li-cols" aria-hidden="true">${years.map(([yr, y]) => `<i style="height:${Math.max(6, (100 * y.total) / max).toFixed(0)}%" title="${esc(`${yr} ${num(y.total, 0)}`)}"></i>`).join('')}</span><span class="li-cols-axis" aria-hidden="true"><span>${esc(years[0][0])}</span><span>${esc(years.at(-1)[0])}</span></span>` : '';
-  const y24 = years.find(([yr]) => yr === '2024')?.[1];
-  cards.push(card({role: 'wallet', label: L(`รายได้ อปท. ปีงบ 2567 · รวม ${num(f.inc.provinces)} จังหวัด`, `Local-government revenue, FY2024 · ${num(f.inc.provinces)} provinces`), value: compact(f.inc.now.total * 1e6), unit: L('บาท', 'baht'),
-    chart: `${cols}${y24 ? partsBar([{label: L('จัดเก็บเอง', 'own'), value: y24.self, color: 'var(--series-4-fill)'}, {label: L('รัฐจัดสรร', 'allocated'), value: y24.allocated, color: 'var(--series-7-fill)'}, {label: L('เงินอุดหนุน', 'grants'), value: y24.grants, color: 'var(--series-3-fill)'}], {label: L('สัดส่วนรายได้ปี 2567', 'Revenue parts, 2024')}) : ''}`,
+  const [fy, last] = years.at(-1) || [], fyTh = Number(fy) + 543;
+  cards.push(card({role: 'wallet', label: L(`รายได้ อปท. ปีงบ ${fyTh} · รวม ${num(f.inc.provinces)} จังหวัด`, `Local-government revenue, FY${fy} · ${num(f.inc.provinces)} provinces`), value: compact(f.inc.now.total * 1e6), unit: L('บาท', 'baht'),
+    chart: `${cols}${last ? partsBar([{label: L('จัดเก็บเอง', 'own'), value: last.self, color: 'var(--series-4-fill)'}, {label: L('รัฐจัดสรร', 'allocated'), value: last.allocated, color: 'var(--series-7-fill)'}, {label: L('เงินอุดหนุน', 'grants'), value: last.grants, color: 'var(--series-3-fill)'}], {label: L(`สัดส่วนรายได้ปีงบ ${fyTh}`, `Revenue parts, FY${fy}`)}) : ''}`,
     sub: esc(L('กรุงเทพฯ นอกขอบเขตของแหล่ง', 'Bangkok is outside the source’s scope'))}));
   cards.push(card({role: 'road', label: L(`ถนนท้องถิ่นที่รายงาน · รวม ${num(f.roads.now.n)} จังหวัด`, `Local roads reported · ${num(f.roads.now.n)} provinces`), value: num(f.roads.now.total, 0), unit: L('กม.', 'km'),
     chart: partsBar([{label: L('คอนกรีต', 'concrete'), value: f.roads.parts.concrete, color: 'var(--series-9-fill)'}, {label: L('ลาดยาง', 'asphalt'), value: f.roads.parts.asphalt, color: 'var(--series-8-fill)'}, {label: L('ลูกรัง', 'gravel'), value: f.roads.parts.gravel, color: 'var(--series-2-fill)'}], {label: L('ผิวถนน', 'Surface')}),
