@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /**
- * (0.11.0, widened in 0.13.0 · VP-01) Every province figure this demo holds, against the 77 provinces, for the other demos' «จังหวัดนี้เทียบ
+ * (0.11.0, widened in 0.13.0 and 0.15.0 · VP-01) Every province figure this demo holds, against the 77 provinces, for the other demos' «จังหวัดนี้เทียบ
  * 77 จังหวัด». The owner, 2026-12-25: data kept by province, such as registered vehicles, is the context of the smaller
  * areas (3 > 2 > 1) when compared with the other provinces (09:27); totals and per-head figures apart, so that quantity
  * and quality read apart (plan VP-01, approved 09:55); and proxies from every dataset we hold, used to the full (11:40).
  *
- * Five groups: the size of the market (totals), spending-power signals (per head — proxies, never income, spending or
+ * Six groups: the size of the market (totals), spending-power signals (per head — proxies, never income, spending or
  * sales), who lives there (shares and rates), shops and services per head (0.13.0: what the sibling demos count, read by
- * scripts/read-family-counts.py) and the direction against the year before. The six figures of this page's own
+ * scripts/read-family-counts.py), the ground (0.15.0: density, and flooding seen by satellite) and the direction against
+ * the year before. The six figures of this page's own
  * province cards keep the cards' values and levels (js/insight.js provinceFigureLevels); every other figure is read from
  * the same files the page's trend blocks read (data/trend/*.json, the population packs, data/provinces-data.json) and
  * levelled the same way (js/levels.js provinceLevels: mid-rank percentile among the provinces with a value).
@@ -121,7 +122,7 @@ if (family.schema !== 'citymeter-family-counts/1') throw new Error('family count
 const fam = id => family.sets[id];
 const popNow = c => pack(c, 'population').get(END.pop);
 // the household survey (0.13.0): average income from the trend file, households and their size from the market pack's country file
-const HH_ROUND = '2025', survey = readJSON('data/market/TH.json').areas;
+const HH_ROUND = '2025', HH_FIRST = trend('household-income').time.start, survey = readJSON('data/market/TH.json').areas;
 const NSO = {th: 'สำนักงานสถิติแห่งชาติ', en: 'NSO'}, HH_SRC = 'สำนักงานสถิติแห่งชาติ การสำรวจภาวะเศรษฐกิจและสังคมของครัวเรือน 2568';
 const HH_NOTE = {th: 'ค่าประมาณจากการสำรวจตัวอย่างของทั้งจังหวัด จังหวัดเล็กแกว่งได้มากระหว่างรอบ', en: 'An estimate from a sample survey of the whole province; a small province moves a lot between rounds'};
 const DEN_NOW = {th: `คนในทะเบียน ${monthTh(END.pop)}`, en: `registered people, ${monthEn(END.pop)}`};
@@ -131,9 +132,18 @@ const perHead = (id, key, th, en) => ({id, group: 'retail', by: {th: fam(key).by
   unit: `${fam(key).unit}ต่อแสนคน`, unitEn: 'per 100,000 people', sources: [FSRC(key), POP], den: DEN_NOW, value: c => per(fam(key).p[c], popNow(c), 1e5),
   ...(fam(key).unknown ? {note: {th: `${fam(key).unknown.toLocaleString('en-US')} จาก ${fam(key).total.toLocaleString('en-US')} รายการยังไม่รู้จังหวัด จึงไม่นับในจังหวัดใด`, en: `${fam(key).unknown.toLocaleString('en-US')} of ${fam(key).total.toLocaleString('en-US')} records have no known province and count in none`}} : {})});
 
+/* ---------- the ground (0.15.0: scripts/build-flood.py) ---------- */
+const flood = readJSON('data/context/flood.json');
+if (flood.schema !== 'citymeter-flood-history/1') throw new Error('flood history: schema');
+/** Percent of the province in each year; a year without a figure is a year satellites saw none (0 seen, not a dry year). */
+const floodOf = c => (flood.areas[c] || flood.years.map(() => null)).map(x => (x ?? 0) / 100);
+const FLOOD_SPAN = {th: `${flood.years[0] + 543}–${flood.years.at(-1) + 543}`, en: `${flood.years[0]}–${flood.years.at(-1)}`};
+const FLOOD_NOTE = {th: 'รวมทุกครั้งในปีเดียวกัน ดาวเทียมเห็นน้ำในที่โล่งได้ดีกว่าในเมือง จังหวัดที่เป็นเมืองจึงอาจอ่านได้ต่ำกว่าจริง · ไม่ใช่ระดับความเสี่ยงของทางการ', en: 'Every flood of a year together; a satellite sees water in the open better than between buildings, so an urban province may read lower than it was; not an official risk rating'};
+const areaOfProvince = new Map(readJSON('data/index.json').provinces.map(p => [p.id, p.areaSqm]));
+
 /* ---------- the measures ---------- */
 const withAge = code => ['population-age-0-14', 'population-age-15-59', 'population-age-60-plus'].map(m => pack(code, m).get(END.pop));
-const G = {size: 'size', power: 'power', people: 'people', retail: 'retail', trend: 'trend'};
+const G = {size: 'size', power: 'power', people: 'people', retail: 'retail', trend: 'trend', land: 'land'};
 const [co12Th, co12En] = span12(END.companies);
 const MEASURES = [
   // —— the size of the market (totals)
@@ -173,6 +183,9 @@ const MEASURES = [
   {id: 'hhInc', group: G.power, by: NSO, short: {th: 'รายได้ครัวเรือน', en: 'Household income'}, lead: true, fmt: 'int', th: 'รายได้เฉลี่ยของครัวเรือนต่อเดือน', en: 'Average household income a month', period: 'ปี 2568 · ค่าประมาณจากการสำรวจ', periodEn: '2025 · survey estimate', unit: 'บาทต่อเดือน', unitEn: 'baht a month',
     sources: [HH_SRC], value: c => series('household-income', c).get(HH_ROUND), den: {th: 'ครัวเรือนในจังหวัด ตามการสำรวจเดียวกัน', en: 'households of the province, the same survey'},
     note: {th: `${HH_NOTE.th} · ค่าเฉลี่ยของทุกครัวเรือน ไม่ใช่รายได้ของลูกค้าร้านใดหรือของอำเภอใด`, en: `${HH_NOTE.en}; the average of all households, not the income of a shop’s customers or of one district`}},
+  {id: 'hhIncChg', group: G.power, by: NSO, fmt: 'spct', th: `รายได้เฉลี่ยของครัวเรือน เทียบ ${yearTh(HH_FIRST)}`, en: `Average household income, against ${HH_FIRST}`, period: `ปี 2568 เทียบ ${yearTh(HH_FIRST)}`, periodEn: `2025 on ${HH_FIRST}`, unit: '%', unitEn: '%',
+    sources: [HH_SRC], value: c => pct(series('household-income', c).get(HH_ROUND), series('household-income', c).get(HH_FIRST)),
+    note: {th: `ตามราคาของปีที่สำรวจ ไม่ปรับเงินเฟ้อ · ทั้งประเทศ ${pct(series('household-income', 'TH').get(HH_ROUND), series('household-income', 'TH').get(HH_FIRST)).toFixed(1)}% · จังหวัดเล็กแกว่งได้มากระหว่างรอบ`, en: `In the baht of each survey year, not adjusted for prices; the whole country ${pct(series('household-income', 'TH').get(HH_ROUND), series('household-income', 'TH').get(HH_FIRST)).toFixed(1)}%; a small province moves a lot between rounds`}},
   {id: 'gppPc', group: G.power, by: {th: 'สศช.', en: 'NESDC'}, short: {th: 'GPP ต่อหัว', en: 'GPP per person'}, lead: true, fmt: 'int', th: 'GPP ต่อหัว', en: 'GPP per person', period: 'ปี 2567 · เบื้องต้น', periodEn: '2024 · preliminary', unit: 'บาทต่อคน', unitEn: 'baht per person',
     sources: [src('gpp_2024_nso_yearbook')], value: c => pdata[c]?.gpp?.perCapita,
     note: {th: 'ค่าต่อหัวของแหล่งเอง มูลค่าการผลิตในจังหวัด ไม่ใช่รายได้ของครัวเรือน', en: 'The source’s own per-head figure: the value produced in the province, not household income'}},
@@ -200,7 +213,7 @@ const MEASURES = [
     sources: [POP], value: c => { const [a, b, d] = withAge(c); return per(a, a + b + d, 100); }},
   {id: 'age60', group: G.people, by: {th: 'กรมการปกครอง', en: 'DOPA'}, fmt: 'pct', th: 'ผู้สูงอายุ 60 ปีขึ้นไป', en: 'People aged 60 and over', period: monthTh(END.pop), periodEn: monthEn(END.pop), unit: '%', unitEn: '%', den: {th: 'คนที่มีอายุในทะเบียน', en: 'people with an age in the register'},
     sources: [POP], value: c => { const [a, b, d] = withAge(c); return per(d, a + b + d, 100); }},
-  {id: 'empRatio', group: G.people, lead: true, by: {th: 'สำนักงานสถิติแห่งชาติ', en: 'NSO'}, short: {th: 'ผู้มีงานทำเทียบคนวัยทำงานในทะเบียน', en: 'Employed against registered working-age people'}, fmt: 'int', th: 'ผู้มีงานทำต่อคนในทะเบียนวัย 15–59 ปี 100 คน', en: 'People employed per 100 registered people aged 15–59', period: yearTh(Y.emp), periodEn: Y.emp, unit: 'คน', unitEn: 'people',
+  {id: 'empRatio', group: G.people, lead: true, by: {th: 'สำนักงานสถิติแห่งชาติ', en: 'NSO'}, short: {th: 'ผู้มีงานทำเทียบคนวัยทำงานในทะเบียน', en: 'Employed against registered working-age people'}, fmt: 'int', th: 'ผู้มีงานทำเทียบคนในทะเบียนวัย 15–59 ปี', en: 'People employed against registered people aged 15–59', period: yearTh(Y.emp), periodEn: Y.emp, unit: 'ต่อ 100 คน', unitEn: 'per 100',
     sources: [tsrc('employment'), POP], den: {th: `คนในทะเบียนวัย 15–59 ปี เฉลี่ย ${yearTh(Y.emp)}`, en: `registered people aged 15–59, mean of ${Y.emp}`},
     value: c => per(series('employment', c).get(Y.emp) * 1000, yearMean(pack(c, 'population-age-15-59'), Y.emp), 100),
     note: {th: 'ผู้มีงานทำมาจากการสำรวจคนที่อยู่จริง ค่าที่เกิน 100 จึงบอกว่ามีคนทำงานอยู่ในจังหวัดมากกว่าคนวัยทำงานในทะเบียน',
@@ -262,6 +275,14 @@ const MEASURES = [
   {id: 'condo5y', group: G.trend, by: {th: 'กรมที่ดิน', en: 'DOL'}, fmt: 'int', th: 'อาคารชุดจดทะเบียนใหม่ 5 ปี', en: 'Condominiums registered in five years', period: 'ปี 2564–2568', periodEn: '2021–2025', unit: 'แห่ง', unitEn: 'condominiums',
     sources: [tsrc('condo-registrations')], value: c => sumOf(series('condo-registrations', c), CONDO),
     note: {th: 'การจดทะเบียนอาคารชุดตามหน้าและรายงานของกรมที่ดิน ไม่ใช่จำนวนห้องหรือโครงการที่เปิดขาย', en: 'Condominium registrations on the Department of Lands’ pages and reports, not units or projects on sale'}},
+
+  // —— the ground (0.15.0): how thick the people are on it, and how much of it satellites have seen under water
+  {id: 'density', group: G.land, by: {th: 'กรมการปกครอง', en: 'DOPA'}, fmt: 'int', th: 'คนในทะเบียนต่อตารางกิโลเมตร', en: 'Registered people per km²', period: monthTh(END.pop), periodEn: monthEn(END.pop), unit: 'คนต่อ ตร.กม.', unitEn: 'people per km²',
+    sources: [POP, 'ขอบจังหวัดของ CityMETER'], den: {th: 'พื้นที่ทั้งจังหวัด รวมป่าและภูเขา', en: 'the whole area of the province, forest and mountains included'}, value: c => per(popNow(c), areaOfProvince.get(c), 1e6)},
+  {id: 'floodAvg', group: G.land, by: {th: 'GISTDA', en: 'GISTDA'}, fmt: 'd2', th: 'พื้นที่ที่ดาวเทียมพบน้ำท่วม เฉลี่ยต่อปี', en: 'Area where satellites saw flooding, mean of the years', period: `ปี ${FLOOD_SPAN.th}`, periodEn: FLOOD_SPAN.en, unit: '% ของพื้นที่', unitEn: '% of the area',
+    sources: [flood.source.th], value: c => floodOf(c).reduce((a, b) => a + b, 0) / flood.years.length, note: FLOOD_NOTE},
+  {id: 'floodMax', group: G.land, by: {th: 'GISTDA', en: 'GISTDA'}, fmt: 'd1', th: 'พื้นที่ที่ดาวเทียมพบน้ำท่วม ปีที่มากที่สุด', en: 'Area where satellites saw flooding, worst year', period: `ปี ${FLOOD_SPAN.th}`, periodEn: FLOOD_SPAN.en, unit: '% ของพื้นที่', unitEn: '% of the area',
+    sources: [flood.source.th], value: c => Math.max(...floodOf(c)), note: FLOOD_NOTE},
 ];
 
 const GROUPS = [
@@ -269,6 +290,7 @@ const GROUPS = [
   {id: G.power, th: 'สัญญาณกำลังซื้อ', en: 'Spending-power signals', hint: {th: 'รายได้ครัวเรือนและตัวชี้วัดแทน', en: 'household income and proxies'}},
   {id: G.people, th: 'คนในจังหวัดเป็นใคร', en: 'Who lives in the province', hint: {th: 'สัดส่วนและอัตรา', en: 'shares and rates'}},
   {id: G.retail, th: 'ร้านและบริการต่อประชากร', en: 'Shops and services per head', hint: {th: 'ต่อคนในทะเบียนแสนคน', en: 'per 100,000 registered people'}},
+  {id: G.land, th: 'สภาพพื้นที่', en: 'The ground', hint: {th: 'ความหนาแน่นและน้ำท่วม', en: 'density and flooding'}},
   {id: G.trend, th: 'ทิศทางเทียบปีก่อน', en: 'The direction against the year before', hint: {th: 'การเปลี่ยนแปลง', en: 'change'}},
 ];
 

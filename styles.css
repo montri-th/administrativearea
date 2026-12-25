@@ -1147,3 +1147,52 @@ td.num, th.num { text-align: right; }
 .mb-tile-link { display: inline-flex; align-items: center; min-height: 24px; font-size: 12.5px; overflow-wrap: anywhere; }
 @media (max-width: 420px) { .mb-cols { grid-template-columns: minmax(0, 1fr); } }
 .mb-others .li-sep { margin: 0; }
+
+/* (0.15.0 · VP-01, VP-07) «จังหวัดนี้เทียบ 77 จังหวัด» — js/province-context.js — and «โอกาส อุปสรรค ความเสี่ยง» — js/lens-cards.js:
+   the same rules as Shopping Center and Commercial District, so the three pages read alike */
+.panel-view > * { min-width: 0; }   /* grid items: a wide child scrolls in its own box and never widens the panel */
+.pf-lead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; }
+.pf-lead-label { flex-basis: 100%; font-size: 12px; line-height: 1.4; color: var(--text-metadata); }
+.pf-chip { display: inline-block; max-width: 100%; padding: 3px 9px; border: 1px solid var(--border-default); border-radius: 999px; background: var(--surface-alt); color: var(--text-primary); font-size: 12.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.pf-group { border-top: 1px solid var(--border-default); }
+.pf-group > summary { min-height: 44px; padding: 12px 0; cursor: pointer; line-height: 20px; }
+.pf-group-name { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-right: 6px; }
+.pf-group > summary .hint { font-size: 12px; }
+.pf-list { list-style: none; margin: 0; padding: 0 0 12px; display: grid; gap: 10px; }
+.pf-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; align-items: baseline; min-width: 0; }
+.pf-label { font-size: 13px; line-height: 1.4; color: var(--text-secondary); min-width: 0; overflow-wrap: anywhere; }
+.pf-period { display: block; font-size: 12px; color: var(--text-metadata); }
+.pf-value { font-size: 13.5px; color: var(--text-primary); text-align: right; }
+.pf-num { white-space: nowrap; }
+.pf-rank { font-size: 12px; color: var(--text-metadata); }
+.pf-track { position: relative; width: 96px; height: 6px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border-default); align-self: center; justify-self: end; }
+.pf-track i { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--text-primary); }
+.pf-row.is-empty .pf-value { color: var(--text-metadata); }
+.pf-method { border-top: 1px solid var(--border-default); font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+.pf-method > summary { min-height: 44px; padding: 12px 0; cursor: pointer; line-height: 20px; }
+.pf-method p, .pf-method ul { margin: 6px 0; }
+.pf-method ul { padding-left: 18px; }
+.pf-method li { margin: 4px 0; overflow-wrap: anywhere; }
+.pf-foot { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-metadata); }
+
+/* (0.25.0 · VP-07) «โอกาส อุปสรรค ความเสี่ยง» — js/lens-cards.js; the same rules in Commercial District */
+.lens-block .section-heading { flex-wrap: wrap; row-gap: 2px; }
+.lens-block .section-heading .hint { white-space: normal; }
+.lens-list { border-top: 1px solid var(--border-default); padding: 10px 0 2px; }
+.lens-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-primary); }
+.lens-head .hint { font-size: 12px; font-weight: 400; }
+.lens-cue { flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; color: var(--text-secondary); }
+.lens-cards { list-style: none; margin: 0; padding: 0; }
+.lens-card > summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-size: 13.5px; line-height: 1.5; color: var(--text-primary); overflow-wrap: anywhere; }
+.lens-state { display: inline-block; margin-left: 2px; padding: 0 7px; border: 1px solid var(--border-default); border-radius: 999px; font-size: 12px; line-height: 1.5; color: var(--text-metadata); white-space: nowrap; }
+.lens-why { display: grid; gap: 8px; margin: 0 0 12px; font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+.lens-why-row { display: grid; gap: 1px; min-width: 0; }
+.lens-why dt { font-size: 12px; color: var(--text-metadata); }
+.lens-why dd { margin: 0; overflow-wrap: anywhere; }
+.lens-more > summary, .lens-method > summary { min-height: 44px; padding: 12px 0; cursor: pointer; font-size: 13px; line-height: 20px; color: var(--text-secondary); }
+.lens-method { border-top: 1px solid var(--border-default); font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+.lens-method p, .lens-method ul { margin: 6px 0; }
+.lens-method ul { padding-left: 18px; }
+.lens-method li { margin: 4px 0; overflow-wrap: anywhere; }
+.lens-foot { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-metadata); }
+.trend-block .trend-against { margin-top: -2px; color: var(--text-secondary); }

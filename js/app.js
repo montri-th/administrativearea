@@ -31,6 +31,8 @@ import {blocksAt, variantOf, fileOf, trendSection, trendSources, validFor} from 
 import {trendFromPack} from './shell/trend.js';
 import {pic} from './insight.js';
 import {membersFile, validMembers} from './members.js';
+import {LENS_CARDS_FILE, validAreaCards, areaCardsHTML, districtCode} from './area-cards.js';
+import {validProvinceFigures, provinceFiguresHTML} from './province-context.js';
 import {pageTitle} from './shell/title.js';
 
 const $ = id => document.getElementById(id);
@@ -54,6 +56,8 @@ const state = {
   // (0.9.0 · VP-06) the neighbourhoods and shopping centres in each unit and province, loaded the first time a province
   // or a unit opens (data/context/members.json, js/members.js)
   members: {doc: null, state: 'idle'},
+  // (0.15.0 · VP-07, VP-01) the evidence cards of every area and the province figures, each read once, when a panel first asks
+  evidence: {doc: null, state: 'idle'}, figures: {doc: null, state: 'idle'},
 };
 
 /* ---------- address ---------- */
@@ -99,7 +103,7 @@ function restore(own) {
 const measure = () => resolveMeasure(state.measure, state.metrics);
 const ctx = () => ({index: state.index, metrics: state.metrics, pdata: state.pdata, measure: measure(), level: state.level, province: state.province, unit: state.unit,
   levels: state.levels, character: state.character, figureLevels: state.figureLevels, provincesGeo: state.provincesGeo,
-  provinceFeature: code => state.provinceFeatures?.get(code) || null, frameOf: code => state.frames.get(code) || null, trend: trendCtx(), members: membersCtx()});
+  provinceFeature: code => state.provinceFeatures?.get(code) || null, frameOf: code => state.frames.get(code) || null, trend: trendCtx(), members: membersCtx(), cards: cardsBlock(), figures: figuresBlock()});
 
 /**
  * (0.9.0 · VP-06) The members file, read once when a province or a unit is open; a failure is said once (`members`)
@@ -118,14 +122,52 @@ function membersCtx() {
   return m;
 }
 
+/** The production address of the open view: `TH`, `PTE`, `PTE/M/03130301`, `BKK/S/100703`. */
+function viewAt() {
+  if (state.level === 'country') return 'TH';
+  const u = state.index.units;
+  return state.level === 'province' ? state.province : `${state.province}/${u.kind[state.unit]}/${u.code[state.unit]}`;
+}
+/** The district and the province a unit stands in, for the reading of what is counted around it. */
+function largerAreas() {
+  if (state.level !== 'unit') return [];
+  const u = state.index.units, i = state.unit, p = state.index.provinceById.get(state.province), d = EN ? u.districtEn[i] : u.district[i];
+  const at = `${state.province}/D/${districtCode(u.kind[i], u.code[i])}`;
+  return [...(d ? [{at, name: EN ? `${d} District` : `${u.kind[i] === 'S' ? 'เขต' : 'อำเภอ'}${d}`}] : []), {at: state.province, name: EN ? p.nameEn || p.name : state.province === 'BKK' ? p.name : `จังหวัด${p.name}`}];
+}
+/** A context file read once: its document when it is here; a failure is said once and the panel goes on without the block. */
+function once(slot, file, valid, key) {
+  if (slot.state === 'idle') {
+    slot.state = 'loading';
+    fetchJSON(`${file}${RELEASE ? `?v=${RELEASE}` : ''}`, {timeout: 90000})
+      .then(json => { if (!valid(json)) throw new Error(`Invalid ${key}`); slot.doc = json; slot.state = 'ready'; })
+      .catch(e => { slot.state = 'error'; partial(key); console.warn(key, e); })
+      .finally(() => renderPanelView());
+  }
+  return slot.doc;
+}
+/** (0.15.0 · VP-07) «โอกาส อุปสรรค ความเสี่ยง»: data/lens-cards.json through js/area-cards.js; a unit's block carries its district's and its province's cards too. */
+function cardsBlock() {
+  const doc = once(state.evidence, LENS_CARDS_FILE, validAreaCards, 'lens-cards');
+  const hint = {country: L('แต่ละเรื่องอยู่จังหวัดไหน', 'where in the country'), province: L('จากข้อมูลทั้งจังหวัด', 'from the data of the whole province'), unit: L('จากข้อมูลในพื้นที่ อำเภอ และจังหวัด', 'from the data of the area, its district and its province')}[state.level];
+  return doc ? areaCardsHTML(doc, viewAt(), {lang: EN ? 'en' : 'th', hint}) : '';
+}
+/** (0.15.0 · VP-01) «จังหวัดนี้เทียบ 77 จังหวัด»: the page's own province figures, the block Shopping Center and Commercial District show. */
+function figuresBlock() {
+  if (state.level === 'country') return '';
+  const doc = once(state.figures, 'data/context/province-figures.json', validProvinceFigures, 'province-figures');
+  const p = state.index.provinceById.get(state.province);
+  return doc && p ? provinceFiguresHTML(doc, state.province, {lang: EN ? 'en' : 'th', name: EN ? p.nameEn || p.name : state.province === 'BKK' ? p.name : `จังหวัด${p.name}`}) : '';
+}
+
 /* ---------- over time (TS-12, TS-13, TS-66) ---------- */
 /**
  * The trend files a level reads, one per block in the block's current view: the country reads population (TH),
- * vehicles and companies; a province all five; a unit none.
+ * vehicles and companies; a province every one; a unit its own flooding (0.15.0).
  */
 function trendNeeds() {
-  if (state.level === 'unit' || !state.index) return null;
-  const at = state.level === 'province' ? state.province : 'TH';
+  if (!state.index) return null;
+  const at = viewAt();
   const files = {};
   for (const block of blocksAt(at)) {
     const variant = variantOf(block, state.trendVariants[block.key]);
@@ -136,6 +178,8 @@ function trendNeeds() {
 /** The name a trend area reads under: ประเทศไทย / Thailand, or the province. */
 function trendName(at) {
   if (at === 'TH') return L('ประเทศไทย', 'Thailand');
+  const unit = at.includes('/') ? state.index.byRef.get(at.split('/').slice(1).join(':')) : null;
+  if (unit != null) return unitLabel(state.index, unit);
   const p = state.index.provinceById.get(at.split('/')[0]);
   return p ? provinceName(p) : at;
 }
@@ -150,7 +194,7 @@ function trendCtx() {
     if (doc) docs[key] = doc;
     else if (!state.trend.failed.has(file)) { pending.add(key); loadTrend(file, id, key); }
   }
-  const html = trendSection(docs, need.at, {chips: state.trendChips, variants: state.trendVariants, pending, t: state.t, nameOf: trendName, lang: EN ? 'en' : 'th', pic});
+  const html = trendSection(docs, need.at, {larger: largerAreas(), chips: state.trendChips, variants: state.trendVariants, pending, t: state.t, nameOf: trendName, lang: EN ? 'en' : 'th', pic});
   return html ? {html, sources: trendSources(docs, {country: need.at === 'TH', lang: EN ? 'en' : 'th'})} : null;
 }
 /** Fetch one file once; a failure is said once (`trend`) and the views go on without that block. */
@@ -168,13 +212,34 @@ function loadTrend(file, id, key) {
     .catch(e => { t.failed.add(file); partial('trend'); console.warn('trend', e); renderPanelView(); })
     .finally(() => t.loading.delete(file));
 }
-/** Redraw the panel alone (a trend file arrived, a range chip or a view was pressed), keeping its scroll position. */
+/** The folds of the panel by where they are and what they say (block, class, heading, which one of the same): a block that arrives above never moves them. */
+function foldsOf(view) {
+  const seen = new Map(), folds = new Map();
+  for (const el of view.querySelectorAll('details')) {
+    const word = `${el.closest('[id]')?.id || ''}|${el.className}|${(el.querySelector('summary')?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120)}`;
+    const n = (seen.get(word) || 0) + 1;
+    seen.set(word, n);
+    folds.set(`${word}|${n}`, el);
+  }
+  return folds;
+}
+/**
+ * Redraw the panel alone (a trend file arrived, a range chip or a view was pressed), keeping its scroll position, the folds
+ * a reader has open and the fold that holds the keyboard (0.15.0: a card opened while the charts still load stays open).
+ */
 function renderPanelView(focusChip) {
   const view = $('panel-view');
+  const before = [...foldsOf(view)];
+  const open = before.filter(([, el]) => el.open).map(([key]) => key), held = before.find(([, el]) => el.querySelector('summary') === document.activeElement)?.[0];
   const scroller = view.closest('.panel-scroll') || view.parentElement;
   const top = scroller?.scrollTop;
   const c = ctx();
   view.innerHTML = state.level === 'unit' ? renderUnit(c, state.unit) : state.level === 'province' ? renderProvince(c, state.province) : renderCountry(c);
+  if (open.length || held) {
+    const folds = foldsOf(view);
+    for (const key of open) { const el = folds.get(key); if (el) el.open = true; }
+    if (held) folds.get(held)?.querySelector('summary')?.focus({preventScroll: true});
+  }
   if (scroller && top != null) scroller.scrollTop = top;
   if (focusChip?.chip) view.querySelector(`[data-trend-key="${CSS.escape(focusChip.key)}"] [data-trend-chip="${CSS.escape(focusChip.chip)}"]`)?.focus({preventScroll: true});
   if (focusChip?.variant) view.querySelector(`[data-trend-key="${CSS.escape(focusChip.key)}"] [data-trend-variant="${CSS.escape(focusChip.variant)}"]`)?.focus({preventScroll: true});
@@ -752,6 +817,8 @@ const PARTIAL = {
   'data/provinces-data.json': ['ตัวชี้วัดจังหวัด', 'แผงจังหวัดไม่แสดงตัวชี้วัด', 'Province indicators', 'The province panel shows no indicators'],
   frames: ['ขอบ อปท./แขวง', 'บางจังหวัดไม่แสดงขอบ อปท./แขวงบนแผนที่ ตารางยังใช้ได้', 'Unit outlines', 'Some provinces show no unit outlines on the map; the table still works'],
   trend: ['แนวโน้ม', 'บางกราฟแนวโน้มไม่แสดง ตัวเลขในการ์ดยังครบ', 'Over time', 'Some trend charts are not shown; the figures on the cards are complete'],
+  'lens-cards': ['หลักฐานโอกาส อุปสรรค ความเสี่ยง', 'แผงไม่แสดงส่วน «โอกาส อุปสรรค ความเสี่ยง» ตัวเลขอื่นยังครบ', 'Evidence of opportunities, obstacles and risks', 'The panel does not show “Opportunities, obstacles and risks”; its other figures are complete'],
+  'province-figures': ['ตัวเลขจังหวัดเทียบ 77 จังหวัด', 'แผงไม่แสดงส่วน «จังหวัดนี้เทียบ 77 จังหวัด» ตัวเลขอื่นยังครบ', 'The province among the 77', 'The panel does not show “This province among the 77 provinces”; its other figures are complete'],
   members: ['ย่านและศูนย์ในพื้นที่', 'แผงไม่แสดงรายชื่อย่านการค้าและศูนย์การค้าในพื้นที่ ตัวเลขอื่นยังครบ', 'Neighbourhoods and centres here', 'The panel shows no list of neighbourhoods and shopping centres; its other figures are complete'],
 };
 function partial(key) {
@@ -810,6 +877,8 @@ async function startMap() {
 }
 
 // Developer hook for live checks in a browser console (not an API; may change without notice).
-window.__citymeter = {state, get map() { return state.map; }, update, openProvince, openUnit, openCountry, setMeasure, fitView, jumpToTrend};
+/** True when nothing the open panel asked for is still on its way (the layout audit waits for it). */
+const settled = () => ![state.evidence, state.figures, state.members].some(x => x.state === 'loading') && !state.trend.loading.size;
+window.__citymeter = {state, settled, get map() { return state.map; }, update, openProvince, openUnit, openCountry, setMeasure, fitView, jumpToTrend};
 
 init();

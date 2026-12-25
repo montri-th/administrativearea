@@ -142,6 +142,7 @@ export function renderCountry(ctx) {
     }));
   }
   parts.push(countryInsight(ctx, {character: ctx.character}));
+  if (ctx.cards) parts.push(ctx.cards);   // (0.15.0 · VP-07) opportunities, obstacles and risks
   if (ctx.trend?.html) parts.push(ctx.trend.html);
   parts.push(rankSection(ctx, 'country'));
   parts.push(provenanceLine(m, {level: 'country', index, trend: ctx.trend?.sources}));
@@ -213,6 +214,9 @@ export function renderProvince(ctx, code) {
   }
   if (m.kind === 'layer' && inScope(m.layer, code)) parts.push(unitRankSection(ctx, list));
   parts.push(provinceInsight(ctx, code, {character: ctx.character || {}, figureLevels: ctx.figureLevels || {}}));
+  // (0.15.0 · VP-07, VP-01) what the province's data says for and against, then every figure among the 77 provinces
+  if (ctx.cards) parts.push(ctx.cards);
+  if (ctx.figures) parts.push(ctx.figures);
   // (0.9.0 · VP-06) how many neighbourhoods and shopping centres stand in the province, with the two demos' views of it
   const mb = ctx.members || {};
   parts.push(provinceMembersBlock(mb.doc, code, {pending: mb.state === 'loading' || mb.state === 'idle', failed: mb.state === 'error'}));
@@ -278,6 +282,7 @@ export function renderUnit(ctx, i) {
     <p class="subtle">${districtText(index, i)} · ${esc(provinceName(p))} · ${esc(L('พื้นที่', 'area'))} ${num(areaKm2(u.areaSqm[i]), 2)} ${esc(L('ตร.กม.', 'km²'))} (${num(areaRai(u.areaSqm[i]))} ${esc(L('ไร่', 'rai'))})</p>
     ${evidence ? `<p class="hint">${esc(L(`ประกาศล่าสุดระบุเป็น ${evidence.currentType}`, `The latest notice names it ${evidence.currentType}`))}${evidence.evidence ? ` · <a href="${esc(evidence.evidence)}" target="_blank" rel="noopener">${esc(L('หลักฐาน', 'evidence'))}</a>` : ''}</p>` : ''}</div>${locator ? `<figure class="li-loc" data-locator>${locator}</figure>` : ''}</header>`);
   parts.push(unitInsight(ctx, i, {levels: ctx.levels}));
+  if (ctx.cards) parts.push(ctx.cards);   // (0.15.0 · VP-07) the unit's own cards with its district's and its province's
   // (0.9.0 · VP-06) the neighbourhoods and shopping centres whose points stand in this unit, from the two demos' files
   const mb = ctx.members || {};
   const sheetLayer = ctx.metrics?.byKey?.get('shoppingcenter');
@@ -290,14 +295,16 @@ export function renderUnit(ctx, i) {
       ? L(`อันดับ ${num(rp.rank)} จาก ${num(rp.of)} ${tg(t.th)}ที่มีระเบียน`, `${ordinal(rp.rank)} of ${num(rp.of)} ${peerWord(t)} with a record`)
       : L(`อันดับ ${num(rp.rank)} จาก ${num(rp.of)} ${tg(t.th)}ในจังหวัดที่มีระเบียน · อันดับ ${num(rn.rank)} จาก ${num(rn.of)} ทั่วประเทศ`, `${ordinal(rp.rank)} of ${num(rp.of)} ${peerWord(t)} with a record in the province · ${ordinal(rn.rank)} of ${num(rn.of)} nationwide`))}</p>` : ''}</section>`);
   }
+  if (ctx.trend?.html) parts.push(ctx.trend.html);   // (0.15.0) the unit's one yearly series: flooding seen by satellite
   parts.push(`<details class="li-table-fold"><summary>${esc(L('ตารางทุกชั้นข้อมูลของหน่วยนี้', 'Every layer of this unit as a table'))}</summary>${layerTable(ctx, i, peersProv)}</details>`);
   const locs = index.locales?.[String(i)] || [];
   if (locs.length) {
     const items = locs.map(([id, th, en]) => `<li><a href="${esc(productionHref('', {province: code, kind: 'L', code: id}))}" target="_blank" rel="noopener"${EN && en ? '' : ' lang="th"'}>${esc(EN && en ? en : th)}</a></li>`).join('');
     parts.push(`<section class="section" aria-labelledby="loc-title"><div class="section-heading"><h3 id="loc-title">${esc(L('ย่านของ CityMETER ในแขวงนี้', 'CityMETER locales in this khwaeng'))}</h3></div><ul class="link-list">${items}</ul><p class="hint">${esc(L('รายชื่อย่านที่กรอบอยู่ในแขวงนี้ทั้งกรอบ ใช้เป็นบริบทวางแผนและตรวจพื้นที่ ไม่ใช่ผล Locale Insight', 'Locales whose whole box lies in this khwaeng — context for planning and field checks, not a Locale Insight result'))}</p></section>`);
   }
+  if (ctx.figures) parts.push(ctx.figures);   // (0.15.0 · VP-01) its province among the 77: what is counted by province is the unit's context
   parts.push(linksSection(ctx, {province: code, unit: i}));
-  parts.push(provenanceLine(m.kind === 'layer' ? m : {kind: 'type'}, {level: 'unit', index}));
+  parts.push(provenanceLine(m.kind === 'layer' ? m : {kind: 'type'}, {level: 'unit', index, trend: ctx.trend?.sources}));
   return parts.join('');
 }
 

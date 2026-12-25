@@ -34,7 +34,7 @@ export const shoppingProvinceHref = province => `../shoppingcenter/?d=shoppingCe
 export const districtProvinceHref = province => `../commercialdistrict/?at=${encodeURIComponent(province)}${langQ()}`;
 
 const groupWord = (doc, g) => L(...(doc.groups[g] || [g, g]));
-const thai = text => (isEnglish() && /[ก-๙]/.test(text) ? ' lang="th"' : '');
+const thai = text => (isEnglish() && /[ก-๙]/.test(text) ? ' lang="th" translate="no"' : '');
 
 /** «Shopping Center 0.22.0 (ทะเบียน 14 ธ.ค. 2569) · Commercial District 0.16.4» — whose data the block reads. */
 export function membersSource(doc) {
@@ -63,7 +63,7 @@ export function unitMembersBlock(doc, unitId, province, {pending = false, failed
   const x = doc.units[unitId] || {c: [], n: []};
   const hoods = x.n || [], centres = x.c || [], counts = x.k || {};
   const hoodList = hoods.length
-    ? `<ul class="mb-list">${hoods.map(([id, name]) => `<li><a href="${esc(hoodHref(id, province))}" lang="th">${esc(name)}</a></li>`).join('')}</ul>`
+    ? `<ul class="mb-list">${hoods.map(([id, name]) => `<li><a href="${esc(hoodHref(id, province))}" lang="th" translate="no">${esc(name)}</a></li>`).join('')}</ul>`
     : `<p class="hint">${esc(L('ไม่มีย่านการค้าที่จุดอ้างอิงอยู่ในพื้นที่นี้', 'No neighbourhood has its reference point here'))}</p>`;
   const centreList = centres.length
     ? `<ul class="mb-list">${centreItems(doc, centres)}</ul>`

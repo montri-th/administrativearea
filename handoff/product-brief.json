@@ -2,9 +2,9 @@
   "schemaVersion": "1.0.0",
   "documentType": "product-brief",
   "productId": "citymeter-administrativearea",
-  "productVersion": "0.13.2",
-  "releaseTag": "20261225-r11",
-  "updatedOn": "2026-12-02",
+  "productVersion": "0.15.0",
+  "releaseTag": "20261225-r13",
+  "updatedOn": "2026-12-25",
   "liveUrl": "https://montri-th.github.io/administrativearea/",
   "familyUrl": "https://citymeter.pages.dev/administrativearea/",
   "repository": "https://github.com/montri-th/administrativearea",
@@ -131,5 +131,38 @@
   "mapFrame": {
     "provinceIndicator": "painted on the 77 provinces from any level; the open province keeps a dark outline",
     "bounds": "js/bounds.js: no world copies; zoom floor fits Thailand in the space the panel leaves, less 0.6, between 2 and 3.6; a pan keeping < 60% over Thailand ±0.5° eases back"
+  },
+  "evidenceCards": {
+    "since": "0.15.0",
+    "file": "data/lens-cards.json",
+    "schema": "citymeter-lens-cards/1",
+    "lenses": [
+      "opportunity",
+      "obstacle",
+      "risk"
+    ],
+    "levels": [
+      "country",
+      "province",
+      "district",
+      "unit"
+    ],
+    "rule": "one fact of one CityMETER dataset per card, filed by a fixed rule printed on the card with its source, date and boundary; no score, no gradient, no ranking by the number of cards",
+    "method": "DATA_METHOD.md §25"
+  },
+  "floodHistory": {
+    "since": "0.15.0",
+    "file": "data/context/flood.json",
+    "schema": "citymeter-flood-history/1",
+    "source": "GISTDA repeated flooding 2011–2024 through CityMETER production",
+    "reads": "share of the area where satellites saw flooding in a year; none seen is not a dry year; not an official risk rating",
+    "method": "DATA_METHOD.md §26"
+  },
+  "provinceFigures": {
+    "file": "data/context/province-figures.json",
+    "schema": "citymeter-province-figures/2",
+    "figures": 55,
+    "groups": 6,
+    "shownOnThisPageSince": "0.15.0"
   }
 }
