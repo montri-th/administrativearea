@@ -131,9 +131,11 @@ function viewAt() {
 /** The district and the province a unit stands in, for the reading of what is counted around it. */
 function largerAreas() {
   if (state.level !== 'unit') return [];
-  const u = state.index.units, i = state.unit, p = state.index.provinceById.get(state.province), d = EN ? u.districtEn[i] : u.district[i];
-  const at = `${state.province}/D/${districtCode(u.kind[i], u.code[i])}`;
-  return [...(d ? [{at, name: EN ? `${d} District` : `${u.kind[i] === 'S' ? 'เขต' : 'อำเภอ'}${d}`}] : []), {at: state.province, name: EN ? p.nameEn || p.name : state.province === 'BKK' ? p.name : `จังหวัด${p.name}`}];
+  const u = state.index.units, i = state.unit, p = state.index.provinceById.get(state.province), code = districtCode(u.kind[i], u.code[i]), at = `${state.province}/D/${code}`;
+  // the index has no English name for the district of an อปท.: the evidence file names nearly all of them, else the Thai name stands
+  const th = u.district[i] ? `${u.kind[i] === 'S' ? 'เขต' : 'อำเภอ'}${u.district[i]}` : '';
+  const d = !EN ? th : u.districtEn[i] ? `${u.districtEn[i]} District` : state.evidence.doc?.labels?.[`d:${code}`]?.en || th;
+  return [...(d ? [{at, name: d}] : []), {at: state.province, name: EN ? p.nameEn || p.name : state.province === 'BKK' ? p.name : `จังหวัด${p.name}`}];
 }
 /** A context file read once: its document when it is here; a failure is said once and the panel goes on without the block. */
 function once(slot, file, valid, key) {

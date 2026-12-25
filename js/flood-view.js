@@ -24,6 +24,8 @@ export const SEEN = 100;
 export const validFlood = doc => doc?.schema === FLOOD_SCHEMA && Array.isArray(doc.years) && doc.years.length > 5 && doc.measure?.per === 10000 && !!doc.areas && !!doc.source;
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+/** A sentence as HTML: on the English page a name that has no English (a local government) stays Thai and says so. */
+const words = (text, lang) => (lang === 'en' ? esc(text).replace(/[\u0E00-\u0E7F]+(?:[.\s–-]*[\u0E00-\u0E7F]+)*/g, m => `<span lang="th" translate="no">${m}</span>`) : esc(text));
 const say = (v, lang) => v.toLocaleString(lang === 'en' ? 'en-US' : 'th-TH', {maximumFractionDigits: v < 10 ? 1 : 0});
 
 /** {years seen at 1 % or more, any year seen, the worst year and its percent} of an area; null when the file has no row for it. */
@@ -81,7 +83,7 @@ export function floodBlock(block, doc, at, {lang = 'th', nameOf = a => a, t = ''
   const chart = r
     ? `${r.seen ? chartHtml(series, at, {chip: 'all', lang, nameOf, t}) : ''}${line}<details class="trend-table-fold"><summary>${e ? 'Show as a table' : 'ดูเป็นตาราง'}</summary>${line}${tableHtml(series, at, {chip: 'all', lang, nameOf})}</details>`
     : line;
-  return `<section class="trend-block" id="trend-flood" data-trend-key="flood" data-trend-view="flood-share" aria-labelledby="trend-flood-title">${head}<div class="trend" data-schema="${FLOOD_SCHEMA}" data-measure="flood-share" data-scale="landometer-series-10-v8"><p class="trend-summary">${esc(floodSentence(doc, at, {lang, name: nameOf(at)}))}</p>${around ? `<p class="trend-summary trend-against">${esc(around)}</p>` : ''}${chart}</div></section>`;
+  return `<section class="trend-block" id="trend-flood" data-trend-key="flood" data-trend-view="flood-share" aria-labelledby="trend-flood-title">${head}<div class="trend" data-schema="${FLOOD_SCHEMA}" data-measure="flood-share" data-scale="landometer-series-10-v8"><p class="trend-summary">${words(floodSentence(doc, at, {lang, name: nameOf(at)}), lang)}</p>${around ? `<p class="trend-summary trend-against">${words(around, lang)}</p>` : ''}${chart}</div></section>`;
 }
 
 /** The part this block adds to the view's provenance line. */
