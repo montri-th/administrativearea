@@ -43,6 +43,7 @@
  *   income      data/trend/household-income.json        average household income in the five survey rounds 2017–2025 (NSO,
  *               every second year, an estimate in the baht of each year): the bars stand at the years surveyed, the
  *               sentence sets the latest round beside the one before and the first, and claims no trend
+ *               data/trend/household-spending.json      (0.17.0) what those households spend, the same rounds: its second view
  *   flood       data/context/flood.json                 the share of the area satellites saw under water each year
  *               2011–2024 (GISTDA; js/flood-view.js) — the only block a unit has of its own
  *
@@ -60,7 +61,7 @@ export const TREND_FILES = Object.freeze({
   visitors: 'data/trend/visitors.json', visitorsYear: 'data/trend/visitors-year.json',
   vehicles: 'data/trend/vehicles-new.json', vehiclesMotorcycle: 'data/trend/vehicles-new-motorcycle.json', vehiclesAll: 'data/trend/vehicles-new-all.json',
   companies: 'data/trend/companies.json', capital: 'data/trend/companies-capital.json',
-  birthsDeaths: 'data/trend/births-deaths.json', moves: 'data/trend/moves.json', employment: 'data/trend/employment.json', income: 'data/trend/household-income.json',
+  birthsDeaths: 'data/trend/births-deaths.json', moves: 'data/trend/moves.json', employment: 'data/trend/employment.json', income: 'data/trend/household-income.json', spending: 'data/trend/household-spending.json',
   electricityHome: 'data/trend/electricity-residential.json', electricityBusiness: 'data/trend/electricity-business.json',
   condo: 'data/trend/condo-registrations.json', condoMonth: 'data/trend/condo-registrations-month.json', condoMonthUnits: 'data/trend/condo-registrations-month-units.json',
   revenue: 'data/trend/local-revenue.json',
@@ -103,7 +104,8 @@ export const TREND_BLOCKS = Object.freeze([
     {id: 'employment', file: TREND_FILES.employment, label: ['', ''], th: 'ผู้มีงานทำรายปี · เฉลี่ย 4 ไตรมาส', en: 'People employed by year · mean of four quarters', unit: ['พันคน', 'thousand people']},
   ]},
   {key: 'income', icon: 'wallet', country: true, variants: [
-    {id: 'household-income', file: TREND_FILES.income, label: ['', ''], th: 'รายได้เฉลี่ยของครัวเรือน · สำรวจทุกสองปี', en: 'Average household income · surveyed every second year', unit: ['บาทต่อเดือน', 'baht a month']},
+    {id: 'household-income', file: TREND_FILES.income, label: ['รายได้', 'Income'], th: 'รายได้เฉลี่ยของครัวเรือน · สำรวจทุกสองปี', en: 'Average household income · surveyed every second year', unit: ['บาทต่อเดือน', 'baht a month']},
+    {id: 'household-spending', file: TREND_FILES.spending, label: ['รายจ่าย', 'Spending'], th: 'รายจ่ายเฉลี่ยของครัวเรือน · รอบเดียวกับรายได้', en: 'Average household spending · the same rounds as income', unit: ['บาทต่อเดือน', 'baht a month']},
   ]},
   {key: 'electricity', icon: 'services', country: true, variants: [
     {id: 'electricity-residential', file: TREND_FILES.electricityHome, label: ['บ้านอยู่อาศัย', 'Homes'], th: 'ไฟฟ้าที่บ้านอยู่อาศัยใช้รายปี', en: 'Electricity used by homes by year', unit: ['ล้านหน่วย', 'GWh']},
@@ -149,6 +151,10 @@ export const INCOME_LINE = Object.freeze({
   th: 'ค่าประมาณจากการสำรวจตัวอย่างทั้งจังหวัด ตามราคาของปีที่สำรวจ ไม่ปรับเงินเฟ้อ · ปีที่ไม่ได้สำรวจไม่มีแท่ง · จังหวัดที่มีตัวอย่างน้อยแกว่งได้ระหว่างรอบ การเปลี่ยนแปลงรอบเดียวยังไม่ใช่แนวโน้ม',
   en: 'A survey estimate for the whole province in the baht of each year, not adjusted for prices · a year without a survey has no bar · a small sample swings between rounds, so one change is not a trend yet',
 });
+export const SPENDING_LINE = Object.freeze({
+  th: `${INCOME_LINE.th} · รายจ่ายทุกหมวด รวมค่าเช่าที่คิดเทียบให้บ้านของตนเอง ภาษี เงินที่ให้คนนอกครัวเรือน และดอกเบี้ย ไม่ใช่ยอดขายของร้านในจังหวัด`,
+  en: `${INCOME_LINE.en} · spending of every kind, with the rent an owned home would cost, taxes, money given outside the household and interest; not the sales of the province’s shops`,
+});
 /** The latest round beside the one before and the first (0.15.0): two comparisons, no direction claimed. */
 export function incomeAgainst(doc, at, lang = 'th') {
   const v = (doc?.areas?.[at] || []).filter(p => isMeasured(p[2])), e = lang === 'en';
@@ -158,7 +164,7 @@ export function incomeAgainst(doc, at, lang = 'th') {
   return e ? `Against ${y(prior)}, the round before: ${pct(prior)} · against ${y(first)}, the first round: ${pct(first)}` : `เทียบรอบก่อน ปี ${y(prior)}: ${pct(prior)} · เทียบรอบแรก ปี ${y(first)}: ${pct(first)}`;
 }
 /** The definition line a flow carries under its chart and table, by measure id. */
-export const DEFINE_LINES = Object.freeze({'household-income': INCOME_LINE, companies: DISSOLVED_LINE, moves: MOVES_LINE, 'condo-registrations': CONDO_LINE,
+export const DEFINE_LINES = Object.freeze({'household-income': INCOME_LINE, 'household-spending': SPENDING_LINE, companies: DISSOLVED_LINE, moves: MOVES_LINE, 'condo-registrations': CONDO_LINE,
   'condo-registrations-month': CONDO_MONTH_LINE, 'condo-registrations-month-units': CONDO_UNITS_LINE});
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -228,7 +234,7 @@ export function trendBlock(block, doc, at, {variant: id = '', chip = '', t = '',
         : (e ? 'This view could not be loaded' : 'โหลดมุมมองนี้ไม่สำเร็จ');
     return `${open}${head}<p class="hint trend-wait" role="status">${line}</p></section>`;
   }
-  const rounds = doc.measure?.id === 'household-income';       // five survey rounds: always all of them, no range to choose
+  const rounds = /^household-/.test(doc.measure?.id || '');       // five survey rounds: always all of them, no range to choose
   const c = rounds ? 'all' : chipFor(doc, at, chip);
   const question = questionAt(e ? doc.display?.questionEn : doc.display?.question, at);
   const line = DEFINE_LINES[doc.measure?.id];

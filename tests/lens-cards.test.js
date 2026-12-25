@@ -19,11 +19,11 @@ const doc = readJSON('data/lens-cards.json');
 const rules = Object.fromEntries(doc.rules.map(r => [r.id, r]));
 const THAI = /[\u0E00-\u0E7F]/;
 const SHOPPING = path.resolve(ROOT, '../shoppingcenter'), FAMILY = path.resolve(ROOT, '../family');
-const siblings = fs.existsSync(path.join(SHOPPING, 'scripts/nearby-cards.mjs')) && fs.existsSync(path.join(FAMILY, 'transit/data/transit.json')) && fs.readFileSync(path.join(SHOPPING, 'scripts/nearby-cards.mjs'), 'utf8').includes('export function floodRules');
+const siblings = fs.existsSync(path.join(SHOPPING, 'scripts/nearby-cards.mjs')) && fs.existsSync(path.join(FAMILY, 'transit/data/transit.json')) && fs.readFileSync(path.join(SHOPPING, 'scripts/nearby-cards.mjs'), 'utf8').includes('export function livingRules');
 const skip = siblings ? false : 'the sibling demos are not checked out beside this repository';
 
-test('both files are fresh builds of the data they read', {skip}, () => {
-  for (const script of ['scripts/build-nearby-proxies.mjs', 'scripts/build-lens-cards.mjs']) assert.match(execFileSync('node', [script, '--family', FAMILY, '--check'], {cwd: ROOT, encoding: 'utf8'}), /: same/);
+test('the files are fresh builds of the data they read', {skip}, () => {
+  for (const script of ['scripts/build-nearby-proxies.mjs', 'scripts/read-family-ground.mjs', 'scripts/build-lens-cards.mjs']) assert.match(execFileSync('node', [script, '--family', FAMILY, '--check'], {cwd: ROOT, encoding: 'utf8'}), /: same/);
 });
 
 test('contract: lenses, rules in both languages, cards that fit their rule, every address real', () => {
@@ -120,8 +120,44 @@ test('the figures on the cards are the figures of the files', () => {
   // a first or last rank: never vehicles (registered where the lender is) and never registered capital
   for (const p of index.provinces) for (const c of doc.places[p.id].filter(x => /^(lead|low)-|^dense-/.test(x[0]))) assert.doesNotMatch(`${doc.labels[c[2]].th} ${doc.labels[c[2]].en}`, /รถใหม่|ทุนจดทะเบียน|New vehicles|Registered capital/, p.id);
   assert.ok(figures.provinces.PTE.hhInc[2] <= 7);
+  // (0.17.0) households that spend most of their income: the first tenth, an obstacle, and never a “spending power” rank
+  const tight = index.provinces.map(p => p.id).filter(p => doc.places[p].some(c => c[0] === 'tight'));
+  assert.deepEqual(tight.sort(), index.provinces.map(p => p.id).filter(p => figures.provinces[p].hhExpShare[2] / figures.provinces[p].hhExpShare[3] <= 0.1).sort());
+  assert.equal(rules.tight.lens, 'obstacle');
+  for (const p of index.provinces) for (const c of doc.places[p.id].filter(x => x[0] === 'lead-power')) assert.doesNotMatch(doc.labels[c[2]].th, /เทียบรายได้/, p.id);
+  assert.match(lensCardText(doc, doc.places.TH.find(c => c[0] === 'th-market')), /กรุงเทพมหานคร 1,204,691 ล้านบาท \(18\.1%\) · สมุทรปราการ/);
   assert.match(lensCardText(doc, doc.places.PTE.find(c => c[0] === 'lead-power')), /รายได้ครัวเรือน 39,646 บาทต่อเดือน \(อันดับ 5\)/);
   assert.match(lensCardText(doc, doc.places.PTE.find(c => c[0] === 'inc-down')), /ลดลง 4\.4% จากปี 2560 และต่ำกว่ารอบก่อน \(2560: 41,484 · 2566: 45,729 · 2568: 39,646 บาทต่อเดือน\)/);
+});
+
+test('how close people live and what can drive to a place are the two demos’ own figures, compared with areas of the same kind', () => {
+  const ground = readJSON('data/context/ground.json'), near = readJSON('data/context/nearby-proxies.json'), {index} = load(), u = index.units;
+  assert.equal(ground.schema, 'citymeter-ground/1');
+  assert.deepEqual(ground.columns, ['people', 'livedKm2', 'halfKm2', 'reach3']);
+  for (const s of Object.values(ground.sources)) { assert.match(s.commit, /^[0-9a-f]{40}$/); assert.equal(s.license, 'ODbL-1.0'); assert.match(s.attribution, /OpenStreetMap contributors/); }
+  const districts = Object.keys(ground.areas).filter(at => at.includes('/D/')), khwaeng = Object.keys(ground.areas).filter(at => at.startsWith('BKK/S/'));
+  assert.deepEqual([districts.length, khwaeng.length], [928, 180]);
+  // the register's own total, and the districts of a province add up to it
+  const sum = list => list.reduce((s, at) => s + ground.areas[at][0], 0);
+  assert.equal(sum(Object.keys(ground.areas).filter(at => /^[A-Z]{3}$/.test(at))), ground.areas.TH[0]);
+  assert.equal(sum(districts.filter(at => at.startsWith('PTE/'))), ground.areas.PTE[0]);
+  // a แขวง read here from the cells inside its outline is what the demo says of the subdistrict (two borders apart)
+  const id = new Map(Array.from({length: index.n}, (_, i) => [`${u.province[i]}/${u.kind[i]}/${u.code[i]}`, u.id[i]]));
+  const apart = khwaeng.filter(at => near.places[id.get(at)].a[0] !== ground.areas[at][3]);
+  assert.ok(apart.length <= 4 && apart.every(at => Math.abs(near.places[id.get(at)].a[0] - ground.areas[at][3]) <= 3), apart.join(' '));
+  const level = (x, all) => Math.round(10 * (100 * (all.filter(y => y < x).length + all.filter(y => y === x).length / 2)) / all.length) / 10;
+  const dense = at => ground.areas[at][0] / 2 / ground.areas[at][2], live = districts.filter(at => ground.areas[at][2] > 0).map(dense), reach = districts.map(at => ground.areas[at][3]).filter(x => x > 0);
+  for (const at of districts) {
+    const has = k => (doc.places[at] || []).some(c => c[0] === k), r = ground.areas[at];
+    if (r[2] > 0) { assert.equal(has('live-tight'), level(dense(at), live) >= 80, at); assert.equal(has('live-spread'), level(dense(at), live) < 20, at); }
+    if (r[3] > 0) { assert.equal(has('drive-high'), level(r[3], reach) >= 80, at); assert.equal(has('drive-low'), level(r[3], reach) < 20, at); }
+    assert.ok(!has('one-way'), `${at}: the demo states no one-way effect of a district`);
+  }
+  for (const k of ['live-tight', 'live-spread']) { assert.equal(rules[k].state, 'modelled'); assert.match(rules[k].basis.th, /ไม่ใช่คนที่อยู่จริงทุกคน/); }
+  for (const k of ['drive-high', 'drive-low', 'one-way']) assert.match(rules[k].basis.th, /ไม่ใช่เวลาเดินทาง/);
+  // an อปท. has no Resident figure of its own: its page reads its district's
+  assert.ok(!Object.entries(doc.places).some(([at, list]) => at.includes('/M/') && list.some(c => c[0].startsWith('live-'))));
+  assert.match(lensCardText(doc, areaCards(doc, 'PTE/M/03130301').find(c => c[0] === 'live-tight'), 'th'), /^คนอยู่ใกล้กัน: ครึ่งหนึ่งของคนในทะเบียนของอำเภอธัญบุรี \([\d,]+ คน\) อยู่บนพื้นที่ราว [\d.]+ ตร\.กม\./);
 });
 
 test('fewer or more than the areas alike holds as a number and per person', () => {
