@@ -266,13 +266,13 @@ def simple(series, i0, h, kind):
     return a * h + b
 
 
-def backtest(A, years, prov, dist, rates=None):
+def backtest(A, years, prov, dist):
     """Every start from December FIRST_BASE + WINDOW to the year before the base, every later December."""
     recs = []
     base_i = len(years) - 1
     for i0 in range(WINDOW, base_i):
         H = base_i - i0
-        proj = hierarchy(A, prov, dist, i0, H, rates)
+        proj = hierarchy(A, prov, dist, i0, H)
         for at in A:
             m, f = A[at]
             base = groups(m[i0], f[i0])
@@ -345,7 +345,7 @@ def build(raw, crosswalk):
         raise SystemExit('the corrections and the long record were made from other production answers: run scripts/build-projection-record.py')
     A, rates = correct(A, years, fill)
     whole(A, years, prov, dist)
-    recs = backtest(A, years, prov, dist, rates)
+    recs = backtest({**A, **rates}, years, prov, dist)  # one count throughout: a move of the register is no miss of the method
     q = bands(recs, record)
     cov = record['coverage']
     summary = {}

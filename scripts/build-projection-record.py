@@ -163,7 +163,7 @@ def build(a):
             'steps': steps, 'aboutSteps': 'people production moved who are no line of their own in the register\'s files: the files count them in `from` throughout. No December is changed; the districts take their ratios with these people in `from` in every December, and their people from production'}
     # the long record: the register's lines on today's districts; a province without lines in a December takes production's rows, corrected
     span = list(range(FIRST_FILE, years[-1] + 1))
-    C, _ = bp.correct(A, years, fill)
+    C, rates = bp.correct(A, years, fill)
     L = {}
     for d in dist:
         abbr = d.split('/')[0]
@@ -190,6 +190,12 @@ def build(a):
                     for kind in ('M0', 'M1'):
                         rec[f'{kind}_{k}'] = (bp.simple(series[k], i0, h, kind) - act[k]) / act[k]
                 recs.append(rec)
+    # the same starts by the other road, production's answers put on today's count: the misses must be the same
+    recent = lambda rs: [r for r in rs if r['T0'] >= bp.FIRST_BASE + bp.WINDOW]
+    by_lines, by_answers = bp.percentile80(recent(recs)), bp.percentile80(bp.backtest({**C, **rates}, years, prov, dist))
+    apart = {k: (by_lines[k][0], by_answers[k][0]) for k in by_answers if abs(by_lines[k][0] - by_answers[k][0]) > 1e-9 or by_lines[k][1] != by_answers[k][1]}
+    if apart:
+        raise SystemExit(f'the recent starts differ between the register\'s lines and production: {list(apart.items())[:4]}')
     results = {}
     for level in ('district', 'province', 'country'):
         for h in HORIZONS:
@@ -213,7 +219,7 @@ def build(a):
     inside, count, starts_held = collections.Counter(), collections.Counter(), {}
     for s in range(FIRST_START, years[-1]):
         rest = [r for r in recs if r['T0'] != s]
-        q = bp.widest(bp.percentile80([r for r in rest if r['T0'] >= bp.FIRST_BASE + bp.WINDOW]), bp.percentile80(rest))
+        q = bp.widest(bp.percentile80(recent(rest)), bp.percentile80(rest))
         held = collections.defaultdict(list)
         for (k, c, h, t), v in pool.items():
             if t == s:
