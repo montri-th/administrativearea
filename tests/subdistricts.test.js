@@ -28,10 +28,10 @@ test('the 77 provinces, 928 districts and 7,436 subdistricts of the country are 
     const own = new Set(d.districts.map(x => x[0]));
     for (const [code, name, nameEn, areaSqm, lon, lat] of d.districts) { assert.ok(/^\d{4}$/.test(code) && code.startsWith(d.dopa) && name && nameEn && areaSqm > 0 && lon > 97 && lon < 106 && lat > 5 && lat < 21, code); }
     assert.deepEqual([...new Set(d.units.map(u => u[0].slice(0, 4)))].sort(), [...own].sort(), `${file}: every district has its subdistricts`);
-    for (const [code, name, nameEn, areaSqm] of d.units) { assert.match(code, /^\d{6}$/); assert.ok(name && areaSqm > 0, code); assert.ok(!seen.has(code), code); seen.add(code); withoutEnglish += !nameEn; }
+    for (const [code, name, nameEn, areaSqm] of d.units) { assert.match(code, /^\d{6}$/); assert.ok(name && areaSqm > 0, code); assert.ok(!seen.has(code), code); seen.add(code); withoutEnglish += !nameEn || /[\u0e00-\u0e7f]/.test(nameEn); }
     districts += own.size;
   }
-  assert.equal(seen.size, 7436); assert.equal(districts, 928); assert.equal(dopa.size, 77); assert.equal(withoutEnglish, 23, 'names no source of the family gives in English stay Thai');
+  assert.equal(seen.size, 7436); assert.equal(districts, 928); assert.equal(dopa.size, 77); assert.equal(withoutEnglish, 0, 'every subdistrict has an English name, and none is written in Thai letters');
 });
 
 test('every outline is closed whole numbers of 0.00001 degree, and a label stands in its own subdistrict', () => {
@@ -49,7 +49,7 @@ test('a province stays small enough to read when a reader opens it', () => {
   assert.deepEqual(files.filter(f => /[0-9a-f]{8}-[0-9a-f]{4}-/.test(readFileSync(join(DIR, f), 'utf8'))), [], 'no internal id of an area');
 });
 
-test('the builder writes steps, takes an English name only for the same Thai name, and writes nothing when a set is not whole', () => {
+test('the builder writes steps, takes an English name only for the same Thai name, and writes nothing when a set or a name is missing', () => {
   const work = mkdtempSync(join(tmpdir(), 'subdistricts-')), run = (...more) => execFileSync('python3', ['-I', join(ROOT, 'scripts/build-subdistricts.py'), '--frames', join(work, 'frames'), '--commit', 'a'.repeat(40), '--names', work, '--names-commit', 'b'.repeat(40), '--out', join(work, 'out'), ...more], {encoding: 'utf8', stdio: 'pipe'});
   try {
     mkdirSync(join(work, 'frames')); mkdirSync(join(work, 'subdistricts'));
@@ -58,10 +58,12 @@ test('the builder writes steps, takes an English name only for the same Thai nam
     writeFileSync(join(work, 'frames/BKK.json'), JSON.stringify({metadata: {retrievedOn: '2026-10-23'}, areas: {features: [area('100102', 'ข', '', 100.01), area('100101', 'ก', 'Ko', 100), area('100103', 'ค', '', 100.02)]}, districts: {features: [{properties: {id: '1001', name: 'เขต', areaSqm: 4, label: [100, 13]}}]}}));
     writeFileSync(join(work, 'areas.json'), JSON.stringify({names: {BKK: ['กรุงเทพมหานคร', 'Bangkok'], 'BKK/D/1001': ['เขต', 'District']}}));
     writeFileSync(join(work, 'subdistricts/BKK.json'), JSON.stringify({areas: {'BKK/S/100101': {th: 'ก', en: 'Other'}, 'BKK/S/100102': {th: 'ข', en: 'Kho'}, 'BKK/S/100103': {th: 'another', en: 'Another'}}}));
+    assert.throws(() => run('--expect', '1,1,3'), e => /no English name for 100103/.test(e.stderr), 'a name of another Thai name is not taken over, and a gap stops the build');
+    writeFileSync(join(work, 'subdistricts/BKK.json'), JSON.stringify({areas: {'BKK/S/100101': {th: 'ก', en: 'Other'}, 'BKK/S/100102': {th: 'ข', en: 'Kho'}, 'BKK/S/100103': {th: 'ค', en: 'Khwai'}}}));
     assert.throws(() => run('--expect', '77,928,7436'), e => /STOP: 1 provinces, 1 districts, 3 subdistricts/.test(e.stderr)); assert.throws(() => readdirSync(join(work, 'out')), /ENOENT/);
     run('--expect', '1,1,3');
     const d = JSON.parse(readFileSync(join(work, 'out/BKK.json'), 'utf8'));
-    assert.deepEqual(d.units.map(u => u.slice(0, 3)), [['100101', 'ก', 'Ko'], ['100102', 'ข', 'Kho'], ['100103', 'ค', '']]);
+    assert.deepEqual(d.units.map(u => u.slice(0, 3)), [['100101', 'ก', 'Ko'], ['100102', 'ข', 'Kho'], ['100103', 'ค', 'Khwai']]);
     assert.deepEqual(d.units[0][6], [[[10000000, 1300000, 1000, 0, 0, 1000, -1000, 0, 0, -1000]]], 'a point said twice is one step'); assert.deepEqual(d.districts, [['1001', 'เขต', 'District', 4, 100, 13]]);
     assert.match(run('--expect', '1,1,3', '--check'), /same bytes/);
     writeFileSync(join(work, 'out/BKK.json'), 'x'); assert.throws(() => run('--expect', '1,1,3', '--check'), e => /differs: BKK/.test(e.stdout));

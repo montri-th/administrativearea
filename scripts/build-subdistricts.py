@@ -12,7 +12,8 @@ before, so a province is a quarter of its GeoJSON. A page reads one province whe
 
 English names: the frames carry none for a district and none for 290 subdistricts. CityMETER · Population publishes both
 (its DATA_METHOD.md says where each comes from); a name is taken over only where the code and the Thai name are the same.
-A subdistrict without one in either keeps its Thai name on an English page: never a translation made here.
+32 subdistricts have none in either (23), or Thai letters in its place (9): their names are in CODE_LIST_NAMES below,
+read in the national area-code lists. Every subdistrict has an English name: the build stops at one that has not.
 
 File: {schema, province, dopa, source, sourceCommit, retrievedOn, builtOn, limits, namesFrom, districts: [[code, name,
 nameEn, areaSqm, labelLon, labelLat], …], units: [[code, name, nameEn, areaSqm, labelLon, labelLat, [polygon, …]], …]};
@@ -23,6 +24,7 @@ official boundary certificate.
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -52,9 +54,22 @@ def steps(ring):
     return out
 
 
+# English names neither demo holds, read on 25 Dec 2026 by the official code in the area-code lists of the national water
+# data standard (standard.thaiwater.net) and of the Thai Industrial Standards Institute (service.tisi.go.th). Five Bangkok
+# names those lists write another way (Bangna Nue, Bangna Tai, Bang Bon Nue, Khlong Bang Pran, Ratchadapisek) are written as
+# this file writes the other names of the same words (Bang Na, Phra Khanong Nuea, Ratchada…).
+CODE_LISTS = 'national area-code lists (standard.thaiwater.net, service.tisi.go.th), read 2026-12-25'
+CODE_LIST_NAMES = {
+    '100910': 'Phra Khanong Tai', '101406': 'Phaya Thai', '102602': 'Ratchadaphisek', '103402': 'On Nut', '103403': 'Phatthanakan',
+    '104402': 'Rat Phatthana', '104403': 'Thap Chang', '104702': 'Bang Na Nuea', '104703': 'Bang Na Tai', '105002': 'Bang Bon Nuea',
+    '105003': 'Bang Bon Tai', '105004': 'Khlong Bang Phran', '105005': 'Khlong Bang Bon', '110116': 'Thai Ban Mai', '402901': 'Nai Mueang',
+    '402902': 'Mueang Kao Phatthana', '402903': 'Khao Noi', '410116': 'Na Kha', '440817': 'Nong Bua', '490503': 'Ban Song',
+    '500108': 'Suthep', '501210': 'Thung Tom', '501606': 'Na Kho Ruea', '502501': 'Ban Chan', '502502': 'Mae Daet', '502503': 'Chaem Luang',
+    '560314': 'Thung Pha Suk', '570308': 'Si Don Chai', '570310': 'Rim Khong', '660104': 'Tha Lo', '670210': 'Sala Lai', '830104': 'Ratsada'}
+THAI = re.compile('[\u0e00-\u0e7f]')
 NAMES = Path(a.names)
 DISTRICT_NAMES = {k.rsplit('/', 1)[1]: v for k, v in json.loads((NAMES / 'areas.json').read_text(encoding='utf-8'))['names'].items() if '/D/' in k}
-files, total, codes, filled, thai_only, districts_total = {}, 0, set(), 0, 0, 0
+files, total, codes, filled, listed, districts_total = {}, 0, set(), 0, set(), 0
 for f in sorted(Path(a.frames).glob('*.json')):
     raw = f.read_bytes()
     d = json.loads(raw)
@@ -68,7 +83,7 @@ for f in sorted(Path(a.frames).glob('*.json')):
         districts.append([p['id'], p['name'], english, round(p['areaSqm']), round(p['label'][0], 5), round(p['label'][1], 5)])
     districts.sort(key=lambda u: u[0])
     districts_total += len(districts)
-    units = []
+    units, before = [], len(listed)
     for x in d['areas']['features']:
         p, g = x['properties'], x['geometry']
         polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
@@ -80,7 +95,11 @@ for f in sorted(Path(a.frames).glob('*.json')):
             thai, other = known[p['id']]
             english = other if thai == p['name'] and other and other != thai else ''
             filled += bool(english)
-            thai_only += not english
+        if not english or THAI.search(english):
+            if p['id'] not in CODE_LIST_NAMES:
+                sys.exit(f"STOP: {f.name}: no English name for {p['id']} {p['name']}")
+            english = CODE_LIST_NAMES[p['id']]
+            listed.add(p['id'])
         units.append([p['id'], p['name'], english, round(p['areaSqm']), round(p['label'][0], 5), round(p['label'][1], 5),
                       [[steps(r) for r in poly] for poly in polys]])
     units.sort(key=lambda u: u[0])
@@ -91,7 +110,8 @@ for f in sorted(Path(a.frames).glob('*.json')):
                                 'source': 'CityMETER boundaries (subdistricts), as CityMETER · Pharmacy publishes them', 'sourceCommit': a.commit,
                                 'sourceSha256': hashlib.sha256(raw).hexdigest(), 'retrievedOn': d['metadata']['retrievedOn'], 'builtOn': a.built_on,
                                 'limits': 'Outlines for navigation and for counting points; not an official boundary certificate.',
-                                'namesFrom': {'english': 'CityMETER · Population, where the frames have none', 'commit': a.names_commit}, 'districts': districts, 'units': units},
+                                'namesFrom': {'english': 'CityMETER · Population, where the frames have none', 'commit': a.names_commit,
+                                              **({'codeLists': CODE_LISTS} if len(listed) > before else {})}, 'districts': districts, 'units': units},
                                ensure_ascii=False, separators=(',', ':')) + '\n'
 if [len(files), districts_total, total] != [int(n) for n in a.expect.split(',')]:
     sys.exit(f'STOP: {len(files)} provinces, {districts_total} districts, {total} subdistricts')
@@ -102,4 +122,4 @@ if a.check:
 OUT.mkdir(parents=True, exist_ok=True)
 for k, v in files.items():
     (OUT / f'{k}.json').write_text(v, encoding='utf-8')
-print(len(files), 'files', districts_total, 'districts', total, 'subdistricts', filled, 'English names from Population', thai_only, 'without one', sum(len(v.encode()) for v in files.values()), 'bytes; largest', max((len(v.encode()), k) for k, v in files.items()))
+print(len(files), 'files', districts_total, 'districts', total, 'subdistricts', filled, 'English names from Population', len(listed), 'from the code lists', sum(len(v.encode()) for v in files.values()), 'bytes; largest', max((len(v.encode()), k) for k, v in files.items()))
