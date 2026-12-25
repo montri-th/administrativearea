@@ -1146,3 +1146,4 @@ td.num, th.num { text-align: right; }
 .mb-tile-label { margin: 1px 0 2px; font-size: 12px; line-height: 1.35; color: var(--text-secondary); overflow-wrap: anywhere; }
 .mb-tile-link { display: inline-flex; align-items: center; min-height: 24px; font-size: 12.5px; overflow-wrap: anywhere; }
 @media (max-width: 420px) { .mb-cols { grid-template-columns: minmax(0, 1fr); } }
+.mb-others .li-sep { margin: 0; }
