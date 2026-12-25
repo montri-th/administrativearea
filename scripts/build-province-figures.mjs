@@ -170,6 +170,9 @@ const MEASURES = [
     sources: [src('lao_income_province_fy')], value: c => (outside(pdata[c]?.laoIncome) ? 'outside' : pdata[c]?.laoIncome?.fy2024Million)},
 
   // —— spending-power signals (per head: proxies)
+  {id: 'hhInc', group: G.power, by: NSO, short: {th: 'รายได้ครัวเรือน', en: 'Household income'}, lead: true, fmt: 'int', th: 'รายได้เฉลี่ยของครัวเรือนต่อเดือน', en: 'Average household income a month', period: 'ปี 2568 · ค่าประมาณจากการสำรวจ', periodEn: '2025 · survey estimate', unit: 'บาทต่อเดือน', unitEn: 'baht a month',
+    sources: [HH_SRC], value: c => series('household-income', c).get(HH_ROUND), den: {th: 'ครัวเรือนในจังหวัด ตามการสำรวจเดียวกัน', en: 'households of the province, the same survey'},
+    note: {th: `${HH_NOTE.th} · ค่าเฉลี่ยของทุกครัวเรือน ไม่ใช่รายได้ของลูกค้าร้านใดหรือของอำเภอใด`, en: `${HH_NOTE.en}; the average of all households, not the income of a shop’s customers or of one district`}},
   {id: 'gppPc', group: G.power, by: {th: 'สศช.', en: 'NESDC'}, short: {th: 'GPP ต่อหัว', en: 'GPP per person'}, lead: true, fmt: 'int', th: 'GPP ต่อหัว', en: 'GPP per person', period: 'ปี 2567 · เบื้องต้น', periodEn: '2024 · preliminary', unit: 'บาทต่อคน', unitEn: 'baht per person',
     sources: [src('gpp_2024_nso_yearbook')], value: c => pdata[c]?.gpp?.perCapita,
     note: {th: 'ค่าต่อหัวของแหล่งเอง มูลค่าการผลิตในจังหวัด ไม่ใช่รายได้ของครัวเรือน', en: 'The source’s own per-head figure: the value produced in the province, not household income'}},
@@ -187,9 +190,6 @@ const MEASURES = [
     value: c => per(series('health-doctors', c).get(Y.doc), yearMean(pack(c, 'population'), Y.doc), 1e4),
     note: {th: 'แพทย์ตามหน่วยบริการที่ตอบสำรวจของกระทรวงสาธารณสุข ไม่ใช่แพทย์ทุกคนในจังหวัด', en: 'Doctors of the service units that answered the ministry’s survey, not every doctor in the province'}},
 
-  {id: 'hhInc', group: G.power, by: NSO, short: {th: 'รายได้ครัวเรือน', en: 'Household income'}, lead: true, fmt: 'int', th: 'รายได้เฉลี่ยของครัวเรือนต่อเดือน', en: 'Average household income a month', period: 'ปี 2568 · ค่าประมาณจากการสำรวจ', periodEn: '2025 · survey estimate', unit: 'บาทต่อเดือน', unitEn: 'baht a month',
-    sources: [HH_SRC], value: c => series('household-income', c).get(HH_ROUND), den: {th: 'ครัวเรือนในจังหวัด ตามการสำรวจเดียวกัน', en: 'households of the province, the same survey'},
-    note: {th: `${HH_NOTE.th} · ค่าเฉลี่ยของทุกครัวเรือน ไม่ใช่รายได้ของลูกค้าร้านใดหรือของอำเภอใด`, en: `${HH_NOTE.en}; the average of all households, not the income of a shop’s customers or of one district`}},
   {id: 'rcptPv', group: G.power, by: {th: 'กระทรวงการท่องเที่ยวและกีฬา', en: 'MOTS'}, short: {th: 'รายได้ต่อผู้เยี่ยมเยือน', en: 'Receipts per visitor'}, lead: true, fmt: 'int', th: 'รายได้ต่อผู้เยี่ยมเยือนหนึ่งคน-ครั้ง', en: 'Receipts per visit', period: 'พ.ย. 2568–ต.ค. 2569 · เบื้องต้น', periodEn: 'Nov 2025–Oct 2026 · preliminary', unit: 'บาทต่อคน-ครั้ง', unitEn: 'baht per visit',
     sources: [src('mots_visitors_province_month')], den: {th: 'ผู้เยี่ยมเยือน 12 เดือนเดียวกัน', en: 'visitors of the same 12 months'},
     value: c => per(pdata[c]?.visitors?.twelveReceiptsMillion, pdata[c]?.visitors?.twelve, 1e6),
