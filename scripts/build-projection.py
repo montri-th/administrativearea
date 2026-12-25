@@ -71,6 +71,10 @@ CLASSES = ('province', 'D<30k', 'D30–60k', 'D60–120k', 'D≥120k')
 GATE = {
     'id': 'G-T5', 'status': 'owner-set', 'setBy': 'owner', 'setAt': '2026-12-14T09:13+07:00',  # public file: no owner words, no names
     'record': 'set B (strict, province and district) at the owner\'s request, from the TS-50 backtest report',
+    # the criteria are the owner's figures, unchanged; what the coverage is counted on changed with the wider bands, and the owner decides it too
+    'coverageBasis': {'on': 'every start since December 2010 (data/trend/population-projection-record.json)', 'was': 'the starts December 2020 – 2023',
+                      'why': 'four starts, all across COVID-19, made the bands too narrow: over every start since December 2010 they held 55–83 % of the actual figures by age group and horizon, 60 and over 55–65 %',
+                      'status': 'proposed', 'setBy': None, 'setAt': None},
     'criteria': [
         {'id': 'district-total-mdape', 'th': 'อำเภอ ยอดรวม คลาดกลาง ≤ 1.5%', 'max': 0.015},
         {'id': 'province-total-mdape', 'th': 'จังหวัด ยอดรวม คลาดกลาง ≤ 1%', 'max': 0.01},
@@ -78,7 +82,7 @@ GATE = {
         {'id': 'district-children-mdape', 'th': 'อำเภอ เด็ก 0–14 คลาดกลาง ≤ 5%', 'max': 0.05},
         {'id': 'district-60plus-mdape', 'th': 'อำเภอ 60+ คลาดกลาง ≤ 2%', 'max': 0.02},
         {'id': 'coverage', 'th': 'แถบ 80% ครอบค่าจริงเฉลี่ยรายช่อง 75–85% ทุกกลุ่มอายุ เมื่อกันจุดเริ่ม และไม่มีช่องต่ำกว่า 65%',
-         'min': 0.75, 'maxCov': 0.85, 'cellFloor': 0.65, 'on': 'data/trend/population-projection-record.json (starts Dec 2010 – Dec 2024)'},
+         'min': 0.75, 'maxCov': 0.85, 'cellFloor': 0.65},
         {'id': 'beats-simple', 'th': 'ดีกว่าถือค่าเดิมและเส้นตรง (ยอดรวมและเด็ก · 3 และ 5 ปี · อำเภอและจังหวัด)'},
         {'id': 'latest-month', 'th': 'ตรวจกับเดือนล่าสุด: อำเภอ ยอดรวม คลาดกลาง ≤ 0.5%', 'max': 0.005},
     ],
@@ -160,24 +164,25 @@ def project_on(base_m, base_f, m, f, nat_m, nat_f, i0, years, window, phi):
 
 # ---- data ----
 def correct(A, years, fill):
-    """Put the Decembers production counted otherwise where it counts them today -> (A, {district: the register's own rows})."""
+    """Put the Decembers production counted otherwise where it counts them today -> (A, {district: the rows its ratios come from})."""
     out = {at: (m.copy(), f.copy()) for at, (m, f) in A.items()}
-    sexes = lambda v: np.asarray(v, float).reshape(2, 101)
+    def put(place, at, month, row, sign, what):
+        people = np.asarray(row, float).reshape(2, 101)
+        for k in (0, 1):
+            place[at][k][years.index(int(month[:4]))] += sign * people[k]
+            if place[at][k].min() < 0:
+                raise SystemExit(f'{what} {month}: {at} does not hold these people')
+    mine = lambda rows: ((month, row) for month, row in rows.items() if int(month[:4]) in years)
     for part in fill['parts']:
-        for month, row in part['rows'].items():
-            i, men, women = years.index(int(month[:4])), *sexes(row)
-            for at in part.get('to', []):
-                out[at][0][i] += men
-                out[at][1][i] += women
-            for at in part.get('from', []):
-                out[at][0][i] -= men
-                out[at][1][i] -= women
-                if min(out[at][0][i].min(), out[at][1][i].min()) < 0:
-                    raise SystemExit(f'{part["id"]} {month}: {at} does not hold the part')
+        for month, row in mine(part['rows']):
+            for at, sign in [(at, 1) for at in part['to']] + [(at, -1) for at in part.get('from', [])]:
+                put(out, at, month, row, sign, part['id'])
     rates = {}
-    for at, rows in fill['ratios']['rows'].items():
-        got = np.stack([sexes(rows[f'{y}-12']) for y in years])
-        rates[at] = (got[:, 0], got[:, 1])
+    for part in fill['steps']:  # the ratios need one count throughout: with these people where the register's files hold them
+        for at, sign in ((part['from'][0], 1), (part['to'][0], -1)):
+            rates[at] = tuple(v.copy() for v in out[at])
+            for month, row in mine(part['rows']):
+                put(rates, at, month, row, sign, part['id'])
     return out, rates
 
 
@@ -321,6 +326,18 @@ def bands(recs, record):
                               'since2010': round(since[(k, c, h)][0], 6), 'nSince2010': since[(k, c, h)][1]} for (k, c, h), v in q.items()}
 
 
+def adjusted(fill, hist, mine):
+    """What a file says of the Decembers that are not production's as published (`missing`, `moved`), and of a move that is still a step in them (`step`)."""
+    parts = []
+    for part in [*fill['parts'], *({**t, 'kind': 'step'} for t in fill['steps'])]:
+        into, out_of = ([at for at in part.get(side, []) if mine(at)] for side in ('to', 'from'))
+        people = {m: n for m, n in part['people'].items() if m in hist}
+        if (into or out_of) and people:
+            parts.append({'id': part['id'], 'kind': part['kind'], 'th': part['th'], 'en': part['en'], **({'changed': part['changed']} if 'changed' in part else {}),
+                          'to': into, **({'from': out_of} if out_of else {}), 'people': people, **({'estimated': part['estimated']} if 'estimated' in part else {})})
+    return {'adjusted': {'source': {k: fill['source'][k] for k in ('name', 'nameEn', 'site', 'retrieved')}, 'parts': parts}} if parts else {}
+
+
 def build(raw, crosswalk):
     meta, rows, A, years, prov, dist, latest = load(raw, crosswalk)
     fill, record = (json.loads(p.read_text('utf-8')) for p in (FILL, RECORD))
@@ -413,17 +430,17 @@ def build(raw, crosswalk):
         'time': {'grain': 'year', 'month': 12, 'history': hist, 'projection': future, 'calendar': 'gregorian'},
     }
     files = {}
-    files['TH.json'] = {**common, 'areas': {'TH': area('TH')}, 'parents': {}}
+    files['TH.json'] = {**common, **adjusted(fill, hist, lambda at: at == 'TH'), 'areas': {'TH': area('TH')}, 'parents': {}}
     for p in prov:
         ds = [d for d in dist if d.split('/')[0] == p]
-        files[f'{p}.json'] = {**common, 'areas': {p: area(p), **{d: area(d) for d in ds}, 'TH': area('TH')},
+        files[f'{p}.json'] = {**common, **adjusted(fill, hist, lambda at: at.split('/')[0] == p), 'areas': {p: area(p), **{d: area(d) for d in ds}, 'TH': area('TH')},
                               'parents': {p: 'TH', **{d: p for d in ds}}}
     btdoc = {'schema': BT_SCHEMA, 'assumption_set_id': assumption, 'source': src,
              'design': {'window': WINDOW, 'phi': PHI, 'kMig': K_MIG, 'starts': sorted({f'{r["T0"]}-12' for r in recs}),
                         'horizons': sorted({r['h'] for r in recs}), 'records': len(recs),
                         'error': 'e = (projected − actual) ÷ actual · mdape = median |e| · p90 = 90th percentile of |e| · bias = mean e',
                         'methods': {'': 'M9h (published)', 'M0': 'hold the base', 'M1': 'straight line over the base window'}},
-             'corrections': {'file': 'data/trend/population-projection-fill.json', 'parts': [p['id'] for p in fill['parts']], 'ratios': sorted(rates)},
+             'corrections': {'file': 'data/trend/population-projection-fill.json', 'parts': [p['id'] for p in fill['parts']], 'steps': [p['id'] for p in fill['steps']]},
              'bandRule': 'q = the larger of the 80th percentiles of |e| over the starts of this file (recent) and over every start since December 2010 in data/trend/population-projection-record.json (since2010), never narrower further out',
              'results': summary, 'bands': q, 'coverage': cov, 'latestMonth': now,
              'gate': {k: v for k, v in GATE.items() if k != 'criteria'} | {'criteria': results}}

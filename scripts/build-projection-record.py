@@ -14,8 +14,9 @@ data/trend/population-projection-fill.json — where production's Decembers are 
 districts by scripts/register_lines.py, are compared with production's district answers for every December since 2013 and every
 single age and sex. They are equal but for the parts of scripts/register-lines.json that production counted elsewhere, or not at
 all, before July 2023 (one of them June 2020), three provinces whose file of December 2019 holds only the province's own line, and two
-districts of กาญจนบุรี. Each part is written with its Decembers since 2017 so the projection can put it where it is counted
-today. The build stops when anything else differs.
+districts of กาญจนบุรี. Each part is written by single age and sex for every December production did not count as it does today, from
+December 2013 on: this projection reads those from December 2017, the Population demo all of them, on its subdistricts. The build stops
+when anything else differs.
 
 data/trend/population-projection-record.json — the published method, unchanged (scripts/build-projection.py), run from every
 December 2010 to 2024 on the register's lines on today's districts, each start with the three years before it, and read against
@@ -42,19 +43,21 @@ bt = bp.bt
 FIRST_FILE, FIRST_START, FIRST_PRODUCTION = 2007, 2010, 2013
 HORIZONS = range(1, bp.HORIZON + 1)
 READ_ON = '2026-12-25'
-# The parts production counts elsewhere today than it did: words for a reader; the lines and Decembers come from scripts/register-lines.json.
+# The parts production counts elsewhere today than it did, or did not count: (province, counted today in, counted before in, what it
+# is in Thai and English, the month production changed). The lines themselves and their Decembers: scripts/register-lines.json.
 PARTS = {
-    'sam-krathai': ('PKN', '770206', None, 'ส่วนของตำบลสามกระทายที่อยู่ในเขตเทศบาลตำบลไร่ใหม่ (อ.กุยบุรี)', 'the part of Sam Krathai inside Rai Mai municipality (Kui Buri)', '2023-07'),
-    'bang-na': ('BKK', '1047', None, 'คนของเขตบางนาที่ production ไม่มี', 'people of Bang Na that production lacks', None),
-    'bang-bon': ('BKK', '1050', None, 'คนของเขตบางบอนที่ production ไม่มี', 'people of Bang Bon that production lacks', None),
-    'laem-chabang': ('CBI', '200401', '200701', 'ส่วนของตำบลบางละมุงที่อยู่ในเขตเทศบาลนครแหลมฉบัง เคยนับไว้ใน อ.ศรีราชา', 'the part of Bang Lamung subdistrict inside Laem Chabang municipality, once counted in Si Racha', '2023-07'),
-    'map-ta-phut': ('RYG', '210802', '210102', 'ส่วนของตำบลมาบข่าที่อยู่ในเขตเทศบาลเมืองมาบตาพุด เคยนับไว้ใน อ.เมืองระยอง', 'the part of Map Kha inside Map Ta Phut municipality, once counted in Mueang Rayong', '2023-07'),
-    'mae-khari': ('PLG', '930401', '930901', 'ส่วนของตำบลแม่ขรีที่อยู่ในเขตเทศบาลตำบลแม่ขรี เคยนับไว้ใน อ.บางแก้ว', 'the part of Mae Khari inside Mae Khari municipality, once counted in Bang Kaeo', '2020-06'),
-    'mae-khari-khok-sak': ('PLG', '930903', '930403', 'คนราว 600 คนของเทศบาลตำบลแม่ขรีที่นับในตำบลโคกสัก อ.บางแก้ว เคยนับไว้ใน อ.ตะโหมด ช่วงหนึ่ง', 'about 600 people of Mae Khari municipality counted in Khok Sak (Bang Kaeo), for a time in Tamot', '2023-07'),
+    'sam-krathai': ('PKN', '770206', None, 'ส่วนของตำบลสามกระทายในเทศบาลตำบลไร่ใหม่', 'the part of Sam Krathai in Rai Mai municipality', '2023-07'),
+    'bang-na': ('BKK', '1047', None, 'คนส่วนหนึ่งของเขตบางนา', 'some of the people of Bang Na', None),
+    'bang-bon': ('BKK', '1050', None, 'คนส่วนหนึ่งของเขตบางบอน', 'some of the people of Bang Bon', None),
+    'laem-chabang': ('CBI', '200401', '200701', 'ส่วนของตำบลบางละมุงในเทศบาลนครแหลมฉบัง', 'the part of Bang Lamung subdistrict in Laem Chabang municipality', '2023-07'),
+    'map-ta-phut': ('RYG', '210802', '210102', 'ส่วนของตำบลมาบข่าในเทศบาลเมืองมาบตาพุด', 'the part of Map Kha in Map Ta Phut municipality', '2023-07'),
+    'mae-khri': ('PLG', '930401', '930901', 'ส่วนของตำบลแม่ขรีในเทศบาลตำบลแม่ขรี', 'the part of Mae Khri in Mae Khri municipality', '2020-06'),
+    'mae-khri-khok-sak': ('PLG', '930903', '930403', 'ส่วนของตำบลโคกสักในเทศบาลตำบลแม่ขรี', 'the part of Khok Sak in Mae Khri municipality', '2023-07'),
 }
-RATIOS = {'districts': ('KRI/D/7101', 'KRI/D/7106'),
-          'th': 'ตั้งแต่ ก.ค. 2566 production ย้ายคนราว 1,300 คนจากตำบลท่ามะขาม อ.เมืองกาญจนบุรี ไปตำบลท่าล้อ อ.ท่าม่วง ไฟล์ของกรมการปกครองไม่ได้แยกคนกลุ่มนี้ไว้ จึงใช้อัตราของสองอำเภอจากไฟล์ของกรมการปกครอง แต่เริ่มจากจำนวนคนของ production',
-          'en': 'since July 2023 production counts about 1,300 people of Tha Makham (Mueang Kanchanaburi) in Tha Lo (Tha Muang); the register\'s files do not list them apart, so the two districts take their ratios from the register\'s own rows and their people from production'}
+# People production moved who are no line of their own in the register's files: (province, counted today in, counted by the files in, …).
+STEPS = {
+    'tha-makham': ('KRI', '710604', '710104', 'คนราว 1,300 คนของตำบลท่ามะขามที่นับในตำบลท่าล้อ', 'about 1,300 people of Tha Makham counted in Tha Lo', '2023-07'),
+}
 
 
 def key(line, code):
@@ -119,15 +122,26 @@ def build(a):
                 differ[(d, y)] = gap
             else:
                 equal += 1
-    known = {d for d in RATIOS['districts']}
-    other = {k: int(v.sum()) for k, v in differ.items() if not (k[0] in known and k[1] >= 2023)}
-    if other:
-        raise SystemExit(f'the register\'s lines and production differ where nothing explains it: {other}')
-    # the parts: every December since 2017 that production does not count as it does today
-    parts, first = [], years[0]
+    # the steps: the same people, whole in every age and sex, in one district by the files and in another by production
+    steps = []
+    for sid, (abbr, today, before, th, en, since) in STEPS.items():
+        on, off, rows_ = f'{abbr}/D/{today[:4]}', f'{abbr}/D/{before[:4]}', {}
+        for y in range(FIRST_PRODUCTION, years[-1] + 1):
+            gap, back = differ.pop((off, y), None), differ.pop((on, y), None)
+            if gap is None and back is None:
+                continue
+            if gap is None or back is None or (gap < 0).any() or (gap + back).any() or f'{y}-12' < since:
+                raise SystemExit(f'{sid} {y}-12: not one set of people counted in two places')
+            rows_[f'{y}-12'] = flat(gap)
+        steps.append({'id': sid, 'th': th, 'en': en, 'changed': since, 'tambon': {'today': today, 'before': before}, 'to': [on], 'from': [off],
+                      'people': {m: sum(v) for m, v in rows_.items()}, 'rows': rows_})
+    if differ:
+        raise SystemExit(f'the register\'s lines and production differ where nothing explains it: { {k: int(v.sum()) for k, v in differ.items()} }')
+    # the parts: every December production does not count as it does today
+    parts = []
     for pid, (abbr, today, before, th, en, since) in PARTS.items():
         got, estimated = {}, []
-        for y in years:
+        for y in range(FIRST_PRODUCTION if since else years[0], years[-1] + 1):  # without a month of change, only what this projection reads
             part = lines[y][2].get((today, before))
             if part is not None and part.any():
                 got[y] = part
@@ -145,8 +159,8 @@ def build(a):
             'counts': 'people with an age in the register, as production counts them: men 0–100 then women 0–100 (100 = 100 and over)',
             'about': {'th': 'ส่วนของเทศบาลที่ production นับไว้คนละที่ หรือไม่ได้นับ ก่อน ก.ค. 2566 (หนึ่งแห่งก่อน มิ.ย. 2563) ไฟล์รายปีของกรมการปกครองมีแต่ละส่วนแยกไว้ จึงย้ายปีก่อนหน้าให้ตรงกับที่ production นับวันนี้',
                       'en': 'parts of municipalities production counted elsewhere, or not at all, before July 2023 (one of them June 2020). The register\'s yearly files list each part, so the earlier Decembers are put where production counts it today'},
-            'parts': parts, 'ratios': {'th': RATIOS['th'], 'en': RATIOS['en'], 'changed': '2023-07',
-                                       'rows': {d: {f'{y}-12': flat(lines[y][0][d]) for y in years} for d in RATIOS['districts']}}}
+            'parts': parts,
+            'steps': steps, 'aboutSteps': 'people production moved who are no line of their own in the register\'s files: the files count them in `from` throughout. No December is changed; the districts take their ratios with these people in `from` in every December, and their people from production'}
     # the long record: the register's lines on today's districts; a province without lines in a December takes production's rows, corrected
     span = list(range(FIRST_FILE, years[-1] + 1))
     C, _ = bp.correct(A, years, fill)
@@ -215,8 +229,8 @@ def build(a):
                         'en': 'the published method tried on the past from every December of 2010 to 2024, every province and district, on the register\'s yearly files arranged by today\'s areas'},
               'design': {'method': 'M9h', 'window': bp.WINDOW, 'phi': bp.PHI, 'kMig': bp.K_MIG, 'starts': [f'{y}-12' for y in range(FIRST_START, years[-1])], 'horizons': list(HORIZONS), 'records': len(recs),
                          'error': 'e = (projected − actual) ÷ actual · mdape = median |e| · p80, p90 = percentiles of |e| · bias = mean e', 'methods': {'': 'M9h (published)', 'M0': 'hold the base', 'M1': 'straight line over the base window'}},
-              'placement': {'lines': 'scripts/register_lines.py · scripts/register-lines.json', 'decembers': f'{FIRST_PRODUCTION}-12 – {years[-1]}-12', 'districtDecembers': equal + len(differ), 'equalToProduction': equal,
-                            'differ': {f'{d} {y}-12': int(v.sum()) for (d, y), v in sorted(differ.items())}, 'filesWithOnlyTheProvinceLine': {f'{y}-12': v for y, v in sorted(short.items()) if v}},
+              'placement': {'lines': 'scripts/register_lines.py · scripts/register-lines.json', 'decembers': f'{FIRST_PRODUCTION}-12 – {years[-1]}-12', 'districtDecembers': equal + 2 * sum(len(t['rows']) for t in steps), 'equalToProduction': equal,
+                            'differ': {f'{t[side][0]} {m}': sign * n for t in steps for side, sign in (('from', 1), ('to', -1)) for m, n in t['people'].items()}, 'filesWithOnlyTheProvinceLine': {f'{y}-12': v for y, v in sorted(short.items()) if v}},
               'results': results, 'classes': classes, 'eightInTenByStart': {'horizon': bp.HORIZON, 'starts': [f'{y}-12' for y in range(FIRST_START, years[-1] - bp.HORIZON + 1)], 'p80': by_start},
               'coverage': {'rule': 'leave one start out; the band is the larger of the 80th percentiles over the other starts since December 2020 and since December 2010, never narrower further out', 'cells': cells, 'mean': mean, 'byStart': starts_held}}
     return fill, record
