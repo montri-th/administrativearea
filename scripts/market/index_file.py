@@ -8,6 +8,7 @@ import near as N
 import points as Pt
 import signals as S
 
+W_NAMED = {'P': 3, 'D': 3, 'S': 0}       # write.NAMED, repeated here because write imports this module
 SITE = 'CityMETER · '
 
 
@@ -208,8 +209,8 @@ def build(b, withheld, near):
     return {
         'schema': b.B.SCHEMA, 'builtOn': b.a.built_on, 'month': b.month,
         'record': {
-            'th': 'ค่าที่ไม่ปรากฏใน d และ w คือไม่มีตัวเลข ไม่ใช่ศูนย์ ยกเว้นที่ note บอก · c เรียงตาม order (ประเทศ จังหวัด และอำเภอใช้ order.D ตำบลใช้ order.S; ชุดที่ไม่อยู่ใน order.S คือยังนับรายตำบลไม่ได้ ไม่ใช่ศูนย์): 0 = ไม่พบในทะเบียน, null = ไม่มีตัวเลข เพราะชุดข้อมูลไม่ครอบคลุมจังหวัดนี้ หรือยังนับในระดับนี้ไม่ได้ · x เรียงตาม ranged ของระดับนั้น ชุดละสามค่า [p25, กลาง, p75] · s ใช้รหัสพื้นที่ · sx = ไม่มีพื้นที่ที่คล้ายพอ จึงไม่ให้ช่วง · u = รายการในพื้นที่นี้ที่ยังไม่รู้พื้นที่ย่อย · scripts/market/decode.mjs แปลงกลับเป็นรูปของสัญญา',
-            'en': 'what is absent from d and w has no figure, which is not zero · c follows `order` (the country, provinces and districts order.D, subdistricts order.S; a dataset outside order.S cannot be counted by subdistrict yet, which is not zero): 0 = none in the register, null = no figure, because the dataset does not cover the province or cannot be counted at this level · x follows `ranged` of the level, three values each [p25, median, p75] · s holds area codes · sx = no areas are alike enough, so no range is given · u = records here whose smaller area is not known · scripts/market/decode.mjs gives the contract’s shape back',
+            'th': 'ค่าที่ไม่ปรากฏใน d และ w คือไม่มีตัวเลข ไม่ใช่ศูนย์ ยกเว้นที่ note บอก · c เรียงตาม order (ประเทศ จังหวัด และอำเภอใช้ order.D ตำบลใช้ order.S; ชุดที่ไม่อยู่ใน order.S คือยังนับรายตำบลไม่ได้ ไม่ใช่ศูนย์): 0 = ไม่พบในทะเบียน, null = ไม่มีตัวเลข เพราะชุดข้อมูลไม่ครอบคลุมจังหวัดนี้ หรือยังนับในระดับนี้ไม่ได้ · x เรียงตาม ranged ของระดับนั้น ชุดละสามค่า [p25, กลาง, p75] · s ใช้รหัสพื้นที่ · sn = ชื่อ [ไทย, อังกฤษ] ของพื้นที่คล้ายสามแห่งแรก มีในระเบียนจังหวัดและอำเภอ (ตำบลไม่มี เพราะขนาดไฟล์) · sx = ไม่มีพื้นที่ที่คล้ายพอ จึงไม่ให้ช่วง · u = รายการในพื้นที่นี้ที่ยังไม่รู้พื้นที่ย่อย · scripts/market/decode.mjs แปลงกลับเป็นรูปของสัญญา',
+            'en': 'what is absent from d and w has no figure, which is not zero · c follows `order` (the country, provinces and districts order.D, subdistricts order.S; a dataset outside order.S cannot be counted by subdistrict yet, which is not zero): 0 = none in the register, null = no figure, because the dataset does not cover the province or cannot be counted at this level · x follows `ranged` of the level, three values each [p25, median, p75] · s holds area codes · sn = the names [Thai, English] of the first three similar areas, on provinces and districts (none on subdistricts: the size of the file) · sx = no areas are alike enough, so no range is given · u = records here whose smaller area is not known · scripts/market/decode.mjs gives the contract’s shape back',
         },
         'boundary': T('จังหวัด 77 · อำเภอและเขต 928 · ตำบลและแขวง 7,436 ตามชุดขอบเขตของ CityMETER · Administrative Area (รหัสกรมการปกครอง) · ระเบียนอยู่ในพื้นที่ตามรหัสหรือชื่อทางการของมันเองก่อน มิฉะนั้นตามจุดที่ตั้ง (ผ่อนให้ 150 เมตรจากเส้นเขต)',
                       '77 provinces · 928 districts · 7,436 subdistricts of CityMETER · Administrative Area (Department of Provincial Administration codes) · a record stands in an area by its own code or official name first, else by its point (within 150 m of the outline)', asOf=b.sub_as_of, limitTh='ใช้นำทางและนับจุด ไม่ใช่เอกสารรับรองแนวเขต', limitEn='for navigation and for counting points, not a boundary certificate'),
@@ -230,7 +231,7 @@ def build(b, withheld, near):
         },
         'day': day_words(b), 'price': price_words(b), 'spending': spending(b), 'datasets': datasets,
         'scale': b.scale, 'fields': {k: T(v[0], v[1], value=v[2]) for k, v in FIELDS.items()},
-        'similar': {'keep': L.KEEP, 'weights': L.WEIGHTS, 'clip': L.CLIP, 'densityClasses': L.DENSITY_CLASSES['D'], 'far': L.FAR, 'centres': b.centres, 'label': T('ข้อสรุปจากข้อมูล (Inference)', 'Inference'),
+        'similar': {'keep': L.KEEP, 'named': W_NAMED, 'weights': L.WEIGHTS, 'clip': L.CLIP, 'densityClasses': L.DENSITY_CLASSES['D'], 'far': L.FAR, 'centres': b.centres, 'label': T('ข้อสรุปจากข้อมูล (Inference)', 'Inference'),
                     'th': 'พื้นที่ระดับเดียวกันที่คล้ายที่สุด 20 แห่ง เทียบจากคนในทะเบียน ความหนาแน่น สัดส่วนผู้สูงอายุและเด็ก นักเรียน คนงานโรงงาน และห้องพักต่อคนในทะเบียนพันคน ระดับราคาคอนโดและที่พัก สัดส่วนนักเรียนเอกชน การมีศูนย์การค้า และระยะถึงศูนย์กลางเมือง ไม่ใช้จำนวนร้านที่กำลังเทียบ',
                     'en': 'the 20 most alike areas of the same level by residents, density, the shares of older people and children, students, factory workers and hotel rooms per 1,000 residents, the price level of condominiums and lodging, the share of private students, holding a mall and the distance to a city centre; never by the number of shops compared',
                     'howTh': 'ปรับสเกลด้วยค่ากลางและช่วงควอไทล์ ใช้ลอการิทึมกับจำนวน ตัดที่ ±5 ถ่วงน้ำหนักตามที่ทดลองกับจำนวนร้านของเก้าชุดข้อมูล วัดระยะแบบยุคลิด หาเฉพาะในพื้นที่ที่ความหนาแน่นใกล้กัน (กรุงเทพฯ จึงเทียบกับเขตเมืองหนาแน่นด้วยกัน) · พื้นที่ที่แห่งที่ 20 ยังห่างเกิน far ของระดับนั้นได้ sx แทนช่วง',
@@ -240,7 +241,11 @@ def build(b, withheld, near):
         'nearRule': {'radiusM': int(N.RADIUS), 'minN': 50, 'minNSmall': 30, 'minLift': 1.25, 'minShare': 0.1, 'keep': 8, 'keepMall': 5, 'twinM': int(N.TWIN_M), 'mallM': int(N.MALL_M), 'base': b.near_base, 'label': T('ข้อสรุปจากข้อมูล (Inference)', 'Inference'), 'th': 'มักอยู่ใกล้กันมากกว่าที่คาด', 'en': 'often stands nearer than expected',
                      'howTh': 'สัดส่วนที่มีอีกชนิดในระยะ 300 เมตร (เส้นตรง) เทียบกับร้านทุกชนิดในตำบลเดียวกัน · mall = อ่านเฉพาะร้านในศูนย์เดียวกัน · เป็นข้อสังเกต ไม่ใช่สาเหตุ', 'howEn': 'the share with the other kind within 300 m (straight line) against all businesses of the same subdistricts · mall = read among the shops of one centre · an observation, never a cause'},
         'points': {'th': 'xy คือก้าวจากจุดก่อนหน้า หน่วย 0.00001 องศา [ลองจิจูด, ละติจูด] · k คือลำดับใน kinds ของชุดนั้น เลขที่เกินคืออื่น ๆ หรือไม่ระบุ · w คือน้ำหนัก (weight)', 'en': 'xy are steps from the point before in 0.00001 degree [longitude, latitude] · k is the place in the dataset’s kinds, one past the last means other or not stated · w is the weight',
-                   'hood': ['id', 'name', 'nameEn', 'lon', 'lat', 'areaM2', 'priceLevel', 'profiles', 'grid'], 'venue': ['id', 'name', 'nameEn', 'group', 'lon', 'lat', 'stores', 'byCategory', 'grid'], 'leftOut': {k: T(*v) for k, v in Pt.LEFT_OUT.items()}},
+                   'hood': ['id', 'name', 'nameEn', 'lon', 'lat', 'areaM2', 'priceLevel', 'profiles', 'grid'], 'venue': ['id', 'name', 'nameEn', 'group', 'lon', 'lat', 'stores', 'byCategory', 'grid'],
+                   'unnamed': {'n': b.unnamed, 'labels': {k: T(*v) for k, v in Pt.KIND_LABEL.items()},
+                               'th': 'ศูนย์ที่ทะเบียนต้นทางเรียกด้วยชื่อผู้ประกอบการที่จดทะเบียน (สถานีบริการน้ำมัน) ไม่มีชื่อและไม่มีรหัสในไฟล์นี้ มีเพียงชนิดของสถานที่และจุด เพราะชื่อที่จดทะเบียนอาจเป็นชื่อบุคคล',
+                               'en': 'a centre its register names by the registered operator (fuel stations) has no name and no id here, only its kind of place and its point: a registered name can be a person’s name'},
+                   'leftOut': {k: T(*v) for k, v in Pt.LEFT_OUT.items()}},
         'withheld': withheld,
         'research': {'urls': research['urls'], 'readOn': research['export']['readOn'], 'sha256': research['export']['sha256'],
                      'historyTh': 'history = จำนวนสาขาที่บริษัทรายงานเอง ทั้งประเทศ ตามขอบเขตของแต่ละบริษัท (scope) · หนึ่งเส้นต่อหนึ่งแบรนด์ ไม่รวมข้ามแบรนด์ และไม่ใช่ยอดของชุดข้อมูล · ปีเป็น พ.ศ.',

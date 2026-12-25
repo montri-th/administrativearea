@@ -3,7 +3,10 @@
  * contract. Pure, no DOM; the tests read the packs through them, and a page's module may copy them as they are.
  */
 
-/** An area as the contract names it: {n, e, k, p, pt, pf, d, w, c: {id: count}, x: {id: [p25, median, p75]}, s: [address], u}. */
+/**
+ * An area as the contract names it: {n, e, k, p, pt, pf, d, w, c: {id: count}, x: {id: [p25, median, p75]}, s: [address], u}.
+ * A province and a district also carry `sn`, the names [Thai, English] of the first three of `s`.
+ */
 export function areaOf(index, pack, address) {
   const r = pack?.areas?.[address];
   if (!r) return null;

@@ -159,7 +159,12 @@ const ADAPTERS = {
     M.prepareRows(data.rows);
     const all = M.filterVenues(data.rows), code = r => M.rowProvince(r) || '', area = M.areaRows(all), T = json(n, 'data/tenant-index.json'), stores = {};
     for (const r of T.rows) stores[T.venueIds[r[0]]] = (stores[T.venueIds[r[0]]] || 0) + 1;
-    const rows = all.map(r => ({id: r.id, on: 1, kind: r.group, p: code(r), d: r.districtCode || '', s: '', lon: M.hasPoint(r) ? r.lon : null, lat: M.hasPoint(r) ? r.lat : null, w: stores[r.id] || null, a: r.name, b: r.nameEn || null}));
+    // A row of the fuel-station register (a fuel station whose id is the register's own UUID) is named by its registered
+    // operator, and an operator's registered name can be a person's name: that name is not read at all, and the row is marked
+    // (c) so that the register's id is never written into a pack either (it stays here only to find the row's shop list).
+    const registered = r => r.group === 'fuel' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(String(r.id));
+    const rows = all.map(r => ({id: r.id, on: 1, kind: r.group, p: code(r), d: r.districtCode || '', s: '', lon: M.hasPoint(r) ? r.lon : null, lat: M.hasPoint(r) ? r.lat : null, w: stores[r.id] || null,
+      a: registered(r) ? null : r.name, b: registered(r) ? null : r.nameEn || null, c: registered(r) ? 'operator' : null}));
     write(n, rows, {TH: all.length, P: tally(all, code), D: tally(area, r => r.districtCode), noProvince: all.filter(r => !code(r)).length});
   },
   async industrialestate(n) {

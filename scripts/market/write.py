@@ -9,6 +9,9 @@ from pack import tidy
 
 dumps = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
 DAY = ['st', 'un', 'fw', 'op', 'bd', 'rm', 'of', 'tr', 'tp', 'vi']
+# How many of an area's similar areas are also written by name (`sn`: [Thai, English]). Subdistricts carry none: with three
+# names on each of them the pack of Nakhon Ratchasima would be 316,117 bytes, over the 300,000 an area pack may be.
+NAMED = {'P': 3, 'D': 3, 'S': 0}
 
 
 def record(b, i):
@@ -64,6 +67,8 @@ def record(b, i):
         idx = {'P': G.P, 'D': G.D, 'S': G.S}[level]
         at = int(np.searchsorted(idx, i))
         r['s'] = [G.addr[idx[j]] if level == 'P' else int(G.addr[idx[j]].split('/')[-1]) for j in b.sim[level][at] if j >= 0]
+        if NAMED[level]:                    # the first of them by name, for a page that holds no file of their province
+            r['sn'] = [[G.name[idx[j]], G.name_en[idx[j]] or None] for j in b.sim[level][at][:NAMED[level]] if j >= 0]
         if b.far[level][at] > L.FAR[level]:
             r['sx'] = 1                     # no 20 areas are alike enough: the names stay, no range is given
         else:
@@ -78,15 +83,18 @@ def record(b, i):
 def files(b):
     import index_file
     import points
+    b.B.need(index_file.W_NAMED == NAMED, 'index_file.W_NAMED must repeat write.NAMED')
     G = b.G
+    b.unnamed = {}
     sets, withheld = points.sets(b)
     near = b.near()
-    out = {'index.json': dumps(index_file.build(b, withheld, near)) + '\n'}
     b.sets = sets
+    out = {}
     out['TH.json'] = dumps({'schema': b.B.SCHEMA, 'month': b.month, 'areas': {G.addr[i]: record(b, i) for i in [0, *G.P]}}) + '\n'
     for code in G.codes:
         p = G.p_index[code]
         rows = [p, *G.D[G.p_of[G.D] == p], *G.S[G.p_of[G.S] == p]]
         out[f'areas/{code}.json'] = dumps({'schema': b.B.SCHEMA, 'province': code, 'month': b.month, 'areas': {G.addr[i]: record(b, i) for i in rows}}) + '\n'
         out[f'points/{code}.json'] = dumps(points.province(b, sets, p)) + '\n'
-    return out
+    b.unnamed = {k: v for k, v in sorted(b.unnamed.items()) if v}
+    return {'index.json': dumps(index_file.build(b, withheld, near)) + '\n', **out}

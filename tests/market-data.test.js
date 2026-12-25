@@ -12,7 +12,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readdirSync, statSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {ROOT, readJSON, readText, popDoc} from './helpers.js';
+import {ROOT, readJSON, popDoc} from './helpers.js';
 import {areaOf, provinceOf, valueOf, percentile, levelOf, signalsOf, gridOf, pointsOf} from '../scripts/market/decode.mjs';
 
 const DIR = 'data/market';
@@ -175,6 +175,16 @@ test('similar areas and the range among them: twenty of the same level, a range 
   assert.equal(area('BKK').sx, 1);
   // the neighbours of a district exist, in their own province's pack
   for (const s of area('KKN/D/4001').s) assert.ok(area(s)?.n, s);
+  // the first three are also written by name, Thai and English, on provinces and districts: a page that holds no file of
+  // another province can still print them; subdistricts carry none (the pack of Nakhon Ratchasima would pass its limit)
+  assert.deepEqual(index.similar.named, {P: 3, D: 3, S: 0});
+  for (const c of codes) for (const [address, r] of Object.entries(pack(c).areas)) {
+    if (address.includes('/S/')) { assert.equal(r.sn, undefined, address); continue; }
+    const a = area(address);
+    assert.deepEqual(r.sn, a.s.slice(0, 3).map(s => [area(s).n, area(s).e ?? null]), `${address}: the names of its first three similar areas`);
+  }
+  assert.deepEqual(area('KKN/D/4001').sn[0], ['เมืองนครราชสีมา', 'Mueang Nakhon Ratchasima']);
+  for (const c of codes) assert.deepEqual(TH.areas[c].sn, pack(c).areas[c].sn, `${c}: the same names in the country file`);
   assert.equal(provinceOf(index, 4001), 'KKN');
   assert.ok(area('KKN/D/4001').s.includes('NMA/D/3001'), 'Mueang Khon Kaen reads beside Mueang Nakhon Ratchasima');
 });
@@ -335,8 +345,41 @@ test('points: what a demo already shows with a coordinate, decoded inside the pr
   for (const h of kkn.hoods) assert.match(h[8], /^[1-5]{168}$/);
   const central = kkn.venues.find(v => v[0] === 'SC-002835');
   assert.ok(central && central[6] === Object.values(central[7]).reduce((a, b) => a + b, 0));
+  // a household-income figure and every trend a dataset names can be reached by the name the index gives
+  const trendFile = id => { try { return readJSON(`data/trend/${id}.json`); } catch { return null; } };
+  assert.equal(trendFile(index.price.in.trend)?.measure.id, index.price.in.trend, 'price.in.trend names data/trend/<id>.json');
+  const packed = readJSON('data/trend/population-pack/TH.json').measures;
+  for (const id of ids) for (const t of index.datasets[id].trends) assert.ok(packed.includes(t) || trendFile(t)?.measure.id === t, `${id}: trend ${t}`);
   // a set's bytes are small: steps, not coordinates
   assert.ok(size(`${DIR}/points/BKK.json`) / pointsOf(points('BKK').sets.restaurant).length < 30);
+});
+
+test('no label of a point comes from a register of operators: a fuel station has its kind of place, no name and no id', () => {
+  const uuid = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+  // the forms a registered business name is written in, Thai and English, put together so that this file names no company
+  const j = (...parts) => parts.join(''), firm = new RegExp([j('บริ', 'ษัท'), j('ห้างหุ้น', 'ส่วน'), j('จำ', 'กัด'), j('หจ', 'ก'), j('บจ', '\\.'), j('บจ', 'ก'), j('\\bC', 'o\\b'), j('\\bLt', 'd\\b'), j('Limi', 'ted'), j('Partner', 'ship')].join('|'), 'i');
+  const label = index.points.unnamed.labels.fuel;
+  let fuel = 0, venues = 0;
+  for (const c of codes) {
+    const p = points(c);
+    assert.ok(!uuid.test(JSON.stringify(p.venues)) && !uuid.test(JSON.stringify(p.hoods)), `${c}: no register id`);
+    for (const v of p.venues) {
+      venues++;
+      if (v[3] === 'fuel') {
+        fuel++;
+        assert.deepEqual(v.slice(0, 3), [null, label.th, label.en], `${c}: a fuel station carries its kind of place only`);
+        assert.ok(Number.isFinite(v[4]) && Number.isFinite(v[5]) && v[6] > 0, `${c}: its point and its shops stay`);
+      } else {
+        assert.ok(typeof v[0] === 'string' && v[0] && typeof v[1] === 'string' && v[1], `${c}: ${v[0]}`);
+      }
+      for (const name of [v[1], v[2]]) assert.ok(!name || !firm.test(name), `${c}: ${name}`);
+    }
+    for (const h of p.hoods) for (const name of [h[1], h[2]]) assert.ok(!name || !firm.test(name), `${c}: ${name}`);
+    // the sets of points carry no label at all
+    for (const set of Object.values(p.sets)) assert.deepEqual(Object.keys(set).filter(k => !['xy', 'k', 'w'].includes(k)), []);
+  }
+  assert.deepEqual([venues, fuel, index.points.unnamed.n.fuel], [739, 42, 42]);
+  assert.match(index.points.unnamed.th, /ชื่อบุคคล/);
 });
 
 test('the words keep each figure in its place: modelled, inferred and assumed are said so; nothing private is in the files', () => {

@@ -1223,13 +1223,16 @@ CONDO_PAGES_SHA = '80370251258e555a99b1f3c4ba1011e9a609939f7de1848f4fe732a546a49
 CONDO_PAGES_READ = {'file': 'ชีตวิจัย Condominium · แท็บ 16_PLACE_HISTORY_DOL_CONDO · สำเนา CSV 26 คอลัมน์ 21,536 แถว', 'retrievedAt': '2026-12-18T18:40:21+07:00',
                     'sha256': '9553e240b82f0995798c8989b3693a53ae6cd32d549fbfb8d4df980394e05285'}
 CONDO_PAGES_LEFT_OUT = {'beforeAct': 6, 'noDate': 11}  # of the pages read on 18 Dec 2026: dated before the Act, and without a date
-# the monthly reports read on 25 Dec 2026: rows, rows the research marks as a second report of the same registration
-# (counted once, in the first report), registrations by the year of their date, and the homes in all of them
-CONDO_LIST_ACCEPT = {'rows': 391, 'repeated': 5, 'registrations': 386, 'years': {'2024': 148, '2025': 129}, 'units': 150788, 'months': ['2024-01', '2026-11']}
-# One registration (no. 5/2568 of Bangkok, 9 Jul 2025, 254 homes) stands in the reports of August and of September 2025
-# under the same name and is not marked as repeated in the research list: it is counted in both until the list says
-# otherwise, and the files say so. Any other unmarked pair like it stops the build.
-CONDO_SAME_UNMARKED = [('5/2568', '10', '2025-07-09', '254')]
+# One registration is one distinct (condominium name, province code, registration date, registration number): the author's
+# judgement of what the department's lists print. A registration number starts again at each land office, so two
+# condominiums of one province can share a number and a date and differ in name; the spelling of the district is not part
+# of the key, because the lists write it differently from month to month. A registration printed in a second list counts
+# once, in its first: six rows (the research list marks five of them; the sixth, no. 5/2568 of Bangkok of 9 Jul 2025 with
+# 254 homes, is printed in the lists of August and of September 2025).
+# The monthly lists read on 25 Dec 2026: rows, rows that print a registration again, registrations, those by the year of
+# their date (the newest year is open and not published as a year), and the homes in all of them.
+CONDO_LIST_ACCEPT = {'rows': 391, 'repeated': 6, 'marked': 5, 'registrations': 385, 'years': {'2024': 148, '2025': 128}, 'open': {'2026': 84}, 'units': 150534,
+                     'months': ['2024-01', '2026-11']}
 TH_MONTH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
 
 
@@ -1299,7 +1302,7 @@ def condo_files(codes, boundary):
                                           month of the report (most registrations stand in the report of their own or of
                                           the next month, some a year later), never by the month of registration.
     condo-registrations-month-units.json  the homes (ห้องชุด) of those condominiums, the same months.
-    A registration the research list marks as reported a second time counts once, in its first report. Every report
+    A registration printed in a second list counts once, in its first (the key above CONDO_LIST_ACCEPT). Every report
     month must equal the department's own printed totals (rows and homes, the second snapshot). A province without a
     registration in a period is a measured 0: the reports cover the whole country."""
     code_of = province_codes()
@@ -1307,18 +1310,17 @@ def condo_files(codes, boundary):
     first, problems = condo_pages(codes)
     rows, rec = snapshot('dolcondoreg')
     months_rows, months_rec = snapshot('dolcondomonths')
-    key = lambda r: (r['registration_no'], r['province_code'], r['registered_on'], r['units'])
+    key = lambda r: (' '.join(r['condo_name'].split()), r['province_code'], r['registered_on'], r['registration_no'])
+    earliest = {}
+    for r in sorted(rows, key=lambda r: r['report_month']):
+        earliest.setdefault(key(r), r)
+    once = [r for r in rows if earliest[key(r)] is r]
+    again = [r for r in rows if earliest[key(r)] is not r]
     marked = [r for r in rows if 'รายงานซ้ำกับเดือน' in r['note']]
-    once = [r for r in rows if r not in marked]
-    seen = {}
-    for r in once:
-        seen.setdefault((key(r), r['condo_name']), []).append(r['report_month'])
-    same = sorted(k[0] for k, m in seen.items() if len(set(m)) > 1)
-    if same != sorted(CONDO_SAME_UNMARKED):
-        problems.append(f'condo: a registration stands in two reports without being marked as repeated {same}')
-    for r in marked:
-        if not any(key(o) == key(r) and o['report_month'] < r['report_month'] for o in once):
-            problems.append(f"condo: {r['registration_no']} of {r['report_month']} is marked as repeated but its first report is not in the list")
+    if any(r not in again for r in marked):
+        problems.append('condo: a row is marked as a repeat but no earlier list prints its registration')
+    if any(r['units'] != earliest[key(r)]['units'] or r['report_month'] == earliest[key(r)]['report_month'] for r in again):
+        problems.append('condo: a registration is printed twice with different homes, or twice in one list')
     listed = {}
     for r in rows:
         d = r['registered_on']
@@ -1342,8 +1344,8 @@ def condo_files(codes, boundary):
             homes[(a, m)] = homes.get((a, m), 0) + int(r['units'])
     last = max(r['registered_on'] for r in once)
     early = sum(1 for r in once if r['registered_on'][:4] < CONDO_SPLIT)
-    got = {'rows': len(rows), 'repeated': len(marked), 'registrations': len(once), 'years': {y: by_year.get(('TH', y), 0) for y in CONDO_LIST_ACCEPT['years']},
-           'units': sum(int(r['units']) for r in once), 'months': [min(listed), max(listed)]}
+    got = {'rows': len(rows), 'repeated': len(again), 'marked': len(marked), 'registrations': len(once), 'years': {y: by_year.get(('TH', y), 0) for y in CONDO_LIST_ACCEPT['years']},
+           'open': {y: by_year.get(('TH', y), 0) for y in CONDO_LIST_ACCEPT['open']}, 'units': sum(int(r['units']) for r in once), 'months': [min(listed), max(listed)]}
     if got != CONDO_LIST_ACCEPT or sorted(listed) != months:
         problems.append(f'condo: the acceptance figures of the monthly reports moved {got}')
     if problems:
@@ -1359,34 +1361,34 @@ def condo_files(codes, boundary):
     list_file = f"{rec['workbook']} · แท็บ {rec['tab']} · สำเนา CSV {len(rec['columns'])} คอลัมน์ {rec['rows']:,} แถว"
     reads = [{'file': list_file, 'retrievedAt': rec['exportSavedAt'], 'sha256': rec['csvSha256']},
              {'file': f"{months_rec['workbook']} · แท็บ {months_rec['tab']} · สำเนา CSV {len(months_rec['columns'])} คอลัมน์ {months_rec['rows']:,} แถว", 'retrievedAt': months_rec['exportSavedAt'], 'sha256': months_rec['csvSha256']}]
-    source = {'name': 'กรมที่ดิน · รายงานการจดทะเบียนอาคารชุดรายเดือน (กรุงเทพมหานครและภูมิภาค)', 'url': CONDO_LIST_URL, 'file': list_file, 'retrievedAt': rec['exportSavedAt'], 'sha256': rec['csvSha256'],
+    source = {'name': 'กรมที่ดิน · รายงานการจดทะเบียนอาคารชุดรายเดือน (กรุงเทพมหานครและภูมิภาค)',
+              'nameEn': 'Department of Lands · monthly condominium registration reports (Bangkok and the provinces)', 'url': CONDO_LIST_URL, 'file': list_file, 'retrievedAt': rec['exportSavedAt'], 'sha256': rec['csvSha256'],
               'rights': rights, 'reads': reads}
     day = f'{int(last[8:])} {TH_MONTH[int(last[5:7]) - 1]} {int(last[:4]) + 543}'
-    again = ('อาคารชุดหนึ่งแห่ง (จดทะเบียน 9 ก.ค. 2568 จำนวน 254 ห้อง) อยู่ในรายงานทั้งเดือน ส.ค. และ ก.ย. 2568 และยังรอตรวจว่าเป็นรายการซ้ำหรือไม่ ระหว่างนี้นับทั้งสองครั้ง'
-             if CONDO_SAME_UNMARKED else None)
+    same = 'รายการเดียวกันคือชื่ออาคารชุด จังหวัด วันจดทะเบียน และเลขทะเบียนตรงกัน ไม่ดูตัวสะกดของอำเภอหรือเขต'
     notes = ['ถึงปี 2566 นับจากหน้าข้อมูลอาคารชุดรายแห่งบนเว็บกรมที่ดิน หนึ่งรายการต่อการจดทะเบียนอาคารชุดหนึ่งครั้ง ตามวันจดทะเบียน ไม่ใช่จำนวนห้องชุดหรือโครงการที่เปิดขาย',
              'ตั้งแต่ปี 2567 นับจากรายงานการจดทะเบียนอาคารชุดรายเดือนของกรมที่ดิน ตามวันจดทะเบียนของแต่ละรายการ เป็นคนละแหล่งกับช่วงก่อนหน้า จึงไม่ต่อเป็นเส้นเดียวกัน',
              'รายการถึงปี 2566 คืออาคารชุดที่หน้าเว็บของกรมที่ดินแสดงอยู่ อาคารชุดที่เลิกไปแล้วอาจไม่อยู่ในรายการ',
              f'ถึงปี 2566 มี {unnamed:,} รายการที่ต้นทางไม่ระบุจังหวัด นับในยอดประเทศเท่านั้น ยอดประเทศช่วงนั้นจึงมากกว่าผลรวมรายจังหวัด',
              f"ในการอ่านหน้าอาคารชุดรายแห่ง {CONDO_PAGES_LEFT_OUT['beforeAct']:,} รายการลงวันจดทะเบียนก่อนมีพระราชบัญญัติอาคารชุด พ.ศ. 2522 และ {CONDO_PAGES_LEFT_OUT['noDate']:,} รายการต้นทางไม่แสดงวันจดทะเบียน ไม่นับทั้งสองกลุ่ม",
-             f"รายงานรายเดือนที่อ่านคือ ม.ค. 2567 – พ.ย. 2569 รวม {len(rows):,} รายการ · {len(marked):,} รายการที่รายงานซ้ำข้ามเดือนนับครั้งเดียว · {early:,} รายการในรายงานจดทะเบียนก่อนปี 2567 ไม่นับในช่วงนี้"]
+             f"รายงานรายเดือนที่อ่านคือ ม.ค. 2567 – พ.ย. 2569 รวม {len(rows):,} รายการ · {len(again):,} รายการที่พิมพ์ซ้ำในรายงานเดือนถัดมานับครั้งเดียว ({same}) · {early:,} รายการในรายงานจดทะเบียนก่อนปี 2567 ไม่นับในช่วงนี้"]
     if open_year:
         notes.append(f'วันจดทะเบียนล่าสุดที่อ่านได้คือ {day} ปี {int(open_year) + 543} จึงยังไม่ครบปีและยังไม่แสดงตัวเลข · รายการที่กรมที่ดินรายงานล่าช้าอาจทำให้ยอดปี {int(open_year) + 542} เพิ่มได้อีก')
-    if again:
-        notes.append(again + ' ยอดปี 2568 จึงอาจมากเกินจริงหนึ่งรายการ')
     files['condo-registrations.json'] = dump({
         'schema': SCHEMA,
         'measure': {'id': 'condo-registrations', 'th': 'อาคารชุดจดทะเบียนใหม่', 'en': 'Condominiums registered', 'unit': 'แห่ง', 'unitEn': 'condominiums',
                     'denominator': None, 'kind': 'S1', 'additive': True},
-        'source': {**source, 'name': 'กรมที่ดิน · ข้อมูลอาคารชุดรายแห่ง (ถึงปี 2566) และรายงานการจดทะเบียนอาคารชุดรายเดือน (ตั้งแต่ปี 2567)', 'url': CONDO_URL, 'reads': [CONDO_PAGES_READ, *reads]},
+        'source': {**source, 'name': 'กรมที่ดิน · ข้อมูลอาคารชุดรายแห่ง (ถึงปี 2566) และรายงานการจดทะเบียนอาคารชุดรายเดือน (ตั้งแต่ปี 2567)',
+                   'nameEn': 'Department of Lands · the page for each condominium (to 2023) and the monthly condominium registration reports (from 2024)', 'url': CONDO_URL,
+                   'reads': [CONDO_PAGES_READ, *reads]},
         'time': {'mode': 'YEAR', 'grain': 'year', 'start': years[0], 'end': years[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
         'boundary': boundary,
         'segments': [{'id': 'dol-condominium-pages', 'from': years[0], 'to': str(int(CONDO_SPLIT) - 1),
                       'definition': 'อาคารชุดที่จดทะเบียนกับกรมที่ดินในปีนั้น ตามวันจดทะเบียนในหน้าข้อมูลอาคารชุดรายแห่งของกรมที่ดิน และจังหวัดที่หน้านั้นระบุ',
                       'definitionEn': 'Condominiums registered with the Department of Lands that year, by the registration date and the province on the department’s page for each condominium'},
                      {'id': 'dol-monthly-registration-reports', 'from': CONDO_SPLIT, 'to': years[-1],
-                      'definition': 'อาคารชุดในรายงานการจดทะเบียนอาคารชุดรายเดือนของกรมที่ดิน นับในปีของวันจดทะเบียน รายการที่รายงานซ้ำนับครั้งเดียว',
-                      'definitionEn': 'Condominiums in the Department of Lands’ monthly registration reports, counted in the year of their registration date; a registration reported twice counts once'}],
+                      'definition': 'อาคารชุดในรายงานการจดทะเบียนอาคารชุดรายเดือนของกรมที่ดิน นับในปีของวันจดทะเบียน รายการที่พิมพ์ซ้ำนับครั้งเดียว',
+                      'definitionEn': 'Condominiums in the Department of Lands’ monthly registration reports, counted in the year of their registration date; a registration printed twice counts once'}],
         'areas': {a: yearly(a) for a in ['TH', *codes]},
         'parents': {c: 'TH' for c in codes},
         'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES, 'question': 'อาคารชุดจดทะเบียนใหม่ในจังหวัดนี้มากขึ้นหรือน้อยลง',
@@ -1395,11 +1397,9 @@ def condo_files(codes, boundary):
         'notes': notes,
     })
     month_notes = ['นับตามเดือนของรายงานการจดทะเบียนอาคารชุดที่กรมที่ดินเผยแพร่ ไม่ใช่เดือนที่จดทะเบียน: รายการส่วนใหญ่อยู่ในรายงานของเดือนที่จดทะเบียนหรือเดือนถัดไป บางรายการช้ากว่านั้นเกินหนึ่งปี',
-                   f'{len(marked):,} รายการที่รายงานซ้ำข้ามเดือนนับเฉพาะเดือนแรกที่รายงาน ยอดของเดือนที่มีรายการซ้ำจึงน้อยกว่ายอดที่กรมที่ดินพิมพ์ไว้',
+                   f'{len(again):,} รายการที่พิมพ์ซ้ำในรายงานเดือนถัดมานับเฉพาะเดือนแรกที่รายงาน ({same}) ยอดของเดือนที่มีรายการซ้ำจึงน้อยกว่ายอดที่กรมที่ดินพิมพ์ไว้',
                    'จังหวัดที่ไม่มีรายการในเดือนใด คือไม่มีอาคารชุดของจังหวัดนั้นในรายงานเดือนนั้น (ศูนย์ที่วัดได้) เพราะรายงานครอบคลุมทั้งกรุงเทพมหานครและภูมิภาค',
                    f'ทุกเดือนตรวจกับยอดที่กรมที่ดินพิมพ์ไว้ท้ายรายงาน ทั้งจำนวนรายการและจำนวนห้องชุด ตรงกันทั้ง {len(months)} เดือน']
-    if again:
-        month_notes.append(again)
     boundary_note = {**boundary}
     for name, mid, th, en, unit, unit_en, get, definition, definition_en, question, question_en, more in (
             ('condo-registrations-month.json', 'condo-registrations-month', 'อาคารชุดในรายงานจดทะเบียนรายเดือน', 'Condominiums in the monthly registration reports', 'แห่ง', 'condominiums', by_month,
@@ -1451,7 +1451,8 @@ def household_files(codes, boundary):
         'schema': SCHEMA,
         'measure': {'id': 'household-income', 'th': 'รายได้เฉลี่ยต่อเดือนของครัวเรือน', 'en': 'Average monthly household income', 'unit': 'บาทต่อเดือน', 'unitEn': 'baht a month',
                     'denominator': 'ครัวเรือน', 'kind': 'S1', 'additive': False, 'stock': True},
-        'source': {'name': f"{h['source']['th']} · รายได้เฉลี่ยต่อเดือนต่อครัวเรือน รายจังหวัด (ชีตวิจัย Administrative area แท็บ {h['export']['tabs'][0]})", 'url': h['source']['tables']['income'],
+        'source': {'name': f"{h['source']['th']} · รายได้เฉลี่ยต่อเดือนต่อครัวเรือน รายจังหวัด (ชีตวิจัย Administrative area แท็บ {h['export']['tabs'][0]})",
+                   'nameEn': f"{h['source']['en']} · average monthly income per household by province", 'url': h['source']['tables']['income'],
                    'file': f"ชีตวิจัย Administrative area · แท็บ {h['export']['tabs'][0]} · อ่านด้วย scripts/market/read-household.py", 'retrievedAt': h['export']['savedAt'], 'sha256': h['export']['sha256'],
                    'rights': 'ตารางเผยแพร่สาธารณะของสำนักงานสถิติแห่งชาติ อ้างแหล่งทุกครั้ง'},
         'time': {'mode': 'YEAR', 'grain': 'year', 'start': years[0], 'end': years[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},

@@ -18,6 +18,9 @@ STORE = {'research.TH.beauty': 'beautystores', 'research.TH.beauty_clinic': 'bea
          'research.TH.gold': 'goldshops', 'research.TH.hobby': 'hobbystores', 'research.TH.luxury': 'luxurybrands', 'research.TH.massage_spa': 'massagespa', 'research.TH.miscellaneous': 'services',
          'research.TH.optical': 'opticalshops', 'research.TH.restaurants': 'restaurant', 'research.TH.salon_barber': 'salonbarber', 'research.TH.sport': 'sportstores', 'research.MLA.PARC': 'other'}
 store_id = lambda k: STORE.get(k, k.rsplit('.', 1)[-1])
+# A centre whose register names it by its registered operator carries the kind of place instead of a name, and no id: an
+# operator's registered name can be a person's name, and no file of the family publishes one.
+KIND_LABEL = {'fuel': ('สถานีบริการน้ำมัน', 'Fuel station')}
 
 
 def kind_index(cfg, raw, register):
@@ -116,6 +119,10 @@ def province(b, all_sets, p):
         by = {}
         for k, n in stores.items():
             by[store_id(k)] = by.get(store_id(k), 0) + n
-        venues.append([c['id'][i], c['a'][i], c['b'][i], c['kind'][i], round(c['lon'][i], 5), round(c['lat'][i], 5), sum(by.values()), dict(sorted(by.items(), key=lambda x: (-x[1], x[0]))), b.hoods['grids'].get(c['id'][i])])
-    venues.sort(key=lambda v: (-v[6], v[0]))
+        named = c['c'][i] != 'operator'
+        b.B.need(named or (c['a'][i] is None and c['b'][i] is None and c['kind'][i] in KIND_LABEL), 'a centre named by its registered operator reached the points')
+        label = (c['a'][i], c['b'][i]) if named else KIND_LABEL[c['kind'][i]]
+        venues.append([c['id'][i] if named else None, *label, c['kind'][i], round(c['lon'][i], 5), round(c['lat'][i], 5), sum(by.values()), dict(sorted(by.items(), key=lambda x: (-x[1], x[0]))), b.hoods['grids'].get(c['id'][i])])
+        b.unnamed[c['kind'][i]] = b.unnamed.get(c['kind'][i], 0) + (not named)
+    venues.sort(key=lambda v: (-v[6], v[0] or '', v[4], v[5]))
     return {'schema': b.B.SCHEMA, 'province': code, 'sets': out, 'hoods': sorted(hoods), 'venues': venues}

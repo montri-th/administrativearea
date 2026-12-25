@@ -181,8 +181,9 @@ test('condominiums: registrations by year from the land department, the open yea
   assert.deepEqual(condo.areas.TH.at(-1), ['2026', null, 'not_yet'], 'the year of the latest registration read is not complete');
   // two sources, two segments: the department's page for each condominium to 2023, its monthly reports from 2024
   assert.deepEqual(condo.segments.map(g => [g.id, g.from, g.to]), [['dol-condominium-pages', '1980', '2023'], ['dol-monthly-registration-reports', '2024', '2026']]);
-  assert.deepEqual(['2020', '2021', '2022', '2023', '2024', '2025'].map(y => condo.areas.TH.find(q => q[0] === y)[1]), [206, 130, 149, 186, 148, 129]);
+  assert.deepEqual(['2020', '2021', '2022', '2023', '2024', '2025'].map(y => condo.areas.TH.find(q => q[0] === y)[1]), [206, 130, 149, 186, 148, 128]);
   assert.equal(condo.source.reads.length, 3, 'the read of the pages and the two of the monthly reports');
+  assert.match(condo.source.nameEn, /^Department of Lands · /, 'the source has an English name too');
   const provinces = y => Object.keys(condo.parents).reduce((n, c) => n + condo.areas[c].find(q => q[0] === y)[1], 0);
   assert.ok(condo.areas.TH.find(q => q[0] === '2020')[1] >= provinces('2020'), 'to 2023 a page can name no province: the country holds it alone');
   for (const y of ['2024', '2025']) assert.equal(condo.areas.TH.find(q => q[0] === y)[1], provinces(y), `${y}: every report row names its province`);
@@ -211,9 +212,12 @@ test('condominiums by month: the department’s monthly reports from January 202
     for (const q of doc.areas.TH) assert.equal(q[1], Object.keys(doc.parents).reduce((n, c) => n + doc.areas[c].find(x => x[0] === q[0])[1], 0), `${q[0]}: the provinces add up to the country`);
   }
   const sum = doc => doc.areas.TH.reduce((n, q) => n + q[1], 0);
-  assert.deepEqual([sum(month), sum(units)], [386, 150788], '391 rows of the reports, five reported twice and counted once');
-  // a month with a row reported again counts it in its first report only, so it is below the department’s printed total
-  assert.deepEqual(['2024-10', '2024-11', '2025-01', '2025-10'].map(m => month.areas.TH.find(q => q[0] === m)[1]), [14, 12, 11, 17]);
+  // one registration is one (name, province, date, number): 391 rows of the reports, six printed again in a later report
+  assert.deepEqual([sum(month), sum(units)], [385, 150534]);
+  // a month with a row printed again counts it in its first report only, so it is below the department’s printed total
+  assert.deepEqual(['2024-10', '2024-11', '2025-01', '2025-09', '2025-10'].map(m => month.areas.TH.find(q => q[0] === m)[1]), [14, 12, 11, 8, 17]);
+  assert.equal(units.areas.TH.find(q => q[0] === '2025-09')[1], 2640);
+  for (const doc of [month, units]) assert.match(doc.source.nameEn, /^Department of Lands · monthly condominium registration reports/);
   assert.deepEqual(month.areas.KKN.at(-1), ['2026-11', 0, 'measured_zero']);
   assert.deepEqual([month.areas.TH.at(-1)[1], units.areas.TH.at(-1)[1]], [12, 3488]);
   const th = text(trendBlock(block, month, 'BKK', {variant: 'condo-registrations-month'}));
@@ -239,6 +243,7 @@ test('household income: five survey rounds two years apart, no year filled in an
   assert.equal(income.direction.rule, 'none', 'a sample survey every second year: one jump is not called a trend');
   assert.equal(direction(income, 'KKN').state, 'none');
   assert.ok(income.notes.some(n => n.includes('ค่าประมาณจากการสำรวจ')));
+  assert.match(income.source.nameEn, /^National Statistical Office, Household Socio-Economic Survey/);
 });
 
 const measured = q => q[2] === 'measured' || q[2] === 'measured_zero';
