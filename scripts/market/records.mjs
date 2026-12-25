@@ -113,8 +113,8 @@ const ADAPTERS = {
     const all = M.filterRecords(L.records.records, {}), un = L.recordsRaw.cols.un || null;
     const rows = all.map(r => ({id: r.id, on: 1, kind: r.group?.id || '', p: r.province, d: r.district, s: r.sub?.code || '', lon: fin(r.lon), lat: fin(r.lat), w: un ? un[r.index] ?? null : null,
       a: r.res ? r.res.median ?? r.res.max : null, b: r.res?.max ?? null, c: r.effective || null}));
-    const units = M.filterUnits(L.data.units, {}, L.data.groups), m = P.buildProvinceModel(units, L.provincesGeo);
-    write(n, rows, {TH: all.length, P: fromModel(m.provinces, 'code', 'value'), D: fromModel(units, 'id', 'records'), noProvince: 0}, {unitsKnown: Boolean(un)});
+    const units = M.filterUnits(L.data.units, {}, L.data.groups), m = P.buildProvinceModel(M.provinceRows(units, {data: L.data}), L.provincesGeo, {scale: L.data.scale});
+    write(n, rows, {TH: all.length, P: fromModel(m.provinces, 'code', 'records'), D: fromModel(units, 'id', 'records'), noProvince: 0}, {unitsKnown: Boolean(un)});
   },
   async housingestate(n) {
     const H = await load(n, 'tests/helpers.js'), M = await load(n, 'js/model.js'), P = await load(n, 'js/provinces.js'), L = H.load(), R = L.records.records;
@@ -143,9 +143,12 @@ const ADAPTERS = {
   },
   async temple(n) {
     const H = await load(n, 'tests/helpers.js'), M = await load(n, 'js/model.js'), m = H.realModel(), all = M.filterRows(m, m.rows), totals = all.filter(r => r.inTotals);
+    const {readProvinceFile} = await load(n, 'js/geo-store.js'), {subCodeOf} = await load(n, 'js/subdistricts.js'), files = new Map();
+    const detailOf = r => { const code = r.p >= 0 ? m.provinces[r.p].code : M.NO_PROVINCE_FILE; if (!files.has(code)) files.set(code, readProvinceFile(json(n, `data/p/${code}.json`)).detail); return files.get(code).get(r.key); };
     const P = r => m.provinces[r.p]?.abbr || '', D = r => m.districts[r.d]?.code || '';
-    const rows = all.map(r => ({id: r.id, on: r.inTotals ? 1 : 0, kind: r.group, p: P(r), d: D(r), s: '', lon: fin(r.lon), lat: fin(r.lat), w: null, held: r.counted ? (M.isUnverified(r) ? 'unverified' : null) : 'review'}));
-    write(n, rows, {TH: M.tally(all).inTotals ?? totals.length, P: tally(totals, P), D: tally(totals, D), noProvince: totals.filter(r => !P(r)).length});
+    const rows = all.map(r => ({id: r.id, on: r.inTotals ? 1 : 0, kind: r.group, p: P(r), d: D(r), s: subCodeOf(r, detailOf), lon: fin(r.lon), lat: fin(r.lat), w: null, held: r.counted ? (M.isUnverified(r) ? 'unverified' : null) : 'review'}));
+    // the page places a listing in a subdistrict by this code alone, never by its point
+    write(n, rows, {TH: M.tally(all).inTotals ?? totals.length, P: tally(totals, P), D: tally(totals, D), noProvince: totals.filter(r => !P(r)).length}, {subBy: 'code'});
   },
   async grocery(n) {
     // with the reviewed points of data/retail-refresh.json, as the page builds its model
@@ -209,7 +212,7 @@ const ADAPTERS = {
     const M = await load(n, 'js/model.js'), P = await load(n, 'js/provinces.js'), data = json(n, 'data/luxury.json'), all = M.filterRows(data.rows), keep = new Set(all);
     const code = r => M.PROVINCES.find(p => p.en === r.province)?.code || '';
     const rows = data.rows.map(r => ({id: r.id, on: keep.has(r) ? 1 : 0, kind: r.segment, p: code(r), d: '', s: '', lon: fin(r.latitude) === null ? null : r.longitude, lat: fin(r.latitude), w: null, a: r.brand, b: r.mallId || null}));
-    write(n, rows, {TH: all.length, P: fromModel(P.buildProvinceModel(all, json(n, 'data/provinces.geojson')).provinces, 'code', 'pos'), noProvince: all.filter(r => !r.province).length});
+    write(n, rows, {TH: all.length, P: fromModel(P.buildProvinceModel(all, json(n, 'data/provinces.geojson')).provinces, 'code', 'pos'), noProvince: all.filter(r => !r.province).length}, {rounds: data.meta.rounds.map(r => r.checkedOn)});
   },
   async camera(n) {
     const M = await load(n, 'js/model.js'), P = await load(n, 'js/provinces.js'), data = json(n, 'data/camera.json'), all = M.filterRows(data.rows), keep = new Set(all);
@@ -227,6 +230,8 @@ const ADAPTERS = {
 };
 async function shophouse(n) {
   const o = await register(n, {rowsOf: (L, M) => M.filterRows(L.data.rows), price: r => [fin(r.ask)]});
+  // the page marks a place read from a street picture, a road or a landmark as not verified or approximate: such a point places nothing
+  o.all.forEach((r, i) => { if (o.M.isUnverifiedPoint(r)) o.rows[i].held = 'unverified'; });
   write(n, o.rows, o.demo);
 }
 for (const n of SHOPS) ADAPTERS[n] = async () => { const o = await shop(n); write(n, o.rows, o.demo, {unverified: o.unverified}); };

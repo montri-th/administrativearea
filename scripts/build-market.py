@@ -42,10 +42,10 @@ IDS = list(CONFIG['datasets'])
 # Acceptance: the people of the country and of Khon Kaen as the Population page shows them — the latest month (total, 0–14,
 # 15–59, 60+), December 2561 (2018) and the projection of December 2573 (low, mid, high, then the three age groups).
 ACCEPT = {
-    'TH': {'now': [65627487, 8822785, 41063922, 14535580], '2018': [66412533, 11153141, 42995673, 10666569], 'pf': [62728163, 63263485, 63808023, 7186198, 39615013, 16462275]},
-    'KKN': {'now': [1759168, 223212, 1119178, 408363], '2018': [1805895, 287838, 1205112, 299639], 'pf': [1686355, 1700746, 1715385, 177052, 1055169, 468525]},
+    'TH': {'now': [65627487, 8822785, 41063922, 14535580], '2018': [66413975, 11153397, 42996625, 10666803], 'pf': [62681007, 63261120, 63852070, 7185896, 39613552, 16461671]},
+    'KKN': {'now': [1759168, 223212, 1119178, 408363], '2018': [1805895, 287838, 1205112, 299639], 'pf': [1685151, 1700747, 1716634, 177052, 1055169, 468526]},
 }
-LIMITS = {'index.json': 400_000, 'areas/': 320_000, 'points/': 1_200_000}
+LIMITS = {'index.json': 400_000, 'areas/': 380_000, 'points/': 1_500_000}
 
 
 def stop(why):
@@ -127,7 +127,11 @@ PAST = ['2013-12', '2018-12', '2021-12']
 
 
 def people(G, pinned, forecast):
-    """p (latest month), pt (December 2013, 2018, 2021 and the latest month) and pf (December 2030) of every area."""
+    """p (latest month), pt (December 2013, 2018, 2021 and the latest month) and pf (December 2030) of every area.
+
+    The age groups of a past December are the Population page's own (forecast.json `past`): on today's areas, with the rows
+    production lacks read from the register's own files. Where they are not those of production's snapshot, that snapshot's
+    total counts other people, so it is left out (null)."""
     index = pinned.json('population', 'data/subdistricts/TH.json')
     snaps = index['snapshots']
     at = [snaps.index(m) for m in PAST] + [len(snaps) - 1]
@@ -146,9 +150,11 @@ def people(G, pinned, forecast):
         else:
             P.append([int(sum(now) + out), *[whole(now, x, y) for x, y in BANDS], int(sum(now[21 + 3:21 + 12]))])
             ages[i] = [whole(now, 0, 3), whole(now, 3, 12), whole(now, 12, 21)]
-        cut = lambda f: [None if r['pyr'][k] is None else f(r['pyr'][k], r['out'][k]) for k in at]
-        PT.append({'y': [2013, 2018, 2021, int(snaps[-1][:4])], 't': cut(lambda x, o: int(sum(x) + o)), 'y0': cut(lambda x, o: whole(x, 0, 3)),
-                   'y1': cut(lambda x, o: whole(x, 3, 12)), 'y2': cut(lambda x, o: whole(x, 12, 21))})
+        split = lambda x: None if x is None else [whole(x, 0, 3), whole(x, 3, 12), whole(x, 12, 21)]
+        parts = [forecast['past'][a][m[:4]] for m in PAST] + [split(now)]
+        total = [None if r['pyr'][k] is None or parts[j] != split(r['pyr'][k]) else int(sum(r['pyr'][k]) + r['out'][k]) for j, k in enumerate(at)]
+        need(all(parts[j] == split(r['pyr'][k]) for j, k in enumerate(at) if j), f'{a}: a December after 2013 is not the one the Population page counts')
+        PT.append({'y': [*(int(m[:4]) for m in PAST), int(snaps[-1][:4])], 't': total, **{f'y{g}': [None if x is None else x[g] for x in parts] for g in range(3)}})
         f = forecast['areas'].get(a)
         PF.append(None if not f else {'y': int(forecast['year'][:4]), 't': [f[1], f[0], f[2]], 'y0': f[3], 'y1': f[4], 'y2': f[5]})
     return P, PT, PF, ages, snaps[-1]
@@ -165,6 +171,8 @@ class Records:
             o = json.loads((folder / f'{d}.json').read_text(encoding='utf-8'))
             c = o['cols']
             p, dd, s, point, stated = G.place(c)
+            if o.get('subBy') == 'code':       # the page stands a record in a subdistrict by its own code alone, never by its point
+                s = np.where(s == np.array([G.s_index.get(x, -2) if x else -2 for x in c['s']]), s, -1)
             if 'D' in o['demo']:
                 # A demo that places its own records in districts has decided for every one of them: a record it leaves
                 # without a district stays without. Restaurants is the one that has no frames outside its seven provinces:

@@ -1,5 +1,5 @@
 {
- "note": "The configuration of the market layer, written by hand (an author’s judgement where it says so): scripts/build-market.py copies it into data/market/index.json.",
+ "note": "The configuration of the market layer, written by hand (an author’s judgement where it says so): scripts/build-market.py copies it into data/market/index.json. No figure and no date about a register is typed here: a sentence names it by a placeholder ({n}, {brands}, {inProvinces} …) and `asOfFrom` names the field that holds the date; scripts/market/words.py reads both from the pinned data.",
  "datasets": {
   "condominium": {
    "th": "คอนโดมิเนียม",
@@ -18,6 +18,7 @@
     1000,
     3000
    ],
+   "lasting": true,
    "core": {
     "ages": [
      "a20_24",
@@ -46,12 +47,16 @@
     "population-age-15-59",
     "moves"
    ],
+   "drawn": [
+    "condo-registrations",
+    "condo-registrations-month"
+   ],
    "spend": [
     "rent"
    ],
    "sourceTh": "บัญชีราคาประเมินห้องชุด กรมธนารักษ์ ผ่าน CityMETER · Condominium",
    "sourceEn": "Treasury Department appraisal list, through CityMETER · Condominium",
-   "asOf": "2026-12-24",
+   "asOfFrom": "data/condos.json#meta.readOn",
    "kinds": {
     "residential": {
      "th": "พักอาศัย",
@@ -88,6 +93,7 @@
     1000,
     3000
    ],
+   "rate": false,
    "core": {
     "ages": [],
     "day": [
@@ -115,13 +121,12 @@
    },
    "trends": [
     "visitors",
-    "visitors-year",
-    "condo-registrations"
+    "visitors-year"
    ],
    "spend": [],
-   "sourceTh": "ชีตวิจัย CityMETER",
-   "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-08",
+   "sourceTh": "ทะเบียนที่พักของ ททท. และชุดข้อมูลโรงแรม CityMETER ผ่าน CityMETER · Hotel",
+   "sourceEn": "the Tourism Authority’s accommodation register and CityMETER’s hotel data, through CityMETER · Hotel",
+   "asOfFrom": "data/hotels.json#meta.checkedOn",
    "kinds": {
     "hotel": {
      "th": "โรงแรม",
@@ -163,9 +168,9 @@
    "unitEn": "allocation records",
    "reachM": [
     1000,
-    1000,
     3000
    ],
+   "lasting": true,
    "core": {
     "ages": [
      "a0_4",
@@ -201,7 +206,7 @@
    ],
    "sourceTh": "รายการจัดสรรที่ดิน กรมที่ดิน ผ่าน CityMETER · Housing Estate",
    "sourceEn": "Department of Lands allocation records, through CityMETER · Housing Estate",
-   "asOf": "2026-11-18",
+   "asOfFrom": "data/estates.json#meta.checkedOn",
    "kinds": {}
   },
   "industrialestate": {
@@ -211,16 +216,18 @@
    "mode": "market",
    "grade": "B",
    "gradeWhy": {
-    "th": "รวมนิคมของการนิคมอุตสาหกรรม 84 แห่งกับสวนและเขตอุตสาหกรรมเอกชนที่เก็บได้ 22 แห่ง รายชื่อเอกชนยังไม่ครบ",
-    "en": "the 84 estates of the Industrial Estate Authority and 22 private parks and zones collected so far; the private list is not complete"
+    "th": "ทั้งประเทศมีนิคมของการนิคมอุตสาหกรรม {kind:estate} แห่ง กับสวนและเขตอุตสาหกรรมเอกชนที่เก็บได้ {kind:park+zone} แห่ง รายชื่อเอกชนยังไม่ครบ",
+    "en": "nationwide, the {kind:estate} estates of the Industrial Estate Authority and {kind:park+zone} private parks and zones collected so far; the private list is not complete"
    },
    "unitTh": "แห่ง",
    "unitEn": "estates",
    "reachM": [
-    1000,
-    1000,
-    3000
+    3000,
+    10000,
+    20000
    ],
+   "lasting": true,
+   "rate": false,
    "core": {
     "ages": [
      "a20_24",
@@ -245,7 +252,7 @@
    "spend": [],
    "sourceTh": "ทะเบียนวิจัย CityMETER จากรายชื่อของ กนอ.",
    "sourceEn": "CityMETER research register from the Industrial Estate Authority’s list",
-   "asOf": "2026-10-26",
+   "asOfFrom": "data/estates.json#meta.catalogCheckedOn",
    "kinds": {
     "estate": {
      "th": "นิคมอุตสาหกรรม",
@@ -268,13 +275,12 @@
    "mode": "base",
    "grade": "A",
    "gradeWhy": {
-    "th": "นับจากพระราชกฤษฎีกากำหนดเขตเวนคืนในราชกิจจานุเบกษา 1,817 ฉบับ เป็นเขตสำรวจ ไม่ใช่ที่ดินที่ถูกเวนคืนแล้ว",
-    "en": "counted from 1,817 expropriation decrees in the Royal Gazette: survey zones, not land already taken"
+    "th": "นับจากพระราชกฤษฎีกากำหนดเขตเวนคืนในราชกิจจานุเบกษา ทั้งประเทศ {records} ฉบับ เป็นเขตสำรวจ ไม่ใช่ที่ดินที่ถูกเวนคืนแล้ว",
+    "en": "counted from the expropriation decrees in the Royal Gazette, {records} nationwide: survey zones, not land already taken"
    },
    "unitTh": "ฉบับ",
    "unitEn": "decrees",
    "reachM": [
-    1000,
     1000,
     3000
    ],
@@ -291,7 +297,7 @@
    "spend": [],
    "sourceTh": "ราชกิจจานุเบกษา ผ่าน CityMETER · Land Expropriation",
    "sourceEn": "Royal Gazette, through CityMETER · Land Expropriation",
-   "asOf": "2026-12-19",
+   "asOfFrom": "data/landexpropriation.json#meta.asOf",
    "kinds": {
     "within": {
      "th": "พ.ร.ฎ. ยังไม่ครบอายุ",
@@ -354,7 +360,7 @@
    "spend": [],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-20",
+   "asOfFrom": "data/offices.json#meta.checkedOn",
    "kinds": {
     "rental": {
      "th": "สำนักงานให้เช่า",
@@ -377,8 +383,8 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "ประกาศที่ทีมวิจัยเก็บได้ไม่กี่สิบรายการในบางจังหวัด ยังไม่ใช่ภาพของตลาด",
-    "en": "a few dozen listings collected in some provinces: not yet a picture of the market"
+    "th": "ทั้งประเทศทีมวิจัยเก็บประกาศได้ {n} รายการ{inProvinces} ยังไม่ใช่ภาพของตลาด",
+    "en": "nationwide, the research team has collected {n} listings {inProvinces}: not yet a picture of the market"
    },
    "unitTh": "ประกาศ",
    "unitEn": "listings",
@@ -414,7 +420,7 @@
    "spend": [],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-12-19",
+   "asOfFrom": "data/listings.json#meta.asOf",
    "kinds": {}
   },
   "shophousesale": {
@@ -424,8 +430,8 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "ประกาศที่ทีมวิจัยเก็บได้ไม่กี่สิบรายการในบางจังหวัด ยังไม่ใช่ภาพของตลาด",
-    "en": "a few dozen listings collected in some provinces: not yet a picture of the market"
+    "th": "ทั้งประเทศทีมวิจัยเก็บประกาศได้ {n} รายการ{inProvinces} ยังไม่ใช่ภาพของตลาด",
+    "en": "nationwide, the research team has collected {n} listings {inProvinces}: not yet a picture of the market"
    },
    "unitTh": "ประกาศ",
    "unitEn": "listings",
@@ -461,7 +467,7 @@
    "spend": [],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-12-19",
+   "asOfFrom": "data/listings.json#meta.asOf",
    "kinds": {}
   },
   "shoppingcenter": {
@@ -477,7 +483,6 @@
    "unitTh": "แห่ง",
    "unitEn": "venues",
    "reachM": [
-    1000,
     1000,
     3000
    ],
@@ -523,7 +528,7 @@
    "spend": [],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-12-14",
+   "asOfFrom": "data/venues.json#meta.asOf",
    "kinds": {
     "mall": {
      "th": "ศูนย์การค้า",
@@ -565,7 +570,6 @@
    "unitEn": "units",
    "reachM": [
     1000,
-    1000,
     3000
    ],
    "core": {
@@ -581,7 +585,7 @@
    "spend": [],
    "sourceTh": "CityMETER · Administrative Area",
    "sourceEn": "CityMETER · Administrative Area",
-   "asOf": "2026-12-02",
+   "asOfFrom": "data/index.json#meta.sheetReadOn",
    "kinds": {
     "city": {
      "th": "เทศบาลนคร",
@@ -612,8 +616,8 @@
    "mode": "market",
    "grade": "B",
    "gradeWhy": {
-    "th": "รวมสาขาจากตัวค้นหาสาขาของแบรนด์ที่เก็บได้ 112 แบรนด์ใน 74 จังหวัด ร้านอิสระที่ไม่มีหน้าเว็บสาขายังไม่อยู่ในรายชื่อ",
-    "en": "built from the store locators of the brands collected (112 brands in 74 provinces); independent shops without a branch page are not listed"
+    "th": "ทั้งประเทศเก็บได้ {brands} แบรนด์{inProvinces} จากตัวค้นหาสาขาของแบรนด์เอง ร้านอิสระที่ไม่มีหน้าเว็บสาขายังไม่อยู่ในรายชื่อ",
+    "en": "nationwide, {brands} brands collected {inProvinces} from their own store locators; independent shops without a branch page are not listed"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
@@ -661,7 +665,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-07",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "casual": {
      "th": "เสื้อผ้าลำลอง",
@@ -738,7 +742,7 @@
    "spend": [],
    "sourceTh": "ทะเบียนสาขา ธนาคารแห่งประเทศไทย และตัวค้นหาสาขาของธนาคาร ผ่าน CityMETER · Bank",
    "sourceEn": "Bank of Thailand branch register and the banks’ own finders, through CityMETER · Bank",
-   "asOf": "2026-10-22",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "commercial": {
      "th": "ธนาคารพาณิชย์",
@@ -769,8 +773,8 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "รวมสาขาจากรายชื่อของแบรนด์คลินิก 139 แบรนด์ คลินิกอิสระซึ่งเป็นส่วนใหญ่ของตลาดยังไม่อยู่ในรายชื่อ",
-    "en": "branches from the lists of 139 clinic brands; independent clinics, most of the market, are not listed"
+    "th": "ทั้งประเทศเก็บได้ {brands} แบรนด์คลินิก{inProvinces} จากรายชื่อสาขาของแบรนด์เอง คลินิกอิสระซึ่งเป็นส่วนใหญ่ของตลาดยังไม่อยู่ในรายชื่อ",
+    "en": "nationwide, {brands} clinic brands collected {inProvinces} from their own branch lists; independent clinics, most of the market, are not listed"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
@@ -816,7 +820,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-08",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "mall": {
      "th": "ในศูนย์การค้า",
@@ -839,8 +843,8 @@
    "mode": "market",
    "grade": "B",
    "gradeWhy": {
-    "th": "รวมจุดขายจากตัวค้นหาสาขาของแบรนด์เองครบทุกจังหวัด แต่ร้านอิสระส่วนใหญ่ยังไม่อยู่ในรายชื่อ",
-    "en": "built from the brands’ own store locators in every province; most independent shops are not listed"
+    "th": "ทั้งประเทศเก็บได้ {brands} แบรนด์{inProvinces} จากตัวค้นหาสาขาของแบรนด์เอง ร้านอิสระส่วนใหญ่ยังไม่อยู่ในรายชื่อ",
+    "en": "nationwide, {brands} brands collected {inProvinces} from their own store locators; most independent shops are not listed"
    },
    "unitTh": "จุดขาย",
    "unitEn": "points of sale",
@@ -889,7 +893,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-03",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "drugstore": {
      "th": "ร้านสุขภาพและความงาม",
@@ -920,8 +924,8 @@
    "mode": "market",
    "grade": "B",
    "gradeWhy": {
-    "th": "รวมสาขาของร้านกล้อง 40 ป้ายจากตัวค้นหาสาขาของร้านเอง เกือบทั้งหมดอยู่ในศูนย์การค้า",
-    "en": "the outlets of 40 camera-shop banners from their own store locators, nearly all in malls"
+    "th": "ทั้งประเทศเก็บได้ {brands} ป้ายร้านกล้อง{inProvinces} จากตัวค้นหาสาขาของร้านเอง {inCentre} จาก {n} สาขาอยู่ในศูนย์การค้าที่ระบุชื่อได้",
+    "en": "nationwide, {brands} camera-shop banners collected {inProvinces} from their own store locators; {inCentre} of the {n} outlets stand in a named mall"
    },
    "unitTh": "สาขา",
    "unitEn": "outlets",
@@ -965,7 +969,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-10-23",
+   "asOfFrom": "data/camera.json#meta.asOf",
    "kinds": {
     "multibrand_camera": {
      "th": "กล้องหลายแบรนด์",
@@ -988,13 +992,12 @@
    "mode": "market",
    "grade": "B",
    "gradeWhy": {
-    "th": "รวมสาขาจากตัวค้นหาสาขาของแบรนด์ที่เก็บได้ 107 แบรนด์ครบ 77 จังหวัด ทั้งศูนย์บริการและร้านตัวแทนยาง ฟิล์ม น้ำมันเครื่อง ร้านอิสระที่ไม่มีหน้าเว็บสาขายังไม่อยู่ในรายชื่อ",
-    "en": "built from the store locators of the brands collected (107 brands in all 77 provinces: service centres and dealers of tyres, film and oil); independent shops without a branch page are not listed"
+    "th": "ทั้งประเทศเก็บได้ {brands} แบรนด์{inProvinces} จากตัวค้นหาสาขาของแบรนด์เอง ทั้งศูนย์บริการและร้านตัวแทนยาง ฟิล์ม น้ำมันเครื่อง ร้านอิสระที่ไม่มีหน้าเว็บสาขายังไม่อยู่ในรายชื่อ",
+    "en": "nationwide, {brands} brands collected {inProvinces} from their own store locators (service centres and dealers of tyres, film and oil); independent shops without a branch page are not listed"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
    "reachM": [
-    1000,
     1000,
     3000
    ],
@@ -1032,7 +1035,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-08",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "tyre": {
      "th": "ยางและช่วงล่าง",
@@ -1065,7 +1068,6 @@
    "unitTh": "รายการ",
    "unitEn": "listings",
    "reachM": [
-    1000,
     1000,
     3000
    ],
@@ -1102,7 +1104,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-13",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "chain": {
      "th": "โรงหนังเครือใหญ่",
@@ -1136,7 +1138,6 @@
    "unitEn": "neighbourhoods",
    "reachM": [
     1000,
-    1000,
     3000
    ],
    "core": {
@@ -1152,7 +1153,7 @@
    "spend": [],
    "sourceTh": "CityMETER · Commercial District",
    "sourceEn": "CityMETER · Commercial District",
-   "asOf": "2026-11-29",
+   "asOfFrom": "data/neighborhoods.json#meta.registry.readOn",
    "kinds": {}
   },
   "company": {
@@ -1162,13 +1163,12 @@
    "mode": "market",
    "grade": "A",
    "gradeWhy": {
-    "th": "นับจากทะเบียนนิติบุคคลของกรมพัฒนาธุรกิจการค้าและทะเบียนสถานประกอบการภาษีมูลค่าเพิ่ม ทั้งสำนักงานใหญ่และสาขา",
-    "en": "counted from the Department of Business Development’s register of juristic persons and the VAT establishment register: head offices and branches"
+    "th": "นับสำนักงานใหญ่และสาขาที่จดทะเบียนภาษีมูลค่าเพิ่มกับกรมสรรพากร ไม่รวมบุคคลธรรมดา และไม่ใช่นิติบุคคลทั้งหมด",
+    "en": "head offices and branches registered for VAT with the Revenue Department: no natural persons, and not every juristic person"
    },
    "unitTh": "แห่ง",
    "unitEn": "establishments",
    "reachM": [
-    1000,
     1000,
     3000
    ],
@@ -1198,9 +1198,9 @@
     "employment"
    ],
    "spend": [],
-   "sourceTh": "ทะเบียนนิติบุคคล กรมพัฒนาธุรกิจการค้า ผ่าน CityMETER · Company",
-   "sourceEn": "DBD register of juristic persons, through CityMETER · Company",
-   "asOf": "2026-11-13",
+   "sourceTh": "รายชื่อผู้ประกอบการจดทะเบียนภาษีมูลค่าเพิ่ม กรมสรรพากร ผ่าน CityMETER · Company",
+   "sourceEn": "Revenue Department list of VAT registrants, through CityMETER · Company",
+   "asOfFrom": "data/index.json#meta.snapshot",
    "kinds": {}
   },
   "factory": {
@@ -1217,9 +1217,9 @@
    "unitEn": "registrations",
    "reachM": [
     1000,
-    1000,
     3000
    ],
+   "rate": false,
    "core": {
     "ages": [
      "a20_24",
@@ -1243,7 +1243,7 @@
    "spend": [],
    "sourceTh": "ทะเบียนโรงงาน กรมโรงงานอุตสาหกรรม ผ่าน CityMETER · Factory",
    "sourceEn": "DIW factory register, through CityMETER · Factory",
-   "asOf": "2026-10-01",
+   "asOfFrom": "data/factories.json#meta.workerSources.0.period",
    "kinds": {
     "food": {
      "th": "อาหารและเครื่องดื่ม",
@@ -1278,8 +1278,8 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "ทะเบียนวิจัยมี 384 รายการใน 25 จังหวัด เน้นเครือและสตูดิโอที่มีหน้าเว็บ ยิมท้องถิ่นส่วนใหญ่ยังไม่อยู่",
-    "en": "a research list of 384 rows in 25 provinces, mostly chains and studios with a web page; most local gyms are missing"
+    "th": "ทั้งประเทศทะเบียนวิจัยนับได้ {n} แห่ง{inProvinces} เน้นเครือและสตูดิโอที่มีหน้าเว็บ ยิมท้องถิ่นส่วนใหญ่ยังไม่อยู่ในรายชื่อ",
+    "en": "nationwide, the research list counts {n} places {inProvinces}, mostly chains and studios with a web page; most local gyms are not listed"
    },
    "unitTh": "สาขา",
    "unitEn": "branches",
@@ -1323,7 +1323,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-10-26",
+   "asOfFrom": "data/fitness.json#meta.asOf",
    "kinds": {
     "gym": {
      "th": "ยิมและฟิตเนส",
@@ -1352,16 +1352,16 @@
    "mode": "market",
    "grade": "B",
    "gradeWhy": {
-    "th": "รวมสาขาจากตัวค้นหาสาขาของแบรนด์ที่เก็บได้ 95 แบรนด์ครบ 77 จังหวัด ร้านอิสระที่ไม่มีหน้าเว็บสาขายังไม่อยู่ในรายชื่อ",
-    "en": "built from the store locators of the brands collected (95 brands in all 77 provinces); independent shops without a branch page are not listed"
+    "th": "ทั้งประเทศเก็บได้ {brands} แบรนด์{inProvinces} จากตัวค้นหาสาขาของแบรนด์เอง ร้านอิสระที่ไม่มีหน้าเว็บสาขายังไม่อยู่ในรายชื่อ",
+    "en": "nationwide, {brands} brands collected {inProvinces} from their own store locators; independent shops without a branch page are not listed"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
    "reachM": [
-    3000,
     1000,
     3000
    ],
+   "reach": 3000,
    "core": {
     "ages": [
      "a25_34",
@@ -1397,7 +1397,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-12-20",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "diy": {
      "th": "วัสดุและของใช้ในบ้าน",
@@ -1424,8 +1424,8 @@
    "mode": "market",
    "grade": "B",
    "gradeWhy": {
-    "th": "รวมสาขาของแบรนด์ร้านทองกับสมาชิกค้าปลีกในทำเนียบสมาคมค้าทองคำครบ 77 จังหวัด ร้านที่ไม่เป็นสมาชิกยังไม่อยู่",
-    "en": "branches of gold-shop brands and the retail members in the Gold Traders Association’s directory in all 77 provinces; non-member shops are missing"
+    "th": "ทั้งประเทศรวมสาขาของแบรนด์ร้านทองกับสมาชิกค้าปลีกในทำเนียบสมาคมค้าทองคำ{inProvinces} ร้านที่ไม่เป็นสมาชิกยังไม่อยู่ในรายชื่อ",
+    "en": "nationwide, the branches of gold-shop brands and the retail members in the Gold Traders Association’s directory {inProvinces}; non-member shops are not listed"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
@@ -1465,7 +1465,7 @@
    "spend": [],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-12-19",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "association_member": {
      "th": "สมาชิกสมาคมค้าทองคำ",
@@ -1484,8 +1484,8 @@
    "mode": "market",
    "grade": "B",
    "gradeWhy": {
-    "th": "รวมสาขาของ 17 เครือค้าปลีกครบทั้งเครือทั่วประเทศ ร้านชำอิสระไม่อยู่ในชุดนี้",
-    "en": "every store of 17 retail chains across the country; independent grocers are not in the set"
+    "th": "รวมสาขาของ {brands} เครือค้าปลีกครบทั้งเครือทั่วประเทศ ร้านชำอิสระไม่อยู่ในชุดนี้",
+    "en": "every store of {brands} retail chains across the country; independent grocers are not in the set"
    },
    "unitTh": "สาขา",
    "unitEn": "stores",
@@ -1536,7 +1536,7 @@
    ],
    "sourceTh": "ตัวค้นหาสาขาของเครือค้าปลีก ผ่าน CityMETER · Grocery",
    "sourceEn": "the chains’ store locators, through CityMETER · Grocery",
-   "asOf": "2026-10-22",
+   "asOfFrom": "data/grocery.json#meta.asOf",
    "kinds": {
     "C_STORE": {
      "th": "ร้านสะดวกซื้อ",
@@ -1563,8 +1563,8 @@
    "mode": "market",
    "grade": "B",
    "gradeWhy": {
-    "th": "รวมสาขาจากตัวค้นหาสาขาของแบรนด์ที่เก็บได้ 221 แบรนด์ครบ 77 จังหวัด ทั้งร้านหนังสือ เครื่องเขียน ของเล่น และร้านวาไรตี้ ร้านอิสระที่ไม่มีหน้าเว็บสาขายังไม่อยู่ในรายชื่อ",
-    "en": "built from the store locators of the brands collected (221 brands in all 77 provinces: books, stationery, toys and variety stores); independent shops without a branch page are not listed"
+    "th": "ทั้งประเทศเก็บได้ {brands} แบรนด์{inProvinces} จากตัวค้นหาสาขาของแบรนด์เอง ทั้งร้านหนังสือ เครื่องเขียน ของเล่น และร้านวาไรตี้ ร้านอิสระที่ไม่มีหน้าเว็บสาขายังไม่อยู่ในรายชื่อ",
+    "en": "nationwide, {brands} brands collected {inProvinces} from their own store locators (books, stationery, toys and variety stores); independent shops without a branch page are not listed"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
@@ -1609,7 +1609,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-12-20",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "gift": {
      "th": "ของขวัญและวาไรตี้",
@@ -1636,8 +1636,8 @@
    "mode": "market",
    "grade": "B",
    "gradeWhy": {
-    "th": "รวมจุดขายจากตัวค้นหาร้านของแบรนด์หรู 149 แบรนด์ ตรวจสองรอบในปี 2569 ไม่ใช่สำมะโน",
-    "en": "points of sale from the store locators of 149 luxury brands, checked in two rounds in 2026; not a census"
+    "th": "ทั้งประเทศรวมจุดขายของแบรนด์หรู {brands} แบรนด์{inProvinces} จากตัวค้นหาร้านของแบรนด์เอง ตรวจแล้ว {rounds} รอบ ไม่ใช่สำมะโน",
+    "en": "nationwide, the points of sale of {brands} luxury brands {inProvinces} from their own store locators, checked in {rounds} rounds; not a census"
    },
    "unitTh": "จุดขาย",
    "unitEn": "points of sale",
@@ -1685,7 +1685,7 @@
    ],
    "sourceTh": "ตัวค้นหาร้านของแบรนด์ ผ่าน CityMETER · Luxury Brands",
    "sourceEn": "brand store locators, through CityMETER · Luxury Brands",
-   "asOf": "2026-12-19",
+   "asOfFrom": "data/luxury.json#meta.asOf",
    "kinds": {
     "luxury_designer": {
      "th": "แบรนด์ดีไซเนอร์",
@@ -1712,8 +1712,8 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "รายการตลาดในทะเบียนวิจัยส่วนใหญ่ยังรอยืนยันว่าเปิดอยู่ และมีศูนย์อาหารเพียงแห่งเดียว",
-    "en": "most market listings still wait for confirmation that they operate, and only one food court is listed"
+    "th": "ทั้งประเทศ {passed} จาก {rows} รายการผ่านกฎนับของทะเบียน แต่ยังไม่ได้ตรวจหน้างานว่าเปิดอยู่ และเพิ่งมีศูนย์อาหาร {kind:foodcourt} แห่ง",
+    "en": "nationwide, {passed} of {rows} listings pass the register’s count rule, but no place was visited to see whether it operates; food courts listed so far: {kind:foodcourt}"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
@@ -1758,7 +1758,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-12-14",
+   "asOfFrom": "data/markets.json#meta.registry.asOf",
    "kinds": {
     "fresh": {
      "th": "ตลาดสด",
@@ -1789,8 +1789,8 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "ทะเบียนวิจัยยังเก็บได้ไม่กี่จังหวัดและไม่กี่แบรนด์ จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
-    "en": "a research list covering a few provinces and brands so far: the count is a lower bound, not the whole market"
+    "th": "ทั้งประเทศทะเบียนวิจัยเก็บได้ {n} รายการของ {brands} แบรนด์{inProvinces} จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
+    "en": "nationwide, the research list holds {n} places of {brands} brands {inProvinces}: the count is a lower bound, not the whole market"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
@@ -1834,7 +1834,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-08",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "day_spa": {
      "th": "สปาและนวด",
@@ -1857,8 +1857,8 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "ทะเบียนวิจัยยังเก็บได้ไม่กี่จังหวัดและไม่กี่แบรนด์ จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
-    "en": "a research list covering a few provinces and brands so far: the count is a lower bound, not the whole market"
+    "th": "ทั้งประเทศทะเบียนวิจัยเก็บได้ {n} รายการของ {brands} แบรนด์{inProvinces} จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
+    "en": "nationwide, the research list holds {n} places of {brands} brands {inProvinces}: the count is a lower bound, not the whole market"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
@@ -1902,7 +1902,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-07",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "chain": {
      "th": "ร้านเครือ",
@@ -1925,8 +1925,8 @@
    "mode": "market",
    "grade": "B",
    "gradeWhy": {
-    "th": "รวมเครือร้านแว่น ทำเนียบชมรมร้านแว่น และรายชื่อตัวแทนของผู้ผลิตครบ 77 จังหวัด ยังไม่ใช่ทุกร้านในประเทศ",
-    "en": "optical chains, an association directory and manufacturers’ dealer lists in all 77 provinces; not every shop in the country"
+    "th": "ทั้งประเทศรวมเครือร้านแว่น ทำเนียบชมรมร้านแว่น และรายชื่อตัวแทนของผู้ผลิต{inProvinces} ยังไม่ใช่ทุกร้านในประเทศ",
+    "en": "nationwide, optical chains, an association directory and manufacturers’ dealer lists {inProvinces}; not every shop in the country"
    },
    "unitTh": "สาขา",
    "unitEn": "outlets",
@@ -1973,7 +1973,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-10-25",
+   "asOfFrom": "data/optical.json#meta.asOf",
    "kinds": {
     "optical_network": {
      "th": "เครือร้านแว่น",
@@ -2004,13 +2004,12 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "ทะเบียนวิจัยยังเก็บได้ไม่กี่จังหวัดและไม่กี่แบรนด์ จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
-    "en": "a research list covering a few provinces and brands so far: the count is a lower bound, not the whole market"
+    "th": "ทั้งประเทศทะเบียนวิจัยเก็บได้ {n} รายการของ {brands} แบรนด์{inProvinces} จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
+    "en": "nationwide, the research list holds {n} places of {brands} brands {inProvinces}: the count is a lower bound, not the whole market"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
    "reachM": [
-    1000,
     1000,
     3000
    ],
@@ -2046,7 +2045,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-04",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "retail": {
      "th": "อาหารและของใช้สัตว์เลี้ยง",
@@ -2069,8 +2068,8 @@
    "mode": "market",
    "grade": "A",
    "gradeWhy": {
-    "th": "นับจากทะเบียนใบอนุญาตขายยาแผนปัจจุบัน (ขย.1) ของ อย. ครบทั้ง 77 จังหวัด หนึ่งใบอนุญาตคือหนึ่งร้าน",
-    "en": "counted from the FDA register of modern-medicine pharmacy licences in all 77 provinces: one licence is one shop"
+    "th": "นับจากทะเบียนใบอนุญาตขายยาแผนปัจจุบัน (ขย.1) ของ อย. {inProvinces} หนึ่งใบอนุญาตคือหนึ่งร้าน",
+    "en": "counted from the FDA register of modern-medicine pharmacy licences {inProvinces}: one licence is one shop"
    },
    "unitTh": "ร้าน",
    "unitEn": "shops",
@@ -2117,7 +2116,7 @@
    ],
    "sourceTh": "ทะเบียน ขย.1 สำนักงานคณะกรรมการอาหารและยา ผ่าน CityMETER · Pharmacy",
    "sourceEn": "FDA pharmacy licence register, through CityMETER · Pharmacy",
-   "asOf": "2026-05-28",
+   "asOfFrom": "data/pharmacies.json#meta.licence.sourceAsOf",
    "kinds": {
     "independent": {
      "th": "ร้านยาท้องถิ่น",
@@ -2140,13 +2139,12 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "ทะเบียนวิจัยยังเก็บได้ไม่กี่จังหวัดและไม่กี่แบรนด์ จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
-    "en": "a research list covering a few provinces and brands so far: the count is a lower bound, not the whole market"
+    "th": "ทั้งประเทศทะเบียนวิจัยเก็บได้ {n} รายการของ {brands} แบรนด์{inProvinces} จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
+    "en": "nationwide, the research list holds {n} places of {brands} brands {inProvinces}: the count is a lower bound, not the whole market"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
    "reachM": [
-    1000,
     1000,
     3000
    ],
@@ -2186,7 +2184,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-04",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "indoor": {
      "th": "ที่เล่นในร่ม",
@@ -2213,8 +2211,8 @@
    "mode": "market",
    "grade": "B",
    "gradeWhy": {
-    "th": "ร้านอาหารทั่วไปมาจากชั้นแผนที่ร้านอาหารของ CityMETER ซึ่งมี 7 จังหวัด ส่วนสาขาร้านเครือมาจากทะเบียนเครือทั่วประเทศ",
-    "en": "restaurants come from CityMETER’s restaurant map layer, which holds 7 provinces; chain outlets come from a national chain register"
+    "th": "ร้านอาหารทั่วไปมาจากแผนที่ร้านอาหารของ CityMETER ซึ่งครอบคลุม {covered} จังหวัด ส่วนสาขาร้านเครือมาจากทะเบียนเครือทั่วประเทศ",
+    "en": "restaurants come from CityMETER’s restaurant map, which covers {covered} provinces; chain outlets come from a national chain register"
    },
    "unitTh": "ร้าน",
    "unitEn": "restaurants",
@@ -2265,7 +2263,7 @@
    ],
    "sourceTh": "ชั้นแผนที่ร้านอาหารและทะเบียนร้านเครือ ผ่าน CityMETER · Restaurants",
    "sourceEn": "restaurant map layer and chain register, through CityMETER · Restaurants",
-   "asOf": "2026-10-22",
+   "asOfFrom": "data/restaurants.json#meta.asOf",
    "kinds": {
     "chain": {
      "th": "สาขาร้านเครือ",
@@ -2309,8 +2307,8 @@
      "CCO",
      "NPT"
     ],
-    "th": "แผนที่ร้านอาหารครอบคลุม 7 จังหวัด: กรุงเทพฯ นนทบุรี สมุทรปราการ ปทุมธานี สมุทรสาคร ฉะเชิงเทรา นครปฐม จังหวัดอื่นมีเฉพาะสาขาร้านเครือ",
-    "en": "the restaurant map covers 7 provinces: Bangkok, Nonthaburi, Samut Prakan, Pathum Thani, Samut Sakhon, Chachoengsao and Nakhon Pathom; elsewhere only chain outlets are known"
+    "th": "แผนที่ร้านอาหารครอบคลุม {covered} จังหวัด: {coveredNames} จังหวัดอื่นมีเฉพาะสาขาร้านเครือ",
+    "en": "the restaurant map covers {covered} provinces: {coveredNames}; elsewhere only chain outlets are known"
    }
   },
   "salonbarber": {
@@ -2320,8 +2318,8 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "ทะเบียนวิจัยยังเก็บได้ไม่กี่จังหวัดและไม่กี่แบรนด์ จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
-    "en": "a research list covering a few provinces and brands so far: the count is a lower bound, not the whole market"
+    "th": "ทั้งประเทศทะเบียนวิจัยเก็บได้ {n} รายการของ {brands} แบรนด์{inProvinces} จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
+    "en": "nationwide, the research list holds {n} places of {brands} brands {inProvinces}: the count is a lower bound, not the whole market"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
@@ -2366,7 +2364,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-07",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "salon": {
      "th": "ร้านทำผม",
@@ -2389,8 +2387,8 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "รวมสาขาจากตัวค้นหาของแบรนด์และร้านกีฬา 53 แบรนด์ใน 52 จังหวัด รายการอีกมากยังรอยืนยันว่าเป็นร้านหรือเคาน์เตอร์",
-    "en": "branches from the locators of 53 sports brands and retailers in 52 provinces; many rows still wait to be confirmed as a shop or a counter"
+    "th": "ทั้งประเทศเก็บได้ {brands} แบรนด์{inProvinces} จากตัวค้นหาสาขาของแบรนด์และร้านกีฬาเอง ทะเบียนพักไว้รอตรวจ {waiting} จาก {rows} รายการ",
+    "en": "nationwide, {brands} sports brands and retailers collected {inProvinces} from their own store locators; {waiting} of {rows} rows wait for a check"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
@@ -2434,7 +2432,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-03",
+   "asOfFrom": "data/shops.json#meta.asOf",
    "kinds": {
     "multisport": {
      "th": "ร้านกีฬาหลายประเภท",
@@ -2468,9 +2466,9 @@
    "unitEn": "places",
    "reachM": [
     1000,
-    1000,
     3000
    ],
+   "rate": false,
    "core": {
     "ages": [],
     "day": [
@@ -2499,9 +2497,9 @@
    "spend": [
     "travel"
    ],
-   "sourceTh": "ชีตวิจัย CityMETER",
-   "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-27",
+   "sourceTh": "ชุดข้อมูลแหล่งท่องเที่ยว CityMETER ผ่าน CityMETER · Tourist Destination",
+   "sourceEn": "CityMETER’s attraction data, through CityMETER · Tourist Destination",
+   "asOfFrom": "data/tourism.json#meta.checkedOn",
    "kinds": {
     "culture": {
      "th": "ประวัติศาสตร์และวัฒนธรรม",
@@ -2524,13 +2522,12 @@
    "mode": "service",
    "grade": "C",
    "gradeWhy": {
-    "th": "ทะเบียนวิจัยมี 100 รายการที่ผ่านกติกานับจาก 1,307 รายการ ที่เหลือรอตรวจ",
-    "en": "100 of the 1,307 listings pass the register’s count rule; the rest wait for a check"
+    "th": "ทั้งประเทศทะเบียนวิจัยมี {rows} รายการ ผ่านกติกานับแล้ว {passed} รายการ ที่เหลือรอตรวจ",
+    "en": "nationwide, {passed} of the {rows} listings pass the register’s count rule; the rest wait for a check"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
    "reachM": [
-    1000,
     1000,
     3000
    ],
@@ -2570,7 +2567,7 @@
    ],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-11-08",
+   "asOfFrom": "data/arts-edutainment.json#meta.asOf",
    "kinds": {
     "history": {
      "th": "พิพิธภัณฑ์และประวัติศาสตร์",
@@ -2608,9 +2605,15 @@
    "unitEn": "places",
    "reachM": [
     1000,
-    1000,
     3000
    ],
+   "apart": {
+    "provinces": [
+     "BKK"
+    ],
+    "th": "กรุงเทพฯ มีเฉพาะหน่วยงาน ยังไม่มีสถานศึกษา ศาสนสถาน และสถานที่ของชุมชน จึงไม่เทียบกับจังหวัดอื่น",
+    "en": "Bangkok holds offices only, not yet schools, religious or community places, so it is not compared"
+   },
    "core": {
     "ages": [
      "a25_34",
@@ -2640,7 +2643,7 @@
    "spend": [],
    "sourceTh": "ชุดข้อมูลหน่วยงานรัฐ CityMETER ผ่าน CityMETER · Government Office",
    "sourceEn": "CityMETER government-office data, through CityMETER · Government Office",
-   "asOf": "2026-11-06",
+   "asOfFrom": "data/offices.json#meta.checkedOn",
    "kinds": {
     "office": {
      "th": "หน่วยงานรัฐ",
@@ -2682,7 +2685,6 @@
    "unitEn": "facilities",
    "reachM": [
     1000,
-    1000,
     3000
    ],
    "core": {
@@ -2722,7 +2724,7 @@
    ],
    "sourceTh": "ทะเบียนรหัสสถานพยาบาล กระทรวงสาธารณสุข ผ่าน CityMETER · Hospital",
    "sourceEn": "MOPH facility-code register, through CityMETER · Hospital",
-   "asOf": "2026-11-01",
+   "asOfFrom": "data/hospitals.json#meta.checkedOn",
    "kinds": {
     "hospital": {
      "th": "โรงพยาบาล",
@@ -2799,7 +2801,7 @@
    "spend": [],
    "sourceTh": "ชีตวิจัย CityMETER",
    "sourceEn": "CityMETER research register",
-   "asOf": "2026-12-25",
+   "asOfFrom": "data/parks.json#meta.checkedOn",
    "kinds": {
     "public_park": {
      "th": "สวนสาธารณะและสวนสุขภาพ",
@@ -2824,7 +2826,6 @@
    "unitTh": "คน",
    "unitEn": "people",
    "reachM": [
-    1000,
     1000,
     3000
    ],
@@ -2862,7 +2863,6 @@
    "unitEn": "records",
    "reachM": [
     1000,
-    1000,
     3000
    ],
    "core": {
@@ -2878,10 +2878,13 @@
     "vehicles-new",
     "vehicles-new-all"
    ],
+   "drawn": [
+    "vehicles-new"
+   ],
    "spend": [],
    "sourceTh": "ทะเบียนถนนของหน่วยงาน ผ่าน CityMETER · Road",
    "sourceEn": "agencies’ road registers, through CityMETER · Road",
-   "asOf": "2026-12-04",
+   "asOfFrom": "data/road.json#meta.asOf",
    "kinds": {
     "doh": {
      "th": "ทางหลวงแผ่นดิน",
@@ -2904,8 +2907,8 @@
    "mode": "service",
    "grade": "A",
    "gradeWhy": {
-    "th": "ทะเบียนสถานศึกษาครบทุกสังกัดทั่วประเทศ ปี 2569 พร้อมจำนวนนักเรียนที่แหล่งบันทึก",
-    "en": "the national roster of schools under every affiliation, 2026, with the student numbers the source records"
+    "th": "ทะเบียนสถานศึกษาครบทุกสังกัดทั่วประเทศ ปี {year} พร้อมจำนวนนักเรียนที่แหล่งบันทึก",
+    "en": "the national roster of schools under every affiliation, {year}, with the student numbers the source records"
    },
    "unitTh": "แห่ง",
    "unitEn": "schools",
@@ -2947,9 +2950,9 @@
    "spend": [
     "education"
    ],
-   "sourceTh": "ชุดข้อมูลโรงเรียน CityMETER ปี 2569 ผ่าน CityMETER · School",
-   "sourceEn": "CityMETER school data of 2026, through CityMETER · School",
-   "asOf": "2026-10-31",
+   "sourceTh": "ชุดข้อมูลโรงเรียน CityMETER ปี {year} ผ่าน CityMETER · School",
+   "sourceEn": "CityMETER school data of {year}, through CityMETER · School",
+   "asOfFrom": "data/schools.json#meta.checkedOn",
    "kinds": {
     "public": {
      "th": "โรงเรียนรัฐ สพฐ.",
@@ -2991,7 +2994,6 @@
    "unitEn": "listings",
    "reachM": [
     1000,
-    1000,
     3000
    ],
    "core": {
@@ -3022,7 +3024,7 @@
    ],
    "sourceTh": "ทะเบียนศาสนสถานของหน่วยงาน ผ่าน CityMETER · Temple",
    "sourceEn": "the authorities’ registers of places of worship, through CityMETER · Temple",
-   "asOf": "2026-11-13",
+   "asOfFrom": "data/places.json#meta.asOf",
    "kinds": {
     "buddhist": {
      "th": "วัดและที่พักสงฆ์",
@@ -3092,7 +3094,7 @@
    ],
    "sourceTh": "รายชื่อสถานีของผู้ให้บริการ ผ่าน CityMETER · Transit",
    "sourceEn": "operators’ station rosters, through CityMETER · Transit",
-   "asOf": "2026-10-31",
+   "asOfFrom": "data/transit.json#meta.asOf",
    "kinds": {
     "operating": {
      "th": "เปิดให้บริการ",
@@ -3116,13 +3118,12 @@
    "mode": "service",
    "grade": "B",
    "gradeWhy": {
-    "th": "จำนวนนักศึกษามาจากแฟ้มของกระทรวง อว. ครบทุกสถาบันที่รายงาน ส่วนที่ตั้งวิทยาเขต 421 แห่งมาจากการตรวจของทีมวิจัย",
-    "en": "student numbers come from the ministry’s file for every reporting institution; the 421 campus sites come from the research team’s review"
+    "th": "จำนวนนักศึกษามาจากแฟ้มของกระทรวง อว. ครบทุกสถาบันที่รายงาน ส่วนที่ตั้งวิทยาเขต {n} แห่งทั้งประเทศมาจากการตรวจของทีมวิจัย",
+    "en": "student numbers come from the ministry’s file for every reporting institution; the {n} campus sites nationwide come from the research team’s review"
    },
    "unitTh": "ที่ตั้ง",
    "unitEn": "sites",
    "reachM": [
-    1000,
     1000,
     3000
    ],
@@ -3157,7 +3158,7 @@
    ],
    "sourceTh": "แฟ้มนักศึกษา กระทรวง อว. ผ่าน CityMETER · University",
    "sourceEn": "MHESI student file, through CityMETER · University",
-   "asOf": "2568/2",
+   "asOfFrom": "data/universities.json#meta.period.label",
    "kinds": {
     "public": {
      "th": "มหาวิทยาลัยของรัฐ",

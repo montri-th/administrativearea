@@ -9,9 +9,18 @@ from pack import tidy
 
 dumps = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
 DAY = ['st', 'un', 'fw', 'op', 'bd', 'rm', 'of', 'tr', 'tp', 'vi']
-# How many of an area's similar areas are also written by name (`sn`: [Thai, English]): three at every level. With the names
-# on its subdistricts the largest area pack (Nakhon Ratchasima) is about 316 KB, so an area pack may be 320,000 bytes.
+# How many of an area's similar areas are also written by name (`sn`: [Thai, English]): three at every level, with the province
+# of one that stands in another. So the largest area pack (Nakhon Ratchasima) is about 354 KB, and one may be 380,000 bytes.
 NAMED = {'P': 3, 'D': 3, 'S': 3}
+
+
+def named(G, i, j):
+    """A similar area's name [Thai, English]; a district or subdistrict of another province with its province, since many share a
+    name — unless its own name says the province already (เมืองนครราชสีมา)."""
+    th, en, p = G.name[j], G.name_en[j] or None, int(G.p_of[j])
+    if G.level[j] == 'P' or p == int(G.p_of[i]) or G.name[p] in th:
+        return [th, en]
+    return [f'{th} ({G.name[p]})', f'{en} ({G.name_en[p]})' if en else None]
 
 
 def record(b, i):
@@ -68,7 +77,7 @@ def record(b, i):
         at = int(np.searchsorted(idx, i))
         r['s'] = [G.addr[idx[j]] if level == 'P' else int(G.addr[idx[j]].split('/')[-1]) for j in b.sim[level][at] if j >= 0]
         if NAMED[level]:                    # the first of them by name, for a page that holds no file of their province
-            r['sn'] = [[G.name[idx[j]], G.name_en[idx[j]] or None] for j in b.sim[level][at][:NAMED[level]] if j >= 0]
+            r['sn'] = [named(G, i, int(idx[j])) for j in b.sim[level][at][:NAMED[level]] if j >= 0]
         if b.far[level][at] > L.FAR[level]:
             r['sx'] = 1                     # no 20 areas are alike enough: the names stay, no range is given
         else:
@@ -86,6 +95,7 @@ def files(b):
     b.B.need(index_file.W_NAMED == NAMED, 'index_file.W_NAMED must repeat write.NAMED')
     G = b.G
     b.unnamed = {}
+    b.in_centres = points.in_centres(b)
     sets, withheld = points.sets(b)
     near = b.near()
     b.sets = sets

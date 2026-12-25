@@ -30,10 +30,11 @@ test('the files: one index, the country with its 77 provinces, and an area pack 
   for (const folder of ['areas', 'points']) assert.deepEqual(readdirSync(join(ROOT, DIR, folder)).sort(), codes.map(c => `${c}.json`));
   assert.ok(size(`${DIR}/index.json`) <= 400_000, 'index.json');
   for (const c of codes) {
-    assert.ok(size(`${DIR}/areas/${c}.json`) <= 320_000, `areas/${c}`);
-    assert.ok(size(`${DIR}/points/${c}.json`) <= 1_200_000, `points/${c}`);
+    assert.ok(size(`${DIR}/areas/${c}.json`) <= 380_000, `areas/${c}`);
+    assert.ok(size(`${DIR}/points/${c}.json`) <= 1_500_000, `points/${c}`);      // with the belt of the neighbours (`edge`)
     assert.deepEqual([pack(c).schema, pack(c).province, points(c).schema, points(c).province], ['citymeter-market/1', c, 'citymeter-market/1', c]);
   }
+  assert.ok(['index', 'TH', ...codes.flatMap(c => [`areas/${c}`, `points/${c}`])].reduce((n, f) => n + size(`${DIR}/${f}.json`), 0) <= 20_000_000, 'all of them');
   assert.equal(index.schema, 'citymeter-market/1');
   assert.equal(Object.keys(TH.areas).length, 78);
   const n = {D: 0, S: 0};
@@ -87,15 +88,22 @@ test('the people are the Population page’s: the latest month, December 2018 an
   assert.deepEqual(three(th.p), [65627487, 8822785, 41063922, 14535580]);
   assert.deepEqual(three(kkn.p), [1759168, 223212, 1119178, 408363]);
   assert.deepEqual(th.pt.y, [2013, 2018, 2021, 2026]);
-  assert.deepEqual(['t', 'y0', 'y1', 'y2'].map(k => th.pt[k][1]), [66412533, 11153141, 42995673, 10666569]);
+  assert.deepEqual(['t', 'y0', 'y1', 'y2'].map(k => th.pt[k][1]), [66413975, 11153397, 42996625, 10666803]);
   assert.deepEqual(['t', 'y0', 'y1', 'y2'].map(k => kkn.pt[k][1]), [1805895, 287838, 1205112, 299639]);
-  assert.deepEqual([th.pf.y, ...th.pf.t, th.pf.y0, th.pf.y1, th.pf.y2], [2030, 62728163, 63263485, 63808023, 7186198, 39615013, 16462275]);
-  assert.deepEqual([...kkn.pf.t, kkn.pf.y0, kkn.pf.y1, kkn.pf.y2], [1686355, 1700746, 1715385, 177052, 1055169, 468525]);
+  assert.deepEqual([th.pf.y, ...th.pf.t, th.pf.y0, th.pf.y1, th.pf.y2], [2030, 62681007, 63261120, 63852070, 7185896, 39613552, 16461671]);
+  assert.deepEqual([...kkn.pf.t, kkn.pf.y0, kkn.pf.y1, kkn.pf.y2], [1685151, 1700747, 1716634, 177052, 1055169, 468526]);
   // and this repository's own monthly files say the same
   const at = (id, code, month) => popDoc(code, id).areas[code === '' ? 'TH' : code].find(q => q[0] === month)[1];
   assert.equal(at('population', 'KKN', index.month), kkn.p[0]);
   assert.equal(at('population-age-60-plus', 'KKN', index.month), sum(kkn.p, 9, 11));
-  assert.equal(at('population', '', '2018-12'), th.pt.t[1]);
+  // production had no row for a part of Prachuap Khiri Khan before 2023: Population reads it from the register's own files, the trend files here do not
+  const more = (r, code) => ['population', 'population-age-0-14', 'population-age-15-59', 'population-age-60-plus'].map((id, i) => r.pt[['t', 'y0', 'y1', 'y2'][i]][1] - at(id, code, '2018-12'));
+  assert.deepEqual(more(th, ''), more(area('PKN'), 'PKN'));
+  assert.deepEqual(more(kkn, 'KKN'), [0, 0, 0, 0]);
+  // the first December: a district read from those files has no total, a subdistrict drawn anew since has no figure at all
+  assert.ok(area('BKK/D/1047').pt.t[0] === null && area('BKK/D/1047').pt.y0[0] > 0);
+  assert.deepEqual(['t', 'y0', 'y1', 'y2'].map(k => area('BKK/S/100905').pt[k][0]), [null, null, null, null]);
+  both({th: index.people.past.filledTh, en: index.people.past.filledEn}, 'the first December');
   assert.equal(index.people.forecast.y, 2030, 'no figure after the five years the model is tested for');
   assert.ok(index.people.forecast.label.th === 'ประมาณการ');
   // a projection is a band, low ≤ mid ≤ high, wherever there is one
@@ -148,8 +156,10 @@ test('missing is never zero: no figure where a dataset does not cover a province
       assert.ok(!index.ranged[level].includes(id), `${id} ${level}: no range`);
     }
   }
-  assert.equal(area('TH').w.co, undefined, 'homes by price wait for the Condominium demo to publish its homes');
-  assert.equal(index.price.co.ready, false);
+  // the Condominium demo publishes its homes: each tier holds homes, and only of condominiums with both figures
+  assert.equal(index.price.co.ready, true);
+  assert.deepEqual([area('TH').w.co.length, area('TH').w.co.reduce((a, b) => a + b, 0)], [5, area('TH').w.cu]);
+  assert.equal(area('KKN/S/400101').w.co?.length ?? 5, 5);
 });
 
 test('similar areas and the range among them: twenty of the same level, a range only for grades A and B, none where nothing is alike enough', () => {
@@ -178,14 +188,45 @@ test('similar areas and the range among them: twenty of the same level, a range 
   // the first three are also written by name, Thai and English, at every level: a page that holds no file of another
   // province can still print them
   assert.deepEqual(index.similar.named, {P: 3, D: 3, S: 3});
+  // many districts and subdistricts share a name: one of another province carries its province, unless its name says it
+  const named = (own, s) => { const x = area(s), p = s.split('/')[0], away = s.includes('/') && p !== own && !x.n.includes(area(p).n); return [away ? `${x.n} (${area(p).n})` : x.n, x.e ? (away ? `${x.e} (${area(p).e})` : x.e) : null]; };
   for (const c of codes) for (const [address, r] of Object.entries(pack(c).areas)) {
     const a = area(address);
-    assert.deepEqual(r.sn, a.s.slice(0, 3).map(s => [area(s).n, area(s).e ?? null]), `${address}: the names of its first three similar areas`);
+    assert.deepEqual(r.sn, a.s.slice(0, 3).map(s => named(c, s)), `${address}: the names of its first three similar areas`);
   }
   assert.deepEqual(area('KKN/D/4001').sn[0], ['เมืองนครราชสีมา', 'Mueang Nakhon Ratchasima']);
   for (const c of codes) assert.deepEqual(TH.areas[c].sn, pack(c).areas[c].sn, `${c}: the same names in the country file`);
   assert.equal(provinceOf(index, 4001), 'KKN');
   assert.ok(area('KKN/D/4001').s.includes('NMA/D/3001'), 'Mueang Khon Kaen reads beside Mueang Nakhon Ratchasima');
+});
+
+test('the words name whose figures they are, and a province that holds other things is counted, never ranked', () => {
+  const text = readFileSync(join(ROOT, 'scripts/market/datasets.json'), 'utf8');
+  for (const [, words] of text.matchAll(/"(?:th|en|\w+(?:Th|En))": "([^"]*)"/g)) assert.doesNotMatch(words.replace(/ขย\.1|อายุ 45 ปี|people of 45/g, ''), /\d/, `a figure is typed: ${words}`);
+  for (const id of ids) for (const words of Object.values(index.datasets[id].gradeWhy)) assert.doesNotMatch(words, /[{}]/, id);
+  assert.match(index.datasets.artsedutainment.gradeWhy.th, /^ทั้งประเทศ.* 1,307 รายการ .* 100 รายการ/);
+  assert.match(index.datasets.company.sourceTh, /กรมสรรพากร/);
+  for (const id of ['hotel', 'touristdestination', 'industrialestate', 'factory']) assert.equal(index.datasets[id].count.rate, false, `${id}: its guests or buyers are not the residents`);
+  const g = index.datasets.governmentoffice;
+  both(g.apart, 'why Bangkok stands apart');
+  assert.deepEqual(g.apart.provinces, ['BKK']);
+  assert.equal(area('BKK').c.governmentoffice, 521);
+  assert.equal(index.scale.P['c:governmentoffice'].n, 76);
+  assert.equal(area('BKK/D/1039').x.governmentoffice, undefined, 'no range for it');
+  assert.ok(area('KKN/D/4001').x.governmentoffice, 'the others are compared among themselves');
+  for (const id of ids) assert.deepEqual([...new Set(index.datasets[id].reachM)].sort((a, b) => a - b), index.datasets[id].reachM, `${id}: each distance once, nearest first`);
+});
+
+test('a series that a page draws itself is not named a second time, and the module knows each dataset’s kind before the packs come', async () => {
+  const settings = JSON.parse(readFileSync(join(ROOT, 'scripts/market/datasets.json'), 'utf8')).datasets, drawn = Object.entries(settings).filter(([, c]) => c.drawn);
+  assert.deepEqual(drawn.map(([id]) => id).sort(), ['condominium', 'road']);
+  for (const [id, c] of drawn) assert.deepEqual(index.datasets[id].trends, c.trends.filter(t => !c.drawn.includes(t)), id);
+  const {KINDS, AHEAD} = await import('../js/shell/market.js');             // from citymeter-shell 0.10.0 on
+  if (!KINDS) return;
+  const kind = id => ['service', 'base'].find(k => KINDS[k].split(' ').includes(id)) || 'market';
+  for (const [id, d] of Object.entries(index.datasets)) assert.equal(kind(id), d.mode, `${id}: the word over the section`);
+  for (const id of KINDS.shop.split(' ')) assert.ok(index.datasets[id], `${id} is a dataset of the packs`);
+  assert.equal(AHEAD, area('TH').pf.y, 'the year the projection ends in');
 });
 
 test('percentile tables: 41 samples in order for every level, read by mid-rank', () => {
@@ -207,6 +248,8 @@ test('price signals: tiers, never one money score; household figures are survey 
   const th = area('TH'), kkn = area('KKN');
   assert.deepEqual(index.price.cr.cuts, [40000, 60000, 100000, 150000]);
   assert.deepEqual(index.price.ht.cuts, [800, 2500, 5000]);
+  // a signal in tiers names every tier and the money it is counted in: “100,000 or more” of nothing is no price
+  for (const [k, p] of Object.entries(index.price)) if (p.cuts) assert.ok(p.tiersTh?.length === p.cuts.length + 1 && p.tiersEn?.length === p.cuts.length + 1 && p.perTh && p.perEn && p.whatTh && p.whatEn, k);
   assert.equal(th.w.cr.length, 5);
   assert.equal(th.w.cr.reduce((a, b) => a + b, 0), 8423, 'condominiums with an appraisal');
   assert.equal(th.w.ht.length, 4);
@@ -337,13 +380,28 @@ test('points: what a demo already shows with a coordinate, decoded inside the pr
   assert.equal(pointsOf(kkn.sets.hotel).length, 509);
   for (const id of ['opticalshops', 'company', 'administrativearea', 'commercialdistrict', 'population', 'road', 'landexpropriation']) assert.ok(!kkn.sets[id], `${id} has no points here`);
   for (const [id, w] of Object.entries(index.withheld)) assert.equal(Object.values(w.why).reduce((a, b) => a + b, 0), w.points, id);
-  assert.equal(index.withheld.temple.why.unverified, 1472);
+  assert.equal(index.withheld.temple.why.unverified, 6142);
   assert.equal(index.withheld.opticalshops.why.packed, 4157);
+  // the places of the neighbours within three kilometres of the line stand apart: none is one of the province's own
+  for (const c of ['KKN', 'BKK']) {
+    const {sets, edge} = points(c), key = p => `${p.lon},${p.lat}`;
+    assert.deepEqual([edge.m, edge.far], [3000, {industrialestate: 20000}]);
+    for (const [id, set] of Object.entries(edge.sets)) {
+      const list = pointsOf(set), own = new Set(sets[id] ? pointsOf(sets[id]).map(key) : []);
+      assert.ok(list.length > 0 && list.filter(p => own.has(key(p))).length < list.length, `${c} ${id}`);
+      if (sets[id]) assert.deepEqual(Object.keys(set), Object.keys(sets[id]), `${c} ${id}: the same columns`);
+    }
+  }
+  const near = (c, id, at, m) => pointsOf(points(c).edge.sets[id]).filter(p => Math.hypot((p.lon - at[0]) * 111320 * Math.cos(at[1] * Math.PI / 180), (p.lat - at[1]) * 110574) <= m).length;
+  assert.ok(near('BKK', 'grocery', [100.5133, 13.8425], 3000) > 5, 'a point on the line of Bangkok and Nonthaburi sees the shops of Nonthaburi');
   // neighbourhoods and centres ride along, each with its week
   assert.equal(codes.reduce((n, c) => n + points(c).hoods.length, 0), 907);
   for (const h of kkn.hoods) assert.match(h[8], /^[1-5]{168}$/);
   const central = kkn.venues.find(v => v[0] === 'SC-002835');
   assert.ok(central && central[6] === Object.values(central[7]).reduce((a, b) => a + b, 0));
+  // a register that names the centre of its shops is counted itself, and says what its own page says of the centre
+  const paragon = points('BKK').venues.find(v => v[2] === 'Siam Paragon');
+  assert.deepEqual([paragon[7].beautystores, paragon[7].nail], [32, 3]);
   // a household-income figure and every trend a dataset names can be reached by the name the index gives
   const trendFile = id => { try { return readJSON(`data/trend/${id}.json`); } catch { return null; } };
   assert.equal(trendFile(index.price.in.trend)?.measure.id, index.price.in.trend, 'price.in.trend names data/trend/<id>.json');
@@ -377,7 +435,7 @@ test('no label of a point comes from a register of operators: a fuel station has
     // the sets of points carry no label at all
     for (const set of Object.values(p.sets)) assert.deepEqual(Object.keys(set).filter(k => !['xy', 'k', 'w'].includes(k)), []);
   }
-  assert.deepEqual([venues, fuel, index.points.unnamed.n.fuel], [739, 42, 42]);
+  assert.deepEqual([venues, fuel, index.points.unnamed.n.fuel], [763, 42, 42]);
   assert.match(index.points.unnamed.th, /ชื่อบุคคล/);
 });
 

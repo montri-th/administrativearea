@@ -1,5 +1,15 @@
-"""Market packs: the compact points of a province (contract §4): only what a demo already publishes with a coordinate."""
+"""Market packs: the compact points of a province (contract §4): only what a demo already publishes with a coordinate.
+
+`sets` holds the places of the province itself; `edge` those of the neighbours that stand within EDGE_M of its line, so that
+what stands round a point near the line is counted whole. A count or a rank of the province never reads `edge`.
+"""
 import numpy as np
+import shapely
+
+from gazetteer import M_LAT, M_LON, NEAR_M
+
+EDGE_M = 3000                                  # the widest circle a page draws round a point …
+EDGE_FAR = {'industrialestate': 20_000}        # … and the registers whose places stand so far apart that their page draws a wider one
 
 WEIGHT = {
     'school': ('w', 'นักเรียน', 'students'), 'factory': ('w', 'คนงาน', 'workers'), 'hotel': ('w', 'ห้องพัก', 'rooms'), 'hospital': ('w', 'เตียง', 'beds'),
@@ -8,7 +18,7 @@ WEIGHT = {
 }
 # registers whose points are not published here, and why
 LEFT_OUT = {
-    'opticalshops': ('หน้า Optical Shops เผยแพร่พิกัดแบบเข้ารหัสและไม่แสดงบนหน้า จึงไม่ถอดมาเผยแพร่ที่นี่', 'Optical Shops publishes its coordinates packed and shows none, so they are not unpacked here'),
+    'opticalshops': ('ทะเบียนนี้ไม่เปิดเผยพิกัดรายร้าน จึงนับร้านแว่นรอบจุดนี้ให้ไม่ได้', 'This register keeps the position of each shop private, so the optical shops around cannot be counted'),
     'company': ('หน้า Company เผยแพร่เป็นยอดรายพื้นที่ ไม่มีพิกัด', 'Company publishes counts by area, no coordinates'),
     'administrativearea': ('เป็นเขตพื้นที่ ไม่ใช่จุด', 'areas, not points'),
     'commercialdistrict': ('อยู่ในรายการย่านของไฟล์เดียวกัน (hoods)', 'in the list of neighbourhoods of the same file (hoods)'),
@@ -95,34 +105,71 @@ def sets(b):
     return out, withheld
 
 
-def province(b, all_sets, p):
-    G, code = b.G, b.G.addr[p]
+def packed(v, i):
+    """The chosen points of a set as a pack writes them."""
+    i = i[order(v['x'][i], v['y'][i])]
+    s = {'xy': steps(v['x'][i], v['y'][i])}
+    if v['k'] is not None:
+        s['k'] = v['k'][i].tolist()
+    if v['w'] is not None:
+        s['w'] = v['w'][i].tolist()
+    return s
+
+
+def beyond(G, p, all_sets):
+    """The published points of other provinces within EDGE_M of the province (EDGE_FAR for a set named there), measured to its
+    subdistricts on the plane round its middle. A place may stand up to NEAR_M outside its own line, so the belt is that much wider."""
+    own = G.geoms[G.S[G.p_of[G.S] == p] - G.s0]
+    x0, y0, x1, y1 = shapely.total_bounds(own)
+    kx = M_LON * np.cos(np.radians((y0 + y1) / 2))
+    tree = shapely.STRtree(shapely.transform(own, lambda c: c * (kx, M_LAT)))
     out = {}
     for ds, v in all_sets.items():
-        i = np.flatnonzero(v['p'] == p)
-        if not len(i):
-            continue
-        i = i[order(v['x'][i], v['y'][i])]
-        s = {'xy': steps(v['x'][i], v['y'][i])}
-        if v['k'] is not None:
-            s['k'] = v['k'][i].tolist()
-        if v['w'] is not None:
-            s['w'] = v['w'][i].tolist()
-        out[ds] = s
+        m, x, y = EDGE_FAR.get(ds, EDGE_M) + NEAR_M, v['x'] / 1e5, v['y'] / 1e5
+        i = np.flatnonzero((v['p'] != p) & (x > x0 - m / kx) & (x < x1 + m / kx) & (y > y0 - m / M_LAT) & (y < y1 + m / M_LAT))
+        i = i[np.unique(tree.query(shapely.points(x[i] * kx, y[i] * M_LAT), predicate='dwithin', distance=m)[0])]
+        if len(i):
+            out[ds] = packed(v, i)
+    return out
+
+
+def in_centres(b):
+    """{centre: {dataset: shops}} for the registers whose records name their centre: the records that enter that page's totals, so a
+    centre holds here what the page of the register shows for it."""
+    out = {ds: {} for ds in b.shop_sets()}
+    for ds, held in out.items():
+        c = b.R.raw[ds]
+        for venue, on in zip(c['b'], c['on']):
+            if on and venue:
+                held[venue] = held.get(venue, 0) + 1
+    return out
+
+
+def stores_of(b, own, venue):
+    """The shops of a centre by dataset: from the registers that name it (`own`), the rest from Shopping Center's own shop list."""
+    by = {}
+    for k, n in b.hoods['stores'].get(venue, {}).items():
+        if store_id(k) not in own:
+            by[store_id(k)] = by.get(store_id(k), 0) + n
+    by.update({ds: held[venue] for ds, held in own.items() if venue in held})
+    return by
+
+
+def province(b, all_sets, p):
+    G, code = b.G, b.G.addr[p]
+    out = {ds: packed(v, i) for ds, v in all_sets.items() if len(i := np.flatnonzero(v['p'] == p))}
+    edge = {'m': EDGE_M, 'far': EDGE_FAR, 'sets': beyond(G, p, all_sets)}
     hoods = [[h['id'], h['name'], h['nameEn'], round(h['at'][0], 5), round(h['at'][1], 5), h['areaM2'], h['price'], h['top'], h['grid']] for h in b.hoods['hoods'] if h['p'] == code]
     venues = []
     c = b.R.raw['shoppingcenter']
     for i in np.flatnonzero(b.R.at['shoppingcenter'][0] == p):
-        stores = b.hoods['stores'].get(c['id'][i])
-        if not stores or c['lon'][i] is None:
+        by = stores_of(b, b.in_centres, c['id'][i])
+        if not by or c['lon'][i] is None:
             continue
-        by = {}
-        for k, n in stores.items():
-            by[store_id(k)] = by.get(store_id(k), 0) + n
         named = c['c'][i] != 'operator'
         b.B.need(named or (c['a'][i] is None and c['b'][i] is None and c['kind'][i] in KIND_LABEL), 'a centre named by its registered operator reached the points')
         label = (c['a'][i], c['b'][i]) if named else KIND_LABEL[c['kind'][i]]
         venues.append([c['id'][i] if named else None, *label, c['kind'][i], round(c['lon'][i], 5), round(c['lat'][i], 5), sum(by.values()), dict(sorted(by.items(), key=lambda x: (-x[1], x[0]))), b.hoods['grids'].get(c['id'][i])])
         b.unnamed[c['kind'][i]] = b.unnamed.get(c['kind'][i], 0) + (not named)
     venues.sort(key=lambda v: (-v[6], v[0] or '', v[4], v[5]))
-    return {'schema': b.B.SCHEMA, 'province': code, 'sets': out, 'hoods': sorted(hoods), 'venues': venues}
+    return {'schema': b.B.SCHEMA, 'province': code, 'sets': out, 'edge': edge, 'hoods': sorted(hoods), 'venues': venues}

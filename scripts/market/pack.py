@@ -7,6 +7,7 @@ import numpy as np
 
 import likeness as L
 import signals as S
+import words as W
 from gazetteer import Gazetteer
 
 # the kinds a subdistrict carries (a province and a district carry every kind): what decides a street corner
@@ -62,6 +63,7 @@ class Build:
         self.pop = np.array([p[0] if p else np.nan for p in self.P], dtype=float)
         self.C['population'] = np.where(np.isfinite(self.pop), self.pop, 0)
         self.K['population'], self.loose['population'], self.placed['population'] = {}, np.zeros(self.G.n), [1.0, 1.0]
+        self.as_of = W.as_of(self)
 
     def day(self):
         """d: who is here by day, each its own unit; never added together."""
@@ -218,6 +220,12 @@ class Build:
             self.cover[ds] = ok
         return self.cover[ds]
 
+    def ranked(self, ds):
+        """Areas whose count of a dataset is compared with others': those it covers, without the provinces where it holds another
+        set of places (`apart` in datasets.json): these keep their counts and stand in no scale and in no range."""
+        G, apart = self.G, {self.G.p_index[p] for p in self.cfg['datasets'][ds].get('apart', {}).get('provinces', [])}
+        return self.covered(ds) & np.array([(i if G.level[i] == 'P' else G.p_of[i]) not in apart for i in range(G.n)])
+
     def scales(self):
         """index.json.scale and, for every dataset, whether a level places enough of its records to compare areas."""
         G, out = self.G, {}
@@ -232,7 +240,7 @@ class Build:
             for ds in self.cfg['datasets']:
                 if not self.compare[ds][level] or ds == 'population':
                     continue
-                ok = self.covered(ds)[idx]
+                ok = self.ranked(ds)[idx]
                 n = self.C[ds][idx]
                 q = L.percentiles(np.where(ok, n, np.nan), 0)
                 if q:
@@ -260,7 +268,7 @@ class Build:
             self.x[level] = {}
             for ds, c in self.cfg['datasets'].items():
                 if c.get('grade') in ('A', 'B') and c['mode'] != 'base' and self.compare[ds][level]:
-                    self.x[level][ds] = L.ranges(order, self.C[ds][idx], self.covered(ds)[idx])
+                    self.x[level][ds] = L.ranges(order, self.C[ds][idx], self.ranked(ds)[idx])
 
         # the order of the counts and of the ranges in every record
         # the country, a province and a district carry every dataset and kind in one order (a district has no figure, null,
@@ -318,10 +326,22 @@ class Build:
                    'pf': [*self.PF[i]['t'], self.PF[i]['y0'], self.PF[i]['y1'], self.PF[i]['y2']]}
             for k, v in want.items():
                 B.need(got[k] == v, f'acceptance: {code} {k} is {got[k]}, expected {v}')
-            docs = self.self_json(f'data/trend/population-pack/{code}.json')['docs']
-            at = lambda m, month: {x[0]: x[1] for x in docs[m]['areas'][code]}[month]
-            names = ['population', 'population-age-0-14', 'population-age-15-59', 'population-age-60-plus']
-            B.need([at(m, self.month) for m in names] == got['now'] and [at(m, '2018-12') for m in names] == got['2018'], f'acceptance: {code} differs from data/trend/population-pack')
+        # this repository's own trend files say the same people. Production had no row for a part of one province before 2023: Population
+        # reads it from the register's own files, the trend files do not, so there the country differs by exactly that part.
+        names = ['population', 'population-age-0-14', 'population-age-15-59', 'population-age-60-plus']
+
+        def apart(code, column):
+            """What the packs count more than the trend files, by group, in the latest month (3) or December 2018 (1)."""
+            docs, i = self.self_json(f'data/trend/population-pack/{code}.json')['docs'], G.index[code]
+            month = {1: '2018-12', 3: self.month}[column]
+            theirs = [{x[0]: x[1] for x in docs[m]['areas'][code]}[month] for m in names]
+            return [self.PT[i][k][column] - v for k, v in zip(('t', 'y0', 'y1', 'y2'), theirs)]
+
+        filled = [c for c in G.codes if 2018 in self.forecast['filled'].get(c, [])]
+        parts = [apart(c, 1) for c in filled]
+        for code in B.ACCEPT:
+            want = [sum(x) for x in zip(*parts)] if code == 'TH' and parts else [0] * 4
+            B.need(apart(code, 3) == [0] * 4 and apart(code, 1) == want, f'acceptance: {code} differs from data/trend/population-pack')
 
     def week(self, signals):
         """The 7 × 24 grid of a set of signals, as js/daypart.js of Commercial District and scripts/market/decode.mjs make it."""
@@ -350,6 +370,11 @@ class Build:
                 out.append({'id': h['id'], 'province': h['p'], 'signals': h['signals'], 'grid': h['grid']})
         return out
 
+    def shop_sets(self):
+        """The registers of shops whose records name the centre they stand in (field b of records.mjs)."""
+        cfg, pins = self.cfg['datasets'], self.B.PINS['demos']
+        return [d for d in cfg if 'shops.json' in ' '.join(pins.get(d, {}).get('files', []))] + ['luxurybrands', 'camera', 'opticalshops']
+
     def near(self):
         """What stands near what more often than expected (scripts/market/near.py)."""
         import near as N
@@ -361,7 +386,7 @@ class Build:
         slon, slat = xy(sc)
         centre = sc['on'] & np.isfinite(slon) & np.isin(np.array(sc['kind']), ['mall', 'community', 'outlet', 'hoststore', 'component'])
         ctree = cKDTree(N.sphere(slon[centre], slat[centre]))
-        shops = [d for d in cfg if 'shops.json' in ' '.join(self.B.PINS['demos'].get(d, {}).get('files', []))] + ['luxurybrands', 'camera', 'opticalshops']
+        shops = self.shop_sets()
         brand_col = {**{d: 'a' for d in shops}, 'grocery': 'a', 'fitness': 'a', 'pharmacy': 'a', 'restaurant': 'c'}
         sets = {}
         def add(name, ds, pick=None, in_mall=True):
