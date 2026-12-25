@@ -260,6 +260,22 @@ test('household income: five survey rounds two years apart, no year filled in an
   assert.match(income.source.nameEn, /^National Statistical Office, Household Socio-Economic Survey/);
 });
 
+test('household spending (0.17.0): the same five rounds as income, a second view of the same block', () => {
+  const spending = readJSON(TREND_FILES.spending), income = readJSON(TREND_FILES.income);
+  assert.deepEqual([spending.schema, spending.measure.id, spending.measure.additive, spending.direction.rule, Object.keys(spending.areas).length], [TREND_SCHEMA, 'household-spending', false, 'none', 78]);
+  assert.deepEqual(spending.areas.TH.map(q => q[1]), [21437, 20742, 21616, 23695, 22420]);
+  for (const [a, list] of Object.entries(spending.areas)) assert.deepEqual(list.map(q => q[0]), income.areas[a].map(q => q[0]), a);
+  assert.match(spending.segments[0].definition, /ค่าเช่าที่คิดเทียบให้บ้านของตนเอง/);
+  const block = TREND_BLOCKS.find(b => b.key === 'income');
+  assert.deepEqual(block.variants.map(v => v.id), ['household-income', 'household-spending'], 'income stays the default view');
+  const th = trendBlock(block, spending, 'PTE', {variant: 'household-spending', nameOf: () => 'ปทุมธานี'}), en = trendBlock(block, spending, 'PTE', {variant: 'household-spending', lang: 'en', nameOf: () => 'Pathum Thani'});
+  assert.equal((th.match(/data-trend-variant=/g) || []).length, 2, 'the switch between income and spending');
+  assert.match(text(th), /ไม่ใช่ยอดขายของร้านในจังหวัด/);
+  assert.match(text(th), /เทียบรอบแรก ปี 2560/);
+  assert.ok(!th.includes('data-trend-chip'), 'five rounds, no range to choose');
+  assert.ok(!/[ก-๙]/.test(text(en)), 'no Thai left in the English block');
+});
+
 const measured = q => q[2] === 'measured' || q[2] === 'measured_zero';
 const at = (doc, a, p, part) => doc.areas[a].find(q => q[0] === p && (!part || q[3] === part));
 

@@ -35,7 +35,7 @@ process.chdir(ROOT);
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 const sha = p => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 
-const {nearbyRules, aheadRules, peerRules, incomeRules, floodRules, dayTh, dayEn} = await import(pathToFileURL(path.join(SHOPPING, 'scripts/nearby-cards.mjs')).href);
+const {nearbyRules, aheadRules, peerRules, incomeRules, tightRules, accessRules, livingRules, floodRules, dayTh, dayEn} = await import(pathToFileURL(path.join(SHOPPING, 'scripts/nearby-cards.mjs')).href);
 const {provinceLeads, validProvinceFigures} = await import('../js/province-context.js');
 const {direction, trendFromPack, periodLabel} = await import('../js/shell/trend.js');
 const {midPctSorted} = await import('../js/levels.js');
@@ -64,7 +64,9 @@ const u = index.units;
 const members = readJSON('data/context/members.json');
 const nearby = readJSON('data/context/nearby-proxies.json');
 const flood = readJSON('data/context/flood.json');
-const income = readJSON('data/trend/household-income.json');
+const ground = readJSON('data/context/ground.json');
+if (ground.schema !== 'citymeter-ground/1') throw new Error('ground: schema');
+const income = readJSON('data/trend/household-income.json'), spending = readJSON('data/trend/household-spending.json'), survey = readJSON('data/market/TH.json').areas;
 const figures = readJSON('data/context/province-figures.json');
 if (!validProvinceFigures(figures)) throw new Error('province figures: schema');
 const mindex = readJSON('data/market/index.json');
@@ -114,8 +116,16 @@ const AHEAD = aheadRules(projectionOf, {label, sample: 'BKK'});
 STATES.projected = AHEAD.projected;
 const market = {index: mindex, packOf: marketOf, areaOf};
 const PEERS = peerRules(market, {label}), PEERS_P = peerRules(market, {label, level: 'P'});
-const INCOME = incomeRules(income, {label});
+const INCOME = incomeRules(income, {label}), TIGHT = tightRules(income, spending);
 const FLOOD = floodRules(flood, {label});
+/* How much of a 3 km circle can drive to the middle place of an area (CityMETER Road Accessibility), and how close together its people live (CityMETER Resident; it has no อปท.). A unit is compared with its own type, a district with the districts. */
+const atOf = i => `${u.province[i]}/${u.kind[i]}/${u.code[i]}`, unitAt = new Map(Array.from({length: index.n}, (_, i) => [atOf(i), i])), col = k => ground.columns.indexOf(k);
+const groupOf = at => (at.includes('/D/') ? 'D' : at.startsWith('BKK/S/') ? 'S' : `t${u.type[unitAt.get(at)]}`);
+const groupWords = g => (g === 'D' ? {th: 'อำเภอและเขต', en: 'districts'} : g === 'S' ? {th: 'แขวง', en: 'khwaeng'} : {th: index.types[Number(g.slice(1))].th, en: PEERS_EN[index.types[Number(g.slice(1))].id]});
+const AT_DISTRICT = Object.keys(ground.areas).filter(at => at.includes('/D/'));
+const ACCESS = accessRules(nearby.access, [...Array.from({length: index.n}, (_, i) => [atOf(i), nearby.places[u.id[i]]?.a]).filter(([, a]) => a), ...AT_DISTRICT.filter(at => ground.areas[at][col('reach3')] != null).map(at => [at, [ground.areas[at][col('reach3')], null]])],
+  {label, groupOf, groups: groupWords, words: {point: false, boundary: {th: 'ขอบเขต: วงรัศมี 3 กม. รอบทุกจุดกว้างราว 380 ม. ที่มีถนนใน{0} แล้วใช้ค่ากลาง', en: 'boundary: the circle of 3 km round every place of about 380 m with a road in {0}, the middle value taken'}}});
+const LIVING = livingRules(ground.sources.resident, Object.entries(ground.areas).filter(([at]) => at.includes('/')).map(([at, r]) => [at, {people: r[col('people')], halfKm2: r[col('halfKm2')]}]), {label, groupOf, groups: groupWords});
 /** The projection's rules again for a province and for the country: the same text, another boundary. */
 const swap = (o, a, b) => { if (!o.th.includes(a[0]) || !o.en.includes(a[1])) throw new Error('projection basis: other words'); return {th: o.th.replace(a[0], b[0]), en: o.en.replace(a[1], b[1])}; };
 const AHEAD_P = Object.fromEntries(Object.entries(AHEAD.rules).map(([id, r]) => [`p-${id}`, {...r, id: `p-${id}`, basis: swap(r.basis, ['ขอบเขตอำเภอหรือเขตที่ตั้ง', 'boundary: the district it stands in'], ['ขอบเขต: {0}', 'boundary: {0}']),
@@ -129,6 +139,10 @@ const layerBasis = {th: `ชีตวิจัย Administrative area (${sheetOn
 const layerWhen = {th: `ข้อที่หน้านี้แสดงใน «เด่นเรื่อง»: จำนวนอยู่ใน 10% แรกของหน่วยชนิดเดียวกันที่มีระเบียน (อย่างน้อย ${MIN_PEERS} หน่วย) เฉพาะชั้นที่วางตำแหน่งได้ตั้งแต่ ${100 * PLACED}% ของระเบียน ไม่เกิน ${MAX_LIST} ชั้น`, en: `what this page shows under “Stands out for”: a count in the first tenth of the units of its type with a record (${MIN_PEERS} units at least), only from layers that placed ${100 * PLACED}% of their records or more; ${MAX_LIST} layers at most`};
 const peersNext = {th: 'สำหรับธุรกิจหมวดเดียวกันคือคู่แข่งที่กระจุกตัว สำหรับหมวดอื่นคือแรงดึงคนเข้าพื้นที่ ตรวจว่าธุรกิจของเราอยู่ฝั่งไหน', en: 'For a business of the same kind this is clustered competition, for another kind a draw into the area: check which side yours is on'};
 const provinceNext = {th: 'เป็นตัวเลขของทั้งจังหวัด ไม่ใช่ของพื้นที่นี้ รายได้ครัวเรือนเป็นค่าประมาณจากการสำรวจ สัญญาณกำลังซื้ออื่นเป็นตัวชี้วัดแทน ไม่ใช่รายได้ของลูกค้าหรือยอดขาย', en: 'These describe the whole province, not this area; household income is a survey estimate, the other spending-power signals are proxies, not customers’ income or sales'};
+// (0.17.0) what households spend: the survey's average spending × 12 × its households, for the country and each province
+const surveyRead = income.source.retrievedAt.slice(0, 10), nation = {hhMkt: spending.areas.TH.at(-1)[1] * 12 * survey.TH.w.hh / 1e6};
+const SES = {th: `การสำรวจภาวะเศรษฐกิจและสังคมของครัวเรือน สำนักงานสถิติแห่งชาติ ปี ${Number(spending.areas.TH.at(-1)[0]) + 543} (อ่าน ${dayTh(surveyRead)})`, en: `Household Socio-Economic Survey, National Statistical Office, ${spending.areas.TH.at(-1)[0]} (read ${dayEn(surveyRead)})`};
+const spendBasis = {th: `${SES.th} · รายจ่ายเฉลี่ยต่อครัวเรือน × 12 เดือน × จำนวนครัวเรือน · ค่าประมาณจากการสำรวจ ทุกหมวด รวมค่าเช่าที่คิดเทียบให้บ้านของตนเอง · ขอบเขต: ทั้งจังหวัด`, en: `${SES.en}: the average spending of a household × 12 months × the number of households; a survey estimate of every kind of spending, with the rent an owned home would cost; boundary: the whole province`};
 const powerNext = {th: 'รายได้ครัวเรือนเป็นค่าประมาณจากการสำรวจ ตัวเลขอื่นเป็นตัวชี้วัดแทนที่หารด้วยคนในทะเบียน จังหวัดที่คนอยู่จริงมากกว่าทะเบียนอ่านได้สูงกว่าจริง ตรวจกับราคาที่ลูกค้าเป้าหมายจ่ายจริง', en: 'Household income is a survey estimate; the others are proxies divided by registered people, so a province where more people live than are registered reads higher than it is: check them against what the target customers really pay'};
 const topWhen = (th, en, end) => ({th: `ตัวเลขในกลุ่ม «${th}» ที่อันดับอยู่ใน 10% ${end ? 'แรก' : 'ท้าย'}ของจังหวัดที่มีค่า ไม่เกิน ${MAX_LIST} ตัว`, en: `figures of “${en}” ranked in the ${end ? 'first' : 'last'} tenth of the provinces with a value; ${MAX_LIST} at most`});
 const groupName = id => figures.groups.find(g => g.id === id);
@@ -147,6 +161,9 @@ const landBasis = {th: `CityMETER Land Expropriation ${dayTh(nearby.land.asOf)} 
 
 const RULES = [
   // the country: where in it
+  {id: 'th-market', lens: 'opportunity', state: 'derived', args: ['label'], th: 'จังหวัดที่ครัวเรือนใช้จ่ายรวมกันมากที่สุดต่อปี และส่วนแบ่งของทั้งประเทศ: {0}', en: 'Provinces whose households spend most in a year, and their share of the country: {0}', basis: spendBasis,
+    when: {th: `รายจ่ายรวมมากที่สุด ${MAX_LIST} จังหวัด ทั้งประเทศราว ${num(nation.hhMkt / 1e6, 2)} ล้านล้านบาทต่อปี`, en: `the ${MAX_LIST} largest totals; about ${num(nation.hhMkt / 1e6, 2)} trillion baht a year in the whole country`},
+    next: {th: 'เป็นรายจ่ายของครัวเรือนที่อยู่ในจังหวัด ทุกหมวด ไม่ใช่ยอดขายของร้าน และไม่รวมผู้มาเยือน ดูว่าหมวดของเราเป็นส่วนเท่าไรของรายจ่าย และคู่แข่งถืออยู่เท่าไร', en: 'What the households living there spend on everything, not the sales of shops, and without visitors: see what share your category takes and how much of it competitors already hold'}},
   {id: 'th-income-up', lens: 'opportunity', state: 'derived', args: ['label'], th: 'จังหวัดที่รายได้เฉลี่ยของครัวเรือนเพิ่มมากที่สุดตั้งแต่ปี 2560 และสูงกว่ารอบก่อน: {0}', en: 'Provinces where average household income rose most since 2017 and is above the round before: {0}',
     basis: INCOME.rules['inc-up'].basis, when: {th: `${INCOME.rules['inc-up'].when.th} · เรียงจากเพิ่มมาก ไม่เกิน ${MAX_LIST} จังหวัด`, en: `${INCOME.rules['inc-up'].when.en}; the largest rises first, ${MAX_LIST} at most`}, next: INCOME.rules['inc-up'].next},
   {id: 'th-ahead-up', lens: 'opportunity', state: 'projected', args: ['label'], th: 'จังหวัดที่คนในทะเบียนคาดว่าเพิ่มมากที่สุดใน 5 ปี: {0}', en: 'Provinces whose registered people are projected to grow most in five years: {0}',
@@ -165,6 +182,8 @@ const RULES = [
     when: {th: 'มีสถานีที่เปิดให้บริการอย่างน้อย 1 สถานีในขอบของหน่วย', en: 'at least one station in service inside the outline'},
     next: {th: 'ตรวจทางเดินจากสถานีถึงที่ตั้ง และจำนวนผู้โดยสารของสถานีใน CityMETER Transit', en: 'Check the walk from the station to the site, and the station’s ridership in CityMETER Transit'}},
   N.rules['rail-soon'],
+  LIVING.rules['live-tight'],
+  ACCESS.rules['drive-high'],
   N.rules['road-high'],
   N.rules['junction-high'],
   N.rules['road-up'],
@@ -196,11 +215,15 @@ const RULES = [
   {id: 'ctr-high', lens: 'obstacle', state: 'observed', args: ['int', 'label'], th: 'ศูนย์การค้า ตลาด และไฮเปอร์มาร์เก็ตในพื้นที่ {0} แห่ง มากอยู่ในหนึ่งในห้าบนสุดของ{1}ที่มีอย่างน้อยหนึ่งแห่ง', en: '{0} shopping centres, markets and hypermarkets in this area, in the top fifth of the {1} that hold any', basis: shoppingBasis,
     when: {th: `ศูนย์การค้า คอมมูนิตี้มอลล์ เอาท์เล็ต ตลาด และไฮเปอร์หรือซูเปอร์มาร์เก็ตที่มีร้านเช่า รวมกันอยู่ในหนึ่งในห้าบนสุดของหน่วยชนิดเดียวกันที่มีอย่างน้อยหนึ่งแห่ง (อย่างน้อย ${MIN_PEERS} หน่วย)`, en: `shopping centres, community malls, outlets, markets and hyper- or supermarkets with shops together, in the top fifth of the units of the same type that hold any (${MIN_PEERS} units at least)`},
     next: {th: 'แยกคู่แข่งโดยตรงออกจากตัวหนุนที่ทำให้พื้นที่เป็นจุดหมาย ตามประเภท ขนาด และกลุ่มลูกค้าของแต่ละแห่ง รายชื่ออยู่ใน «ย่านการค้าและศูนย์การค้าในพื้นที่นี้»', en: 'Tell direct competitors from the places that make the area a destination, by each one’s type, size and customers: they are listed under “Neighbourhoods and shopping centres here”'}},
+  LIVING.rules['live-spread'],
+  ACCESS.rules['drive-low'],
+  ACCESS.rules['one-way'],
   {id: 'price-low', lens: 'obstacle', state: 'derived', args: ['label', 'label'], th: 'ราคาที่บันทึกใน{0}อยู่ในหนึ่งในห้าล่างสุด: {1}', en: 'Prices on record in {0} are in the bottom fifth: {1}', basis: priceBasis, when: priceWhen(false),
     next: {th: 'ราคาต่ำอาจแปลว่าต้นทุนพื้นที่ต่ำด้วย ตรวจราคาขายที่ลูกค้าเป้าหมายจ่ายจริง และรูปแบบร้านที่ใช้ปริมาณแทนราคา', en: 'Low prices can also mean low site costs: check what the target customers really pay, and formats that work on volume'}},
   {id: 'low-power', lens: 'obstacle', state: 'derived', args: ['label', 'label'], th: 'สัญญาณกำลังซื้อของ{0}อยู่ใน 10% ท้ายของ 77 จังหวัด: {1}', en: 'Spending-power signals of {0} are in the last tenth of the 77 provinces: {1}', basis: provinceBasis, when: topWhen(POWER.th, POWER.en, false), next: powerNext},
   {id: 'low-size', lens: 'obstacle', state: 'derived', args: ['label', 'label'], th: 'ขนาดตลาดของ{0}อยู่ใน 10% ท้ายของ 77 จังหวัด: {1}', en: 'The size of the market in {0} is in the last tenth of the 77 provinces: {1}', basis: provinceBasis, when: topWhen(SIZE.th, SIZE.en, false),
     next: {th: 'ตลาดเล็กรับสาขาได้น้อย ตรวจว่าทั้งจังหวัดพึ่งเมืองเดียวหรือไม่ และเลือกขนาดร้านกับรอบส่งของให้พอดี', en: 'A small market holds few branches: check whether the province leans on one town, and fit the store size and the deliveries to it'}},
+  TIGHT.rules.tight,
   {id: 'dense-retail', lens: 'obstacle', state: 'derived', args: ['label', 'label'], th: 'ร้านและบริการต่อคนในทะเบียนแสนคนของ{0}อยู่ใน 10% แรกของ 77 จังหวัด: {1}', en: 'Shops and services per 100,000 registered people in {0} are in the first tenth of the 77 provinces: {1}', basis: provinceBasis, when: topWhen(RETAIL.th, RETAIL.en, true),
     next: {th: 'หนาแน่นแปลว่าแข่งขันสูง และอาจแปลว่ามีผู้มาเยือนหรือคนนอกทะเบียนมาใช้ ดูผู้เยี่ยมเยือนต่อคนในทะเบียนคู่กัน', en: 'Dense means competition, and it can mean visitors or people registered elsewhere use them: read it with the visits per registered person'}},
   PEERS_P.rules['p-many'],
@@ -247,8 +270,8 @@ const DIGITS = {int: 0, d1: 1, d2: 2, pct: 1, spct: 1, spct2: 2, sd1: 1}, SIGNED
 const unitOf = (m, en) => { const unit = en ? m.unitEn : m.unit, said = nameOf(m, en); return m.group === 'retail' || (en ? / per /.test(said) : /ต่อ/.test(said)) ? unit.split(en ? /\s?\bper / : 'ต่อ')[0] : unit; };
 const figText = (m, v, en) => { const k = DIGITS[m.fmt] ?? 0, unit = unitOf(m, en); return `${v < 0 ? '−' : SIGNED.has(m.fmt) ? '+' : ''}${num(Math.abs(v), k)}${unit === '%' ? '%' : unit ? ` ${unit}` : ''}`; };
 const nameOf = (m, en) => { const n = en ? m.short?.en || m.en : m.short?.th || m.th; return m.group === 'retail' ? n.replace(en ? / per 100,000 people$/ : /ต่อคนแสนคน$/, '') : n; };
-/** Figures that never stand in a list of first or last ranks: new vehicles count where the lender registers them, one large company moves the capital, and the change of income has cards of its own. */
-const NEVER = new Set(['cars', 'coCap', 'hhIncChg']);
+/** Figures that never stand in a list of first or last ranks: vehicles count where they are registered, often where the lender is, one large company moves the capital, and the change of income and what is left after spending have cards of their own. */
+const NEVER = new Set(['cars', 'carStock', 'bevShare', 'coCap', 'hhIncChg', 'hhExpShare']);
 const bottomRank = v => v[3] - v[2] - v[4] + 2;                // how many provinces read lower, and one: ties stand together
 function provinceCards(code) {
   const row = figures.provinces[code], name = provinceLabel(code), out = [], context = [];
@@ -269,7 +292,7 @@ function provinceCards(code) {
   const both = [];
   if (up.length) both.push(['prov-up', name, label(`pu:${code}`, said(up, false), said(up, true))]);
   if (down.length) both.push(['prov-down', name, label(`pd:${code}`, said(down, false), said(down, true))]);
-  both.push(...INCOME.cardsOf(code, name));
+  both.push(...INCOME.cardsOf(code, name), ...TIGHT.cardsOf(code, name));
   const leads = provinceLeads(figures, code, {max: 4});
   if (leads.length) context.push(['prov-lead', name, label(`pl:${code}`, leads.map(({m, v}) => `${m.short?.th || m.th} อันดับ ${v[2]}`).join(' · '), leads.map(({m, v}) => `${m.short?.en || m.en} rank ${v[2]}`).join(' · '))]);
   out.push(...both); context.push(...both.map(c => [...c]));
@@ -325,7 +348,7 @@ function districtCards(d) {
     const rule = r.state === 'up' ? upRule : downRule;
     if (rule) out.push([rule, name, round1(Math.abs(r.pct)), months12(r), Math.round(r.base.value), Math.round(r.latest.value)]);
   }
-  out.push(...AHEAD.cardsOf(at, name), ...PEERS.cardsOf(at, name), ...N.cardsOf(d, name), ...priceCards(at, name), ...FLOOD.cardsOf(at, name));
+  out.push(...AHEAD.cardsOf(at, name), ...PEERS.cardsOf(at, name), ...N.cardsOf(d, name), ...priceCards(at, name), ...LIVING.cardsOf(at, name), ...ACCESS.cardsAt(at, name), ...FLOOD.cardsOf(at, name));
   return inOrder(out);
 }
 
@@ -369,7 +392,7 @@ function unitCards(i) {
   if (n > 0 && peers.length >= MIN_PEERS && midPctSorted(n, peers) >= HIGH) out.push(['ctr-high', n, typeLabel(t)]);
   const planned = (members.units[id]?.c || []).filter(c => c[4] === 'planned');
   if (planned.length) out.push(['planned', HERE, planned.length, namesLabel(`pl:${id}`, planned.map(c => [c[1], c[2]]))]);
-  out.push(...FLOOD.cardsOf(`${u.province[i]}/${u.kind[i]}/${u.code[i]}`, HERE));
+  out.push(...LIVING.cardsOf(atOf(i), HERE), ...ACCESS.cardsAt(atOf(i), HERE), ...FLOOD.cardsOf(atOf(i), HERE));
   return inOrder(out);
 }
 
@@ -382,6 +405,9 @@ const provinceOut = new Map([...provinceNames.keys()].sort().map(code => [code, 
   const pick = (rule, k) => [...provinceOut].map(([code, x]) => ({code, c: x.out.find(c => c[0] === rule)})).filter(x => x.c).map(x => ({code: x.code, v: x.c[k]})).sort((a, b) => b.v - a.v).slice(0, MAX_LIST);
   const plus = r => `+${num(r.v, 1)}%`, minus = r => `−${num(r.v, 1)}%`;
   const up = pick('inc-up', 2), down = pick('inc-down', 2), more = pick('p-ahead-up', 2), fewer = pick('p-ahead-down', 2);
+  const market = [...provinceNames.keys()].map(code => ({code, v: figures.provinces[code].hhMkt[0]})).sort((a, b) => b.v - a.v).slice(0, MAX_LIST);
+  const share = r => `${num(100 * r.v / nation.hhMkt, 1)}%`;
+  out.push(['th-market', label('th:mk', market.map(r => `${bare(r.code)[0]} ${num(r.v)} ล้านบาท (${share(r)})`).join(' · '), market.map(r => `${bare(r.code)[1]} ${num(r.v)} million baht (${share(r)})`).join(' · '))]);
   if (up.length) out.push(['th-income-up', list('th:iu', up, plus)]);
   if (down.length) out.push(['th-income-down', list('th:id', down, minus)]);
   if (more.length) out.push(['th-ahead-up', list('th:au', more, plus)]);
@@ -409,7 +435,7 @@ const used = new Set();
 for (const cards of [...Object.values(places), ...Object.values(context)]) for (const c of cards) RULE[c[0]].args.forEach((type, k) => { if (type === 'label') used.add(c[k + 1]); if (type === 'list') for (const x of c[k + 1]) used.add(x[0]); });
 const prior = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
 const builtOn = opt('--built-on') || (prior ? JSON.parse(prior).builtOn : new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10));
-const files = ['data/index.json', 'data/metrics.json', 'data/context/members.json', 'data/context/nearby-proxies.json', 'data/context/flood.json', 'data/context/province-figures.json', 'data/market/index.json', 'data/trend/household-income.json'];
+const files = ['data/index.json', 'data/metrics.json', 'data/context/members.json', 'data/context/nearby-proxies.json', 'data/context/flood.json', 'data/context/ground.json', 'data/context/province-figures.json', 'data/market/index.json', 'data/market/TH.json', 'data/trend/household-income.json', 'data/trend/household-spending.json'];
 const doc = {
   schema: 'citymeter-lens-cards/1',
   builtOn,
@@ -421,10 +447,10 @@ const doc = {
     th: 'แต่ละข้อคือข้อเท็จจริงหนึ่งข้อจากชุดข้อมูลหนึ่งของ CityMETER (ของหน้านี้หรือเดโมอื่น) จัดเข้ามุมมองด้วยเกณฑ์คงที่ที่เขียนไว้ใต้ข้อ · แผงของ อปท. และแขวงรวมข้อของหน่วยเอง ของอำเภอ และของจังหวัด โดยบอกชื่อพื้นที่ในข้อ · ไม่มีคะแนน ไม่มีน้ำหนัก ไม่ใช่ความน่าจะเป็น และไม่นำข้อมาบวกกัน · การจัดเข้ามุมมองเป็นข้อสรุปของ CityMETER (Inference) ไม่ใช่คำตัดสินของแหล่งข้อมูล · ข้อมูลที่ไม่มีไม่ถูกนับเป็นอุปสรรคหรือความเสี่ยง · ไม่พบข้อในมุมมองใดไม่ได้แปลว่าไม่มี',
     en: 'Each card is one fact of one CityMETER dataset (this page’s or another demo’s), filed under a lens by the fixed rule written under it. A unit’s panel puts its own cards, its district’s and its province’s together, and the card names the area. No score, no weight, no probability, and cards are never added up. Filing a fact under a lens is CityMETER’s inference, not the source’s verdict. Missing data is never counted as an obstacle or a risk; a lens without cards does not mean there are none'},
   line: {
-    th: `CityMETER Administrative Area · ชั้นข้อมูลของชีตวิจัย ตัวเลขจังหวัด ชุดอ่านตลาด ทะเบียนราษฎรและประมาณการ น้ำท่วมจากดาวเทียม ถนน รถไฟฟ้า เขตเวนคืน ธุรกิจ และทะเบียนศูนย์การค้า · ไฟล์ ${dayTh(builtOn)} · แหล่ง วันที่ และขอบเขตของแต่ละข้ออยู่ในข้อนั้น`,
-    en: `CityMETER Administrative Area · the research sheet’s layers, the province figures, the market packs, the civil register and its projection, flooding seen by satellite, roads, rail, expropriation, firms and the shopping centre register · file of ${dayEn(builtOn)} · each card carries its own source, date and boundary`},
+    th: `CityMETER Administrative Area · ชั้นข้อมูลของชีตวิจัย ตัวเลขจังหวัด ชุดอ่านตลาด ทะเบียนราษฎรและประมาณการ น้ำท่วมจากดาวเทียม ที่อยู่ของคน ถนนและการเข้าถึงทางถนน รถไฟฟ้า เขตเวนคืน ธุรกิจ และทะเบียนศูนย์การค้า · ไฟล์ ${dayTh(builtOn)} · แหล่ง วันที่ และขอบเขตของแต่ละข้ออยู่ในข้อนั้น`,
+    en: `CityMETER Administrative Area · the research sheet’s layers, the province figures, the market packs, the civil register and its projection, flooding seen by satellite, where people live, roads and access by road, rail, expropriation, firms and the shopping centre register · file of ${dayEn(builtOn)} · each card carries its own source, date and boundary`},
   lenses: LENSES, states: STATES, rules: RULES.filter(r => count[r.id] || Object.values(context).some(c => c.some(x => x[0] === r.id))),
-  nearest: ['flood-seen'],
+  nearest: ['flood-seen', 'live-tight', 'live-spread', 'drive-high', 'drive-low'],
   labels: Object.fromEntries([...used].sort().map(k => [k, labels[k]])),
   places, context,
   counts: {units: index.n, unitsWithCards: Object.keys(places).filter(at => /\/[MS]\//.test(at)).length, districtsWithCards: Object.keys(places).filter(at => at.includes('/D/')).length, provinces: provinceNames.size, cards: Object.values(level).reduce((a, b) => a + b, 0), byLevel: level, byRule: Object.fromEntries(RULES.map(r => [r.id, count[r.id] || 0]))},
