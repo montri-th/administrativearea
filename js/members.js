@@ -77,8 +77,8 @@ export function unitMembersBlock(doc, unitId, province, {pending = false, failed
   return `<section class="li-block mb" aria-labelledby="mb-title">${head}
     <div class="mb-cols">
       <div class="mb-col"><h4 class="mb-sub">${esc(L(`ย่านการค้า ${num(hoods.length)} ย่าน`, `${num(hoods.length)} neighbourhood${hoods.length === 1 ? '' : 's'}`))}</h4>${hoodList}</div>
-      <div class="mb-col"><h4 class="mb-sub">${esc(L(`ศูนย์การค้า คอมมูนิตี้มอลล์ เอาท์เล็ต ${num(centres.length)} แห่ง`, `${num(centres.length)} shopping centre${centres.length === 1 ? '' : 's'}, community malls and outlets`))}</h4>${centreList}${otherLine}</div>
-    </div>
+      <div class="mb-col"><h4 class="mb-sub">${esc(L(`ศูนย์การค้า คอมมูนิตี้มอลล์ เอาท์เล็ต ${num(centres.length)} แห่ง`, `${num(centres.length)} shopping centre${centres.length === 1 ? '' : 's'}, community malls and outlets`))}</h4>${centreList}</div>
+    </div>${otherLine}
     <p class="li-foot">${esc(membersSource(doc))}${esc(sheet)} · ${esc(L(doc.rule.th, doc.rule.en))}</p></section>`;
 }
 
