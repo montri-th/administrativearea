@@ -70,7 +70,7 @@ export function unitMembersBlock(doc, unitId, province, {pending = false, failed
     : `<p class="hint">${esc(L('ไม่มีศูนย์การค้า คอมมูนิตี้มอลล์ หรือเอาท์เล็ตในพื้นที่นี้', 'No shopping centre, community mall or outlet here'))}</p>`;
   const others = Object.entries(counts).filter(([, n]) => n > 0);
   const otherLine = others.length
-    ? `<p class="mb-others">${others.map(([g, n]) => `<span class="mb-count"><b class="data-number">${esc(num(n))}</b> ${esc(groupWord(doc, g))}</span>`).join('<span class="li-sep" aria-hidden="true">·</span>')}</p>`
+    ? `<p class="mb-others">${others.map(([g, n]) => `<span class="mb-count"><b class="data-number">${esc(num(n))}</b> ${esc(groupWord(doc, g))}</span>`).join(' <span class="li-sep" aria-hidden="true">·</span> ')}</p>`
     : '';
   const sheet = Number.isFinite(sheetCount) ? L(` · ชั้น «ศูนย์การค้าและตลาด» ในตารางด้านล่างมาจากชีตวิจัย (ทะเบียนถึง 7 พ.ย. 2569) นับได้ ${num(sheetCount)} แห่ง จึงอาจต่างจากรายชื่อนี้`,
     ` · the layer «shopping centres and markets» in the table below comes from the research sheet (registry to 7 Nov 2026) and counts ${num(sheetCount)}, so it may differ from this list`) : '';
@@ -96,7 +96,7 @@ export function provinceMembersBlock(doc, province, {pending = false, failed = f
       ${tile(p.n, L('ย่านการค้าที่มีขอบ', 'neighbourhoods with an outline'), districtProvinceHref(province), L('เปิดใน Commercial District', 'Open in Commercial District'))}
       ${tile(named, L('ศูนย์การค้า คอมมูนิตี้มอลล์ เอาท์เล็ต', 'shopping centres, community malls, outlets'), shoppingProvinceHref(province), L('เปิดใน Shopping Center', 'Open in Shopping Center'))}
     </ul>
-    ${rest.length ? `<p class="mb-others">${rest.map(([g, n]) => `<span class="mb-count"><b class="data-number">${esc(num(n))}</b> ${esc(groupWord(doc, g))}</span>`).join('<span class="li-sep" aria-hidden="true">·</span>')}</p>` : ''}
+    ${rest.length ? `<p class="mb-others">${rest.map(([g, n]) => `<span class="mb-count"><b class="data-number">${esc(num(n))}</b> ${esc(groupWord(doc, g))}</span>`).join(' <span class="li-sep" aria-hidden="true">·</span> ')}</p>` : ''}
     ${p.planned ? `<p class="hint">${esc(L(`ในจำนวนนี้กำลังจะเปิด ${num(p.planned)} แห่ง`, `${num(p.planned)} of them are planned`))}</p>` : ''}
     <p class="li-foot">${esc(membersSource(doc))} · ${esc(L('แต่ละ อปท. หรือแขวงมีรายชื่อในแผงของหน่วยนั้น', 'Each local government or khwaeng lists them in its own panel'))}</p></section>`;
 }
