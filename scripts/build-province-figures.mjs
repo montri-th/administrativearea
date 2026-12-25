@@ -106,7 +106,8 @@ const lastYear = name => { // the latest year in which every province of the fil
 const Y = {emp: lastYear('employment'), elec: lastYear('electricity-residential'), doc: lastYear('health-doctors'), moves: lastYear('moves'), births: lastYear('births-deaths')};
 const prev = y => String(Number(y) - 1);
 const CO12 = months(END.companies, 12), CO24 = months(END.companies, 24).slice(0, 12);
-const CONDO = ['2020', '2021', '2022', '2023', '2024'];
+// The five latest years the registration file closes (2026 is still open): the department's pages to 2023, its monthly reports since 2024.
+const CONDO = ['2021', '2022', '2023', '2024', '2025'];
 for (const code of CODES) if (!pack(code, 'population').has(END.pop)) throw new Error(`${code}: the population pack has no ${END.pop}`);
 
 const src = id => meta.sources[id]?.name || id;
@@ -196,9 +197,9 @@ const MEASURES = [
     sources: [tsrc('companies')], value: c => pct(sumOf(series('companies', c, 'new'), CO12), sumOf(series('companies', c, 'new'), CO24))},
   {id: 'incYoy', group: G.trend, by: {th: 'กรมส่งเสริมการปกครองท้องถิ่น', en: 'DLA'}, fmt: 'spct', th: 'รายได้ อปท. ในจังหวัด', en: 'Local-government revenue', period: 'ปีงบ 2567 เทียบ 2566', periodEn: 'FY2024 on FY2023', unit: '%', unitEn: '%',
     sources: [tsrc('local-revenue')], value: c => (outside(pdata[c]?.laoIncome) ? 'outside' : pct(series('local-revenue', c).get('2024'), series('local-revenue', c).get('2023')))},
-  {id: 'condo5y', group: G.trend, by: {th: 'กรมที่ดิน', en: 'DOL'}, fmt: 'int', th: 'อาคารชุดจดทะเบียนใหม่ 5 ปี', en: 'Condominiums registered in five years', period: 'ปี 2563–2567', periodEn: '2020–2024', unit: 'แห่ง', unitEn: 'condominiums',
+  {id: 'condo5y', group: G.trend, by: {th: 'กรมที่ดิน', en: 'DOL'}, fmt: 'int', th: 'อาคารชุดจดทะเบียนใหม่ 5 ปี', en: 'Condominiums registered in five years', period: 'ปี 2564–2568', periodEn: '2021–2025', unit: 'แห่ง', unitEn: 'condominiums',
     sources: [tsrc('condo-registrations')], value: c => sumOf(series('condo-registrations', c), CONDO),
-    note: {th: 'การจดทะเบียนอาคารชุดตามหน้าของกรมที่ดิน ไม่ใช่จำนวนห้องหรือโครงการที่เปิดขาย', en: 'Condominium registrations on the Department of Lands’ pages, not units or projects on sale'}},
+    note: {th: 'การจดทะเบียนอาคารชุดตามหน้าและรายงานของกรมที่ดิน ไม่ใช่จำนวนห้องหรือโครงการที่เปิดขาย', en: 'Condominium registrations on the Department of Lands’ pages and reports, not units or projects on sale'}},
 ];
 
 const GROUPS = [

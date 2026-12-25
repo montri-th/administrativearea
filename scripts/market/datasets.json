@@ -1,0 +1,3186 @@
+{
+ "note": "The configuration of the market layer, written by hand (an author’s judgement where it says so): scripts/build-market.py copies it into data/market/index.json.",
+ "datasets": {
+  "condominium": {
+   "th": "คอนโดมิเนียม",
+   "en": "Condominiums",
+   "group": "Land",
+   "mode": "market",
+   "grade": "A",
+   "gradeWhy": {
+    "th": "นับจากบัญชีราคาประเมินห้องชุดของกรมธนารักษ์ทั้งประเทศ หนึ่งรายการคือหนึ่งรหัสในบัญชี โครงการเดียวอาจมีหลายรหัส",
+    "en": "counted from the Treasury Department’s appraisal list of condominium units for the whole country: one record is one id of the list, and a project can have several"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "records",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a20_24",
+     "a25_34",
+     "a35_44"
+    ],
+    "day": [
+     "of",
+     "un",
+     "tr"
+    ],
+    "price": [
+     "cr",
+     "cm",
+     "co",
+     "in"
+    ]
+   },
+   "whoTh": "คนซื้อและเช่าคอนโดส่วนใหญ่เป็นคนวัยทำงานช่วงต้นและนักศึกษา เลือกใกล้ที่ทำงาน มหาวิทยาลัย และรถไฟฟ้า",
+   "whoEn": "Buyers and tenants are mostly young working people and students, choosing by distance to work, university and rail",
+   "hours": null,
+   "hoursBasis": null,
+   "trends": [
+    "condo-registrations",
+    "condo-registrations-month",
+    "population-age-15-59",
+    "moves"
+   ],
+   "spend": [
+    "rent"
+   ],
+   "sourceTh": "บัญชีราคาประเมินห้องชุด กรมธนารักษ์ ผ่าน CityMETER · Condominium",
+   "sourceEn": "Treasury Department appraisal list, through CityMETER · Condominium",
+   "asOf": "2026-12-24",
+   "kinds": {
+    "residential": {
+     "th": "พักอาศัย",
+     "en": "Residential"
+    },
+    "mixed": {
+     "th": "พักอาศัยและการค้า",
+     "en": "Residential and commercial"
+    },
+    "resort": {
+     "th": "ตากอากาศ",
+     "en": "Resort"
+    },
+    "nonresidential": {
+     "th": "ไม่ใช่ที่พักอาศัย",
+     "en": "Non-residential"
+    }
+   }
+  },
+  "hotel": {
+   "th": "โรงแรมและที่พัก",
+   "en": "Hotels and lodging",
+   "group": "Land",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "รวมทะเบียนที่พักของ ททท. กับชุดข้อมูลโรงแรมของ CityMETER ทั่วประเทศ แต่ไม่ใช่ทะเบียนใบอนุญาต และไม่ได้ตรวจว่ายังเปิดอยู่",
+    "en": "the Tourism Authority’s accommodation register and CityMETER’s hotel data across the country; not the licence register, and not checked for operation today"
+   },
+   "unitTh": "แห่ง",
+   "unitEn": "places",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [],
+    "day": [
+     "vi",
+     "tp",
+     "of",
+     "un",
+     "op"
+    ],
+    "price": [
+     "ht",
+     "re",
+     "lx"
+    ]
+   },
+   "whoTh": "ผู้เข้าพักมาจากนอกพื้นที่ จึงอ่านจากแหล่งท่องเที่ยว จำนวนผู้มาเยือน งานและสถานศึกษาในย่าน ไม่ใช่จากคนที่อยู่ประจำ",
+   "whoEn": "Guests come from elsewhere, so read tourist places, visitors, work and study nearby rather than residents",
+   "hours": {
+    "weekday": "111111233322224443333322",
+    "weekend": "111111233332224444433322"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "visitors",
+    "visitors-year",
+    "condo-registrations"
+   ],
+   "spend": [],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-08",
+   "kinds": {
+    "hotel": {
+     "th": "โรงแรม",
+     "en": "Hotels"
+    },
+    "resort": {
+     "th": "รีสอร์ต",
+     "en": "Resorts"
+    },
+    "guesthouse": {
+     "th": "เกสต์เฮาส์",
+     "en": "Guesthouses"
+    },
+    "apartment": {
+     "th": "อพาร์ตเมนต์",
+     "en": "Apartments"
+    },
+    "homestay": {
+     "th": "โฮมสเตย์",
+     "en": "Homestays"
+    },
+    "bungalow": {
+     "th": "บังกะโล",
+     "en": "Bungalows"
+    }
+   }
+  },
+  "housingestate": {
+   "th": "หมู่บ้านจัดสรร",
+   "en": "Housing estates",
+   "group": "Land",
+   "mode": "market",
+   "grade": "A",
+   "gradeWhy": {
+    "th": "นับจากรายการจัดสรรที่ดินบนเว็บไซต์กรมที่ดินทั้งประเทศ หนึ่งรายการคือหนึ่งใบอนุญาตจัดสรร ไม่ใช่หนึ่งหมู่บ้าน",
+    "en": "counted from the Department of Lands’ land-allocation records for the whole country: one record is one allocation permit, not one village"
+   },
+   "unitTh": "รายการจัดสรร",
+   "unitEn": "allocation records",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a0_4",
+     "a5_9",
+     "a10_14",
+     "a25_34",
+     "a35_44"
+    ],
+    "day": [
+     "st",
+     "fw",
+     "of"
+    ],
+    "price": [
+     "he",
+     "cm",
+     "ps",
+     "in"
+    ]
+   },
+   "whoTh": "ผู้อยู่คือครอบครัวที่กำลังขยาย ต้องการโรงเรียน ซูเปอร์มาร์เก็ต และทางออกสู่ถนนใหญ่",
+   "whoEn": "Residents are growing families who need schools, a supermarket and a way to the main road",
+   "hours": null,
+   "hoursBasis": null,
+   "trends": [
+    "population",
+    "births-deaths",
+    "moves",
+    "vehicles-new"
+   ],
+   "spend": [
+    "rent_imputed"
+   ],
+   "sourceTh": "รายการจัดสรรที่ดิน กรมที่ดิน ผ่าน CityMETER · Housing Estate",
+   "sourceEn": "Department of Lands allocation records, through CityMETER · Housing Estate",
+   "asOf": "2026-11-18",
+   "kinds": {}
+  },
+  "industrialestate": {
+   "th": "นิคมอุตสาหกรรม",
+   "en": "Industrial estates",
+   "group": "Land",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "รวมนิคมของการนิคมอุตสาหกรรม 84 แห่งกับสวนและเขตอุตสาหกรรมเอกชนที่เก็บได้ 22 แห่ง รายชื่อเอกชนยังไม่ครบ",
+    "en": "the 84 estates of the Industrial Estate Authority and 22 private parks and zones collected so far; the private list is not complete"
+   },
+   "unitTh": "แห่ง",
+   "unitEn": "estates",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a20_24",
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "fw"
+    ],
+    "price": []
+   },
+   "whoTh": "ผู้ใช้คือโรงงานและคนงานของโรงงาน ธุรกิจรอบนิคมจึงอ่านจากจำนวนคนงานและเวลาเข้าออกกะ",
+   "whoEn": "The users are factories and their workers, so businesses around an estate read worker numbers and shift times",
+   "hours": null,
+   "hoursBasis": null,
+   "trends": [
+    "employment",
+    "electricity-business",
+    "companies"
+   ],
+   "spend": [],
+   "sourceTh": "ทะเบียนวิจัย CityMETER จากรายชื่อของ กนอ.",
+   "sourceEn": "CityMETER research register from the Industrial Estate Authority’s list",
+   "asOf": "2026-10-26",
+   "kinds": {
+    "estate": {
+     "th": "นิคมอุตสาหกรรม",
+     "en": "Industrial estates"
+    },
+    "park": {
+     "th": "สวนอุตสาหกรรม",
+     "en": "Industrial parks"
+    },
+    "zone": {
+     "th": "เขตอุตสาหกรรม",
+     "en": "Industrial zones"
+    }
+   }
+  },
+  "landexpropriation": {
+   "th": "เขตเวนคืนที่ดิน",
+   "en": "Land expropriation",
+   "group": "Land",
+   "mode": "base",
+   "grade": "A",
+   "gradeWhy": {
+    "th": "นับจากพระราชกฤษฎีกากำหนดเขตเวนคืนในราชกิจจานุเบกษา 1,817 ฉบับ เป็นเขตสำรวจ ไม่ใช่ที่ดินที่ถูกเวนคืนแล้ว",
+    "en": "counted from 1,817 expropriation decrees in the Royal Gazette: survey zones, not land already taken"
+   },
+   "unitTh": "ฉบับ",
+   "unitEn": "decrees",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [],
+    "day": [],
+    "price": []
+   },
+   "whoTh": "ใช้ดูว่าพื้นที่อยู่ในแนวโครงการของรัฐหรือไม่ ไม่ใช่ตลาดของธุรกิจใด",
+   "whoEn": "Read it to see whether a state project line crosses an area; it is no market of its own",
+   "hours": null,
+   "hoursBasis": null,
+   "trends": [],
+   "spend": [],
+   "sourceTh": "ราชกิจจานุเบกษา ผ่าน CityMETER · Land Expropriation",
+   "sourceEn": "Royal Gazette, through CityMETER · Land Expropriation",
+   "asOf": "2026-12-19",
+   "kinds": {
+    "within": {
+     "th": "พ.ร.ฎ. ยังไม่ครบอายุ",
+     "en": "Decree still in its term"
+    },
+    "past": {
+     "th": "พ.ร.ฎ. ครบอายุแล้ว",
+     "en": "Decree past its term"
+    }
+   }
+  },
+  "office": {
+   "th": "สำนักงาน",
+   "en": "Offices",
+   "group": "Land",
+   "mode": "market",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "ทะเบียนวิจัยจากหน้าเว็บของอาคาร นายหน้า และข้อมูลเดิมของ CityMETER ส่วนใหญ่อยู่ในกรุงเทพฯ ไม่มีรายชื่อกลางให้เทียบ",
+    "en": "a research list from building pages, brokers and CityMETER’s earlier data, mostly in Bangkok, with no national list to measure it against"
+   },
+   "unitTh": "แห่ง",
+   "unitEn": "offices",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "of",
+     "tr"
+    ],
+    "price": [
+     "or",
+     "re",
+     "co"
+    ]
+   },
+   "whoTh": "ผู้ใช้คือบริษัทและพนักงาน ร้านรอบอาคารขายได้ช่วงพักเที่ยงและหลังเลิกงานวันธรรมดา",
+   "whoEn": "The users are companies and their staff; shops around trade at lunch and after work on weekdays",
+   "hours": {
+    "weekday": "000000001344433310000000",
+    "weekend": "000000000000000000000000"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "companies",
+    "companies-capital",
+    "employment"
+   ],
+   "spend": [],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-20",
+   "kinds": {
+    "rental": {
+     "th": "สำนักงานให้เช่า",
+     "en": "Rental offices"
+    },
+    "workspace": {
+     "th": "พื้นที่ทำงานแบบบริการ",
+     "en": "Managed workspaces"
+    },
+    "organization": {
+     "th": "สำนักงานขององค์กร",
+     "en": "Offices of organisations"
+    }
+   }
+  },
+  "shophouserent": {
+   "th": "อาคารพาณิชย์ให้เช่า",
+   "en": "Shophouses for rent",
+   "group": "Land",
+   "mode": "market",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "ประกาศที่ทีมวิจัยเก็บได้ไม่กี่สิบรายการในบางจังหวัด ยังไม่ใช่ภาพของตลาด",
+    "en": "a few dozen listings collected in some provinces: not yet a picture of the market"
+   },
+   "unitTh": "ประกาศ",
+   "unitEn": "listings",
+   "reachM": [
+    300,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "of",
+     "fw",
+     "st"
+    ],
+    "price": [
+     "re",
+     "co"
+    ]
+   },
+   "whoTh": "ผู้สนใจคือคนที่จะเปิดร้านหรือสำนักงานเล็ก ดูคนเดินผ่านหน้าตึก ที่จอดรถ และร้านรอบข้าง",
+   "whoEn": "People opening a shop or a small office, who look at passers-by, parking and the shops next door",
+   "hours": null,
+   "hoursBasis": null,
+   "trends": [
+    "companies",
+    "population"
+   ],
+   "spend": [],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-12-19",
+   "kinds": {}
+  },
+  "shophousesale": {
+   "th": "อาคารพาณิชย์ขาย",
+   "en": "Shophouses for sale",
+   "group": "Land",
+   "mode": "market",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "ประกาศที่ทีมวิจัยเก็บได้ไม่กี่สิบรายการในบางจังหวัด ยังไม่ใช่ภาพของตลาด",
+    "en": "a few dozen listings collected in some provinces: not yet a picture of the market"
+   },
+   "unitTh": "ประกาศ",
+   "unitEn": "listings",
+   "reachM": [
+    300,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "of",
+     "fw",
+     "st"
+    ],
+    "price": [
+     "re",
+     "co"
+    ]
+   },
+   "whoTh": "ผู้สนใจคือคนที่จะเปิดร้านหรือสำนักงานเล็ก ดูคนเดินผ่านหน้าตึก ที่จอดรถ และร้านรอบข้าง",
+   "whoEn": "People opening a shop or a small office, who look at passers-by, parking and the shops next door",
+   "hours": null,
+   "hoursBasis": null,
+   "trends": [
+    "companies",
+    "population"
+   ],
+   "spend": [],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-12-19",
+   "kinds": {}
+  },
+  "shoppingcenter": {
+   "th": "ศูนย์การค้าและตลาด",
+   "en": "Shopping centres and markets",
+   "group": "Land",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "ศูนย์การค้า คอมมูนิตี้มอลล์ และไฮเปอร์มาร์เก็ตมาจากเครือผู้ประกอบการครบทั้งเครือ ส่วนตลาดและปั๊มน้ำมันมาจากรายชื่อที่ยังไม่ได้ตรวจหน้างาน",
+    "en": "malls, community malls and hypermarkets come from the operators’ whole networks; markets and fuel stations from lists not yet verified on site"
+   },
+   "unitTh": "แห่ง",
+   "unitEn": "venues",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a15_19",
+     "a20_24",
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "st",
+     "un",
+     "of",
+     "rm",
+     "vi"
+    ],
+    "price": [
+     "re",
+     "co",
+     "lx",
+     "sm",
+     "in"
+    ]
+   },
+   "whoTh": "คนมาศูนย์เพื่อซื้อของ กินข้าว และพาครอบครัวมาเดิน คนอยู่รอบศูนย์และคนทำงานใกล้เคียงคือฐานประจำ",
+   "whoEn": "People come to shop, eat and bring the family; residents and workers around are the regular base",
+   "hours": {
+    "weekday": "000000000012333234443210",
+    "weekend": "000000000013444444443210"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population",
+    "visitors",
+    "vehicles-new",
+    "companies"
+   ],
+   "spend": [],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-12-14",
+   "kinds": {
+    "mall": {
+     "th": "ศูนย์การค้า",
+     "en": "Shopping malls"
+    },
+    "community": {
+     "th": "คอมมูนิตี้มอลล์",
+     "en": "Community malls"
+    },
+    "market": {
+     "th": "ตลาด",
+     "en": "Markets"
+    },
+    "hoststore": {
+     "th": "ไฮเปอร์มาร์เก็ตและซูเปอร์มาร์เก็ตที่มีร้านเช่า",
+     "en": "Hypermarkets and supermarkets with shops to let"
+    },
+    "fuel": {
+     "th": "สถานีบริการน้ำมันและจุดพักรถ",
+     "en": "Fuel stations and rest stops"
+    },
+    "outlet": {
+     "th": "เอาท์เล็ต",
+     "en": "Outlets"
+    }
+   }
+  },
+  "administrativearea": {
+   "th": "อปท. และแขวง",
+   "en": "Local administrative areas",
+   "group": "Location",
+   "mode": "base",
+   "grade": "A",
+   "gradeWhy": {
+    "th": "หน่วยปกครองท้องถิ่นและแขวงตามทะเบียนราชการ",
+    "en": "local governments and khwaeng as the official registers list them"
+   },
+   "unitTh": "แห่ง",
+   "unitEn": "units",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [],
+    "day": [],
+    "price": []
+   },
+   "whoTh": "ใช้เป็นกรอบพื้นที่ ไม่ใช่ตลาดของธุรกิจ",
+   "whoEn": "a frame of areas, not a market",
+   "hours": null,
+   "hoursBasis": null,
+   "trends": [],
+   "spend": [],
+   "sourceTh": "CityMETER · Administrative Area",
+   "sourceEn": "CityMETER · Administrative Area",
+   "asOf": "2026-12-02",
+   "kinds": {
+    "city": {
+     "th": "เทศบาลนคร",
+     "en": "City municipalities"
+    },
+    "town": {
+     "th": "เทศบาลเมือง",
+     "en": "Town municipalities"
+    },
+    "subdistrict-municipality": {
+     "th": "เทศบาลตำบล",
+     "en": "Subdistrict municipalities"
+    },
+    "sao": {
+     "th": "อบต.",
+     "en": "Subdistrict administrative organisations"
+    },
+    "khwaeng": {
+     "th": "แขวง",
+     "en": "Khwaeng"
+    }
+   }
+  },
+  "apparel": {
+   "th": "ร้านเสื้อผ้า",
+   "en": "Apparel stores",
+   "group": "Location",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "รวมสาขาจากตัวค้นหาสาขาของแบรนด์ที่เก็บได้ 112 แบรนด์ใน 74 จังหวัด ร้านอิสระที่ไม่มีหน้าเว็บสาขายังไม่อยู่ในรายชื่อ",
+    "en": "built from the store locators of the brands collected (112 brands in 74 provinces); independent shops without a branch page are not listed"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    300,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a15_19",
+     "a20_24",
+     "a25_34",
+     "a35_44",
+     "f15_59"
+    ],
+    "day": [
+     "un",
+     "of",
+     "rm"
+    ],
+    "price": [
+     "re",
+     "co",
+     "lx",
+     "in"
+    ]
+   },
+   "whoTh": "ลูกค้าหลักคือวัยรุ่นถึงวัยทำงาน ซื้อเมื่อมาเดินศูนย์การค้า ย่านนักท่องเที่ยวช่วยเพิ่มยอด",
+   "whoEn": "Teenagers to working-age people, buying when they visit a mall; tourist areas add to it",
+   "hours": {
+    "weekday": "000000000012333234443210",
+    "weekend": "000000000013444444443210"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-15-59",
+    "visitors"
+   ],
+   "spend": [
+    "apparel"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-07",
+   "kinds": {
+    "casual": {
+     "th": "เสื้อผ้าลำลอง",
+     "en": "Casual wear"
+    },
+    "fashion": {
+     "th": "แฟชั่น",
+     "en": "Fashion"
+    },
+    "lingerie": {
+     "th": "ชุดชั้นใน",
+     "en": "Lingerie"
+    },
+    "sport": {
+     "th": "เสื้อผ้าและรองเท้ากีฬา",
+     "en": "Sportswear"
+    },
+    "accessories": {
+     "th": "เครื่องประดับและกระเป๋า",
+     "en": "Accessories"
+    }
+   }
+  },
+  "bank": {
+   "th": "ธนาคาร",
+   "en": "Banks",
+   "group": "Location",
+   "mode": "market",
+   "grade": "A",
+   "gradeWhy": {
+    "th": "สาขาธนาคารพาณิชย์มาจากทะเบียนสาขาปัจจุบันของธนาคารแห่งประเทศไทย ธนาคารรัฐมาจากตัวค้นหาสาขาของธนาคารเอง",
+    "en": "commercial-bank branches come from the Bank of Thailand’s current branch register, state banks from their own branch finders"
+   },
+   "unitTh": "สาขา",
+   "unitEn": "branches",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a25_34",
+     "a35_44",
+     "a45_59",
+     "a60_69"
+    ],
+    "day": [
+     "of",
+     "fw",
+     "rm"
+    ],
+    "price": [
+     "or",
+     "co",
+     "re"
+    ]
+   },
+   "whoTh": "คนที่ยังมาสาขาคือเจ้าของกิจการ คนทำงานที่ต้องทำธุรกรรมซึ่งแอปทำไม่ได้ และผู้สูงอายุ",
+   "whoEn": "People who still come to a branch: business owners, workers with business an app cannot do, and older people",
+   "hours": {
+    "weekday": "000000001344433310000000",
+    "weekend": "000000000001222222210000"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "companies",
+    "employment",
+    "population-age-60-plus"
+   ],
+   "spend": [],
+   "sourceTh": "ทะเบียนสาขา ธนาคารแห่งประเทศไทย และตัวค้นหาสาขาของธนาคาร ผ่าน CityMETER · Bank",
+   "sourceEn": "Bank of Thailand branch register and the banks’ own finders, through CityMETER · Bank",
+   "asOf": "2026-10-22",
+   "kinds": {
+    "commercial": {
+     "th": "ธนาคารพาณิชย์",
+     "en": "Commercial banks"
+    },
+    "gsb": {
+     "th": "ออมสิน",
+     "en": "Government Savings Bank"
+    },
+    "baac": {
+     "th": "ธ.ก.ส.",
+     "en": "BAAC"
+    },
+    "ghb": {
+     "th": "ธอส.",
+     "en": "Government Housing Bank"
+    },
+    "other_state": {
+     "th": "ธนาคารรัฐอื่น",
+     "en": "Other state banks"
+    }
+   }
+  },
+  "beautyclinic": {
+   "th": "คลินิกความงาม",
+   "en": "Beauty clinics",
+   "group": "Location",
+   "mode": "market",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "รวมสาขาจากรายชื่อของแบรนด์คลินิก 139 แบรนด์ คลินิกอิสระซึ่งเป็นส่วนใหญ่ของตลาดยังไม่อยู่ในรายชื่อ",
+    "en": "branches from the lists of 139 clinic brands; independent clinics, most of the market, are not listed"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a20_24",
+     "a25_34",
+     "a35_44",
+     "a45_59",
+     "f15_59"
+    ],
+    "day": [
+     "of",
+     "un"
+    ],
+    "price": [
+     "co",
+     "re",
+     "lx",
+     "in"
+    ]
+   },
+   "whoTh": "ลูกค้าคือผู้หญิงวัยทำงานที่มีรายได้ประจำ เลือกคลินิกใกล้ที่ทำงานหรือในศูนย์ที่ไปประจำ",
+   "whoEn": "Working women with a steady income, choosing a clinic near work or in the mall they use",
+   "hours": {
+    "weekday": "000000000123333333432100",
+    "weekend": "000000000134444444432100"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-female-15-59"
+   ],
+   "spend": [
+    "personal_services"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-08",
+   "kinds": {
+    "mall": {
+     "th": "ในศูนย์การค้า",
+     "en": "In shopping centres"
+    },
+    "office": {
+     "th": "ในอาคารสำนักงาน",
+     "en": "In office buildings"
+    },
+    "standalone": {
+     "th": "ร้านเดี่ยว",
+     "en": "Standalone"
+    }
+   }
+  },
+  "beautystores": {
+   "th": "ร้านความงาม",
+   "en": "Beauty stores",
+   "group": "Location",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "รวมจุดขายจากตัวค้นหาสาขาของแบรนด์เองครบทุกจังหวัด แต่ร้านอิสระส่วนใหญ่ยังไม่อยู่ในรายชื่อ",
+    "en": "built from the brands’ own store locators in every province; most independent shops are not listed"
+   },
+   "unitTh": "จุดขาย",
+   "unitEn": "points of sale",
+   "reachM": [
+    300,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a15_19",
+     "a20_24",
+     "a25_34",
+     "a35_44",
+     "f15_59"
+    ],
+    "day": [
+     "un",
+     "st",
+     "of",
+     "rm"
+    ],
+    "price": [
+     "re",
+     "co",
+     "lx",
+     "ps"
+    ]
+   },
+   "whoTh": "ลูกค้าหลักคือผู้หญิงวัยเรียนถึงวัยทำงาน ซื้อระหว่างเดินห้างหรือระหว่างทาง ย่านนักท่องเที่ยวเพิ่มแรงซื้ออีกชั้น",
+   "whoEn": "Women from school age to working age, buying while in a mall or on the way; tourist areas add another layer",
+   "hours": {
+    "weekday": "000000000012333234443210",
+    "weekend": "000000000013444444443210"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-female-15-59",
+    "visitors"
+   ],
+   "spend": [
+    "personal"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-03",
+   "kinds": {
+    "drugstore": {
+     "th": "ร้านสุขภาพและความงาม",
+     "en": "Health and beauty stores"
+    },
+    "thai": {
+     "th": "แบรนด์ไทย",
+     "en": "Thai brands"
+    },
+    "prestige": {
+     "th": "แบรนด์พรีเมียม",
+     "en": "Prestige brands"
+    },
+    "multibrand": {
+     "th": "ร้านหลายแบรนด์",
+     "en": "Multi-brand stores"
+    },
+    "other": {
+     "th": "แบรนด์อื่น",
+     "en": "Other brands"
+    }
+   }
+  },
+  "camera": {
+   "th": "ร้านกล้อง",
+   "en": "Camera shops",
+   "group": "Location",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "รวมสาขาของร้านกล้อง 40 ป้ายจากตัวค้นหาสาขาของร้านเอง เกือบทั้งหมดอยู่ในศูนย์การค้า",
+    "en": "the outlets of 40 camera-shop banners from their own store locators, nearly all in malls"
+   },
+   "unitTh": "สาขา",
+   "unitEn": "outlets",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a20_24",
+     "a25_34",
+     "a35_44"
+    ],
+    "day": [
+     "un",
+     "rm",
+     "vi"
+    ],
+    "price": [
+     "lx",
+     "co",
+     "re"
+    ]
+   },
+   "whoTh": "ลูกค้าคือคนวัยทำงานที่ถ่ายภาพเป็นงานอดิเรกและนักท่องเที่ยว จึงอยู่ในศูนย์ใหญ่ของเมืองหลัก",
+   "whoEn": "Working-age hobbyists and tourists, so shops sit in the big malls of the main cities",
+   "hours": {
+    "weekday": "000000000012333234443210",
+    "weekend": "000000000013444444443210"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "visitors"
+   ],
+   "spend": [
+    "recreation_equipment"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-10-23",
+   "kinds": {
+    "multibrand_camera": {
+     "th": "กล้องหลายแบรนด์",
+     "en": "Multi-brand camera shops"
+    },
+    "manufacturer_brand_store": {
+     "th": "ร้านของแบรนด์ผู้ผลิต",
+     "en": "Manufacturers’ stores"
+    },
+    "used_film_specialist": {
+     "th": "กล้องมือสองและฟิล์ม",
+     "en": "Used and film cameras"
+    }
+   }
+  },
+  "carservice": {
+   "th": "ศูนย์บริการรถ",
+   "en": "Car services",
+   "group": "Location",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "รวมสาขาจากตัวค้นหาสาขาของแบรนด์ที่เก็บได้ 107 แบรนด์ครบ 77 จังหวัด ทั้งศูนย์บริการและร้านตัวแทนยาง ฟิล์ม น้ำมันเครื่อง ร้านอิสระที่ไม่มีหน้าเว็บสาขายังไม่อยู่ในรายชื่อ",
+    "en": "built from the store locators of the brands collected (107 brands in all 77 provinces: service centres and dealers of tyres, film and oil); independent shops without a branch page are not listed"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "fw",
+     "of"
+    ],
+    "price": [
+     "he",
+     "in"
+    ]
+   },
+   "whoTh": "ลูกค้าคือเจ้าของรถในรัศมีขับไม่ไกล บ้านจัดสรรและย่านคนทำงานที่ใช้รถทุกวันคือฐานหลัก",
+   "whoEn": "Car owners within a short drive; housing estates and commuter areas are the base",
+   "hours": {
+    "weekday": "000000001233333333332100",
+    "weekend": "000000001233333333332100"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "vehicles-new",
+    "vehicles-new-all"
+   ],
+   "spend": [
+    "vehicle_upkeep"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-08",
+   "kinds": {
+    "tyre": {
+     "th": "ยางและช่วงล่าง",
+     "en": "Tyres and suspension"
+    },
+    "film": {
+     "th": "ฟิล์มและเคลือบสี",
+     "en": "Window film and coating"
+    },
+    "maintenance": {
+     "th": "ซ่อมบำรุงและน้ำมันเครื่อง",
+     "en": "Maintenance and oil"
+    },
+    "wash": {
+     "th": "ล้างรถและดูแลสี",
+     "en": "Car wash and detailing"
+    }
+   }
+  },
+  "cinematheatre": {
+   "th": "โรงหนังและโรงละคร",
+   "en": "Cinemas and theatres",
+   "group": "Location",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "โรงภาพยนตร์ของเครือใหญ่มาจากหน้าเว็บของเครือครบทุกสาขา โรงอิสระและโรงละครเก็บได้บางส่วน",
+    "en": "cinemas of the large chains come from the chains’ own pages in full; independents and theatres only in part"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a15_19",
+     "a20_24",
+     "a25_34"
+    ],
+    "day": [
+     "un",
+     "st"
+    ],
+    "price": [
+     "re",
+     "co"
+    ]
+   },
+   "whoTh": "ผู้ชมหลักคือวัยรุ่นและคนวัยทำงานช่วงต้น มาช่วงเย็นและวันหยุด มักอยู่ในศูนย์การค้า",
+   "whoEn": "Teenagers and young adults, in the evening and at weekends, usually inside a mall",
+   "hours": {
+    "weekday": "000000000001223334444320",
+    "weekend": "000000000012344444444320"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-15-59"
+   ],
+   "spend": [
+    "admission"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-13",
+   "kinds": {
+    "chain": {
+     "th": "โรงหนังเครือใหญ่",
+     "en": "Cinema chains"
+    },
+    "regional": {
+     "th": "โรงหนังภูมิภาค",
+     "en": "Regional cinemas"
+    },
+    "independent": {
+     "th": "โรงหนังอิสระ",
+     "en": "Independent cinemas"
+    },
+    "theatre": {
+     "th": "โรงละคร",
+     "en": "Theatres"
+    }
+   }
+  },
+  "commercialdistrict": {
+   "th": "ย่านการค้า",
+   "en": "Commercial districts",
+   "group": "Location",
+   "mode": "base",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "ทะเบียนย่านกลางของ CityMETER ยังเพิ่มและปรับขอบอยู่ ชื่อย่านส่วนใหญ่ยังรอยืนยันกับคนพื้นที่",
+    "en": "CityMETER’s neighbourhood register is still growing and its outlines are being revised; most names await local confirmation"
+   },
+   "unitTh": "ย่าน",
+   "unitEn": "neighbourhoods",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [],
+    "day": [],
+    "price": []
+   },
+   "whoTh": "ใช้อ่านย่านการค้าเป็นหน่วย ไม่ใช่ธุรกิจประเภทหนึ่ง",
+   "whoEn": "read as a unit of place, not a kind of business",
+   "hours": null,
+   "hoursBasis": null,
+   "trends": [],
+   "spend": [],
+   "sourceTh": "CityMETER · Commercial District",
+   "sourceEn": "CityMETER · Commercial District",
+   "asOf": "2026-11-29",
+   "kinds": {}
+  },
+  "company": {
+   "th": "บริษัทและสาขา",
+   "en": "Companies",
+   "group": "Location",
+   "mode": "market",
+   "grade": "A",
+   "gradeWhy": {
+    "th": "นับจากทะเบียนนิติบุคคลของกรมพัฒนาธุรกิจการค้าและทะเบียนสถานประกอบการภาษีมูลค่าเพิ่ม ทั้งสำนักงานใหญ่และสาขา",
+    "en": "counted from the Department of Business Development’s register of juristic persons and the VAT establishment register: head offices and branches"
+   },
+   "unitTh": "แห่ง",
+   "unitEn": "establishments",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "of",
+     "fw"
+    ],
+    "price": [
+     "or",
+     "co",
+     "in"
+    ]
+   },
+   "whoTh": "ใช้ดูว่าพื้นที่มีกิจการมากน้อยแค่ไหน ซึ่งบอกจำนวนคนทำงานและคู่ค้าในย่าน",
+   "whoEn": "Read how many businesses an area holds, a sign of the workers and trading partners around",
+   "hours": null,
+   "hoursBasis": null,
+   "trends": [
+    "companies",
+    "companies-capital",
+    "employment"
+   ],
+   "spend": [],
+   "sourceTh": "ทะเบียนนิติบุคคล กรมพัฒนาธุรกิจการค้า ผ่าน CityMETER · Company",
+   "sourceEn": "DBD register of juristic persons, through CityMETER · Company",
+   "asOf": "2026-11-13",
+   "kinds": {}
+  },
+  "factory": {
+   "th": "โรงงาน",
+   "en": "Factories",
+   "group": "Location",
+   "mode": "market",
+   "grade": "A",
+   "gradeWhy": {
+    "th": "นับจากทะเบียนโรงงานของกรมโรงงานอุตสาหกรรมทั้งประเทศ ไม่รวมโรงงานในนิคมของการนิคมอุตสาหกรรม",
+    "en": "counted from the Department of Industrial Works’ factory register for the whole country, without the factories inside the Industrial Estate Authority’s estates"
+   },
+   "unitTh": "ทะเบียน",
+   "unitEn": "registrations",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a20_24",
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "fw"
+    ],
+    "price": []
+   },
+   "whoTh": "คนงานโรงงานคือลูกค้าของร้านอาหาร ร้านสะดวกซื้อ ร้านทอง และธนาคารรอบโรงงาน โดยเฉพาะหลังเลิกกะและวันเงินออก",
+   "whoEn": "Factory workers buy from the eateries, convenience stores, gold shops and banks around, most after a shift and on pay day",
+   "hours": null,
+   "hoursBasis": null,
+   "trends": [
+    "employment",
+    "electricity-business"
+   ],
+   "spend": [],
+   "sourceTh": "ทะเบียนโรงงาน กรมโรงงานอุตสาหกรรม ผ่าน CityMETER · Factory",
+   "sourceEn": "DIW factory register, through CityMETER · Factory",
+   "asOf": "2026-10-01",
+   "kinds": {
+    "food": {
+     "th": "อาหารและเครื่องดื่ม",
+     "en": "Food and beverages"
+    },
+    "electrical": {
+     "th": "ไฟฟ้าและอิเล็กทรอนิกส์",
+     "en": "Electrical and electronics"
+    },
+    "vehicle": {
+     "th": "ยานพาหนะ",
+     "en": "Vehicles"
+    },
+    "textile": {
+     "th": "สิ่งทอ",
+     "en": "Textiles"
+    },
+    "metal": {
+     "th": "โลหะ",
+     "en": "Metal"
+    },
+    "polymer": {
+     "th": "พลาสติกและยาง",
+     "en": "Plastics and rubber"
+    }
+   }
+  },
+  "fitness": {
+   "th": "ฟิตเนส",
+   "en": "Fitness",
+   "group": "Location",
+   "mode": "market",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "ทะเบียนวิจัยมี 384 รายการใน 25 จังหวัด เน้นเครือและสตูดิโอที่มีหน้าเว็บ ยิมท้องถิ่นส่วนใหญ่ยังไม่อยู่",
+    "en": "a research list of 384 rows in 25 provinces, mostly chains and studios with a web page; most local gyms are missing"
+   },
+   "unitTh": "สาขา",
+   "unitEn": "branches",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a20_24",
+     "a25_34",
+     "a35_44"
+    ],
+    "day": [
+     "of",
+     "un"
+    ],
+    "price": [
+     "co",
+     "re",
+     "or",
+     "in"
+    ]
+   },
+   "whoTh": "สมาชิกคือคนวัยทำงานที่อยู่หรือทำงานใกล้ มาก่อนเข้างาน พักเที่ยง และหลังเลิกงาน",
+   "whoEn": "Members are working-age people living or working near, coming before work, at lunch and after work",
+   "hours": {
+    "weekday": "000001332111122134443100",
+    "weekend": "000000123332222233321000"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-15-59"
+   ],
+   "spend": [
+    "admission"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-10-26",
+   "kinds": {
+    "gym": {
+     "th": "ยิมและฟิตเนส",
+     "en": "Gyms"
+    },
+    "studio": {
+     "th": "สตูดิโอเฉพาะทาง",
+     "en": "Studios",
+     "of": [
+      "training",
+      "pilates",
+      "boutique",
+      "yoga",
+      "combat",
+      "climb",
+      "ems",
+      "special"
+     ]
+    }
+   }
+  },
+  "furniture": {
+   "th": "เฟอร์นิเจอร์และของแต่งบ้าน",
+   "en": "Furniture and DIY",
+   "group": "Location",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "รวมสาขาจากตัวค้นหาสาขาของแบรนด์ที่เก็บได้ 95 แบรนด์ครบ 77 จังหวัด ร้านอิสระที่ไม่มีหน้าเว็บสาขายังไม่อยู่ในรายชื่อ",
+    "en": "built from the store locators of the brands collected (95 brands in all 77 provinces); independent shops without a branch page are not listed"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    3000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [],
+    "price": [
+     "he",
+     "cr",
+     "cm",
+     "in"
+    ]
+   },
+   "whoTh": "ลูกค้าคือคนที่เพิ่งซื้อหรือปรับปรุงบ้าน จึงตามบ้านจัดสรรและคอนโดใหม่ มากกว่าตามคนเดินผ่าน",
+   "whoEn": "People who have just bought or are doing up a home, so demand follows new estates and condominiums, not passers-by",
+   "hours": {
+    "weekday": "000000001223333333332100",
+    "weekend": "000000001234444444432100"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "condo-registrations",
+    "moves",
+    "electricity-residential"
+   ],
+   "spend": [
+    "furniture",
+    "home_repair"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-12-20",
+   "kinds": {
+    "diy": {
+     "th": "วัสดุและของใช้ในบ้าน",
+     "en": "DIY and household"
+    },
+    "furniture": {
+     "th": "เฟอร์นิเจอร์",
+     "en": "Furniture"
+    },
+    "kitchen": {
+     "th": "เครื่องครัว",
+     "en": "Kitchenware"
+    },
+    "office": {
+     "th": "เฟอร์นิเจอร์สำนักงาน",
+     "en": "Office furniture"
+    }
+   }
+  },
+  "goldshops": {
+   "th": "ร้านทอง",
+   "en": "Gold shops",
+   "group": "Location",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "รวมสาขาของแบรนด์ร้านทองกับสมาชิกค้าปลีกในทำเนียบสมาคมค้าทองคำครบ 77 จังหวัด ร้านที่ไม่เป็นสมาชิกยังไม่อยู่",
+    "en": "branches of gold-shop brands and the retail members in the Gold Traders Association’s directory in all 77 provinces; non-member shops are missing"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a35_44",
+     "a45_59",
+     "a60_69",
+     "f15_59"
+    ],
+    "day": [
+     "fw"
+    ],
+    "price": [
+     "in"
+    ]
+   },
+   "whoTh": "ลูกค้าคือคนในชุมชนและคนงานที่ซื้อทองเป็นเงินออม ร้านจึงอยู่ใกล้ตลาดสดและย่านโรงงาน",
+   "whoEn": "Local people and workers who buy gold as savings, so shops stand by fresh markets and factory areas",
+   "hours": {
+    "weekday": "000000001233333333332100",
+    "weekend": "000000001233333333332100"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "employment",
+    "population"
+   ],
+   "spend": [],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-12-19",
+   "kinds": {
+    "association_member": {
+     "th": "สมาชิกสมาคมค้าทองคำ",
+     "en": "Gold Traders Association members"
+    },
+    "brand_branch": {
+     "th": "สาขาของแบรนด์ร้านทอง",
+     "en": "Branches of gold shop brands"
+    }
+   }
+  },
+  "grocery": {
+   "th": "ร้านสะดวกซื้อและซูเปอร์มาร์เก็ต",
+   "en": "Grocery",
+   "group": "Location",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "รวมสาขาของ 17 เครือค้าปลีกครบทั้งเครือทั่วประเทศ ร้านชำอิสระไม่อยู่ในชุดนี้",
+    "en": "every store of 17 retail chains across the country; independent grocers are not in the set"
+   },
+   "unitTh": "สาขา",
+   "unitEn": "stores",
+   "reachM": [
+    300,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a20_24",
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "st",
+     "un",
+     "fw",
+     "of",
+     "rm"
+    ],
+    "price": [
+     "sm",
+     "co",
+     "in"
+    ]
+   },
+   "whoTh": "ร้านสะดวกซื้อขายคนที่อยู่และผ่านในระยะเดิน ซูเปอร์มาร์เก็ตขายครอบครัวในระยะขับรถ",
+   "whoEn": "Convenience stores sell to people living or passing within a walk; supermarkets to families within a drive",
+   "hours": {
+    "weekday": "111111233333333333444322",
+    "weekend": "111111223333333333444322"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population",
+    "electricity-residential",
+    "vehicles-new-motorcycle"
+   ],
+   "spend": [
+    "food_home",
+    "food_takehome",
+    "drinks_home"
+   ],
+   "sourceTh": "ตัวค้นหาสาขาของเครือค้าปลีก ผ่าน CityMETER · Grocery",
+   "sourceEn": "the chains’ store locators, through CityMETER · Grocery",
+   "asOf": "2026-10-22",
+   "kinds": {
+    "C_STORE": {
+     "th": "ร้านสะดวกซื้อ",
+     "en": "Convenience stores"
+    },
+    "SUPERMARKET": {
+     "th": "ซูเปอร์มาร์เก็ต",
+     "en": "Supermarkets"
+    },
+    "HYPERMARKET": {
+     "th": "ไฮเปอร์มาร์เก็ต",
+     "en": "Hypermarkets"
+    },
+    "WHOLESALE": {
+     "th": "ค้าส่ง",
+     "en": "Wholesale"
+    }
+   }
+  },
+  "hobbystores": {
+   "th": "ร้านหนังสือ ของเล่น และของขวัญ",
+   "en": "Hobby stores",
+   "group": "Location",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "รวมสาขาจากตัวค้นหาสาขาของแบรนด์ที่เก็บได้ 221 แบรนด์ครบ 77 จังหวัด ทั้งร้านหนังสือ เครื่องเขียน ของเล่น และร้านวาไรตี้ ร้านอิสระที่ไม่มีหน้าเว็บสาขายังไม่อยู่ในรายชื่อ",
+    "en": "built from the store locators of the brands collected (221 brands in all 77 provinces: books, stationery, toys and variety stores); independent shops without a branch page are not listed"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a5_9",
+     "a10_14",
+     "a15_19",
+     "a20_24"
+    ],
+    "day": [
+     "st",
+     "un"
+    ],
+    "price": [
+     "ps",
+     "co",
+     "in"
+    ]
+   },
+   "whoTh": "ลูกค้าคือนักเรียน นักศึกษา และพ่อแม่ที่ซื้อให้ลูก จึงขึ้นกับจำนวนนักเรียนในย่านและศูนย์ที่ครอบครัวมาเดิน",
+   "whoEn": "Pupils, students and parents buying for children, so it follows the students around and the malls families visit",
+   "hours": {
+    "weekday": "000000000012333234443210",
+    "weekend": "000000000013444444443210"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-0-14"
+   ],
+   "spend": [
+    "toys_pets",
+    "reading_religious"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-12-20",
+   "kinds": {
+    "gift": {
+     "th": "ของขวัญและวาไรตี้",
+     "en": "Gifts and variety"
+    },
+    "books": {
+     "th": "ร้านหนังสือ",
+     "en": "Bookshops"
+    },
+    "stationery": {
+     "th": "เครื่องเขียน",
+     "en": "Stationery"
+    },
+    "toys": {
+     "th": "ของเล่นและของสะสม",
+     "en": "Toys and collectibles"
+    }
+   }
+  },
+  "luxurybrands": {
+   "th": "แบรนด์หรู",
+   "en": "Luxury brands",
+   "group": "Location",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "รวมจุดขายจากตัวค้นหาร้านของแบรนด์หรู 149 แบรนด์ ตรวจสองรอบในปี 2569 ไม่ใช่สำมะโน",
+    "en": "points of sale from the store locators of 149 luxury brands, checked in two rounds in 2026; not a census"
+   },
+   "unitTh": "จุดขาย",
+   "unitEn": "points of sale",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "rm",
+     "vi",
+     "of"
+    ],
+    "price": [
+     "lx",
+     "cr",
+     "cm",
+     "ht",
+     "in",
+     "ic"
+    ]
+   },
+   "whoTh": "ลูกค้ามีน้อยแต่จ่ายสูง ทั้งคนไทยรายได้สูงและนักท่องเที่ยว จึงกระจุกในไม่กี่ศูนย์ของกรุงเทพฯ และเมืองท่องเที่ยว",
+   "whoEn": "Few buyers who pay much, wealthy residents and tourists, so it gathers in a handful of malls in Bangkok and resort towns",
+   "hours": {
+    "weekday": "000000000012333234443210",
+    "weekend": "000000000013444444443210"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "visitors",
+    "visitors-year"
+   ],
+   "spend": [
+    "apparel"
+   ],
+   "sourceTh": "ตัวค้นหาร้านของแบรนด์ ผ่าน CityMETER · Luxury Brands",
+   "sourceEn": "brand store locators, through CityMETER · Luxury Brands",
+   "asOf": "2026-12-19",
+   "kinds": {
+    "luxury_designer": {
+     "th": "แบรนด์ดีไซเนอร์",
+     "en": "Designer brands"
+    },
+    "watches": {
+     "th": "นาฬิกา",
+     "en": "Watches"
+    },
+    "beauty_fragrance": {
+     "th": "ความงามและน้ำหอม",
+     "en": "Beauty and fragrance"
+    },
+    "fine_jewelry": {
+     "th": "จิวเวลรี",
+     "en": "Fine jewellery"
+    }
+   }
+  },
+  "marketfoodcourt": {
+   "th": "ตลาดและศูนย์อาหาร",
+   "en": "Markets and food courts",
+   "group": "Location",
+   "mode": "market",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "รายการตลาดในทะเบียนวิจัยส่วนใหญ่ยังรอยืนยันว่าเปิดอยู่ และมีศูนย์อาหารเพียงแห่งเดียว",
+    "en": "most market listings still wait for confirmation that they operate, and only one food court is listed"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a35_44",
+     "a45_59",
+     "a60_69",
+     "a70"
+    ],
+    "day": [
+     "fw",
+     "st"
+    ],
+    "price": [
+     "re",
+     "in"
+    ]
+   },
+   "whoTh": "ตลาดสดขายคนในชุมชนช่วงเช้าและเย็น ตลาดนัดขายคนทำงานและนักเรียนตามวันที่ตั้ง",
+   "whoEn": "Fresh markets sell to locals in the morning and evening; periodic markets to workers and pupils on their days",
+   "hours": {
+    "weekday": "000123443210000123321000",
+    "weekend": "000123444321000123321000"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population",
+    "local-revenue"
+   ],
+   "spend": [
+    "food_home",
+    "food_ready"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-12-14",
+   "kinds": {
+    "fresh": {
+     "th": "ตลาดสด",
+     "en": "Fresh markets"
+    },
+    "periodic": {
+     "th": "ตลาดนัด",
+     "en": "Periodic markets"
+    },
+    "wholesale": {
+     "th": "ตลาดค้าส่ง",
+     "en": "Wholesale markets"
+    },
+    "general": {
+     "th": "ตลาดทั่วไป",
+     "en": "General markets"
+    },
+    "foodcourt": {
+     "th": "ศูนย์อาหาร",
+     "en": "Food courts"
+    }
+   }
+  },
+  "massagespa": {
+   "th": "นวดและสปา",
+   "en": "Massage and spa",
+   "group": "Location",
+   "mode": "market",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "ทะเบียนวิจัยยังเก็บได้ไม่กี่จังหวัดและไม่กี่แบรนด์ จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
+    "en": "a research list covering a few provinces and brands so far: the count is a lower bound, not the whole market"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "rm",
+     "vi",
+     "of"
+    ],
+    "price": [
+     "ht",
+     "re",
+     "co"
+    ]
+   },
+   "whoTh": "ลูกค้าคือนักท่องเที่ยวและคนทำงานที่มาผ่อนคลายหลังเลิกงาน จึงตามห้องพักและย่านสำนักงาน",
+   "whoEn": "Tourists and workers unwinding after work, so it follows hotel rooms and office areas",
+   "hours": {
+    "weekday": "000000000123333333432100",
+    "weekend": "000000000134444444432100"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "visitors"
+   ],
+   "spend": [
+    "personal_services"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-08",
+   "kinds": {
+    "day_spa": {
+     "th": "สปาและนวด",
+     "en": "Day spas and massage"
+    },
+    "hotel_spa": {
+     "th": "สปาในโรงแรม",
+     "en": "Hotel spas"
+    },
+    "onsen": {
+     "th": "ออนเซ็น",
+     "en": "Onsen"
+    }
+   }
+  },
+  "nail": {
+   "th": "ร้านทำเล็บ",
+   "en": "Nail salons",
+   "group": "Location",
+   "mode": "market",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "ทะเบียนวิจัยยังเก็บได้ไม่กี่จังหวัดและไม่กี่แบรนด์ จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
+    "en": "a research list covering a few provinces and brands so far: the count is a lower bound, not the whole market"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    300,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a20_24",
+     "a25_34",
+     "a35_44",
+     "f15_59"
+    ],
+    "day": [
+     "of",
+     "un"
+    ],
+    "price": [
+     "co",
+     "re",
+     "lx"
+    ]
+   },
+   "whoTh": "ลูกค้าคือผู้หญิงวัยทำงานและนักศึกษา มักทำระหว่างมาเดินศูนย์การค้า",
+   "whoEn": "Working women and students, often while visiting a mall",
+   "hours": {
+    "weekday": "000000000123333333432100",
+    "weekend": "000000000134444444432100"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-female-15-59"
+   ],
+   "spend": [
+    "personal_services"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-07",
+   "kinds": {
+    "chain": {
+     "th": "ร้านเครือ",
+     "en": "Chains"
+    },
+    "specialist": {
+     "th": "ร้านเฉพาะทาง",
+     "en": "Specialists"
+    },
+    "mixed": {
+     "th": "ร้านที่ทำอย่างอื่นด้วย",
+     "en": "Mixed services"
+    }
+   }
+  },
+  "opticalshops": {
+   "th": "ร้านแว่นตา",
+   "en": "Optical shops",
+   "group": "Location",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "รวมเครือร้านแว่น ทำเนียบชมรมร้านแว่น และรายชื่อตัวแทนของผู้ผลิตครบ 77 จังหวัด ยังไม่ใช่ทุกร้านในประเทศ",
+    "en": "optical chains, an association directory and manufacturers’ dealer lists in all 77 provinces; not every shop in the country"
+   },
+   "unitTh": "สาขา",
+   "unitEn": "outlets",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a10_14",
+     "a15_19",
+     "a45_59",
+     "a60_69",
+     "a70"
+    ],
+    "day": [
+     "st",
+     "un",
+     "of"
+    ],
+    "price": [
+     "co",
+     "ps",
+     "in"
+    ]
+   },
+   "whoTh": "คนตัดแว่นมีสองกลุ่มใหญ่ คือเด็กนักเรียนที่สายตาสั้น และคนอายุ 45 ปีขึ้นไปที่สายตายาว",
+   "whoEn": "Two large groups have glasses made: short-sighted pupils and people of 45 and over",
+   "hours": {
+    "weekday": "000000000012333234443210",
+    "weekend": "000000000013444444443210"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-60-plus",
+    "population-age-0-14"
+   ],
+   "spend": [
+    "medical"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-10-25",
+   "kinds": {
+    "optical_network": {
+     "th": "เครือร้านแว่น",
+     "en": "Optical chains"
+    },
+    "independent_discovered": {
+     "th": "ร้านแว่นอิสระ",
+     "en": "Independent opticians"
+    },
+    "additional_source_listed": {
+     "th": "ร้านจากรายชื่อตัวแทน",
+     "en": "Listed by a dealer source"
+    },
+    "regional_independent": {
+     "th": "ร้านท้องถิ่นหลายสาขา",
+     "en": "Local multi-branch opticians"
+    },
+    "sunglasses_fashion": {
+     "th": "แว่นกันแดด",
+     "en": "Sunglasses"
+    }
+   }
+  },
+  "pet": {
+   "th": "ร้านและคลินิกสัตว์เลี้ยง",
+   "en": "Pet shops and care",
+   "group": "Location",
+   "mode": "market",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "ทะเบียนวิจัยยังเก็บได้ไม่กี่จังหวัดและไม่กี่แบรนด์ จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
+    "en": "a research list covering a few provinces and brands so far: the count is a lower bound, not the whole market"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [],
+    "price": [
+     "he",
+     "cr",
+     "cm",
+     "in"
+    ]
+   },
+   "whoTh": "ลูกค้าคือครัวเรือนที่เลี้ยงสัตว์ โดยเฉพาะคนโสดและครอบครัวเล็กในบ้านจัดสรรและคอนโดที่เลี้ยงสัตว์ได้",
+   "whoEn": "Households with pets, notably singles and small families in estates and pet-friendly condominiums",
+   "hours": {
+    "weekday": "000000001223333333332100",
+    "weekend": "000000001234444444432100"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-15-59"
+   ],
+   "spend": [
+    "toys_pets"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-04",
+   "kinds": {
+    "retail": {
+     "th": "อาหารและของใช้สัตว์เลี้ยง",
+     "en": "Pet food and supplies"
+    },
+    "vet": {
+     "th": "โรงพยาบาลและคลินิกสัตว์",
+     "en": "Vets"
+    },
+    "care": {
+     "th": "อาบน้ำ ตัดขน ฝากเลี้ยง",
+     "en": "Grooming and boarding"
+    }
+   }
+  },
+  "pharmacy": {
+   "th": "ร้านยา",
+   "en": "Pharmacies",
+   "group": "Location",
+   "mode": "market",
+   "grade": "A",
+   "gradeWhy": {
+    "th": "นับจากทะเบียนใบอนุญาตขายยาแผนปัจจุบัน (ขย.1) ของ อย. ครบทั้ง 77 จังหวัด หนึ่งใบอนุญาตคือหนึ่งร้าน",
+    "en": "counted from the FDA register of modern-medicine pharmacy licences in all 77 provinces: one licence is one shop"
+   },
+   "unitTh": "ร้าน",
+   "unitEn": "shops",
+   "reachM": [
+    300,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a0_4",
+     "a45_59",
+     "a60_69",
+     "a70"
+    ],
+    "day": [
+     "op",
+     "fw",
+     "rm"
+    ],
+    "price": [
+     "re",
+     "co",
+     "ps"
+    ]
+   },
+   "whoTh": "คนที่ใช้ร้านยาบ่อยคือครอบครัวที่มีเด็กเล็กและผู้สูงอายุ รองลงมาคือคนที่เพิ่งออกจากสถานพยาบาลและคนทำงานที่แวะระหว่างทางกลับบ้าน",
+   "whoEn": "Families with small children and older people use a pharmacy most, then people leaving a clinic or hospital and workers on their way home",
+   "hours": {
+    "weekday": "000000012233322234443210",
+    "weekend": "000000012333333333333210"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-60-plus",
+    "births-deaths",
+    "health-doctors"
+   ],
+   "spend": [
+    "medical"
+   ],
+   "sourceTh": "ทะเบียน ขย.1 สำนักงานคณะกรรมการอาหารและยา ผ่าน CityMETER · Pharmacy",
+   "sourceEn": "FDA pharmacy licence register, through CityMETER · Pharmacy",
+   "asOf": "2026-05-28",
+   "kinds": {
+    "independent": {
+     "th": "ร้านยาท้องถิ่น",
+     "en": "Local pharmacies"
+    },
+    "chain": {
+     "th": "เครือร้านยา",
+     "en": "Pharmacy chains"
+    },
+    "health_beauty": {
+     "th": "ร้านสุขภาพและความงาม",
+     "en": "Health and beauty stores"
+    }
+   }
+  },
+  "playground": {
+   "th": "สนามเด็กเล่นและที่เล่นของครอบครัว",
+   "en": "Playgrounds",
+   "group": "Location",
+   "mode": "market",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "ทะเบียนวิจัยยังเก็บได้ไม่กี่จังหวัดและไม่กี่แบรนด์ จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
+    "en": "a research list covering a few provinces and brands so far: the count is a lower bound, not the whole market"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a0_4",
+     "a5_9",
+     "a10_14",
+     "a25_34",
+     "a35_44"
+    ],
+    "day": [
+     "st"
+    ],
+    "price": [
+     "ps",
+     "he",
+     "in"
+    ]
+   },
+   "whoTh": "ผู้ใช้คือเด็กเล็กถึงประถมที่พ่อแม่พามา ส่วนใหญ่ในวันหยุดและหลังเลิกเรียน",
+   "whoEn": "Small children up to primary age brought by parents, mostly at weekends and after school",
+   "hours": {
+    "weekday": "000000000011222344432100",
+    "weekend": "000000000134444444432100"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-0-14",
+    "births-deaths"
+   ],
+   "spend": [
+    "admission"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-04",
+   "kinds": {
+    "indoor": {
+     "th": "ที่เล่นในร่ม",
+     "en": "Indoor play"
+    },
+    "games": {
+     "th": "เกมเซ็นเตอร์",
+     "en": "Game centres"
+    },
+    "parks": {
+     "th": "สวนสนุกและสวนน้ำ",
+     "en": "Theme and water parks"
+    },
+    "active": {
+     "th": "แทรมโพลีนและผจญภัย",
+     "en": "Trampoline and adventure"
+    }
+   }
+  },
+  "restaurant": {
+   "th": "ร้านอาหาร",
+   "en": "Restaurants",
+   "group": "Location",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "ร้านอาหารทั่วไปมาจากชั้นแผนที่ร้านอาหารของ CityMETER ซึ่งมี 7 จังหวัด ส่วนสาขาร้านเครือมาจากทะเบียนเครือทั่วประเทศ",
+    "en": "restaurants come from CityMETER’s restaurant map layer, which holds 7 provinces; chain outlets come from a national chain register"
+   },
+   "unitTh": "ร้าน",
+   "unitEn": "restaurants",
+   "reachM": [
+    300,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a15_19",
+     "a20_24",
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "of",
+     "un",
+     "st",
+     "fw",
+     "rm"
+    ],
+    "price": [
+     "re",
+     "co",
+     "ht",
+     "in"
+    ]
+   },
+   "whoTh": "คนกินนอกบ้านมากที่สุดคือคนทำงานและนักศึกษา ร้านราคาสูงอยู่ได้ด้วยคนส่วนน้อยที่จ่ายไหว ไม่ใช่ค่าเฉลี่ยของย่าน",
+   "whoEn": "Workers and students eat out most; a high-priced restaurant lives on the few who can pay, not on the area’s average",
+   "hours": {
+    "weekday": "000000112234432123444321",
+    "weekend": "000000112344443234444321"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-15-59",
+    "visitors",
+    "employment"
+   ],
+   "spend": [
+    "food_ready"
+   ],
+   "sourceTh": "ชั้นแผนที่ร้านอาหารและทะเบียนร้านเครือ ผ่าน CityMETER · Restaurants",
+   "sourceEn": "restaurant map layer and chain register, through CityMETER · Restaurants",
+   "asOf": "2026-10-22",
+   "kinds": {
+    "chain": {
+     "th": "สาขาร้านเครือ",
+     "en": "Chain outlets",
+     "of": [
+      "#register"
+     ]
+    },
+    "cafe": {
+     "th": "คาเฟ่และของหวาน",
+     "en": "Cafés and desserts"
+    },
+    "fastfood": {
+     "th": "ฟาสต์ฟู้ด",
+     "en": "Fast food"
+    },
+    "thai": {
+     "th": "อาหารไทย",
+     "en": "Thai"
+    },
+    "japanese": {
+     "th": "ญี่ปุ่น",
+     "en": "Japanese"
+    },
+    "western": {
+     "th": "ตะวันตก",
+     "en": "Western"
+    },
+    "grill": {
+     "th": "ปิ้งย่างและบุฟเฟต์",
+     "en": "Grill and buffet"
+    }
+   },
+   "covers": {
+    "provinces": [
+     "BKK",
+     "NBI",
+     "SPK",
+     "PTE",
+     "SKN",
+     "CCO",
+     "NPT"
+    ],
+    "th": "แผนที่ร้านอาหารครอบคลุม 7 จังหวัด: กรุงเทพฯ นนทบุรี สมุทรปราการ ปทุมธานี สมุทรสาคร ฉะเชิงเทรา นครปฐม จังหวัดอื่นมีเฉพาะสาขาร้านเครือ",
+    "en": "the restaurant map covers 7 provinces: Bangkok, Nonthaburi, Samut Prakan, Pathum Thani, Samut Sakhon, Chachoengsao and Nakhon Pathom; elsewhere only chain outlets are known"
+   }
+  },
+  "salonbarber": {
+   "th": "ร้านทำผมและบาร์เบอร์",
+   "en": "Hair salons and barbers",
+   "group": "Location",
+   "mode": "market",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "ทะเบียนวิจัยยังเก็บได้ไม่กี่จังหวัดและไม่กี่แบรนด์ จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
+    "en": "a research list covering a few provinces and brands so far: the count is a lower bound, not the whole market"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    300,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a15_19",
+     "a20_24",
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "of",
+     "un"
+    ],
+    "price": [
+     "co",
+     "re",
+     "in"
+    ]
+   },
+   "whoTh": "เกือบทุกคนตัดผมใกล้บ้านหรือที่ทำงาน ร้านในศูนย์การค้าได้ลูกค้าวันหยุดเพิ่ม",
+   "whoEn": "Nearly everyone has a haircut near home or work; shops in malls gain weekend customers",
+   "hours": {
+    "weekday": "000000000123333333432100",
+    "weekend": "000000000134444444432100"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population"
+   ],
+   "spend": [
+    "personal_services"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-07",
+   "kinds": {
+    "salon": {
+     "th": "ร้านทำผม",
+     "en": "Hair salons"
+    },
+    "barber": {
+     "th": "บาร์เบอร์",
+     "en": "Barbers"
+    },
+    "family": {
+     "th": "ร้านตัดผมครอบครัว",
+     "en": "Family haircuts"
+    }
+   }
+  },
+  "sportstores": {
+   "th": "ร้านกีฬา",
+   "en": "Sport stores",
+   "group": "Location",
+   "mode": "market",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "รวมสาขาจากตัวค้นหาของแบรนด์และร้านกีฬา 53 แบรนด์ใน 52 จังหวัด รายการอีกมากยังรอยืนยันว่าเป็นร้านหรือเคาน์เตอร์",
+    "en": "branches from the locators of 53 sports brands and retailers in 52 provinces; many rows still wait to be confirmed as a shop or a counter"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a15_19",
+     "a20_24",
+     "a25_34",
+     "a35_44"
+    ],
+    "day": [
+     "un",
+     "st"
+    ],
+    "price": [
+     "co",
+     "re",
+     "in"
+    ]
+   },
+   "whoTh": "ลูกค้าคือวัยรุ่นและคนวัยทำงานที่ออกกำลังกาย ซื้อในศูนย์การค้าเป็นหลัก",
+   "whoEn": "Teenagers and working-age people who exercise, buying mostly in malls",
+   "hours": {
+    "weekday": "000000000012333234443210",
+    "weekend": "000000000013444444443210"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-15-59"
+   ],
+   "spend": [
+    "recreation_equipment"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-03",
+   "kinds": {
+    "multisport": {
+     "th": "ร้านกีฬาหลายประเภท",
+     "en": "Multi-sport stores"
+    },
+    "brand": {
+     "th": "ร้านของแบรนด์กีฬา",
+     "en": "Sports brand stores"
+    },
+    "running": {
+     "th": "ร้านวิ่ง",
+     "en": "Running"
+    },
+    "outdoor": {
+     "th": "เดินป่าและแคมป์",
+     "en": "Outdoor"
+    }
+   }
+  },
+  "touristdestination": {
+   "th": "แหล่งท่องเที่ยว",
+   "en": "Tourist destinations",
+   "group": "Location",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "รายชื่อแหล่งท่องเที่ยวทั่วประเทศตามชุดข้อมูลท่องเที่ยวของ CityMETER ยังไม่ได้ตรวจว่าทุกแห่งเปิดรับคน",
+    "en": "the national list of attractions as CityMETER’s tourism data holds it; not checked for being open to visitors"
+   },
+   "unitTh": "แห่ง",
+   "unitEn": "places",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [],
+    "day": [
+     "vi",
+     "rm"
+    ],
+    "price": [
+     "ht",
+     "re"
+    ]
+   },
+   "whoTh": "ผู้มาเยือนมาจากนอกพื้นที่ ธุรกิจรอบแหล่งท่องเที่ยวจึงขึ้นกับฤดูกาลและวันหยุดมากกว่าคนที่อยู่ประจำ",
+   "whoEn": "Visitors come from elsewhere, so businesses around depend on season and holidays more than on residents",
+   "hours": {
+    "weekday": "000000001234444432100000",
+    "weekend": "000000001344444443100000"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "visitors",
+    "visitors-year"
+   ],
+   "spend": [
+    "travel"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-27",
+   "kinds": {
+    "culture": {
+     "th": "ประวัติศาสตร์และวัฒนธรรม",
+     "en": "History and culture"
+    },
+    "nature": {
+     "th": "ธรรมชาติ",
+     "en": "Nature"
+    },
+    "recreation": {
+     "th": "นันทนาการ",
+     "en": "Recreation"
+    }
+   }
+  },
+  "artsedutainment": {
+   "th": "ศิลปะและแหล่งเรียนรู้",
+   "en": "Arts and edutainment",
+   "group": "Living",
+   "mode": "service",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "ทะเบียนวิจัยมี 100 รายการที่ผ่านกติกานับจาก 1,307 รายการ ที่เหลือรอตรวจ",
+    "en": "100 of the 1,307 listings pass the register’s count rule; the rest wait for a check"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a5_9",
+     "a10_14",
+     "a15_19",
+     "a25_34",
+     "a35_44"
+    ],
+    "day": [
+     "st",
+     "un",
+     "vi"
+    ],
+    "price": [
+     "ps",
+     "ht"
+    ]
+   },
+   "whoTh": "ผู้เข้าชมคือนักเรียนที่มาเป็นหมู่คณะ ครอบครัววันหยุด และนักท่องเที่ยว",
+   "whoEn": "School groups, families at weekends and tourists",
+   "hours": {
+    "weekday": "000000001234444432100000",
+    "weekend": "000000001344444443100000"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "visitors"
+   ],
+   "spend": [
+    "admission"
+   ],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-11-08",
+   "kinds": {
+    "history": {
+     "th": "พิพิธภัณฑ์และประวัติศาสตร์",
+     "en": "Museums and history"
+    },
+    "art": {
+     "th": "ศิลปะและหอศิลป์",
+     "en": "Art and galleries"
+    },
+    "science": {
+     "th": "วิทยาศาสตร์",
+     "en": "Science"
+    },
+    "nature": {
+     "th": "สัตว์และธรรมชาติ",
+     "en": "Animals and nature"
+    },
+    "learning": {
+     "th": "ศูนย์เรียนรู้",
+     "en": "Learning centres"
+    }
+   }
+  },
+  "governmentoffice": {
+   "th": "หน่วยงานรัฐ",
+   "en": "Government offices",
+   "group": "Living",
+   "mode": "service",
+   "grade": "A",
+   "gradeWhy": {
+    "th": "นับทุกจุดในชุดข้อมูลหน่วยงานรัฐของ CityMETER ทั้งประเทศ รวมสถานศึกษา ศาสนสถาน และสถานที่ของชุมชนซึ่งเป็นส่วนใหญ่",
+    "en": "every point of CityMETER’s government-office data for the whole country, most of them places of education, religion and community"
+   },
+   "unitTh": "แห่ง",
+   "unitEn": "places",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a25_34",
+     "a35_44",
+     "a45_59",
+     "a60_69"
+    ],
+    "day": [
+     "of"
+    ],
+    "price": []
+   },
+   "whoTh": "คนมาติดต่อราชการช่วงเวลาทำการวันธรรมดา ร้านอาหารและร้านถ่ายเอกสารรอบหน่วยงานขายได้ช่วงเดียวกัน",
+   "whoEn": "People come on weekdays in office hours; eateries and copy shops around trade in the same hours",
+   "hours": {
+    "weekday": "000000003444344430000000",
+    "weekend": "000000000000000000000000"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population",
+    "local-revenue"
+   ],
+   "spend": [],
+   "sourceTh": "ชุดข้อมูลหน่วยงานรัฐ CityMETER ผ่าน CityMETER · Government Office",
+   "sourceEn": "CityMETER government-office data, through CityMETER · Government Office",
+   "asOf": "2026-11-06",
+   "kinds": {
+    "office": {
+     "th": "หน่วยงานรัฐ",
+     "en": "Government offices",
+     "of": [
+      "admin",
+      "police",
+      "fire",
+      "justice",
+      "military",
+      "unclassified"
+     ]
+    },
+    "education": {
+     "th": "สถานศึกษาและแหล่งเรียนรู้",
+     "en": "Education"
+    },
+    "religion": {
+     "th": "ศาสนสถาน",
+     "en": "Religious places"
+    },
+    "community": {
+     "th": "สถานที่ของชุมชน",
+     "en": "Community places"
+    }
+   }
+  },
+  "hospital": {
+   "th": "สถานพยาบาล",
+   "en": "Hospitals and clinics",
+   "group": "Living",
+   "mode": "service",
+   "grade": "A",
+   "gradeWhy": {
+    "th": "นับจากทะเบียนรหัสสถานพยาบาลของกระทรวงสาธารณสุขและชุดข้อมูลสถานพยาบาลของ CityMETER ทั้งประเทศ คลินิกเอกชนคือส่วนใหญ่ของจำนวน",
+    "en": "counted from the Ministry of Public Health’s facility-code register and CityMETER’s hospital data for the whole country; private clinics are most of the count"
+   },
+   "unitTh": "แห่ง",
+   "unitEn": "facilities",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a0_4",
+     "a45_59",
+     "a60_69",
+     "a70"
+    ],
+    "day": [
+     "op",
+     "bd"
+    ],
+    "price": [
+     "in"
+    ]
+   },
+   "whoTh": "ผู้ใช้มากที่สุดคือผู้สูงอายุและเด็กเล็ก ร้านยา ร้านอาหาร และที่พักรอบโรงพยาบาลได้ลูกค้าจากผู้ป่วยนอกและญาติ",
+   "whoEn": "Older people and small children use it most; pharmacies, eateries and lodging around gain from outpatients and relatives",
+   "hours": {
+    "weekday": "111111234444333332222111",
+    "weekend": "111111223333322222222111"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-60-plus",
+    "health-doctors",
+    "health-nurses",
+    "births-deaths"
+   ],
+   "spend": [
+    "outpatient",
+    "inpatient"
+   ],
+   "sourceTh": "ทะเบียนรหัสสถานพยาบาล กระทรวงสาธารณสุข ผ่าน CityMETER · Hospital",
+   "sourceEn": "MOPH facility-code register, through CityMETER · Hospital",
+   "asOf": "2026-11-01",
+   "kinds": {
+    "hospital": {
+     "th": "โรงพยาบาล",
+     "en": "Hospitals",
+     "of": [
+      "regional",
+      "private",
+      "community",
+      "public_other"
+     ]
+    },
+    "private": {
+     "th": "โรงพยาบาลเอกชน",
+     "en": "Private hospitals"
+    },
+    "subdistrict": {
+     "th": "รพ.สต.",
+     "en": "Subdistrict health centres"
+    },
+    "clinic": {
+     "th": "คลินิก",
+     "en": "Clinics"
+    }
+   }
+  },
+  "park": {
+   "th": "สวนสาธารณะ",
+   "en": "Parks",
+   "group": "Living",
+   "mode": "service",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "ทะเบียนวิจัยยังเก็บไม่ครบ จังหวัดที่ไม่มีรายการแปลว่ายังไม่ได้เก็บ ไม่ใช่ไม่มีสวน",
+    "en": "a research register still being filled: a province without a listing has not been covered yet, which does not mean it has no park"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a5_9",
+     "a10_14",
+     "a45_59",
+     "a60_69",
+     "a70"
+    ],
+    "day": [
+     "st",
+     "of"
+    ],
+    "price": [
+     "co"
+    ]
+   },
+   "whoTh": "คนที่ใช้สวนประจำคือคนที่อยู่ในระยะเดินถึง โดยเฉพาะผู้สูงอายุตอนเช้า และครอบครัวกับคนวิ่งตอนเย็น",
+   "whoEn": "People within a walk use a park most: older people in the morning, families and runners in the evening",
+   "hours": {
+    "weekday": "000023431100000134432100",
+    "weekend": "000023443211112244432100"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-60-plus",
+    "population-age-0-14",
+    "local-revenue"
+   ],
+   "spend": [],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOf": "2026-12-25",
+   "kinds": {
+    "public_park": {
+     "th": "สวนสาธารณะและสวนสุขภาพ",
+     "en": "Public and exercise parks"
+    },
+    "botanical": {
+     "th": "สวนพฤกษศาสตร์",
+     "en": "Botanical gardens"
+    }
+   }
+  },
+  "population": {
+   "th": "ประชากร",
+   "en": "Population",
+   "group": "Living",
+   "mode": "base",
+   "grade": "A",
+   "gradeWhy": {
+    "th": "ทะเบียนราษฎรของกรมการปกครองรายเดือน ครบทุกตำบล",
+    "en": "the civil register of the Department of Provincial Administration by month, for every subdistrict"
+   },
+   "unitTh": "คน",
+   "unitEn": "people",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [],
+    "day": [],
+    "price": []
+   },
+   "whoTh": "ฐานของทุกธุรกิจ: คนที่อยู่ประจำ แยกตามอายุ",
+   "whoEn": "the base of every business: residents by age",
+   "hours": null,
+   "hoursBasis": null,
+   "trends": [
+    "population",
+    "births-deaths",
+    "moves"
+   ],
+   "spend": [],
+   "sourceTh": "ทะเบียนราษฎร กรมการปกครอง ผ่าน CityMETER · Population",
+   "sourceEn": "civil register, through CityMETER · Population",
+   "asOf": "2026-11",
+   "kinds": {}
+  },
+  "road": {
+   "th": "ถนน",
+   "en": "Roads",
+   "group": "Living",
+   "mode": "base",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "ระเบียนถนนจากทะเบียนของกรมทางหลวง กรมทางหลวงชนบท การทางพิเศษ และกรุงเทพมหานคร ถนนท้องถิ่นส่วนใหญ่ยังไม่มีแนวเส้น",
+    "en": "road records from the registers of the highway departments, the expressway authority and Bangkok; most local roads have no line yet"
+   },
+   "unitTh": "ระเบียน",
+   "unitEn": "records",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [],
+    "day": [],
+    "price": []
+   },
+   "whoTh": "ใช้ดูการเข้าถึงและปริมาณรถ ไม่ใช่ตลาดของธุรกิจใด นับรายจังหวัดเท่านั้น",
+   "whoEn": "read for access and traffic, not a market; counted by province only",
+   "hours": null,
+   "hoursBasis": null,
+   "trends": [
+    "vehicles-new",
+    "vehicles-new-all"
+   ],
+   "spend": [],
+   "sourceTh": "ทะเบียนถนนของหน่วยงาน ผ่าน CityMETER · Road",
+   "sourceEn": "agencies’ road registers, through CityMETER · Road",
+   "asOf": "2026-12-04",
+   "kinds": {
+    "doh": {
+     "th": "ทางหลวงแผ่นดิน",
+     "en": "National highways"
+    },
+    "drr": {
+     "th": "ทางหลวงชนบท",
+     "en": "Rural roads"
+    },
+    "bma": {
+     "th": "ถนนของ กทม.",
+     "en": "Bangkok city roads"
+    }
+   }
+  },
+  "school": {
+   "th": "โรงเรียน",
+   "en": "Schools",
+   "group": "Living",
+   "mode": "service",
+   "grade": "A",
+   "gradeWhy": {
+    "th": "ทะเบียนสถานศึกษาครบทุกสังกัดทั่วประเทศ ปี 2569 พร้อมจำนวนนักเรียนที่แหล่งบันทึก",
+    "en": "the national roster of schools under every affiliation, 2026, with the student numbers the source records"
+   },
+   "unitTh": "แห่ง",
+   "unitEn": "schools",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a0_4",
+     "a5_9",
+     "a10_14",
+     "a15_19"
+    ],
+    "day": [
+     "st"
+    ],
+    "price": [
+     "ps",
+     "he",
+     "co"
+    ]
+   },
+   "whoTh": "ผู้ใช้คือเด็กวัยเรียนในพื้นที่และครอบครัวที่ยอมเดินทางมา โรงเรียนเอกชนและนานาชาติดึงคนจากไกลกว่า",
+   "whoEn": "School-age children here and families willing to travel; private and international schools draw from farther away",
+   "hours": {
+    "weekday": "000000244333333431000000",
+    "weekend": "000000001222222210000000"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-0-14",
+    "births-deaths"
+   ],
+   "spend": [
+    "education"
+   ],
+   "sourceTh": "ชุดข้อมูลโรงเรียน CityMETER ปี 2569 ผ่าน CityMETER · School",
+   "sourceEn": "CityMETER school data of 2026, through CityMETER · School",
+   "asOf": "2026-10-31",
+   "kinds": {
+    "public": {
+     "th": "โรงเรียนรัฐ สพฐ.",
+     "en": "Public schools"
+    },
+    "private": {
+     "th": "โรงเรียนเอกชน",
+     "en": "Private schools"
+    },
+    "international": {
+     "th": "โรงเรียนนานาชาติ",
+     "en": "International schools"
+    },
+    "vocational": {
+     "th": "อาชีวศึกษา",
+     "en": "Vocational colleges"
+    },
+    "childcare": {
+     "th": "ศูนย์พัฒนาเด็กเล็ก",
+     "en": "Child development centres"
+    },
+    "local": {
+     "th": "โรงเรียนท้องถิ่น",
+     "en": "Local-government schools"
+    }
+   }
+  },
+  "temple": {
+   "th": "ศาสนสถาน",
+   "en": "Places of worship",
+   "group": "Living",
+   "mode": "service",
+   "grade": "A",
+   "gradeWhy": {
+    "th": "นับจากทะเบียนวัดของสำนักงานพระพุทธศาสนาแห่งชาติ ทำเนียบมัสยิด และทะเบียนศาสนสถานคริสต์ วันที่ของแต่ละแหล่งต่างกัน",
+    "en": "counted from the National Office of Buddhism’s temple register, the mosque directory and the register of Christian places; each source has its own date"
+   },
+   "unitTh": "รายการ",
+   "unitEn": "listings",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a45_59",
+     "a60_69",
+     "a70"
+    ],
+    "day": [],
+    "price": []
+   },
+   "whoTh": "คนมาทำบุญและร่วมงานตามวันพระ วันสำคัญ และวันหยุด ร้านรอบวัดขายได้ตามวันเหล่านั้น",
+   "whoEn": "People come on holy days, festivals and weekends; shops around trade on those days",
+   "hours": {
+    "weekday": "000013321111111112210000",
+    "weekend": "000013443322222222210000"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-60-plus"
+   ],
+   "spend": [
+    "reading_religious",
+    "merit"
+   ],
+   "sourceTh": "ทะเบียนศาสนสถานของหน่วยงาน ผ่าน CityMETER · Temple",
+   "sourceEn": "the authorities’ registers of places of worship, through CityMETER · Temple",
+   "asOf": "2026-11-13",
+   "kinds": {
+    "buddhist": {
+     "th": "วัดและที่พักสงฆ์",
+     "en": "Buddhist temples"
+    },
+    "islam": {
+     "th": "มัสยิด",
+     "en": "Mosques"
+    },
+    "christian": {
+     "th": "โบสถ์คริสต์",
+     "en": "Churches"
+    }
+   }
+  },
+  "transit": {
+   "th": "ระบบราง",
+   "en": "Rail transit",
+   "group": "Living",
+   "mode": "service",
+   "grade": "A",
+   "gradeWhy": {
+    "th": "นับสถานีจากรายชื่อสถานีปัจจุบันของผู้ให้บริการรถไฟฟ้าในกรุงเทพฯ และปริมณฑล กับสถานีของโครงการที่กำลังก่อสร้าง ไม่รวมรถไฟระหว่างเมืองที่เปิดอยู่",
+    "en": "stations from the operators’ current rosters of urban rail in Bangkok and its vicinity, and of projects under construction; intercity rail in service is not included"
+   },
+   "unitTh": "สถานี",
+   "unitEn": "stations",
+   "reachM": [
+    500,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a20_24",
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "of",
+     "un",
+     "tr"
+    ],
+    "price": [
+     "co",
+     "or",
+     "re"
+    ]
+   },
+   "whoTh": "ผู้โดยสารคือคนทำงานและนักศึกษาที่เดินทางเช้าและเย็นวันธรรมดา ร้านหน้าสถานีขายได้ช่วงเดียวกัน",
+   "whoEn": "Workers and students travelling on weekday mornings and evenings; shops at a station trade in the same hours",
+   "hours": {
+    "weekday": "000002444322222344432100",
+    "weekend": "000001223333333333322100"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-15-59",
+    "employment"
+   ],
+   "spend": [
+    "local_transport"
+   ],
+   "sourceTh": "รายชื่อสถานีของผู้ให้บริการ ผ่าน CityMETER · Transit",
+   "sourceEn": "operators’ station rosters, through CityMETER · Transit",
+   "asOf": "2026-10-31",
+   "kinds": {
+    "operating": {
+     "th": "เปิดให้บริการ",
+     "en": "Operating"
+    },
+    "construction": {
+     "th": "กำลังก่อสร้าง",
+     "en": "Under construction"
+    }
+   },
+   "covers": {
+    "provinces": "records",
+    "th": "ชุดข้อมูลมีเฉพาะจังหวัดที่มีรถไฟฟ้าในเมืองหรือโครงการรางที่กำลังก่อสร้าง",
+    "en": "the dataset holds only the provinces with urban rail or a rail project under construction"
+   }
+  },
+  "university": {
+   "th": "มหาวิทยาลัย",
+   "en": "Universities",
+   "group": "Living",
+   "mode": "service",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "จำนวนนักศึกษามาจากแฟ้มของกระทรวง อว. ครบทุกสถาบันที่รายงาน ส่วนที่ตั้งวิทยาเขต 421 แห่งมาจากการตรวจของทีมวิจัย",
+    "en": "student numbers come from the ministry’s file for every reporting institution; the 421 campus sites come from the research team’s review"
+   },
+   "unitTh": "ที่ตั้ง",
+   "unitEn": "sites",
+   "reachM": [
+    1000,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a15_19",
+     "a20_24"
+    ],
+    "day": [
+     "un"
+    ],
+    "price": [
+     "re",
+     "co"
+    ]
+   },
+   "whoTh": "นักศึกษาอยู่และใช้จ่ายรอบมหาวิทยาลัยช่วงเปิดเทอม ร้านอาหาร หอพัก และร้านสะดวกซื้อขึ้นกับปฏิทินการศึกษา",
+   "whoEn": "Students live and spend around a campus in term time; eateries, dormitories and convenience stores follow the academic calendar",
+   "hours": {
+    "weekday": "000000013444444432100000",
+    "weekend": "000000001222222100000000"
+   },
+   "hoursBasis": {
+    "th": "วิจารณญาณของผู้เขียน ยังไม่ได้เทียบเวลาเปิดที่เผยแพร่",
+    "en": "the author’s judgement, not yet compared with published opening hours"
+   },
+   "trends": [
+    "population-age-15-59"
+   ],
+   "spend": [
+    "education"
+   ],
+   "sourceTh": "แฟ้มนักศึกษา กระทรวง อว. ผ่าน CityMETER · University",
+   "sourceEn": "MHESI student file, through CityMETER · University",
+   "asOf": "2568/2",
+   "kinds": {
+    "public": {
+     "th": "มหาวิทยาลัยของรัฐ",
+     "en": "Public universities",
+     "of": [
+      "autonomous",
+      "public",
+      "open",
+      "rajabhat",
+      "rmut",
+      "outside"
+     ]
+    },
+    "private": {
+     "th": "มหาวิทยาลัยเอกชน",
+     "en": "Private universities",
+     "of": [
+      "private",
+      "private_other",
+      "foreign"
+     ]
+    }
+   }
+  }
+ }
+}

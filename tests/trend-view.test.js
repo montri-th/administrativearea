@@ -178,11 +178,17 @@ test('condominiums: registrations by year from the land department, the open yea
   assert.ok(validTrend(condo, 'condo-registrations'));
   assert.equal(condo.measure.kind, 'S1');
   assert.ok(!condo.measure.stock, 'a flow: years are summed, never averaged');
-  assert.deepEqual(condo.areas.TH.at(-1).slice(1), [null, 'not_yet'], 'the year of the latest registration read is not complete');
-  for (const y of ['2020', '2024']) {
-    const provinces = Object.keys(condo.parents).reduce((s, c) => s + condo.areas[c].find(q => q[0] === y)[1], 0);
-    assert.ok(condo.areas.TH.find(q => q[0] === y)[1] >= provinces, y);
-  }
+  assert.deepEqual(condo.areas.TH.at(-1), ['2026', null, 'not_yet'], 'the year of the latest registration read is not complete');
+  // two sources, two segments: the department's page for each condominium to 2023, its monthly reports from 2024
+  assert.deepEqual(condo.segments.map(g => [g.id, g.from, g.to]), [['dol-condominium-pages', '1980', '2023'], ['dol-monthly-registration-reports', '2024', '2026']]);
+  assert.deepEqual(['2020', '2021', '2022', '2023', '2024', '2025'].map(y => condo.areas.TH.find(q => q[0] === y)[1]), [206, 130, 149, 186, 148, 128]);
+  assert.equal(condo.source.reads.length, 3, 'the read of the pages and the two of the monthly reports');
+  assert.match(condo.source.nameEn, /^Department of Lands · /, 'the source has an English name too');
+  const provinces = y => Object.keys(condo.parents).reduce((n, c) => n + condo.areas[c].find(q => q[0] === y)[1], 0);
+  assert.ok(condo.areas.TH.find(q => q[0] === '2020')[1] >= provinces('2020'), 'to 2023 a page can name no province: the country holds it alone');
+  for (const y of ['2024', '2025']) assert.equal(condo.areas.TH.find(q => q[0] === y)[1], provinces(y), `${y}: every report row names its province`);
+  assert.deepEqual(condo.areas.KKN.slice(-3), [['2024', 3, 'measured'], ['2025', 4, 'measured'], ['2026', null, 'not_yet']]);
+  assert.equal(direction(condo, 'TH', {chip: 'all'}).base.start, '2024', 'a reading never crosses the change of source');
   const block = TREND_BLOCKS.find(b => b.key === 'condo');
   assert.ok(block.country, 'the country view shows it too');
   const th = text(trendBlock(block, condo, 'KKN', {}));
@@ -190,11 +196,56 @@ test('condominiums: registrations by year from the land department, the open yea
   const en = text(trendBlock(block, condo, 'KKN', {lang: 'en', nameOf: () => 'Khon Kaen'}));
   assert.match(en, /Registered = condominiums registered with the Department of Lands/);
   assert.ok(!/[ก-๙]/.test(en), 'no Thai left in the English block');
-  assert.match(trendSources({condo}, {lang: 'th'}), /กรมที่ดิน ข้อมูลอาคารชุดรายแห่ง อ่าน/);
+  assert.match(trendSources({condo}, {lang: 'th'}), /กรมที่ดิน ข้อมูลอาคารชุดรายแห่ง \(ถึงปี 2566\) และรายงานการจดทะเบียนอาคารชุดรายเดือน อ่าน/);
   assert.ok(!/[ก-๙]/.test(trendSources({condo}, {country: true, lang: 'en'})), 'the English provenance part is English');
 });
 
-/* ---------- TS-66 ---------- */
+test('condominiums by month: the department’s monthly reports from January 2024, counted by the month of the report, with the homes in them', () => {
+  const month = readJSON(TREND_FILES.condoMonth), units = readJSON(TREND_FILES.condoMonthUnits);
+  assert.ok(validTrend(month, 'condo-registrations-month') && validTrend(units, 'condo-registrations-month-units'));
+  const block = TREND_BLOCKS.find(b => b.key === 'condo');
+  assert.deepEqual(block.variants.map(v => v.id), ['condo-registrations', 'condo-registrations-month', 'condo-registrations-month-units'], 'the yearly view stays the default');
+  for (const doc of [month, units]) {
+    assert.deepEqual([doc.time.start, doc.time.end, doc.areas.TH.length], ['2024-01', '2026-11', 35]);
+    assert.equal(doc.direction.rule, 'monthly-12v12');
+    assert.ok(Object.values(doc.areas).every(list => list.length === 35 && list.every(q => q[2] === 'measured' || q[2] === 'measured_zero')), 'a month without a registration is a measured 0, never a gap');
+    for (const q of doc.areas.TH) assert.equal(q[1], Object.keys(doc.parents).reduce((n, c) => n + doc.areas[c].find(x => x[0] === q[0])[1], 0), `${q[0]}: the provinces add up to the country`);
+  }
+  const sum = doc => doc.areas.TH.reduce((n, q) => n + q[1], 0);
+  // one registration is one (name, province, date, number): 391 rows of the reports, six printed again in a later report
+  assert.deepEqual([sum(month), sum(units)], [385, 150534]);
+  // a month with a row printed again counts it in its first report only, so it is below the department’s printed total
+  assert.deepEqual(['2024-10', '2024-11', '2025-01', '2025-09', '2025-10'].map(m => month.areas.TH.find(q => q[0] === m)[1]), [14, 12, 11, 8, 17]);
+  assert.equal(units.areas.TH.find(q => q[0] === '2025-09')[1], 2640);
+  for (const doc of [month, units]) assert.match(doc.source.nameEn, /^Department of Lands · monthly condominium registration reports/);
+  assert.deepEqual(month.areas.KKN.at(-1), ['2026-11', 0, 'measured_zero']);
+  assert.deepEqual([month.areas.TH.at(-1)[1], units.areas.TH.at(-1)[1]], [12, 3488]);
+  const th = text(trendBlock(block, month, 'BKK', {variant: 'condo-registrations-month'}));
+  assert.match(th, /อาคารชุดในรายงานจดทะเบียนรายเดือน/);
+  assert.match(th, /นับตามเดือนของรายงาน ไม่ใช่เดือนที่จดทะเบียน/);
+  assert.match(text(trendBlock(block, units, 'BKK', {variant: 'condo-registrations-month-units'})), /ห้องชุด = จำนวนห้องที่จดทะเบียนในอาคารชุดของรายงานเดือนนั้น/);
+  const html = trendBlock(block, month, 'BKK', {variant: 'condo-registrations-month', lang: 'en', nameOf: () => 'Bangkok'});
+  assert.equal((html.match(/data-trend-variant=/g) || []).length, 3, 'the switch between the three views');
+  assert.match(text(html), /counted by the month of the report, not the month of registration/);
+  assert.ok(!/[ก-๙]/.test(text(html)), 'no Thai left in the English block');
+  assert.match(trendSources({condo: month}, {lang: 'th'}), /กรมที่ดิน รายงานการจดทะเบียนอาคารชุดรายเดือน อ่าน/);
+  assert.match(trendSources({condo: units}, {lang: 'en'}), /Department of Lands monthly condominium registration reports, read/);
+});
+
+test('household income: five survey rounds two years apart, no year filled in and no direction claimed', () => {
+  const income = readJSON('data/trend/household-income.json');
+  assert.equal(income.schema, TREND_SCHEMA);
+  assert.equal(income.measure.id, 'household-income');
+  assert.equal(income.measure.additive, false, 'an average is never added up');
+  assert.equal(Object.keys(income.areas).length, 78);
+  for (const list of Object.values(income.areas)) assert.deepEqual(list.map(q => q[0]), ['2017', '2019', '2021', '2023', '2025']);
+  assert.deepEqual(income.areas.TH.map(q => q[1]), [26946, 26018, 27352, 29030, 28308]);
+  assert.equal(income.direction.rule, 'none', 'a sample survey every second year: one jump is not called a trend');
+  assert.equal(direction(income, 'KKN').state, 'none');
+  assert.ok(income.notes.some(n => n.includes('ค่าประมาณจากการสำรวจ')));
+  assert.match(income.source.nameEn, /^National Statistical Office, Household Socio-Economic Survey/);
+});
+
 const measured = q => q[2] === 'measured' || q[2] === 'measured_zero';
 const at = (doc, a, p, part) => doc.areas[a].find(q => q[0] === p && (!part || q[3] === part));
 
