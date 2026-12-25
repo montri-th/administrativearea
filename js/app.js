@@ -34,6 +34,11 @@ import {membersFile, validMembers} from './members.js';
 import {LENS_CARDS_FILE, validAreaCards, areaCardsHTML, districtCode} from './area-cards.js';
 import {validProvinceFigures, provinceFiguresHTML} from './province-context.js';
 import {pageTitle} from './shell/title.js';
+import {createMarket} from './shell/market.js';
+import {pageFreshness} from './shell/fresh-line.js';
+import {roomier} from './shell/camera.js';
+
+const freshness = pageFreshness();        // which source waits for its next round (data/freshness.json)
 
 const $ = id => document.getElementById(id);
 const RELEASE = (() => { try { return new URL(import.meta.url).searchParams.get('v') || ''; } catch { return ''; } })();
@@ -152,14 +157,14 @@ function once(slot, file, valid, key) {
 function cardsBlock() {
   const doc = once(state.evidence, LENS_CARDS_FILE, validAreaCards, 'lens-cards');
   const hint = {country: L('แต่ละเรื่องอยู่จังหวัดไหน', 'where in the country'), province: L('จากข้อมูลทั้งจังหวัด', 'from the data of the whole province'), unit: L('จากข้อมูลในพื้นที่ อำเภอ และจังหวัด', 'from the data of the area, its district and its province')}[state.level];
-  return doc ? areaCardsHTML(doc, viewAt(), {lang: EN ? 'en' : 'th', hint}) : '';
+  return doc ? areaCardsHTML(freshness.cards(doc), viewAt(), {lang: EN ? 'en' : 'th', hint}) : '';
 }
 /** (0.15.0 · VP-01) «จังหวัดนี้เทียบ 77 จังหวัด»: the page's own province figures, the block Shopping Center and Commercial District show. */
 function figuresBlock() {
   if (state.level === 'country') return '';
   const doc = once(state.figures, 'data/context/province-figures.json', validProvinceFigures, 'province-figures');
   const p = state.index.provinceById.get(state.province);
-  return doc && p ? provinceFiguresHTML(doc, state.province, {lang: EN ? 'en' : 'th', name: EN ? p.nameEn || p.name : state.province === 'BKK' ? p.name : `จังหวัด${p.name}`}) : '';
+  return doc && p ? provinceFiguresHTML(freshness.figures(doc), state.province, {lang: EN ? 'en' : 'th', name: EN ? p.nameEn || p.name : state.province === 'BKK' ? p.name : `จังหวัด${p.name}`}) : '';
 }
 
 /* ---------- over time (TS-12, TS-13, TS-66) ---------- */
@@ -229,6 +234,15 @@ function foldsOf(view) {
  * Redraw the panel alone (a trend file arrived, a range chip or a view was pressed), keeping its scroll position, the folds
  * a reader has open and the fold that holds the keyboard (0.15.0: a card opened while the charts still load stays open).
  */
+// Reading the market (shared shell, js/shell/market.js): the area on screen, or the whole country without one.
+const market = createMarket({fetchJSON, dataset: 'administrativearea'});
+/** The page files its own cards at every level: the section answers only without their file, and leaves the way to 2573 to the page where it draws it, in the country and a province. A local government has no pack: the district that holds it is read, from the four digits of its official code (its province, where the code names another). */
+function marketView() {
+  const {level, province, unit} = state, u = state.index.units, code = level === 'unit' ? u.code[unit] : '', d = code.slice(2, 6), answer = state.evidence.state === 'error';
+  if (code) return {answer, code: u.kind[unit] === 'S' ? `${province}/S/${code}` : d.startsWith(state.index.provinceById.get(province)?.code) && d.slice(2) !== '00' ? `${province}/D/${d}` : province};
+  return {answer, skip: ['change'], code: level === 'province' ? province : 'TH'};
+}
+
 function renderPanelView(focusChip) {
   const view = $('panel-view');
   const before = [...foldsOf(view)];
@@ -242,6 +256,7 @@ function renderPanelView(focusChip) {
     for (const key of open) { const el = folds.get(key); if (el) el.open = true; }
     if (held) folds.get(held)?.querySelector('summary')?.focus({preventScroll: true});
   }
+  market.mount(view, marketView(), {before: '.provenance', after: '.aha, .place-head'});
   if (scroller && top != null) scroller.scrollTop = top;
   if (focusChip?.chip) view.querySelector(`[data-trend-key="${CSS.escape(focusChip.key)}"] [data-trend-chip="${CSS.escape(focusChip.chip)}"]`)?.focus({preventScroll: true});
   if (focusChip?.variant) view.querySelector(`[data-trend-key="${CSS.escape(focusChip.key)}"] [data-trend-variant="${CSS.escape(focusChip.variant)}"]`)?.focus({preventScroll: true});
@@ -301,6 +316,7 @@ function update({fit = false, fromHistory = false} = {}) {
   renderCrumbs();
   const view = $('panel-view');
   view.innerHTML = state.level === 'unit' ? renderUnit(c, state.unit) : state.level === 'province' ? renderProvince(c, state.province) : renderCountry(c);
+  market.mount(view, marketView(), {before: '.provenance', after: '.aha, .place-head'});
   $('measure').value = state.measure;
   renderTablePanel();
   document.title = pageTitle(state.level === 'unit' ? unitName(state.index, state.unit) : state.level === 'province' ? provinceName(state.index.provinceById.get(state.province)) : 'Administrative Area');
@@ -467,7 +483,7 @@ function fitView() {
   }
   const key = JSON.stringify(bounds) + state.view3d;
   state.lastFit = key;
-  const pad = cameraPadding();
+  const pad = state.view3d ? cameraPadding() : roomier(state.map, bounds, cameraPadding());      // over the key or beside it, whichever shows the area larger
   // the zoom floor: the whole country fits (a phone's open sheet leaves a short strip of map), and not much further
   const whole = state.map.cameraForBounds?.(THAILAND, {padding: pad});
   if (whole && Number.isFinite(whole.zoom)) {
