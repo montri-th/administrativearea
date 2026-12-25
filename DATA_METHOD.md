@@ -248,7 +248,18 @@ Two sources, two files each with its own label; they are never joined into one l
 - **สร้างใหม่เมื่อ:** `data/venues.json` ของ Shopping Center, `data/neighborhoods.json` ของ Commercial District หรือขอบของหน้านี้เปลี่ยน · commit ทั้งสาม repo ในรอบเดียวกัน · `--check` เทียบโดยไม่เขียน
 - **ข้อจำกัด:** ขอบเป็นของ CityMETER สำหรับนำทาง ไม่ใช่ขอบตามกฎหมาย · การนับเป็นจำนวนสถานที่ ไม่ใช่พื้นที่ขาย ยอดขาย หรือคนเข้า
 
-## 21. Market packs (`data/market`, `citymeter-market/1`, 25 Dec 2026)
+## 21. ตัวเลขจังหวัดเทียบ 77 จังหวัดสำหรับเดโมอื่น (0.10.0)
+
+ตามคำขอของเจ้าของ 25 ธ.ค. 2569 09:27 (ข้อมูลที่เก็บเป็นรายจังหวัด เช่น รถยนต์จดทะเบียน เป็นบริบทของพื้นที่ที่เล็กกว่าเมื่อเทียบกับจังหวัดอื่น) · แผน VP-01
+
+- **ไฟล์:** `data/context/province-figures.json` (schema `citymeter-province-figures/1`) เขียนโดย `node scripts/build-province-figures.mjs` จาก `data/provinces-data.json` (SHA-256 อยู่ในไฟล์) · `--check` เทียบโดยไม่เขียน
+- **ตัวเลข 7 ตัว:** คนในทะเบียนราษฎร ต.ค. 2569 · ผู้เยี่ยมเยือน 12 เดือน · รถจดทะเบียนใหม่ รย.1–3 ม.ค.–ต.ค. 2569 · GPP ปี 2567 (ล้านบาท) · GPP ต่อหัว · รายได้ อปท. ปีงบ 2567 · ถนนท้องถิ่นที่รายงาน — ค่าและช่วงเวลาเดียวกับการ์ดตัวเลขสำคัญของจังหวัด
+- **ระดับและอันดับ:** ระดับคือ mid-rank percentile (0–100) ในจังหวัดที่มีค่า จาก `provinceFigureLevels` ของหน้านี้ (GPP ต่อหัวใช้ `provinceLevels` วิธีเดียวกัน) · อันดับนับจากค่ามากสุด พร้อมจำนวนจังหวัดที่มีค่า
+- **ค่าว่าง:** `'outside'` เมื่อแหล่งไม่ครอบคลุม (กรุงเทพฯ ไม่มีรายได้ อปท. และถนนท้องถิ่นในแหล่ง) · `null` เมื่อไม่มีค่า · ไม่ใช่ 0
+- **รถจดทะเบียนใหม่:** นับตามจังหวัดที่จดทะเบียน รถที่ซื้อผ่านสินเชื่อมักจดในจังหวัดของผู้ให้สินเชื่อ (กรุงเทพฯ 347,832 คัน ม.ค.–ต.ค. 2569 ปทุมธานี 496 คัน) จึงไม่ใช่จำนวนรถของคนในจังหวัด · หมายเหตุนี้อยู่ในไฟล์และในวิธีอ่านของเดโมที่ใช้
+- **ข้อจำกัด:** แต่ละตัวเลขมีหน่วยและช่วงเวลาของแหล่งเอง ไม่รวมหรือหารข้ามตัวเลข · ระดับไม่ใช่คะแนนคุณภาพ
+
+## 22. Market packs (`data/market`, `citymeter-market/1`, 25 Dec 2026)
 
 One question for a shop owner: who is in this area, by day and by night, what price level it carries, and how many places of each of the family's 47 datasets it holds against areas like it. The packs are read by the family's shared market module and by nobody's server: 156 static files, built by `scripts/build-market.py`.
 
@@ -321,7 +332,7 @@ The records are written small (counts as a list in the order of `index.order`, r
 - Distances are straight lines. A level is a rank among peers, not a quality score. Groups of people are never added. A projection, a similar area, a co-location and an hour grid are a model, two inferences and a hypothesis, and are labelled so in the index.
 - The packs follow the demos at their pinned commits: a demo that changes its data is read again only by a new build.
 
-## 22. Household income by province (survey rounds, 25 Dec 2026)
+## 23. Household income by province (survey rounds, 25 Dec 2026)
 
 | File | What it holds | Source | Boundary |
 | --- | --- | --- | --- |
@@ -331,7 +342,7 @@ The records are written small (counts as a list in the order of `index.order`, r
 - Current prices of each round, not adjusted for inflation. It is the average of all households of a province: not the income of one district, and not the purchasing power of a shop's customers.
 - `scripts/market/read-household.py <export.xlsx>` reads the survey tabs (35 income and households, 36 income classes by region, 37 spending by category and region, 38 time use) into `scripts/market/household.json` and stops when a round misses a province, the country figures of 2566 and 2568 (29,030 and 28,308 baht) move, the households of the provinces do not add up to the country (24,791,289 in 2568) or a spending category does not equal the sum of its parts; a round whose income classes do not add to 100 in a region is left out and named in `held` (none today). `python3 -I scripts/build-trend.py --only household [--check]` writes the trend file from it. Shared context: the market packs name this file (`index.price.in.trend`).
 
-## 23. Subdistrict outlines for the family (citymeter-shell 0.8.0)
+## 24. Subdistrict outlines for the family (citymeter-shell 0.8.0)
 
 `data/subdistricts/<CODE>.json` is a shared set: the other demos read one province by URL on the same site when a reader opens a district (`js/shell/subareas.js`). This page does not read it.
 

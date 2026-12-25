@@ -14,7 +14,7 @@ usage: python3 -I scripts/build-market.py --repos <folder map> --subdistricts <f
                   boundary (Markdown); --report writes what the build saw of co-location and sizes (JSON). Both are
                   reading matter for a person and stay outside the repository.
 
-Method: DATA_METHOD.md §21. Every figure comes from data a demo publishes, read with that demo's own code and its own
+Method: DATA_METHOD.md §22. Every figure comes from data a demo publishes, read with that demo's own code and its own
 default filter (scripts/market/records.mjs), so it equals what the demo shows; the acceptance figures below stop the build
 when they do not match. A value that is missing stays missing, never 0.
 """

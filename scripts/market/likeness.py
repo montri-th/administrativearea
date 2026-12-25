@@ -1,4 +1,4 @@
-"""Market packs: percentile tables, the areas most alike and the range of a count among them (DATA_METHOD.md §21).
+"""Market packs: percentile tables, the areas most alike and the range of a count among them (DATA_METHOD.md §22).
 
 An area is compared with areas of its own level only. Alike means alike in its people and its setting, never in the number of
 shops of the dataset compared: residents, density, the shares of 60+ and 0–14, school students, factory workers and hotel rooms
