@@ -6,8 +6,8 @@
  *            backtest tested · the three age groups add up to the people with an age · districts add up to their
  *            province and provinces to the country · low ≤ value ≤ high and a range never narrower further out
  *   actual   every December is the published age-group files' own figure, but for the parts of municipalities that
- *            population-projection-fill.json moves or adds, to the person, and each file names those (0.14.0)
- *   range    the larger of two records: starts since December 2020 and every start since December 2010 (0.14.0)
+ *            population-projection-fill.json moves or adds, to the person, and each file names those (0.16.0)
+ *   range    the larger of two records: starts since December 2020 and every start since December 2010 (0.16.0)
  *   gate     every criterion passes and the owner has set the gate, and what the coverage is counted on (a release waits)
  *   block    after population in the country and province views, never in a unit's; the label «ประมาณการ», the
  *            sentence, the chart and the table; nothing after the last projected December; no colour value written;
@@ -99,7 +99,7 @@ const added = (() => {
   return out;
 })();
 
-test('the actual Decembers are the published age-group files’ own figures, but for the parts the fill file moves or adds (0.14.0)', () => {
+test('the actual Decembers are the published age-group files’ own figures, but for the parts the fill file moves or adds (0.16.0)', () => {
   const touched = new Set();
   for (const f of files) {
     const code = f === 'TH.json' ? '' : f.slice(0, -5), doc = docOf(code);

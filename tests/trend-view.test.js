@@ -14,7 +14,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load, readJSON, popDoc, popPacks} from './helpers.js';
-import {TREND_FILES, TREND_BLOCKS, populationFile, trendSection, trendSources, trendBlock, validTrend, chipFor, DISSOLVED_LINE, MOVES_LINE} from '../js/trend-view.js';
+import {TREND_FILES, TREND_BLOCKS, populationFile, trendSection, trendSources, trendBlock, validTrend, chipFor, DISSOLVED_LINE, MOVES_LINE, questionAt} from '../js/trend-view.js';
 import {direction, summaryText, TREND_SCHEMA, TREND_PACK_SCHEMA} from '../js/shell/trend.js';
 import {renderProvince, renderCountry, renderUnit} from '../js/panel.js';
 import {resolveMeasure, DEFAULT_MEASURE} from '../js/measures.js';
@@ -145,9 +145,9 @@ function ctxFor(level, province = '', unit = -1, docs = {}) {
     trend: level === 'unit' ? null : (html ? {html, sources: trendSources(docs, {country: at === 'TH', lang: 'th'})} : null)};
 }
 
-test('a province shows eleven blocks (TS-50 adds the projection, TS-68 four more, the condominiums one), each its own unit, the cards link to them, one provenance line', () => {
+test('a province shows thirteen blocks (TS-50 adds the projection, TS-68 four more, the condominiums one, 0.15.0 income and flooding), each its own unit, the cards link to them, one provenance line', () => {
   const docs = {population: popDoc('KKN'), projection: readJSON(projectionFile('KKN')), visitors, vehicles, companies, revenue,
-    births: birthsDeaths, moves, employment, electricity: homes, condo: readJSON(TREND_FILES.condo)};
+    births: birthsDeaths, moves, employment, electricity: homes, condo: readJSON(TREND_FILES.condo), income: readJSON(TREND_FILES.income), flood: readJSON('data/context/flood.json')};
   const html = renderProvince(ctxFor('province', 'KKN', -1, docs), 'KKN');
   for (const b of TREND_BLOCKS) assert.ok(html.includes(`id="trend-${b.key}"`), b.key);
   for (const key of ['population', 'visitors', 'vehicles', 'revenue']) assert.ok(html.includes(`data-action="trend-jump" data-id="${key}"`), key);
@@ -156,7 +156,7 @@ test('a province shows eleven blocks (TS-50 adds the projection, TS-68 four more
   assert.equal((html.match(/class="trend-source"/g) || []).length, 0, 'the module’s own source line is not drawn');
 });
 
-test('the country shows population, vehicles and businesses with a note; a unit shows none', () => {
+test('the country shows population, vehicles and businesses with a note; a unit without its flooding file shows none', () => {
   const docs = {population: popDoc(''), vehicles, companies};
   const html = renderCountry(ctxFor('country', '', -1, docs));
   assert.ok(html.includes('id="trend-population"') && html.includes('id="trend-vehicles"') && html.includes('id="trend-companies"'));
@@ -165,6 +165,20 @@ test('the country shows population, vehicles and businesses with a note; a unit 
   const {index} = load();
   const unit = index.unitsByProvince.get('KKN')[0];
   assert.ok(!renderUnit(ctxFor('unit', 'KKN', unit), unit).includes('trend-block'));
+});
+
+test('the country view asks about the country: no question of a file still says “this province” there', () => {
+  let asked = 0;
+  for (const f of Object.values(TREND_FILES).filter(x => typeof x === 'string' && x.endsWith('.json'))) {
+    const doc = readJSON(f);
+    if (!doc.areas?.TH || !doc.display?.question) continue;
+    const th = questionAt(doc.display.question, 'TH'), en = questionAt(doc.display.questionEn, 'TH');
+    assert.doesNotMatch(th, /จังหวัดนี้/, f);
+    assert.doesNotMatch(en, /this province|registered here/, f);
+    assert.equal(questionAt(doc.display.question, 'PTE'), doc.display.question, `${f}: a province keeps the file’s words`);
+    asked++;
+  }
+  assert.ok(asked >= 10, `${asked} files`);
 });
 
 test('English: the section speaks English and years are Christian era', () => {
