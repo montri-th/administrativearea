@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "documentType": "product-brief",
   "productId": "citymeter-administrativearea",
-  "productVersion": "0.16.0",
-  "releaseTag": "20261225-r30",
+  "productVersion": "0.17.0",
+  "releaseTag": "20261225-r33",
   "updatedOn": "2026-12-25",
   "liveUrl": "https://montri-th.github.io/administrativearea/",
   "familyUrl": "https://citymeter.pages.dev/administrativearea/",
@@ -161,8 +161,20 @@
   "provinceFigures": {
     "file": "data/context/province-figures.json",
     "schema": "citymeter-province-figures/2",
-    "figures": 55,
+    "figures": 62,
     "groups": 6,
     "shownOnThisPageSince": "0.15.0"
+  },
+  "householdSpending": {
+    "since": "0.17.0",
+    "file": "data/trend/household-spending.json",
+    "reads": "average monthly expenditure per household, five survey rounds 2017–2025; a province in a year = that average × 12 × the survey’s households; not the sales of shops",
+    "method": "DATA_METHOD.md §21 and §23"
+  },
+  "ground": {
+    "since": "0.17.0",
+    "file": "data/context/ground.json",
+    "reads": "CityMETER Resident (the least land that holds half of the registered people, modelled) and CityMETER Road Accessibility (the share of a 3 km circle that can drive to a typical place in 3 km or less, a model of distance); country, provinces, districts and khwaeng; © OpenStreetMap contributors, ODbL 1.0",
+    "method": "DATA_METHOD.md §27"
   }
 }

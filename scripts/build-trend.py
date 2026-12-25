@@ -61,6 +61,7 @@ Condominiums (18 Dec 2026; the monthly reports 25 Dec 2026) and household income
   data/trend/condo-registrations-month.json        the condominiums of each monthly report, January 2024 – November 2026,
                                                    by the month of the report, country + 77
   data/trend/condo-registrations-month-units.json  the homes registered in them, the same months
+  data/trend/household-spending.json               average monthly household spending in the same rounds (0.17.0)
   data/trend/household-income.json                 average monthly household income in the survey rounds 2017–2025 (NSO,
                                                    every second year, no year filled in, no direction claimed), country + 77
 `--only condo` and `--only household` rebuild these alone, where only their inputs are kept (the two snapshots of
@@ -1431,45 +1432,62 @@ HOUSEHOLD = ROOT / 'scripts/market/household.json'  # the survey figures as scri
 
 
 def household_files(codes, boundary):
-    """Average monthly income per household by province and for the country, the five rounds 2017–2025 of the National
-    Statistical Office's Household Socio-Economic Survey (research tab 35 of the province sheet, 25 Dec 2026). The survey
-    asks income every second year: a year without a round has no point, and none is filled in. A sample survey: a small
-    province moves a lot between rounds, so the file gives no direction of its own (rule none); read the latest round
-    against the one before and against the first. Shared context: the market packs (data/market) name this file."""
+    """Average monthly income and (0.17.0) spending per household by province and for the country, the five rounds 2017–2025 of
+    the National Statistical Office's Household Socio-Economic Survey (research tab 35 of the province sheet, 25 Dec 2026). The
+    survey asks income every second year: a year without a round has no point, and none is filled in; spending is read for the
+    same rounds, so the two stand side by side. A sample survey: a small province moves a lot between rounds, so the files give
+    no direction of their own (rule none); read the latest round against the one before and against the first. Shared context:
+    the market packs (data/market) name the income file."""
     h = json.loads(HOUSEHOLD.read_text('utf-8'))
     problems = []
     rounds = sorted(h['income'], key=int)
-    for r in rounds:
-        if sorted(h['income'][r]) != sorted(['TH', *codes]) or any(not isinstance(v, int) or v <= 0 for v in h['income'][r].values()):
-            problems.append(f'household income: round {r} does not hold the country and the 77 provinces')
+    for word, key in (('income', 'income'), ('spending', 'expense')):
+        for r in rounds:
+            if sorted(h[key].get(r, {})) != sorted(['TH', *codes]) or any(not isinstance(v, int) or v <= 0 for v in h[key][r].values()):
+                problems.append(f'household {word}: round {r} does not hold the country and the 77 provinces')
     if rounds != ['2560', '2562', '2564', '2566', '2568'] or [h['income'][r]['TH'] for r in ('2566', '2568') if r in h['income']] != [29030, 28308]:
         problems.append('household income: the rounds or the country figures of 2566 and 2568 (29,030 and 28,308 baht) moved')
+    if [h['expense'][r]['TH'] for r in ('2566', '2568') if r in h['expense']] != [23695, 22420]:
+        problems.append('household spending: the country figures of 2566 and 2568 (23,695 and 22,420 baht) moved')
     if problems:
         return {}, problems
     years = [str(int(r) - 543) for r in rounds]
-    return {'household-income.json': dump({
-        'schema': SCHEMA,
-        'measure': {'id': 'household-income', 'th': 'รายได้เฉลี่ยต่อเดือนของครัวเรือน', 'en': 'Average monthly household income', 'unit': 'บาทต่อเดือน', 'unitEn': 'baht a month',
-                    'denominator': 'ครัวเรือน', 'kind': 'S1', 'additive': False, 'stock': True},
-        'source': {'name': f"{h['source']['th']} · รายได้เฉลี่ยต่อเดือนต่อครัวเรือน รายจังหวัด (ชีตวิจัย Administrative area แท็บ {h['export']['tabs'][0]})",
-                   'nameEn': f"{h['source']['en']} · average monthly income per household by province", 'url': h['source']['tables']['income'],
-                   'file': f"ชีตวิจัย Administrative area · แท็บ {h['export']['tabs'][0]} · อ่านด้วย scripts/market/read-household.py", 'retrievedAt': h['export']['savedAt'], 'sha256': h['export']['sha256'],
-                   'rights': 'ตารางเผยแพร่สาธารณะของสำนักงานสถิติแห่งชาติ อ้างแหล่งทุกครั้ง'},
-        'time': {'mode': 'YEAR', 'grain': 'year', 'start': years[0], 'end': years[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
-        'boundary': boundary,
-        'segments': [{'id': 'nso-ses', 'from': years[0], 'to': years[-1],
-                      'definition': 'รายได้ทั้งสิ้นเฉลี่ยต่อเดือนต่อครัวเรือน จากการสำรวจภาวะเศรษฐกิจและสังคมของครัวเรือน สำรวจรายได้ทุกสองปี',
-                      'definitionEn': 'Average total monthly income per household, Household Socio-Economic Survey; income is asked every second year'}],
-        'areas': {a: [point(str(int(r) - 543), h['income'][r][a]) for r in rounds] for a in ['TH', *codes]},
-        'parents': {c: 'TH' for c in codes},
-        'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES, 'question': 'ครัวเรือนในจังหวัดนี้มีรายได้เฉลี่ยมากขึ้นหรือน้อยลง',
-                    'questionEn': 'Is the average household income in this province higher or lower than before', 'table': True},
-        'direction': {'rule': 'none', 'flatPct': 2},
-        'notes': ['ค่าประมาณจากการสำรวจตัวอย่าง สำรวจรายได้ทุกสองปี ปีที่ไม่มีการสำรวจไม่มีตัวเลขและไม่เติมค่า',
-                  'จังหวัดเล็กมีตัวอย่างน้อย ค่าจึงแกว่งได้มากระหว่างรอบ การเปลี่ยนแปลงรอบเดียวยังไม่ใช่แนวโน้ม ให้อ่านรอบล่าสุดเทียบกับรอบก่อนหน้าและรอบแรก',
-                  'เป็นค่าเฉลี่ยของครัวเรือนทั้งจังหวัด ไม่ใช่รายได้ของคนในอำเภอหรือตำบลใดโดยเฉพาะ และไม่ใช่กำลังซื้อของลูกค้าร้านใดร้านหนึ่ง',
-                  'ตัวเลขตามราคาของปีที่สำรวจ ไม่ได้ปรับเงินเฟ้อ · ยอดประเทศเป็นค่าเฉลี่ยของการสำรวจเอง ไม่ใช่ค่าเฉลี่ยของ 77 จังหวัด'],
-    })}, problems
+    tab = h['export']['tabs'][0]
+
+    def one(key, measure, name, name_en, definition, definition_en, question, question_en, notes):
+        return dump({
+            'schema': SCHEMA,
+            'measure': {**measure, 'unit': 'บาทต่อเดือน', 'unitEn': 'baht a month', 'denominator': 'ครัวเรือน', 'kind': 'S1', 'additive': False, 'stock': True},
+            'source': {'name': f"{h['source']['th']} · {name} (ชีตวิจัย Administrative area แท็บ {tab})", 'nameEn': f"{h['source']['en']} · {name_en}", 'url': h['source']['tables']['income'],
+                       'file': f"ชีตวิจัย Administrative area · แท็บ {tab} · อ่านด้วย scripts/market/read-household.py", 'retrievedAt': h['export']['savedAt'], 'sha256': h['export']['sha256'],
+                       'rights': 'ตารางเผยแพร่สาธารณะของสำนักงานสถิติแห่งชาติ อ้างแหล่งทุกครั้ง'},
+            'time': {'mode': 'YEAR', 'grain': 'year', 'start': years[0], 'end': years[-1], 'preliminaryFrom': None, 'calendar': 'gregorian'},
+            'boundary': boundary,
+            'segments': [{'id': 'nso-ses', 'from': years[0], 'to': years[-1], 'definition': definition, 'definitionEn': definition_en}],
+            'areas': {a: [point(str(int(r) - 543), h[key][r][a]) for r in rounds] for a in ['TH', *codes]},
+            'parents': {c: 'TH' for c in codes},
+            'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES, 'question': question, 'questionEn': question_en, 'table': True},
+            'direction': {'rule': 'none', 'flatPct': 2},
+            'notes': notes,
+        })
+    price = 'ตัวเลขตามราคาของปีที่สำรวจ ไม่ได้ปรับเงินเฟ้อ · ยอดประเทศเป็นค่าเฉลี่ยของการสำรวจเอง ไม่ใช่ค่าเฉลี่ยของ 77 จังหวัด'
+    small = 'จังหวัดเล็กมีตัวอย่างน้อย ค่าจึงแกว่งได้มากระหว่างรอบ การเปลี่ยนแปลงรอบเดียวยังไม่ใช่แนวโน้ม ให้อ่านรอบล่าสุดเทียบกับรอบก่อนหน้าและรอบแรก'
+    return {
+        'household-income.json': one('income', {'id': 'household-income', 'th': 'รายได้เฉลี่ยต่อเดือนของครัวเรือน', 'en': 'Average monthly household income'},
+            'รายได้เฉลี่ยต่อเดือนต่อครัวเรือน รายจังหวัด', 'average monthly income per household by province',
+            'รายได้ทั้งสิ้นเฉลี่ยต่อเดือนต่อครัวเรือน จากการสำรวจภาวะเศรษฐกิจและสังคมของครัวเรือน สำรวจรายได้ทุกสองปี',
+            'Average total monthly income per household, Household Socio-Economic Survey; income is asked every second year',
+            'ครัวเรือนในจังหวัดนี้มีรายได้เฉลี่ยมากขึ้นหรือน้อยลง', 'Is the average household income in this province higher or lower than before',
+            ['ค่าประมาณจากการสำรวจตัวอย่าง สำรวจรายได้ทุกสองปี ปีที่ไม่มีการสำรวจไม่มีตัวเลขและไม่เติมค่า', small,
+             'เป็นค่าเฉลี่ยของครัวเรือนทั้งจังหวัด ไม่ใช่รายได้ของคนในอำเภอหรือตำบลใดโดยเฉพาะ และไม่ใช่กำลังซื้อของลูกค้าร้านใดร้านหนึ่ง', price]),
+        'household-spending.json': one('expense', {'id': 'household-spending', 'th': 'รายจ่ายเฉลี่ยต่อเดือนของครัวเรือน', 'en': 'Average monthly household spending'},
+            'ค่าใช้จ่ายเฉลี่ยต่อเดือนต่อครัวเรือน รายจังหวัด', 'average monthly expenditure per household by province',
+            'ค่าใช้จ่ายทั้งสิ้นเฉลี่ยต่อเดือนต่อครัวเรือน จากการสำรวจภาวะเศรษฐกิจและสังคมของครัวเรือน รวมค่าเช่าที่คิดเทียบให้บ้านของตนเอง และรายจ่ายที่ไม่ใช่การอุปโภคบริโภค เช่น ภาษี เงินที่ให้คนนอกครัวเรือน และดอกเบี้ย',
+            'Average total monthly expenditure per household, Household Socio-Economic Survey, with the rent an owned home would cost and non-consumption expenses such as taxes, money given outside the household and interest',
+            'ครัวเรือนในจังหวัดนี้ใช้จ่ายเฉลี่ยมากขึ้นหรือน้อยลง', 'Do households in this province spend more or less on average than before',
+            ['ค่าประมาณจากการสำรวจตัวอย่าง อ่านเฉพาะรอบที่สำรวจรายได้ด้วย (ทุกสองปี) เพื่อวางคู่กันได้', small,
+             'เป็นรายจ่ายของครัวเรือนที่อยู่ในจังหวัด ไม่ใช่ยอดขายของร้านในจังหวัด และไม่แยกหมวดระดับจังหวัด', price]),
+    }, problems
 
 
 def sources_receipts():

@@ -10,6 +10,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {provinceFigureLevels} from '../js/insight.js';
+import {areaOf} from '../scripts/market/decode.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = f => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -38,7 +39,8 @@ test('the file is what the build writes, in six groups, and every figure names i
     if (/ต่อ/.test(m.unit) && !['gppPc'].includes(m.id)) assert.ok(m.den?.th && m.den?.en, `${m.id} names its denominator`);
     assert.ok(m.n >= 76, `${m.id}: ${m.n} provinces`);
   }
-  assert.equal(doc.measures.length, 55);
+  assert.equal(doc.measures.length, 65);
+  assert.deepEqual(doc.groups.map(g => doc.measures.filter(m => m.group === g.id).length), [15, 12, 11, 13, 5, 9]);
   assert.match(doc.rule.th, /ร้านและบริการต่อประชากรนับรายการที่ชุดข้อมูลของ CityMETER เก็บ ไม่ใช่สำมะโนและไม่ใช่ยอดขาย/);
   assert.match(doc.rule.th, /ตัวชี้วัดแทน ไม่ใช่รายได้ รายจ่าย หรือยอดขาย/);
   assert.match(doc.rule.th, /คนอยู่จริงมากกว่าทะเบียน/);
@@ -91,16 +93,26 @@ test('per-head figures are the numerator over the registered people of the same 
   }
 });
 
-test('what the sibling demos count: each set adds up to the demo’s own total, names its commit, and divides by the register', () => {
-  const fam = read('data/context/family-counts.json');
-  assert.equal(fam.schema, 'citymeter-family-counts/1');
-  for (const [id, set] of Object.entries(fam.sets)) {
-    assert.equal(Object.keys(set.p).length, 77, id);
-    assert.equal(Object.values(set.p).reduce((a, b) => a + b, 0) + set.unknown, set.total, `${id}: the provinces and the unknown make the total`);
-    assert.ok(set.unknown / set.total <= 0.05, `${id}: more than one record in twenty without a province`);
-    assert.match(set.source.commit, /^[0-9a-f]{40}$/, id);
-    assert.match(set.source.sha256, /^[0-9a-f]{64}$/, id);
-    assert.ok(set.date && set.th && set.en && set.by.startsWith('CityMETER '), id);
+test('what the family’s demos count comes from the market packs: the number on each demo’s own page, over the register', () => {
+  const market = read('data/market/index.json'), nation = areaOf(market, read('data/market/TH.json'), 'TH');
+  const codes = Object.keys(doc.provinces), counted = Object.fromEntries(codes.map(c => [c, areaOf(market, read(`data/market/areas/${c}.json`), c)]));
+  const SETS = {centrePk: 'shoppingcenter', restPk: 'restaurant.chain', grocPk: 'grocery', pharmPk: 'pharmacy', bankPk: 'bank', autoPk: 'carservice', furnPk: 'furniture', optPk: 'opticalshops', beautyPk: 'beautystores', apparelPk: 'apparel', goldPk: 'goldshops', hobbyPk: 'hobbystores', cinemaPk: 'cinematheatre'};
+  assert.deepEqual(doc.measures.filter(m => m.group === 'retail').map(m => m.id).sort(), Object.keys(SETS).sort());
+  const pop = code => pack(code, 'population').get('2026-11');
+  for (const [id, set] of Object.entries({...SETS, bizPk: 'company'})) {
+    const m = doc.measures.find(x => x.id === id), k = id === 'bizPk' ? 1000 : 1e5, whole = nation.c[set], known = codes.reduce((n, c) => n + counted[c].c[set], 0);
+    assert.match(market.datasets[set.split('.')[0]].grade, /^[AB]$/, `${id}: a register that does not reach the whole country is never ranked`);
+    assert.ok(known <= whole && (whole - known) / whole <= 0.1, `${id}: more than one record in ten without a province`);
+    if (whole > known) assert.ok(m.note.th.includes(`${(whole - known).toLocaleString('en-US')} จาก ${whole.toLocaleString('en-US')} รายการยังไม่รู้จังหวัด`), `${id} says how many records count in no province`);
+    assert.ok(m.note.th && m.note.en && !m.lead && /ต่อ(แสน|พัน)คน$/.test(m.unit) && m.by.th.startsWith('CityMETER '), id);
+    assert.match(m.sources[0], /^CityMETER .+ ข้อมูลถึง .+ · ชุดอ่านตลาดของ Administrative Area 25 ธ\.ค\. 2569$/, id);
+    assert.match(market.sources.find(x => x.demo === set.split('.')[0]).commit, /^[0-9a-f]{40}$/, `${id}: the packs keep the demo’s commit`);
+    for (const code of ['BKK', 'PTE', 'PKT', 'MSN']) near(doc.provinces[code][id][0], (k * counted[code].c[set]) / pop(code), `${code} ${id}`);
+  }
+  assert.ok(!JSON.stringify([doc.measures, doc.rule, doc.groups]).includes('montri-th/'), 'a source is named in words, never by its repository');
+  assert.ok(!doc.measures.some(m => /^(sportPk|clinicPk|luxPk)$/.test(m.id)), 'grade C, or a register in half of the provinces, is never ranked');
+  for (const [id, key, k] of [['facWk', 'fw', 0], ['facPk', 'fw', 1000], ['roomsPk', 'rm', 1000], ['uniPk', 'un', 1000]]) for (const code of ['PTE', 'PKT']) {
+    near(doc.provinces[code][id][0], k ? (k * counted[code].d[key]) / pop(code) : counted[code].d[key], `${code} ${id}`);
   }
   // the household survey: the trend file's 2025 round, and the market pack's households
   const income = read('data/trend/household-income.json').areas, survey = read('data/market/TH.json').areas;
@@ -109,14 +121,20 @@ test('what the sibling demos count: each set adds up to the demo’s own total, 
     assert.equal(doc.provinces[code].hh[0], survey[code].w.hh, `${code} households`);
   }
   assert.match(doc.measures.find(m => m.id === 'hhInc').period, /ค่าประมาณจากการสำรวจ/);
-  const pop = code => pack(code, 'population').get('2026-11');
+  // (0.17.0) what households spend: the average, the whole province in a year, and against income, all from the same survey
+  const spending = read('data/trend/household-spending.json').areas, at25 = (areas, code) => areas[code].find(r => r[0] === '2025')[1];
+  for (const code of ['BKK', 'PTE', 'CBI']) {
+    assert.equal(doc.provinces[code].hhExp[0], at25(spending, code), `${code} household spending`);
+    near(doc.provinces[code].hhMkt[0], (at25(spending, code) * 12 * survey[code].w.hh) / 1e6, `${code} all households in a year`);
+    near(doc.provinces[code].hhExpShare[0], (100 * at25(spending, code)) / at25(income, code), `${code} spending against income`);
+  }
+  const share = doc.measures.find(m => m.id === 'hhExpShare');
+  assert.ok(!share.lead && /ไม่ใช่กำลังซื้อมาก/.test(share.note.th), 'spending most of an income is never a lead');
+  assert.match(doc.measures.find(m => m.id === 'hhMkt').note.th, /ไม่ใช่ยอดขายของร้านในจังหวัด/);
   for (const code of ['PTE', 'PKT']) {
-    near(doc.provinces[code].bankPk[0], (1e5 * fam.sets.bank.p[code]) / pop(code), `${code} bank branches`);
-    near(doc.provinces[code].facPk[0], (1000 * fam.sets.facwk.p[code]) / pop(code), `${code} factory workers`);
     near(doc.provinces[code].rcptPv[0], (1e6 * pdata[code].visitors.twelveReceiptsMillion) / pdata[code].visitors.twelve, `${code} receipts per visit`);
   }
-  for (const m of doc.measures.filter(x => x.group === 'retail')) assert.ok(!m.lead && m.den && /ต่อแสนคน$/.test(m.unit), m.id);
-  assert.ok(!doc.measures.some(m => /^(restPk|clinicPk|hobbyPk)$/.test(m.id)), 'a register without most provinces is never ranked');
+  for (const m of doc.measures.filter(x => x.group === 'retail')) assert.ok(m.den && /ต่อแสนคน$/.test(m.unit), m.id);
 });
 
 test('outside a source’s scope is said, never 0; the vehicles say how they are counted', () => {
@@ -125,6 +143,15 @@ test('outside a source’s scope is said, never 0; the vehicles say how they are
   assert.match(cars.th, /จดทะเบียนในจังหวัดนี้/);
   assert.equal(cars.basis.th, 'นับตามจังหวัดที่จดทะเบียน');
   assert.ok(!cars.lead, 'a figure with a known basis problem never leads');
+  // the vehicles in the register (0.17.0): one file, one date, the count and the battery share with their basis, never per person
+  const stock = read('data/context/vehicle-stock.json');
+  assert.equal(Object.keys(stock.provinces).length, 77);
+  stock.columns.forEach((name, i) => assert.equal(Object.values(stock.provinces).reduce((s, v) => s + v[i], 0), stock.TH[i], name));
+  for (const id of ['carStock', 'bevShare']) { const m = doc.measures.find(x => x.id === id); assert.equal(m.basis.th, 'นับตามจังหวัดที่จดทะเบียน'); assert.ok(!m.lead && !m.den, id); assert.match(m.note.th, /ปริมณฑลจึงอ่านได้ต่ำกว่าที่ใช้จริง/); }
+  assert.equal(doc.provinces.PTE.carStock[0], stock.provinces.PTE[0]);
+  assert.equal(doc.provinces.PTE.bevShare[0], Math.round(1e4 * stock.provinces.PTE[5] / stock.provinces.PTE[0]) / 100);
+  const lists = JSON.stringify(read('data/lens-cards.json').labels);
+  assert.ok(!/รถยนต์นั่งที่จดทะเบียนไว้|รถไฟฟ้าล้วนในรถยนต์นั่ง/.test(lists), 'never in a list of first or last ranks');
   assert.ok(!doc.measures.some(m => /carsPk|intl|coCapAvg/.test(m.id)), 'no per-head vehicles, no unverified school flag, no average capital');
   assert.equal(doc.provinces.MSN.condo5y[0], 0, 'a measured zero is a value');
 });

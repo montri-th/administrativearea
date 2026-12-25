@@ -14,7 +14,6 @@ export default {
     'กำลังโหลดข้อมูล': 'Loading data',
     'กำลังอ่านข้อมูลจังหวัด อปท. และแขวง': 'Reading the provinces, local governments and khwaeng',
     'ลองโหลดใหม่': 'Reload',
-    'ดูที่มาใน GitHub': 'Source on GitHub',
     'รายละเอียดเพื่อแจ้งปัญหา': 'Details for a problem report',
     'หน้านี้ต้องใช้ JavaScript เพื่ออ่านข้อมูลและแสดงแผนที่ กรุณาเปิด JavaScript แล้วลองใหม่ หรือเปิดลิงก์เว็บสาธารณะด้านบน': 'This page needs JavaScript to read the data and show the map. Turn JavaScript on and try again, or open the public site above.',
     'แผนที่จังหวัด อปท. และแขวง': 'Map of provinces, local governments and khwaeng',
