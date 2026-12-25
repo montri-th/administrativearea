@@ -75,11 +75,13 @@ await page.evaluate(() => {
         else if (!['auto', 'scroll'].includes(cs.overflowX)) found.push({k: 'text-runs-past-box', el: desc(el), by: el.scrollWidth - el.clientWidth});
       }
     }
-    for (const card of view.querySelectorAll('.li-hl, .li-kpi, .li-tile, .li-persona, .li-row, .li-mix li, .aha, .li-share, .chr-figure, .li-parts, .place-head, .bar-list li')) {
+    for (const card of view.querySelectorAll('.li-hl, .li-kpi, .li-tile, .li-persona, .li-row, .li-mix li, .aha, .li-share, .chr-figure, .li-parts, .place-head, .bar-list li, .lens-card, .pf-row, .trend-block')) {
       if (hidden(card)) continue;
       const cr = card.getBoundingClientRect();
+      // a wide table that scrolls inside its own box stays in its card (the box itself is measured)
+      const scrolls = el => { for (let p = el.parentElement; p && p !== card; p = p.parentElement) if (['auto', 'scroll'].includes(getComputedStyle(p).overflowX)) return true; return false; };
       for (const el of card.querySelectorAll('*')) {
-        if (hidden(el)) continue;
+        if (hidden(el) || scrolls(el)) continue;
         const r = el.getBoundingClientRect();
         if (!r.width) continue;
         const by = Math.max(r.right - cr.right, cr.left - r.left);
@@ -107,6 +109,8 @@ let measure = null;
 for (const v of views) {
   if (v.m !== measure) { await page.evaluate(m => window.__citymeter.setMeasure(m), v.m); measure = v.m; }
   await page.evaluate(v => { const c = window.__citymeter; if (v.level === 'country') c.openCountry(); else if (v.level === 'province') c.openProvince(v.id); else c.openUnit(v.id); }, v);
+  // (0.15.0) the cards, the province figures and the charts arrive after the panel opens: measure the panel with all of them
+  await page.waitForFunction(() => window.__citymeter.settled?.() ?? true, null, {timeout: 60000});
   await page.waitForTimeout(60);
   await page.evaluate(() => document.querySelectorAll('#panel-view details').forEach(d => { d.open = true; }));
   for (const f of await page.evaluate(() => window.__auditPanel())) issues.push({view: `${v.level}:${v.id ?? ''}:${v.m}`, ...f});

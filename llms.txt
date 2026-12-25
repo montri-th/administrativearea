@@ -11,6 +11,10 @@ What one figure means:
 - the province triangle = levels among the 77 provinces of registered population (Oct 2026), visitors (12 months to Oct 2026) and GPP 2024; eight types split at level 50. Not a liveability or investment score.
 - Thailand figures = sums of the provinces' own figures, same field and period, over the provinces named on the card (77; 76 where Bangkok is outside the source). Visitors are visits to provinces: a visitor to several provinces counts in each. Concentration = the first province's share of a point layer's national count (layers with 50+ records; parks, industrial estates and Bangkok-only layers left out).
 - province indicators = official totals per province as the sheet records them (BORA registered population Oct 2026; Ministry of Tourism and Sports visitors Nov 2025–Oct 2026, partly preliminary; DLT new vehicle registrations Jan–Oct 2026; NESDC GPP 2024 preliminary; local-government revenue FY2024 and local roads 2024, Bangkok outside both sources' scope).
+- an evidence card («โอกาส อุปสรรค ความเสี่ยง», release 0.15.0) = one fact of one CityMETER dataset filed under opportunities, obstacles or risks by a fixed rule printed on the card with its source, date and boundary (`data/lens-cards.json`: the country, 77 provinces, 928 districts and 7,954 units). Not a score, not advice to invest; the number of cards never compares two areas, and no card is not “no risk”.
+- flooding (release 0.15.0) = the share of an area where GISTDA satellites saw water in a year, 2011–2024 (`data/context/flood.json`). None seen is not proof of a dry year, least of all in towns; not an official risk rating.
+- average household income (release 0.15.0 on the page) = National Statistical Office survey estimates of a whole province in five rounds, 2017–2025, in the prices of each round. Not the income of a local government, a khwaeng or a shop's customers; one round's change is not a trend.
+- province figures (`data/context/province-figures.json`) = 55 figures of each province with its level and rank among the 77, in six groups.
 - units and outlines = the sheet's analytical units (09_BOUNDARY_RULES GEO-01); outlines from CityMETER production, the same ones the sheet counted in, simplified for display. Not legal boundaries.
 
 Snapshot (release 0.3.0; recompute from data):
@@ -28,6 +32,7 @@ Deep links (https://montri-th.github.io/administrativearea/, the shared CityMETE
 Data and method:
 - [Product statement](https://montri-th.github.io/administrativearea/PRODUCT_STATEMENT.md): question, users, claim boundary
 - [Data and method](https://montri-th.github.io/administrativearea/DATA_METHOD.md): units, outlines, counting rule, colour, limits
+- [Evidence cards](https://montri-th.github.io/administrativearea/data/lens-cards.json) · [Province figures](https://montri-th.github.io/administrativearea/data/context/province-figures.json) · [Flood history](https://montri-th.github.io/administrativearea/data/context/flood.json)
 - [Units](https://montri-th.github.io/administrativearea/data/index.json) · [Counts](https://montri-th.github.io/administrativearea/data/metrics.json) · [Province indicators](https://montri-th.github.io/administrativearea/data/provinces-data.json)
 - [Developer handoff](https://montri-th.github.io/administrativearea/handoff/START_HERE.md)
 

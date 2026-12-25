@@ -39,20 +39,28 @@
  *               on, by the month of the report (never the month of registration)
  *               data/trend/condo-registrations-month-units.json the homes in them, the same months
  *
- * A province view shows the five; the country view shows population, vehicles and companies and says where the other
- * two are read; a unit (อปท. or แขวง) shows none — a province figure is never spread over its units. Each block is the
+ * 0.15.0 adds two:
+ *   income      data/trend/household-income.json        average household income in the five survey rounds 2017–2025 (NSO,
+ *               every second year, an estimate in the baht of each year): the bars stand at the years surveyed, the
+ *               sentence sets the latest round beside the one before and the first, and claims no trend
+ *   flood       data/context/flood.json                 the share of the area satellites saw under water each year
+ *               2011–2024 (GISTDA; js/flood-view.js) — the only block a unit has of its own
+ *
+ * A province view shows every block; the country view leaves out those without a national figure and says where they are
+ * read; a unit (อปท. or แขวง) shows its own flooding alone — a province figure is never spread over its units. Each block is the
  * module's own: the question, the sentence, the chart, the badge, the table behind “ดูเป็นตาราง” and the range chips
  * (each block keeps its own chip and view). The view keeps its one provenance line; `trendSources` is the part this
  * section adds.
  */
 import {summaryText, chartHtml, badgeHtml, tableHtml, chipsHtml, chipsOf, direction, dateLabel, isMeasured, TREND_SCHEMA} from './shell/trend.js';
 import {PROJECTION_BLOCK, projectionFile, projectionBlock, projectionSource, validProjection} from './projection-view.js';
+import {FLOOD_BLOCK, floodBlock, floodSource, validFlood} from './flood-view.js';
 
 export const TREND_FILES = Object.freeze({
   visitors: 'data/trend/visitors.json', visitorsYear: 'data/trend/visitors-year.json',
   vehicles: 'data/trend/vehicles-new.json', vehiclesMotorcycle: 'data/trend/vehicles-new-motorcycle.json', vehiclesAll: 'data/trend/vehicles-new-all.json',
   companies: 'data/trend/companies.json', capital: 'data/trend/companies-capital.json',
-  birthsDeaths: 'data/trend/births-deaths.json', moves: 'data/trend/moves.json', employment: 'data/trend/employment.json',
+  birthsDeaths: 'data/trend/births-deaths.json', moves: 'data/trend/moves.json', employment: 'data/trend/employment.json', income: 'data/trend/household-income.json',
   electricityHome: 'data/trend/electricity-residential.json', electricityBusiness: 'data/trend/electricity-business.json',
   condo: 'data/trend/condo-registrations.json', condoMonth: 'data/trend/condo-registrations-month.json', condoMonthUnits: 'data/trend/condo-registrations-month-units.json',
   revenue: 'data/trend/local-revenue.json',
@@ -94,6 +102,9 @@ export const TREND_BLOCKS = Object.freeze([
   {key: 'employment', icon: 'office', country: true, variants: [
     {id: 'employment', file: TREND_FILES.employment, label: ['', ''], th: 'ผู้มีงานทำรายปี · เฉลี่ย 4 ไตรมาส', en: 'People employed by year · mean of four quarters', unit: ['พันคน', 'thousand people']},
   ]},
+  {key: 'income', icon: 'wallet', country: true, variants: [
+    {id: 'household-income', file: TREND_FILES.income, label: ['', ''], th: 'รายได้เฉลี่ยของครัวเรือน · สำรวจทุกสองปี', en: 'Average household income · surveyed every second year', unit: ['บาทต่อเดือน', 'baht a month']},
+  ]},
   {key: 'electricity', icon: 'services', country: true, variants: [
     {id: 'electricity-residential', file: TREND_FILES.electricityHome, label: ['บ้านอยู่อาศัย', 'Homes'], th: 'ไฟฟ้าที่บ้านอยู่อาศัยใช้รายปี', en: 'Electricity used by homes by year', unit: ['ล้านหน่วย', 'GWh']},
     {id: 'electricity-business', file: TREND_FILES.electricityBusiness, label: ['กิจการ', 'Businesses'], th: 'ไฟฟ้าที่กิจการใช้รายปี', en: 'Electricity used by businesses by year', unit: ['ล้านหน่วย', 'GWh']},
@@ -106,6 +117,7 @@ export const TREND_BLOCKS = Object.freeze([
     {id: 'condo-registrations-month', file: TREND_FILES.condoMonth, label: ['รายเดือน', 'By month'], th: 'อาคารชุดในรายงานจดทะเบียนรายเดือน', en: 'Condominiums in the monthly registration reports', unit: ['แห่ง', 'condominiums']},
     {id: 'condo-registrations-month-units', file: TREND_FILES.condoMonthUnits, label: ['ห้องชุดรายเดือน', 'Homes by month'], th: 'ห้องชุดในอาคารชุดที่จดทะเบียน รายเดือน', en: 'Homes in the condominiums registered, by month', unit: ['ห้อง', 'homes']},
   ]},
+  FLOOD_BLOCK, // 0.15.0: the share of the area satellites saw under water each year (js/flood-view.js)
 ]);
 
 /** “เลิก” as the source counts it, under every chart and table of the businesses (a definition, not a caveat). */
@@ -132,8 +144,21 @@ export const CONDO_UNITS_LINE = Object.freeze({
   th: 'ห้องชุด = จำนวนห้องที่จดทะเบียนในอาคารชุดของรายงานเดือนนั้น นับตามเดือนของรายงาน ไม่ใช่ห้องที่ขาย โอน หรือเปิดขาย',
   en: 'Homes = the homes registered in the condominiums of that month’s report, counted by the month of the report, not homes sold, transferred or on sale',
 });
+/** What the household survey is, under its chart and table (0.15.0): an estimate, every second year, in the baht of the year. */
+export const INCOME_LINE = Object.freeze({
+  th: 'ค่าประมาณจากการสำรวจตัวอย่างทั้งจังหวัด ตามราคาของปีที่สำรวจ ไม่ปรับเงินเฟ้อ · ปีที่ไม่ได้สำรวจไม่มีแท่ง · จังหวัดที่มีตัวอย่างน้อยแกว่งได้ระหว่างรอบ การเปลี่ยนแปลงรอบเดียวยังไม่ใช่แนวโน้ม',
+  en: 'A survey estimate for the whole province in the baht of each year, not adjusted for prices · a year without a survey has no bar · a small sample swings between rounds, so one change is not a trend yet',
+});
+/** The latest round beside the one before and the first (0.15.0): two comparisons, no direction claimed. */
+export function incomeAgainst(doc, at, lang = 'th') {
+  const v = (doc?.areas?.[at] || []).filter(p => isMeasured(p[2])), e = lang === 'en';
+  if (v.length < 3) return '';
+  const last = v.at(-1), prior = v.at(-2), first = v[0], y = p => (e ? p[0] : String(Number(p[0]) + 543));
+  const pct = p => { const x = Math.round(1000 * (last[1] / p[1] - 1)) / 10; return `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x).toFixed(1)}%`; };
+  return e ? `Against ${y(prior)}, the round before: ${pct(prior)} · against ${y(first)}, the first round: ${pct(first)}` : `เทียบรอบก่อน ปี ${y(prior)}: ${pct(prior)} · เทียบรอบแรก ปี ${y(first)}: ${pct(first)}`;
+}
 /** The definition line a flow carries under its chart and table, by measure id. */
-export const DEFINE_LINES = Object.freeze({companies: DISSOLVED_LINE, moves: MOVES_LINE, 'condo-registrations': CONDO_LINE,
+export const DEFINE_LINES = Object.freeze({'household-income': INCOME_LINE, companies: DISSOLVED_LINE, moves: MOVES_LINE, 'condo-registrations': CONDO_LINE,
   'condo-registrations-month': CONDO_MONTH_LINE, 'condo-registrations-month-units': CONDO_UNITS_LINE});
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -147,7 +172,7 @@ export const fileOf = (block, variant, at) => (block.key === 'population' ? popu
 /** A file is usable when it is the contract and names the measure the view expects. */
 export const validTrend = (doc, id) => doc?.schema === TREND_SCHEMA && doc.measure?.id === id && doc.areas && typeof doc.areas === 'object';
 /** The check a block's file must pass: the projection has its own contract (citymeter-projection/1, one file, four views). */
-export const validFor = (key, doc, id) => (key === 'projection' ? validProjection(doc) : validTrend(doc, id));
+export const validFor = (key, doc, id) => (key === 'projection' ? validProjection(doc) : key === 'flood' ? validFlood(doc) : validTrend(doc, id));
 
 /** The reader's chip where this place offers it, else ten years where the file holds them, else everything. */
 export function chipFor(doc, at, chip) {
@@ -187,8 +212,9 @@ export function variantsHtml(block, variant, lang = 'th') {
  * is then left out, never drawn empty); another view says it is loading, that it could not be loaded or that it has no
  * figure for the place, so the switch back is always there.
  */
-export function trendBlock(block, doc, at, {variant: id = '', chip = '', t = '', nameOf = a => a, lang = 'th', pic = () => '', pending = false} = {}) {
+export function trendBlock(block, doc, at, {variant: id = '', chip = '', t = '', nameOf = a => a, lang = 'th', pic = () => '', pending = false, larger = []} = {}) {
   if (block.key === 'projection') return projectionBlock(block, doc, at, {variant: id, lang, pic, pending, variantsHtml});
+  if (block.key === 'flood') return floodBlock(block, doc, at, {lang, pic, nameOf, t, larger});
   const variant = variantOf(block, id);
   const e = lang === 'en';
   const usable = validTrend(doc, variant.id) && has(doc, at);
@@ -202,8 +228,9 @@ export function trendBlock(block, doc, at, {variant: id = '', chip = '', t = '',
         : (e ? 'This view could not be loaded' : 'โหลดมุมมองนี้ไม่สำเร็จ');
     return `${open}${head}<p class="hint trend-wait" role="status">${line}</p></section>`;
   }
-  const c = chipFor(doc, at, chip);
-  const question = e ? doc.display?.questionEn : doc.display?.question;
+  const rounds = doc.measure?.id === 'household-income';       // five survey rounds: always all of them, no range to choose
+  const c = rounds ? 'all' : chipFor(doc, at, chip);
+  const question = questionAt(e ? doc.display?.questionEn : doc.display?.question, at);
   const line = DEFINE_LINES[doc.measure?.id];
   const define = line ? `<p class="hint trend-define">${esc(e ? line.en : line.th)}</p>` : '';
   const read = readings(doc, at, {chip: c, lang, nameOf});
@@ -211,29 +238,36 @@ export function trendBlock(block, doc, at, {variant: id = '', chip = '', t = '',
     + `<div class="trend" data-schema="${TREND_SCHEMA}" data-measure="${esc(doc.measure.id)}" data-scale="${esc(doc.display?.scale || 'landometer-series-10-v8')}">`
     + (question ? `<p class="trend-question">${esc(question)}</p>` : '')
     + read.summary
+    + (rounds ? `<p class="trend-summary trend-against">${esc(incomeAgainst(doc, at, lang))}</p>` : '')
     + chartHtml(doc, at, {chip: c, lang, nameOf, t})
     + define
     + read.badge
     + `<details class="trend-table-fold"><summary>${e ? 'Show as a table' : 'ดูเป็นตาราง'}</summary>${define}${tableHtml(doc, at, {chip: c, lang, nameOf})}</details>`
-    + chipsHtml(doc, at, {chip: c, lang})
+    + (rounds ? '' : chipsHtml(doc, at, {chip: c, lang}))
     + '</div></section>';
 }
 
-/** The blocks a level shows: the country those with a national figure, a province all of them. */
-export const blocksAt = at => TREND_BLOCKS.filter(b => at !== 'TH' || b.country);
+/** A file's question speaks of “this province”; on the country view (0.15.0) it asks about the country. */
+export const questionAt = (text, at) => (at !== 'TH' || !text ? text : text
+  .replace(/ในจังหวัดนี้|^จังหวัดนี้/g, 'ทั้งประเทศ').replace(/\bthis province\b/g, 'the country').replace(/\bregistered here\b/g, 'registered in the country'));
+
+/** The blocks a level shows: the country those with a national figure, a province all of them, a unit (`PTE/M/03130301`) its own. */
+export const blocksAt = at => TREND_BLOCKS.filter(b => (String(at).includes('/') ? b.unit : at !== 'TH' || b.country));
 
 /**
  * The section of a view: the blocks the level shows, from the files loaded so far. `docs` = {population, visitors,
  * vehicles, companies, revenue}, each the file of the block's current view (any may be missing); `at` = TH or a
- * province code; `chips` and `variants` = each block's chip and view; `pending` = the keys whose file is loading.
+ * province code; `chips` and `variants` = each block's chip and view; `pending` = the keys whose file is loading;
+ * `larger` = the areas a unit stands in, [{at, name}], whose flooding is read beside its own.
  */
-export function trendSection(docs, at, {chips = {}, variants = {}, pending = new Set(), t = '', nameOf = a => a, lang = 'th', pic = () => ''} = {}) {
+export function trendSection(docs, at, {chips = {}, variants = {}, pending = new Set(), t = '', nameOf = a => a, lang = 'th', pic = () => '', larger = []} = {}) {
   const e = lang === 'en';
   const country = at === 'TH';
   const blocks = blocksAt(at)
-    .map(b => trendBlock(b, docs?.[b.key], at, {variant: variants[b.key], chip: chips[b.key], t, nameOf, lang, pic, pending: pending.has(b.key)})).filter(Boolean);
+    .map(b => trendBlock(b, docs?.[b.key], at, {variant: variants[b.key], chip: chips[b.key], t, nameOf, lang, pic, pending: pending.has(b.key), larger})).filter(Boolean);
   if (!blocks.length) return '';
-  const note = country ? `<p class="hint trend-split">${esc(e ? 'Visitors, registered moves and local-government revenue are read per province: a visitor to two provinces counts twice, moves between provinces cancel out, and Bangkok is outside the revenue source, so none has a national total.' : 'ผู้เยี่ยมเยือน การย้ายทะเบียน และรายได้ อปท. ดูรายจังหวัด: คนเที่ยวสองจังหวัดนับสองครั้ง การย้ายระหว่างจังหวัดหักกันเอง และกรุงเทพฯ อยู่นอกแหล่งรายได้ อปท. จึงไม่มียอดประเทศ')}</p>` : '';
+  const unitNote = String(at).includes('/') ? `<p class="hint trend-split">${esc(e ? 'People, income, vehicles and businesses over time are read per province or district: no source counts them for a local government or khwaeng, and a province’s figure is never spread over its units.' : 'คน รายได้ รถ และธุรกิจย้อนหลังดูที่หน้าจังหวัด: ยังไม่มีแหล่งที่นับรายปีในขอบ อปท. หรือแขวง และหน้านี้ไม่กระจายตัวเลขของจังหวัดลงหน่วยย่อย')}</p>` : '';
+  const note = unitNote || (country ? `<p class="hint trend-split">${esc(e ? 'Visitors, registered moves and local-government revenue are read per province: a visitor to two provinces counts twice, moves between provinces cancel out, and Bangkok is outside the revenue source, so none has a national total.' : 'ผู้เยี่ยมเยือน การย้ายทะเบียน และรายได้ อปท. ดูรายจังหวัด: คนเที่ยวสองจังหวัดนับสองครั้ง การย้ายระหว่างจังหวัดหักกันเอง และกรุงเทพฯ อยู่นอกแหล่งรายได้ อปท. จึงไม่มียอดประเทศ')}</p>` : '');
   return `<section class="li-block trend-section" aria-labelledby="li-trend-title"><h3 id="li-trend-title" class="li-title">${pic('history')}${esc(e ? 'Over time' : 'แนวโน้ม')} <small>${esc(e ? 'each chart keeps its own unit' : 'แต่ละกราฟใช้หน่วยของตัวเอง')}</small></h3>${blocks.join('')}${note}</section>`;
 }
 
@@ -252,11 +286,13 @@ export function trendSources(docs, {country = false, lang = 'th'} = {}) {
   if (docs?.births || (docs?.moves && !country)) out.push(e ? `Department of Provincial Administration via the National Statistical Office, read ${dateLabel((docs.births || docs.moves).source.retrievedAt, lang)}` : `กรมการปกครอง ผ่านสำนักงานสถิติแห่งชาติ อ่าน ${dateLabel((docs.births || docs.moves).source.retrievedAt, lang)}`);
   if (docs?.employment) out.push(e ? 'National Statistical Office labour force survey' : 'สำนักงานสถิติแห่งชาติ การสำรวจภาวะการทำงาน');
   if (docs?.electricity) out.push(e ? 'Ministry of Energy (PEA and MEA)' : 'สำนักงานปลัดกระทรวงพลังงาน (ฐาน กฟภ. และ กฟน.)');
+  if (docs?.income) out.push(e ? 'National Statistical Office household socio-economic survey' : 'สำนักงานสถิติแห่งชาติ การสำรวจภาวะเศรษฐกิจและสังคมของครัวเรือน');
   if (docs?.revenue && !country) out.push(e ? 'Department of Local Administration' : 'กรมส่งเสริมการปกครองท้องถิ่น');
   if (docs?.condo) {
     const yearly = docs.condo.measure?.id === 'condo-registrations', read = dateLabel(docs.condo.source.retrievedAt, lang);
     out.push(e ? `Department of Lands ${yearly ? 'condominium pages (to 2023) and monthly registration reports' : 'monthly condominium registration reports'}, read ${read}`
       : `กรมที่ดิน ${yearly ? 'ข้อมูลอาคารชุดรายแห่ง (ถึงปี 2566) และรายงานการจดทะเบียนอาคารชุดรายเดือน' : 'รายงานการจดทะเบียนอาคารชุดรายเดือน'} อ่าน ${read}`);
   }
+  if (docs?.flood) out.push(floodSource(docs.flood, lang));
   return out.length ? (e ? `over time: ${out.join(' · ')}` : `แนวโน้ม: ${out.join(' · ')}`) : '';
 }

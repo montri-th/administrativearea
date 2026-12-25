@@ -21,12 +21,12 @@ const pack = (code, measure) => new Map(read(`data/trend/population-pack/${code}
 const yearMean = (s, y) => { const v = [...s].filter(([p]) => p.startsWith(`${y}-`)).map(([, x]) => x); return v.reduce((a, b) => a + b, 0) / v.length; };
 const near = (a, b, msg) => assert.ok(Math.abs(a - b) <= 0.006, `${msg}: ${a} against ${b}`);
 
-test('the file is what the build writes, in five groups, and every figure names its period, unit and source', () => {
+test('the file is what the build writes, in six groups, and every figure names its period, unit and source', () => {
   assert.equal(doc.schema, 'citymeter-province-figures/2');
   const out = execFileSync(process.execPath, ['scripts/build-province-figures.mjs', '--check'], {cwd: ROOT, encoding: 'utf8'});
   assert.match(out, /^same /);
   assert.equal(Object.keys(doc.provinces).length, 77);
-  assert.deepEqual(doc.groups.map(g => g.id), ['size', 'power', 'people', 'retail', 'trend']);
+  assert.deepEqual(doc.groups.map(g => g.id), ['size', 'power', 'people', 'retail', 'land', 'trend']);
   assert.deepEqual(doc.fields, ['value', 'level', 'rank', 'of', 'ties']);
   const groups = new Set(doc.groups.map(g => g.id));
   for (const m of doc.measures) {
@@ -38,7 +38,7 @@ test('the file is what the build writes, in five groups, and every figure names 
     if (/ต่อ/.test(m.unit) && !['gppPc'].includes(m.id)) assert.ok(m.den?.th && m.den?.en, `${m.id} names its denominator`);
     assert.ok(m.n >= 76, `${m.id}: ${m.n} provinces`);
   }
-  assert.ok(doc.measures.length >= 45);
+  assert.equal(doc.measures.length, 55);
   assert.match(doc.rule.th, /ร้านและบริการต่อประชากรนับรายการที่ชุดข้อมูลของ CityMETER เก็บ ไม่ใช่สำมะโนและไม่ใช่ยอดขาย/);
   assert.match(doc.rule.th, /ตัวชี้วัดแทน ไม่ใช่รายได้ รายจ่าย หรือยอดขาย/);
   assert.match(doc.rule.th, /คนอยู่จริงมากกว่าทะเบียน/);
