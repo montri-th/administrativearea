@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * (0.11.0, widened in 0.12.0 · VP-01) Every province figure this demo holds, against the 77 provinces, for the other demos' «จังหวัดนี้เทียบ
+ * (0.11.0, widened in 0.13.0 · VP-01) Every province figure this demo holds, against the 77 provinces, for the other demos' «จังหวัดนี้เทียบ
  * 77 จังหวัด». The owner, 2026-12-25: data kept by province, such as registered vehicles, is the context of the smaller
  * areas (3 > 2 > 1) when compared with the other provinces (09:27); totals and per-head figures apart, so that quantity
  * and quality read apart (plan VP-01, approved 09:55); and proxies from every dataset we hold, used to the full (11:40).
  *
  * Five groups: the size of the market (totals), spending-power signals (per head — proxies, never income, spending or
- * sales), who lives there (shares and rates), shops and services per head (0.12.0: what the sibling demos count, read by
+ * sales), who lives there (shares and rates), shops and services per head (0.13.0: what the sibling demos count, read by
  * scripts/read-family-counts.py) and the direction against the year before. The six figures of this page's own
  * province cards keep the cards' values and levels (js/insight.js provinceFigureLevels); every other figure is read from
  * the same files the page's trend blocks read (data/trend/*.json, the population packs, data/provinces-data.json) and
@@ -107,18 +107,23 @@ const lastYear = name => { // the latest year in which every province of the fil
 const Y = {emp: lastYear('employment'), elec: lastYear('electricity-residential'), doc: lastYear('health-doctors'), moves: lastYear('moves'), births: lastYear('births-deaths')};
 const prev = y => String(Number(y) - 1);
 const CO12 = months(END.companies, 12), CO24 = months(END.companies, 24).slice(0, 12);
-const CONDO = ['2020', '2021', '2022', '2023', '2024'];
+// The five latest years the registration file closes (2026 is still open): the department's pages to 2023, its monthly reports since 2024.
+const CONDO = ['2021', '2022', '2023', '2024', '2025'];
 for (const code of CODES) if (!pack(code, 'population').has(END.pop)) throw new Error(`${code}: the population pack has no ${END.pop}`);
 
 const src = id => meta.sources[id]?.name || id;
 const tsrc = name => trend(name).source.name;
 const POP = 'ทะเบียนราษฎร (CityMETER production) · ชุดคนในทะเบียนรายเดือนของ Administrative Area';
 
-/* ---------- what the sibling demos count, by province (0.12.0: scripts/read-family-counts.py) ---------- */
+/* ---------- what the sibling demos count, by province (0.13.0: scripts/read-family-counts.py) ---------- */
 const family = readJSON('data/context/family-counts.json');
 if (family.schema !== 'citymeter-family-counts/1') throw new Error('family counts: schema');
 const fam = id => family.sets[id];
 const popNow = c => pack(c, 'population').get(END.pop);
+// the household survey (0.13.0): average income from the trend file, households and their size from the market pack's country file
+const HH_ROUND = '2025', survey = readJSON('data/market/TH.json').areas;
+const NSO = {th: 'สำนักงานสถิติแห่งชาติ', en: 'NSO'}, HH_SRC = 'สำนักงานสถิติแห่งชาติ การสำรวจภาวะเศรษฐกิจและสังคมของครัวเรือน 2568';
+const HH_NOTE = {th: 'ค่าประมาณจากการสำรวจตัวอย่างของทั้งจังหวัด จังหวัดเล็กแกว่งได้มากระหว่างรอบ', en: 'An estimate from a sample survey of the whole province; a small province moves a lot between rounds'};
 const DEN_NOW = {th: `คนในทะเบียน ${monthTh(END.pop)}`, en: `registered people, ${monthEn(END.pop)}`};
 const FSRC = id => `${fam(id).by} · ${fam(id).source.repo}@${fam(id).source.commit.slice(0, 7)}`;
 /** A demo's records per 100,000 registered people: how thick the service is on the ground, never sales. */
@@ -138,6 +143,8 @@ const MEASURES = [
     sources: [tsrc('employment')], value: c => series('employment', c).get(Y.emp)},
   {id: 'vis', group: G.size, by: {th: 'กระทรวงการท่องเที่ยวและกีฬา', en: 'MOTS'}, short: {th: 'ผู้เยี่ยมเยือน', en: 'Visitors'}, card: 'vis', lead: true, fmt: 'int', th: 'ผู้เยี่ยมเยือน 12 เดือน', en: 'Visitors, 12 months', period: 'พ.ย. 2568–ต.ค. 2569', periodEn: 'Nov 2025–Oct 2026', unit: 'คน-ครั้ง', unitEn: 'visits',
     sources: [src('mots_visitors_province_month')], value: c => pdata[c]?.visitors?.twelve},
+  {id: 'hh', group: G.size, by: NSO, fmt: 'int', th: 'ครัวเรือน', en: 'Households', period: 'ปี 2568 · ค่าประมาณจากการสำรวจ', periodEn: '2025 · survey estimate', unit: 'ครัวเรือน', unitEn: 'households',
+    sources: [HH_SRC], value: c => survey[c]?.w?.hh, note: HH_NOTE},
   {id: 'rcpt', group: G.size, by: {th: 'กระทรวงการท่องเที่ยวและกีฬา', en: 'MOTS'}, short: {th: 'รายได้จากผู้เยี่ยมเยือน', en: 'Visitor receipts'}, lead: true, fmt: 'int', th: 'รายได้จากผู้เยี่ยมเยือน 12 เดือน', en: 'Visitor receipts, 12 months', period: 'พ.ย. 2568–ต.ค. 2569 · เบื้องต้น', periodEn: 'Nov 2025–Oct 2026 · preliminary', unit: 'ล้านบาท', unitEn: 'million baht',
     sources: [src('mots_visitors_province_month')], value: c => pdata[c]?.visitors?.twelveReceiptsMillion,
     note: {th: 'รายได้จากผู้เยี่ยมเยือนตามที่กระทรวงประมาณ ไม่ใช่ยอดขายของร้านค้า', en: 'Receipts as the ministry estimates them, not shops’ sales'}},
@@ -180,6 +187,9 @@ const MEASURES = [
     value: c => per(series('health-doctors', c).get(Y.doc), yearMean(pack(c, 'population'), Y.doc), 1e4),
     note: {th: 'แพทย์ตามหน่วยบริการที่ตอบสำรวจของกระทรวงสาธารณสุข ไม่ใช่แพทย์ทุกคนในจังหวัด', en: 'Doctors of the service units that answered the ministry’s survey, not every doctor in the province'}},
 
+  {id: 'hhInc', group: G.power, by: NSO, short: {th: 'รายได้ครัวเรือน', en: 'Household income'}, lead: true, fmt: 'int', th: 'รายได้เฉลี่ยของครัวเรือนต่อเดือน', en: 'Average household income a month', period: 'ปี 2568 · ค่าประมาณจากการสำรวจ', periodEn: '2025 · survey estimate', unit: 'บาทต่อเดือน', unitEn: 'baht a month',
+    sources: [HH_SRC], value: c => series('household-income', c).get(HH_ROUND), den: {th: 'ครัวเรือนในจังหวัด ตามการสำรวจเดียวกัน', en: 'households of the province, the same survey'},
+    note: {th: `${HH_NOTE.th} · ค่าเฉลี่ยของทุกครัวเรือน ไม่ใช่รายได้ของลูกค้าร้านใดหรือของอำเภอใด`, en: `${HH_NOTE.en}; the average of all households, not the income of a shop’s customers or of one district`}},
   {id: 'rcptPv', group: G.power, by: {th: 'กระทรวงการท่องเที่ยวและกีฬา', en: 'MOTS'}, short: {th: 'รายได้ต่อผู้เยี่ยมเยือน', en: 'Receipts per visitor'}, lead: true, fmt: 'int', th: 'รายได้ต่อผู้เยี่ยมเยือนหนึ่งคน-ครั้ง', en: 'Receipts per visit', period: 'พ.ย. 2568–ต.ค. 2569 · เบื้องต้น', periodEn: 'Nov 2025–Oct 2026 · preliminary', unit: 'บาทต่อคน-ครั้ง', unitEn: 'baht per visit',
     sources: [src('mots_visitors_province_month')], den: {th: 'ผู้เยี่ยมเยือน 12 เดือนเดียวกัน', en: 'visitors of the same 12 months'},
     value: c => per(pdata[c]?.visitors?.twelveReceiptsMillion, pdata[c]?.visitors?.twelve, 1e6),
@@ -205,6 +215,8 @@ const MEASURES = [
     sources: [tsrc('births-deaths'), POP], den: {th: `คนในทะเบียนเฉลี่ย ${yearTh(Y.births)}`, en: `registered people, mean of ${Y.births}`},
     value: c => per(series('births-deaths', c, 'births').get(Y.births), yearMean(pack(c, 'population'), Y.births), 1000)},
 
+  {id: 'hhSize', group: G.people, by: NSO, fmt: 'd1', th: 'คนต่อครัวเรือน', en: 'People per household', period: 'ปี 2568 · ค่าประมาณจากการสำรวจ', periodEn: '2025 · survey estimate', unit: 'คนต่อครัวเรือน', unitEn: 'people per household',
+    sources: [HH_SRC], den: {th: 'ครัวเรือนในจังหวัด ตามการสำรวจเดียวกัน', en: 'households of the province, the same survey'}, value: c => survey[c]?.w?.hs, note: HH_NOTE},
   {id: 'foreign', group: G.people, by: {th: 'กระทรวงการท่องเที่ยวและกีฬา', en: 'MOTS'}, fmt: 'pct', th: 'ชาวต่างชาติในผู้เยี่ยมเยือน', en: 'Foreign visitors among visitors', period: 'ต.ค. 2569 · เบื้องต้น', periodEn: 'Oct 2026 · preliminary', unit: '%', unitEn: '%',
     sources: [src('mots_visitors_province_month')], den: {th: 'ผู้เยี่ยมเยือนเดือนเดียวกัน', en: 'visitors of the same month'}, value: c => per(pdata[c]?.visitors?.foreign, pdata[c]?.visitors?.month, 100),
     note: {th: 'เดือนเดียว สัดส่วนเปลี่ยนตามฤดูกาล', en: 'One month: the share changes with the season'}},
@@ -247,14 +259,14 @@ const MEASURES = [
     note: {th: 'ค่ามากแปลว่าเลิกมากเมื่อเทียบกับจดใหม่', en: 'A higher value means more closures against new registrations'}},
   {id: 'incYoy', group: G.trend, by: {th: 'กรมส่งเสริมการปกครองท้องถิ่น', en: 'DLA'}, fmt: 'spct', th: 'รายได้ อปท. ในจังหวัด', en: 'Local-government revenue', period: 'ปีงบ 2567 เทียบ 2566', periodEn: 'FY2024 on FY2023', unit: '%', unitEn: '%',
     sources: [tsrc('local-revenue')], value: c => (outside(pdata[c]?.laoIncome) ? 'outside' : pct(series('local-revenue', c).get('2024'), series('local-revenue', c).get('2023')))},
-  {id: 'condo5y', group: G.trend, by: {th: 'กรมที่ดิน', en: 'DOL'}, fmt: 'int', th: 'อาคารชุดจดทะเบียนใหม่ 5 ปี', en: 'Condominiums registered in five years', period: 'ปี 2563–2567', periodEn: '2020–2024', unit: 'แห่ง', unitEn: 'condominiums',
+  {id: 'condo5y', group: G.trend, by: {th: 'กรมที่ดิน', en: 'DOL'}, fmt: 'int', th: 'อาคารชุดจดทะเบียนใหม่ 5 ปี', en: 'Condominiums registered in five years', period: 'ปี 2564–2568', periodEn: '2021–2025', unit: 'แห่ง', unitEn: 'condominiums',
     sources: [tsrc('condo-registrations')], value: c => sumOf(series('condo-registrations', c), CONDO),
-    note: {th: 'การจดทะเบียนอาคารชุดตามหน้าของกรมที่ดิน ไม่ใช่จำนวนห้องหรือโครงการที่เปิดขาย', en: 'Condominium registrations on the Department of Lands’ pages, not units or projects on sale'}},
+    note: {th: 'การจดทะเบียนอาคารชุดตามหน้าและรายงานของกรมที่ดิน ไม่ใช่จำนวนห้องหรือโครงการที่เปิดขาย', en: 'Condominium registrations on the Department of Lands’ pages and reports, not units or projects on sale'}},
 ];
 
 const GROUPS = [
   {id: G.size, th: 'ขนาดของตลาด', en: 'The size of the market', hint: {th: 'ยอดรวมของจังหวัด', en: 'totals of the province'}},
-  {id: G.power, th: 'สัญญาณกำลังซื้อ', en: 'Spending-power signals', hint: {th: 'ตัวชี้วัดแทน ต่อหัว', en: 'proxies, per head'}},
+  {id: G.power, th: 'สัญญาณกำลังซื้อ', en: 'Spending-power signals', hint: {th: 'รายได้ครัวเรือนและตัวชี้วัดแทน', en: 'household income and proxies'}},
   {id: G.people, th: 'คนในจังหวัดเป็นใคร', en: 'Who lives in the province', hint: {th: 'สัดส่วนและอัตรา', en: 'shares and rates'}},
   {id: G.retail, th: 'ร้านและบริการต่อประชากร', en: 'Shops and services per head', hint: {th: 'ต่อคนในทะเบียนแสนคน', en: 'per 100,000 registered people'}},
   {id: G.trend, th: 'ทิศทางเทียบปีก่อน', en: 'The direction against the year before', hint: {th: 'การเปลี่ยนแปลง', en: 'change'}},
@@ -289,8 +301,8 @@ const out = {
     populationPacks: {n: inputs.filter(([f]) => f.includes('population-pack/')).length, latestMonth: END.pop,
       sha256: createHash('sha256').update(inputs.filter(([f]) => f.includes('population-pack/')).sort().map(([f, h]) => `${f} ${h}`).join('\n')).digest('hex')}},
   rule: {
-    th: 'ตัวเลขของการ์ดจังหวัดในหน้า Administrative Area และตัวเลขจากไฟล์แนวโน้มชุดเดียวกับที่หน้านั้นวาด · ระดับคือ mid-rank percentile (0–100) ในจังหวัดที่มีค่า · อันดับนับจากค่ามากสุด · ตัวเลขต่อหัวหารด้วยคนในทะเบียนราษฎรของช่วงเดียวกัน จังหวัดที่มีคนอยู่จริงมากกว่าทะเบียนจึงอ่านได้สูงกว่าจริง · สัญญาณกำลังซื้อเป็นตัวชี้วัดแทน ไม่ใช่รายได้ รายจ่าย หรือยอดขายของคนในจังหวัด · ร้านและบริการต่อประชากรนับรายการที่ชุดข้อมูลของ CityMETER เก็บ ไม่ใช่สำมะโนและไม่ใช่ยอดขาย บอกทั้งความหนาแน่นของบริการและของคู่แข่ง · แต่ละตัวเลขมีหน่วยและช่วงเวลาของแหล่งเอง ไม่นำมาบวกกัน · ค่าว่างไม่ใช่ศูนย์',
-    en: 'The figures of the province cards of Administrative Area and figures from the trend files that page draws · a level is the mid-rank percentile (0–100) among the provinces with a value · rank counts from the largest value · a per-head figure divides by the people in the civil register of the same period, so a province where more people live than are registered reads higher than it is · spending-power signals are proxies, never the income, spending or sales of the province’s people · shops and services per head count the records CityMETER’s datasets hold, not a census and not sales: they say how thick the service is, and the competition · each figure keeps its own unit and period; none is added to another · blank is not zero',
+    th: 'ตัวเลขของการ์ดจังหวัดในหน้า Administrative Area และตัวเลขจากไฟล์แนวโน้มชุดเดียวกับที่หน้านั้นวาด · ระดับคือ mid-rank percentile (0–100) ในจังหวัดที่มีค่า · อันดับนับจากค่ามากสุด · ตัวเลขต่อหัวหารด้วยคนในทะเบียนราษฎรของช่วงเดียวกัน จังหวัดที่มีคนอยู่จริงมากกว่าทะเบียนจึงอ่านได้สูงกว่าจริง · สัญญาณกำลังซื้อมีรายได้เฉลี่ยของครัวเรือนจากการสำรวจ ซึ่งเป็นค่าประมาณของทั้งจังหวัด ตัวเลขอื่นในกลุ่มนี้เป็นตัวชี้วัดแทน ไม่ใช่รายได้ รายจ่าย หรือยอดขายของคนในจังหวัด · ร้านและบริการต่อประชากรนับรายการที่ชุดข้อมูลของ CityMETER เก็บ ไม่ใช่สำมะโนและไม่ใช่ยอดขาย บอกทั้งความหนาแน่นของบริการและของคู่แข่ง · แต่ละตัวเลขมีหน่วยและช่วงเวลาของแหล่งเอง ไม่นำมาบวกกัน · ค่าว่างไม่ใช่ศูนย์',
+    en: 'The figures of the province cards of Administrative Area and figures from the trend files that page draws · a level is the mid-rank percentile (0–100) among the provinces with a value · rank counts from the largest value · a per-head figure divides by the people in the civil register of the same period, so a province where more people live than are registered reads higher than it is · the spending-power signals hold the average household income of the survey, an estimate for the whole province; the other figures of the group are proxies, never the income, spending or sales of the province’s people · shops and services per head count the records CityMETER’s datasets hold, not a census and not sales: they say how thick the service is, and the competition · each figure keeps its own unit and period; none is added to another · blank is not zero',
   },
   fields: ['value', 'level', 'rank', 'of', 'ties'],
   groups: GROUPS,

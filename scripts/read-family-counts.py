@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""(0.12.0 · VP-01) Province totals of the other CityMETER demos, for the province figures' per-head proxies.
+"""(0.13.0 · VP-01) Province totals of the other CityMETER demos, for the province figures' per-head proxies.
 
 At the owner's request of 25 Dec 2026 (11:40 and again 13:55: use proxies from every dataset we hold, to the full), the
 province figures (scripts/build-province-figures.mjs) also read what the sibling demos count. This script is the only

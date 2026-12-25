@@ -31,6 +31,13 @@
  *               four quarters (thousand people, an estimate)
  *   electricity data/trend/electricity-residential.json electricity used by homes by year (GWh, PEA and MEA)
  *               data/trend/electricity-business.json    the same for businesses (small, medium, large, specific)
+ * The condominiums (0.8.0; the monthly reports added 25 Dec 2026) end the section:
+ *   condo       data/trend/condo-registrations.json             condominiums registered by year: to 2023 from the
+ *               Department of Lands' page for each condominium, from 2024 from its monthly registration reports, a second
+ *               segment that is never joined to the first
+ *               data/trend/condo-registrations-month.json       the condominiums of each monthly report, January 2024
+ *               on, by the month of the report (never the month of registration)
+ *               data/trend/condo-registrations-month-units.json the homes in them, the same months
  *
  * A province view shows the five; the country view shows population, vehicles and companies and says where the other
  * two are read; a unit (อปท. or แขวง) shows none — a province figure is never spread over its units. Each block is the
@@ -47,7 +54,7 @@ export const TREND_FILES = Object.freeze({
   companies: 'data/trend/companies.json', capital: 'data/trend/companies-capital.json',
   birthsDeaths: 'data/trend/births-deaths.json', moves: 'data/trend/moves.json', employment: 'data/trend/employment.json',
   electricityHome: 'data/trend/electricity-residential.json', electricityBusiness: 'data/trend/electricity-business.json',
-  condo: 'data/trend/condo-registrations.json',
+  condo: 'data/trend/condo-registrations.json', condoMonth: 'data/trend/condo-registrations-month.json', condoMonthUnits: 'data/trend/condo-registrations-month-units.json',
   revenue: 'data/trend/local-revenue.json',
 });
 /**
@@ -95,7 +102,9 @@ export const TREND_BLOCKS = Object.freeze([
     {id: 'local-revenue', file: TREND_FILES.revenue, label: ['', ''], th: 'รายได้ อปท. รายปีงบประมาณ', en: 'Local-government revenue by fiscal year', unit: ['ล้านบาท', 'million baht']},
   ]},
   {key: 'condo', icon: 'building', country: true, variants: [
-    {id: 'condo-registrations', file: TREND_FILES.condo, label: ['', ''], th: 'อาคารชุดจดทะเบียนใหม่รายปี', en: 'Condominiums registered by year', unit: ['แห่ง', 'condominiums']},
+    {id: 'condo-registrations', file: TREND_FILES.condo, label: ['รายปี', 'By year'], th: 'อาคารชุดจดทะเบียนใหม่รายปี', en: 'Condominiums registered by year', unit: ['แห่ง', 'condominiums']},
+    {id: 'condo-registrations-month', file: TREND_FILES.condoMonth, label: ['รายเดือน', 'By month'], th: 'อาคารชุดในรายงานจดทะเบียนรายเดือน', en: 'Condominiums in the monthly registration reports', unit: ['แห่ง', 'condominiums']},
+    {id: 'condo-registrations-month-units', file: TREND_FILES.condoMonthUnits, label: ['ห้องชุดรายเดือน', 'Homes by month'], th: 'ห้องชุดในอาคารชุดที่จดทะเบียน รายเดือน', en: 'Homes in the condominiums registered, by month', unit: ['ห้อง', 'homes']},
   ]},
 ]);
 
@@ -114,8 +123,18 @@ export const CONDO_LINE = Object.freeze({
   th: 'จดทะเบียน = อาคารชุดที่จดทะเบียนกับกรมที่ดินในปีนั้น นับหนึ่งรายการต่อการจดทะเบียน ไม่ใช่จำนวนห้องชุดหรือโครงการที่เปิดขาย',
   en: 'Registered = condominiums registered with the Department of Lands that year, one per registration, not units or projects on sale',
 });
+/** The monthly views count by the month of the department's report, which is not the month of registration. */
+export const CONDO_MONTH_LINE = Object.freeze({
+  th: 'รายเดือน = อาคารชุดในรายงานการจดทะเบียนอาคารชุดของกรมที่ดินประจำเดือนนั้น นับตามเดือนของรายงาน ไม่ใช่เดือนที่จดทะเบียน และไม่ใช่โครงการที่เปิดขาย',
+  en: 'By month = condominiums in the Department of Lands’ registration report of that month, counted by the month of the report, not the month of registration, and not projects on sale',
+});
+export const CONDO_UNITS_LINE = Object.freeze({
+  th: 'ห้องชุด = จำนวนห้องที่จดทะเบียนในอาคารชุดของรายงานเดือนนั้น นับตามเดือนของรายงาน ไม่ใช่ห้องที่ขาย โอน หรือเปิดขาย',
+  en: 'Homes = the homes registered in the condominiums of that month’s report, counted by the month of the report, not homes sold, transferred or on sale',
+});
 /** The definition line a flow carries under its chart and table, by measure id. */
-export const DEFINE_LINES = Object.freeze({companies: DISSOLVED_LINE, moves: MOVES_LINE, 'condo-registrations': CONDO_LINE});
+export const DEFINE_LINES = Object.freeze({companies: DISSOLVED_LINE, moves: MOVES_LINE, 'condo-registrations': CONDO_LINE,
+  'condo-registrations-month': CONDO_MONTH_LINE, 'condo-registrations-month-units': CONDO_UNITS_LINE});
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
@@ -234,6 +253,10 @@ export function trendSources(docs, {country = false, lang = 'th'} = {}) {
   if (docs?.employment) out.push(e ? 'National Statistical Office labour force survey' : 'สำนักงานสถิติแห่งชาติ การสำรวจภาวะการทำงาน');
   if (docs?.electricity) out.push(e ? 'Ministry of Energy (PEA and MEA)' : 'สำนักงานปลัดกระทรวงพลังงาน (ฐาน กฟภ. และ กฟน.)');
   if (docs?.revenue && !country) out.push(e ? 'Department of Local Administration' : 'กรมส่งเสริมการปกครองท้องถิ่น');
-  if (docs?.condo) out.push(e ? `Department of Lands condominium pages, read ${dateLabel(docs.condo.source.retrievedAt, lang)}` : `กรมที่ดิน ข้อมูลอาคารชุดรายแห่ง อ่าน ${dateLabel(docs.condo.source.retrievedAt, lang)}`);
+  if (docs?.condo) {
+    const yearly = docs.condo.measure?.id === 'condo-registrations', read = dateLabel(docs.condo.source.retrievedAt, lang);
+    out.push(e ? `Department of Lands ${yearly ? 'condominium pages (to 2023) and monthly registration reports' : 'monthly condominium registration reports'}, read ${read}`
+      : `กรมที่ดิน ${yearly ? 'ข้อมูลอาคารชุดรายแห่ง (ถึงปี 2566) และรายงานการจดทะเบียนอาคารชุดรายเดือน' : 'รายงานการจดทะเบียนอาคารชุดรายเดือน'} อ่าน ${read}`);
+  }
   return out.length ? (e ? `over time: ${out.join(' · ')}` : `แนวโน้ม: ${out.join(' · ')}`) : '';
 }

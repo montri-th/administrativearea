@@ -1,5 +1,5 @@
 /**
- * (0.11.0 · 0.12.0 · VP-01) data/context/province-figures.json: every province figure this demo holds against the 77 provinces,
+ * (0.11.0 · 0.13.0 · VP-01) data/context/province-figures.json: every province figure this demo holds against the 77 provinces,
  * for the other demos' «จังหวัดนี้เทียบ 77 จังหวัด» (Shopping Center and Commercial District read it by URL). The file must
  * be what the build writes; the cards' figures keep the cards' levels; a per-head figure is its numerator over the
  * registered people of the same period, recomputed here from the files the page's own trend blocks read.
@@ -102,6 +102,13 @@ test('what the sibling demos count: each set adds up to the demo’s own total, 
     assert.match(set.source.sha256, /^[0-9a-f]{64}$/, id);
     assert.ok(set.date && set.th && set.en && set.by.startsWith('CityMETER '), id);
   }
+  // the household survey: the trend file's 2025 round, and the market pack's households
+  const income = read('data/trend/household-income.json').areas, survey = read('data/market/TH.json').areas;
+  for (const code of ['BKK', 'PTE', 'CMI']) {
+    assert.equal(doc.provinces[code].hhInc[0], income[code].find(r => r[0] === '2025')[1], `${code} household income`);
+    assert.equal(doc.provinces[code].hh[0], survey[code].w.hh, `${code} households`);
+  }
+  assert.match(doc.measures.find(m => m.id === 'hhInc').period, /ค่าประมาณจากการสำรวจ/);
   const pop = code => pack(code, 'population').get('2026-11');
   for (const code of ['PTE', 'PKT']) {
     near(doc.provinces[code].bankPk[0], (1e5 * fam.sets.bank.p[code]) / pop(code), `${code} bank branches`);
