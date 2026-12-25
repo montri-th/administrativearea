@@ -30,6 +30,7 @@ import {createCodec, createNavigator, parseTime} from './shell/url.js';
 import {blocksAt, variantOf, fileOf, trendSection, trendSources, validFor} from './trend-view.js';
 import {trendFromPack} from './shell/trend.js';
 import {pic} from './insight.js';
+import {membersFile, validMembers} from './members.js';
 import {pageTitle} from './shell/title.js';
 
 const $ = id => document.getElementById(id);
@@ -50,6 +51,9 @@ const state = {
   // Over time (TS-12, TS-13): trend files by name, loaded the first time a view shows them; the range chip of each block;
   // `t`, the period the address names (yyyy or yyyy-mm, Christian era), kept in the address and marked on the charts.
   trend: {docs: new Map(), loading: new Set(), failed: new Set()}, trendChips: {}, trendVariants: {}, t: '',
+  // (0.9.0 · VP-06) the neighbourhoods and shopping centres in each unit and province, loaded the first time a province
+  // or a unit opens (data/context/members.json, js/members.js)
+  members: {doc: null, state: 'idle'},
 };
 
 /* ---------- address ---------- */
@@ -95,7 +99,24 @@ function restore(own) {
 const measure = () => resolveMeasure(state.measure, state.metrics);
 const ctx = () => ({index: state.index, metrics: state.metrics, pdata: state.pdata, measure: measure(), level: state.level, province: state.province, unit: state.unit,
   levels: state.levels, character: state.character, figureLevels: state.figureLevels, provincesGeo: state.provincesGeo,
-  provinceFeature: code => state.provinceFeatures?.get(code) || null, frameOf: code => state.frames.get(code) || null, trend: trendCtx()});
+  provinceFeature: code => state.provinceFeatures?.get(code) || null, frameOf: code => state.frames.get(code) || null, trend: trendCtx(), members: membersCtx()});
+
+/**
+ * (0.9.0 · VP-06) The members file, read once when a province or a unit is open; a failure is said once (`members`)
+ * and the panel goes on without the list.
+ */
+function membersCtx() {
+  const m = state.members;
+  if (state.level === 'country') return m;
+  if (m.state === 'idle') {
+    m.state = 'loading';
+    fetchJSON(`${membersFile}${RELEASE ? `?v=${RELEASE}` : ''}`, {timeout: 60000})
+      .then(json => { if (!validMembers(json)) throw new Error('Invalid members file'); m.doc = json; m.state = 'ready'; })
+      .catch(e => { m.state = 'error'; partial('members'); console.warn('members', e); })
+      .finally(() => { if (state.level !== 'country') renderPanelView(); });
+  }
+  return m;
+}
 
 /* ---------- over time (TS-12, TS-13, TS-66) ---------- */
 /**
@@ -731,6 +752,7 @@ const PARTIAL = {
   'data/provinces-data.json': ['ตัวชี้วัดจังหวัด', 'แผงจังหวัดไม่แสดงตัวชี้วัด', 'Province indicators', 'The province panel shows no indicators'],
   frames: ['ขอบ อปท./แขวง', 'บางจังหวัดไม่แสดงขอบ อปท./แขวงบนแผนที่ ตารางยังใช้ได้', 'Unit outlines', 'Some provinces show no unit outlines on the map; the table still works'],
   trend: ['แนวโน้ม', 'บางกราฟแนวโน้มไม่แสดง ตัวเลขในการ์ดยังครบ', 'Over time', 'Some trend charts are not shown; the figures on the cards are complete'],
+  members: ['ย่านและศูนย์ในพื้นที่', 'แผงไม่แสดงรายชื่อย่านการค้าและศูนย์การค้าในพื้นที่ ตัวเลขอื่นยังครบ', 'Neighbourhoods and centres here', 'The panel shows no list of neighbourhoods and shopping centres; its other figures are complete'],
 };
 function partial(key) {
   const w = PARTIAL[key];

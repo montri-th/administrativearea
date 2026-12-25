@@ -228,3 +228,16 @@ Two sources, two files each with its own label; they are never joined into one l
 - The latest registration read is 30 Sep 2025, so 2025 is `not_yet`, never a low year. A province with no registration in a year is a measured 0 (the pages are the whole list the department shows), but a condominium that has ended may no longer have a page.
 - Checks: the snapshot equals its read record (bytes, rows, columns); the build stops when the registrations (7,181), the dated ones (7,170), those before the Act (6) or the country's 2020–2024 figures (206 · 130 · 149 · 186 · 143) move.
 
+## 20. ศูนย์และย่านในแต่ละหน่วย (0.9.0)
+
+ตามคำขอของเจ้าของ 25 ธ.ค. 2569 09:27 (พื้นที่เล็กเป็นสมาชิกของพื้นที่ใหญ่ 1 > 2 > 3 และข้อมูลของพื้นที่ใหญ่เป็นบริบทของพื้นที่เล็ก 3 > 2 > 1) · แผน VP-05 และ VP-06
+
+- **ไฟล์:** `data/context/members.json` (schema `citymeter-area-members/1`) เขียนโดย `python3 scripts/build-members.py --shopping <checkout ของ Shopping Center> --district <checkout ของ Commercial District> --write-demos` · ไฟล์ระบุ repo, commit, รุ่น และ SHA-256 ของ `data/venues.json` และ `data/neighborhoods.json` ที่ใช้
+- **กติกา:** ศูนย์หรือสถานที่ค้าปลีกนับใน อปท. หรือแขวงที่ขอบตามที่หน้านี้วาดครอบจุดของสถานที่ (`within`) · ย่านนับในหน่วยที่ครอบจุดอ้างอิงของย่าน (ย่านอาจคร่อมหลายหน่วย) · จุดที่ไม่มีขอบใดครอบใช้หน่วยที่ใกล้ที่สุดในจังหวัดเดียวกันไม่เกิน 100 ม. · ไม่ผูกด้วยชื่อ · นับครั้งเดียวต่อสถานที่
+- **สิ่งที่นับ:** สถานที่ที่ Shopping Center นับ มีจุด และเปิดอยู่หรือกำลังจะเปิด · ศูนย์การค้า คอมมูนิตี้มอลล์ และเอาท์เล็ตแสดงเป็นรายชื่อ (510 แห่ง ใน 251 หน่วย) · กลุ่มอื่น (ตลาด ห้างที่มีร้านเช่า สถานีบริการ พื้นที่ค้าปลีกในโครงการ อื่น ๆ) นับตามกลุ่ม (5,749 แห่ง) · ย่านการค้า 904 ย่าน ใน 549 หน่วย · รวม 2,367 หน่วยที่มีสมาชิก
+- **ที่วางไม่ได้:** สถานที่ 1 แห่งไม่มีขอบครอบในระยะ 100 ม. และ 1 แห่งอยู่ในจังหวัดอื่นตามขอบ (ไม่นับ) · ย่าน 3 ย่านบนเกาะที่ไม่มีขอบหน่วย · ใช้หน่วยที่ใกล้ที่สุด 4 แห่ง (`stats` ในไฟล์)
+- **ตรวจกับ Shopping Center:** ศูนย์ที่มีข้อมูลพื้นที่ของรอบศูนย์นี้ 506 แห่ง อยู่ในหน่วยเดียวกับรหัส อปท. หรือแขวงที่รอบศูนย์นี้ใช้ ครบ 506 แห่ง
+- **ไฟล์ของสองเดโม:** `data/admin-units.json` (schema `citymeter-admin-units/1`) ใน Shopping Center (831 สถานที่ที่มีกล่องพื้นที่) และ Commercial District (904 ย่าน) จากรอบเดียวกัน · แผงศูนย์และแผงย่านลิงก์กลับมาที่หน่วยที่มีรายชื่อนั้น
+- **ความต่างจากชั้นในชีต:** ชั้นศูนย์การค้าในชีตของหน้านี้อ่านถึง 7 พ.ย. 2569 (505 แห่ง วางได้ 449) ส่วนรายชื่ออ่านทะเบียนปัจจุบันของ Shopping Center · แผงหน่วยบอกความต่างเมื่อสองตัวเลขไม่เท่ากัน · VP-11 ให้ ChatGPT อัปเดตชีต แล้ว Claude ตรวจ
+- **สร้างใหม่เมื่อ:** `data/venues.json` ของ Shopping Center, `data/neighborhoods.json` ของ Commercial District หรือขอบของหน้านี้เปลี่ยน · commit ทั้งสาม repo ในรอบเดียวกัน · `--check` เทียบโดยไม่เขียน
+- **ข้อจำกัด:** ขอบเป็นของ CityMETER สำหรับนำทาง ไม่ใช่ขอบตามกฎหมาย · การนับเป็นจำนวนสถานที่ ไม่ใช่พื้นที่ขาย ยอดขาย หรือคนเข้า
