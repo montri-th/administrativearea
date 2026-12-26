@@ -401,7 +401,7 @@ test('points: what a demo already shows with a coordinate, decoded inside the pr
   assert.ok(central && central[6] === Object.values(central[7]).reduce((a, b) => a + b, 0));
   // a register that names the centre of its shops is counted itself, and says what its own page says of the centre
   const paragon = points('BKK').venues.find(v => v[2] === 'Siam Paragon');
-  assert.deepEqual([paragon[7].beautystores, paragon[7].nail], [32, 3]);
+  assert.deepEqual([paragon[7].beautystores, paragon[7].nail], [36, 3]);
   // a household-income figure and every trend a dataset names can be reached by the name the index gives
   const trendFile = id => { try { return readJSON(`data/trend/${id}.json`); } catch { return null; } };
   assert.equal(trendFile(index.price.in.trend)?.measure.id, index.price.in.trend, 'price.in.trend names data/trend/<id>.json');
@@ -435,7 +435,7 @@ test('no label of a point comes from a register of operators: a fuel station has
     // the sets of points carry no label at all
     for (const set of Object.values(p.sets)) assert.deepEqual(Object.keys(set).filter(k => !['xy', 'k', 'w'].includes(k)), []);
   }
-  assert.deepEqual([venues, fuel, index.points.unnamed.n.fuel], [763, 42, 42]);
+  assert.deepEqual([venues, fuel, index.points.unnamed.n.fuel], [770, 42, 42]);
   assert.match(index.points.unnamed.th, /ชื่อบุคคล/);
 });
 

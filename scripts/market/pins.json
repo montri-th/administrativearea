@@ -105,7 +105,7 @@
    ]
   },
   "apparel": {
-   "commit": "ad9dbc39e49bef91400cf5ad4c66ddbfda0c1bd7",
+   "commit": "7da4a5015aca5013f3f6c8b321f47b8a28a0170c",
    "files": [
     "js",
     "package.json",
@@ -114,7 +114,7 @@
    ]
   },
   "bank": {
-   "commit": "124fdfa8fcb8532cba0cd35e2b30c412571089a7",
+   "commit": "dcdcfde10b715970c3dd1832821da1af22132d10",
    "files": [
     "js",
     "package.json",
@@ -123,7 +123,7 @@
    ]
   },
   "beautyclinic": {
-   "commit": "d02cef6b7189e16d04f842e358ddf767edaccea1",
+   "commit": "d5542837254a9bb57b992bd5dbaf8df773e7bb87",
    "files": [
     "js",
     "package.json",
@@ -132,7 +132,7 @@
    ]
   },
   "beautystores": {
-   "commit": "b38c5d893a94bef1942be95bd162bfcd6241bfad",
+   "commit": "b3a7c731eb9b02cef296a90b685762896e4dbd11",
    "files": [
     "js",
     "package.json",
@@ -150,7 +150,7 @@
    ]
   },
   "carservice": {
-   "commit": "115727bb3896d2f9e797e04babe1910dd40a9dc4",
+   "commit": "9149876469be2fc1379363cedeeb8508e6118a50",
    "files": [
     "js",
     "package.json",
@@ -211,7 +211,7 @@
    ]
   },
   "furniture": {
-   "commit": "f347a1db99c41542dde8daf0a8d650b586e03c1e",
+   "commit": "6eeacb4ba461c12a59d6739d9b4b4f8c152fe29d",
    "files": [
     "js",
     "package.json",
@@ -220,7 +220,7 @@
    ]
   },
   "goldshops": {
-   "commit": "390b94458cd469483301a8bcad8739a535547947",
+   "commit": "52ce4d6f72033894e91bfa04e00d30dee03fde3b",
    "files": [
     "js",
     "package.json",
@@ -241,7 +241,7 @@
    ]
   },
   "hobbystores": {
-   "commit": "141c3db3ce529ba97409cfd9c1a761e5995c0fec",
+   "commit": "a22f67da10582c8c4902e5c1e6749d17f92c8a01",
    "files": [
     "js",
     "package.json",
@@ -316,7 +316,7 @@
    ]
   },
   "playground": {
-   "commit": "f96a5883809667383e92f542b87363d0a1eb8dc7",
+   "commit": "9f0e37ce314eb596d31d4f47b7e3743836e8e05b",
    "files": [
     "js",
     "package.json",
@@ -340,7 +340,7 @@
    ]
   },
   "salonbarber": {
-   "commit": "8d96b87450785fc8c6cdcdcae66429988824e0e4",
+   "commit": "112593136043f954369030f5200b744c89784dbd",
    "files": [
     "js",
     "package.json",
@@ -349,7 +349,7 @@
    ]
   },
   "sportstores": {
-   "commit": "b6ab79fa8cd66cac02628a8d45f8fa7f72726f8b",
+   "commit": "e6acc2c787a5283f84b124d279cc15958f3cf434",
    "files": [
     "js",
     "package.json",
