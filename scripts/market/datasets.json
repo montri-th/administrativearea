@@ -1922,6 +1922,70 @@
     }
    }
   },
+  "nonbank": {
+   "th": "นอนแบงก์",
+   "en": "Non-bank lenders",
+   "group": "Location",
+   "mode": "market",
+   "grade": "B",
+   "gradeWhy": {
+    "th": "รวมสาขาจากเว็บของแบรนด์กับทะเบียนสาขานิติบุคคลและทะเบียนพิโกไฟแนนซ์ของรัฐ{inProvinces} บางเครือยังไม่มีในรายชื่อ และทะเบียนอาจยังมีสาขาที่ปิดแล้ว",
+    "en": "branches from the brands’ own sites, the company branch register and the state pico-finance register {inProvinces}; some networks are not in it yet, and a register can still hold closed branches"
+   },
+   "unitTh": "สาขา",
+   "unitEn": "branches",
+   "reachM": [
+    1000,
+    3000,
+    5000
+   ],
+   "core": {
+    "ages": [
+     "a25_34",
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "fw",
+     "of"
+    ],
+    "price": [
+     "in",
+     "re"
+    ]
+   },
+   "whoTh": "คนทำงานและเจ้าของกิจการรายย่อยที่ใช้ทะเบียนรถหรือรายได้ประจำขอสินเชื่อ และกลับมาชำระค่างวดที่สาขา",
+   "whoEn": "Workers and small-business owners who borrow against a vehicle or a regular income, and come back to pay instalments",
+   "hours": null,
+   "hoursBasis": null,
+   "trends": [
+    "employment",
+    "vehicles-new",
+    "companies"
+   ],
+   "spend": [],
+   "sourceTh": "รายชื่อสาขาบนเว็บของแบรนด์ ทะเบียนสาขานิติบุคคล กรมพัฒนาธุรกิจการค้า และทะเบียนพิโกไฟแนนซ์ สำนักงานเศรษฐกิจการคลัง ผ่าน CityMETER · Non-bank",
+   "sourceEn": "The brands’ own branch lists, the company branch register of the Department of Business Development and the pico-finance register of the Fiscal Policy Office, through CityMETER · Non-bank",
+   "asOfFrom": "data/shops.json#meta.asOf",
+   "kinds": {
+    "title_loan": {
+     "th": "สินเชื่อทะเบียนรถ",
+     "en": "Vehicle title loans"
+    },
+    "pico": {
+     "th": "พิโกและนาโนไฟแนนซ์",
+     "en": "Pico and nano finance"
+    },
+    "leasing": {
+     "th": "เช่าซื้อรถและลีสซิ่ง",
+     "en": "Hire purchase and leasing"
+    },
+    "card_personal": {
+     "th": "บัตรเครดิตและสินเชื่อบุคคล",
+     "en": "Credit cards and personal loans"
+    }
+   }
+  },
   "opticalshops": {
    "th": "ร้านแว่นตา",
    "en": "Optical shops",

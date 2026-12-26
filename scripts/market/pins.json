@@ -286,6 +286,15 @@
     "data/provinces.geojson"
    ]
   },
+  "nonbank": {
+   "commit": "cca4fac0f4b51d8e9c5a6acc9b967ef3e0451f6c",
+   "files": [
+    "js",
+    "package.json",
+    "data/shops.json",
+    "data/provinces.geojson"
+   ]
+  },
   "opticalshops": {
    "commit": "1555cf914176e6d9062b80695eee8689711f2e11",
    "files": [

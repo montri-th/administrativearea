@@ -60,18 +60,19 @@ async function register(n, {rowsOf, on = () => 1, kind = r => r.groupId || '', w
 /** The generated shop demos: every listing is shown, the ones that repeat another add to no total. */
 async function shop(n) {
   const M = await load(n, 'js/model.js'), P = await load(n, 'js/provinces.js');
-  const data = json(n, 'data/shops.json'), geo = json(n, 'data/provinces.geojson');
+  const file = json(n, 'data/shops.json'), geo = json(n, 'data/provinces.geojson');
+  const data = file.packed ? (await load(n, 'js/rows.js')).unpackRows(file) : file;      // Non-bank keeps its listings a column at a time
   const all = M.filterRows(data.rows), counted = all.filter(M.isAdditive);
   const rows = data.rows.map(r => {
     const ok = M.hasPoint(r) && !M.isUnverified(r);
-    return {id: r.id, on: all.includes(r) && M.isAdditive(r) ? 1 : 0, kind: r.segment, p: M.provinceByName(r.province)?.code || '', d: r.district || '', s: '',
+    return {id: r.id, on: all.includes(r) && M.isAdditive(r) ? 1 : 0, kind: r.segment, p: M.provinceByName(r.province)?.code || '', d: r.district || '', s: r.sub || '',
       lon: ok ? r.longitude : null, lat: ok ? r.latitude : null, w: null, a: r.brand, b: r.mallId || null, held: r.cohort !== 'listed' ? r.review || 'review' : M.isUnverified(r) ? 'unverified' : null};
   });
   const model = P.buildProvinceModel(all, geo);
   return {rows, demo: {TH: counted.length, P: fromModel(model.provinces, 'code', 'pos'), noProvince: counted.filter(r => !r.province).length}, unverified: data.rows.filter(r => M.isUnverified(r)).length};
 }
 
-const SHOPS = ['apparel', 'bank', 'beautyclinic', 'beautystores', 'carservice', 'cinematheatre', 'furniture', 'goldshops', 'hobbystores', 'massagespa', 'nail', 'pet', 'playground', 'salonbarber', 'sportstores'];
+const SHOPS = ['apparel', 'bank', 'beautyclinic', 'beautystores', 'carservice', 'cinematheatre', 'furniture', 'goldshops', 'hobbystores', 'massagespa', 'nail', 'nonbank', 'pet', 'playground', 'salonbarber', 'sportstores'];
 
 const ADAPTERS = {
   async hotel(n) { const o = await register(n, {rowsOf: (L, M) => M.filterRows(L.data.rows), weight: r => r.rooms || null, price: r => [fin(r.price?.avg), fin(r.price?.min), fin(r.price?.max)]}); write(n, o.rows, o.demo); },
