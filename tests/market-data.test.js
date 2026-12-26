@@ -42,8 +42,8 @@ test('the files: one index, the country with its 77 provinces, and an area pack 
   assert.deepEqual(n, {D: 928, S: 7436});
 });
 
-test('all 47 datasets are described: names, group, mode, grade with its reason, unit, source and date, in Thai and English', () => {
-  assert.equal(ids.length, 47);
+test('all 48 datasets are described: names, group, mode, grade with its reason, unit, source and date, in Thai and English', () => {
+  assert.equal(ids.length, 48);
   const modes = {market: 0, service: 0, base: 0}, grades = {A: 0, B: 0, C: 0};
   for (const [id, d] of Object.entries(index.datasets)) {
     both(d, id);
@@ -57,8 +57,8 @@ test('all 47 datasets are described: names, group, mode, grade with its reason, 
     for (const k of d.spend) assert.ok(index.spending.categories[k], `${id}: spending category ${k}`);
     for (const [k, v] of Object.entries(d.kinds || {})) both(v, `${id}.${k}`);
   }
-  assert.deepEqual(modes, {market: 34, service: 8, base: 5});
-  assert.deepEqual(grades, {A: 14, B: 18, C: 15});
+  assert.deepEqual(modes, {market: 35, service: 8, base: 5});
+  assert.deepEqual(grades, {A: 14, B: 19, C: 15});
 });
 
 test('every figure names its dataset, source, date and boundary', () => {
@@ -76,7 +76,7 @@ test('every figure names its dataset, source, date and boundary', () => {
   for (const k of ['in', 'ic', 'hs', 'hh']) assert.equal(index.price[k].what, 'official_survey', `${k} is a survey estimate`);
   // a price is always said for what it is: an official appraisal, an asking price, a recorded rate or a menu level
   for (const [k, what] of Object.entries({cr: 'official_appraisal', co: 'official_appraisal', cm: 'official_appraisal', re: 'menu', ht: 'recorded', hm: 'recorded', he: 'asking', or: 'asking'})) assert.equal(index.price[k].what, what, k);
-  assert.equal(index.sources.length, 48, '46 sibling demos, this repository and the subdistrict outlines');
+  assert.equal(index.sources.length, 49, '47 sibling demos, this repository and the subdistrict outlines');
   for (const src of index.sources.slice(0, 46)) assert.match(src.commit, /^[0-9a-f]{40}$/, src.demo);
 });
 
@@ -112,7 +112,7 @@ test('the people are the Population page’s: the latest month, December 2018 an
 
 test('counts: the country equals each demo’s own total, provinces add up to it, and districts to their province', () => {
   const th = area('TH');
-  const expected = {hotel: 30703, school: 40828, hospital: 41828, factory: 74047, pharmacy: 18136, bank: 7280, grocery: 28212, condominium: 8559, housingestate: 19753,
+  const expected = {hotel: 30703, school: 40828, hospital: 41828, factory: 74047, pharmacy: 18136, bank: 7280, nonbank: 24838, grocery: 28212, condominium: 8559, housingestate: 19753,
     shoppingcenter: 6538, governmentoffice: 440005, temple: 52651, company: 1047140, opticalshops: 4258, restaurant: 97413, transit: 301, university: 421, population: 65627487};
   for (const [id, n] of Object.entries(expected)) assert.equal(th.c[id], n, id);
   for (const id of ids) assert.equal(th.c[id], index.datasets[id].count.TH, id);
@@ -306,7 +306,7 @@ test('hours: the rule family as data gives the very grid of five neighbourhoods,
     assert.ok(d.hoursEvidence, `${id}: published opening hours behind it`);
   }
   // the demos without a published opening hour claim none
-  for (const id of ['commercialdistrict', 'company', 'factory', 'housingestate', 'landexpropriation', 'population', 'road', 'shophouserent', 'shophousesale', 'administrativearea', 'industrialestate']) {
+  for (const id of ['commercialdistrict', 'company', 'nonbank', 'factory', 'housingestate', 'landexpropriation', 'population', 'road', 'shophouserent', 'shophousesale', 'administrativearea', 'industrialestate']) {
     assert.ok(!index.datasets[id].hours && !index.datasets[id].hoursEvidence && !index.datasets[id].hoursBasis, id);
   }
   for (const id of ids.filter(i => index.datasets[i].hoursEvidence)) {

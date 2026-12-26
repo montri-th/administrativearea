@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The family's market layer, data/market/ (`citymeter-market/1`): who is in every area of the country, what the prices there
-say, how many places of each of the 47 demos stand in it, which areas are alike, and the forecast of its people.
+say, how many places of each of the 48 demos stand in it, which areas are alike, and the forecast of its people.
 
 usage: python3 -I scripts/build-market.py --repos <folder map> --subdistricts <folder> --cache <folder outside the repository>
            [--out <folder>] [--check] [--parity <file.md>] [--report <file.json>] [--built-on YYYY-MM-DD]

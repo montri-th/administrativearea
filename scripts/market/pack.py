@@ -372,8 +372,9 @@ class Build:
 
     def shop_sets(self):
         """The registers of shops whose records name the centre they stand in (field b of records.mjs)."""
+        import points as Pt
         cfg, pins = self.cfg['datasets'], self.B.PINS['demos']
-        return [d for d in cfg if 'shops.json' in ' '.join(pins.get(d, {}).get('files', []))] + ['luxurybrands', 'camera', 'opticalshops']
+        return [d for d in cfg if d not in Pt.APPROXIMATE and 'shops.json' in ' '.join(pins.get(d, {}).get('files', []))] + ['luxurybrands', 'camera', 'opticalshops']
 
     def near(self):
         """What stands near what more often than expected (scripts/market/near.py)."""
@@ -407,7 +408,7 @@ class Build:
                     mall |= np.array([bool(c['b'][i]) for i in rows])
             sets[name] = N.Places(name, xyz, R.at[ds][2][rows], brand, mall)
         for ds, c in cfg.items():
-            if c['mode'] == 'base':
+            if c['mode'] == 'base' or ds in Pt.APPROXIMATE:
                 continue
             kind = np.array(R.raw[ds]['kind'])
             if ds == 'shoppingcenter':

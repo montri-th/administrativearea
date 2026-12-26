@@ -19,10 +19,13 @@ WEIGHT = {
 # registers whose points are not published here, and why
 LEFT_OUT = {
     'opticalshops': ('ทะเบียนนี้ไม่เปิดเผยพิกัดรายร้าน จึงนับร้านแว่นรอบจุดนี้ให้ไม่ได้', 'This register keeps the position of each shop private, so the optical shops around cannot be counted'),
+    'nonbank': ('ตำแหน่งส่วนใหญ่เป็นค่าประมาณจากที่อยู่จดทะเบียน จึงบอกจำนวนสาขาของทั้งตำบล ไม่นับเป็นระยะจากจุด', 'Most positions are worked out from a registered address, so branches are counted by subdistrict, never by the distance from a point'),
     'company': ('หน้า Company เผยแพร่เป็นยอดรายพื้นที่ ไม่มีพิกัด', 'Company publishes counts by area, no coordinates'),
     'administrativearea': ('เป็นเขตพื้นที่ ไม่ใช่จุด', 'areas, not points'),
     'commercialdistrict': ('อยู่ในรายการย่านของไฟล์เดียวกัน (hoods)', 'in the list of neighbourhoods of the same file (hoods)'),
 }
+# registers of shops whose points are mostly worked out from an address: not read for what stands near what either
+APPROXIMATE = ('nonbank',)
 ONLY = {'governmentoffice': 'office'}          # the Government Office demo's 419,437 places of education, religion and community stay in that demo
 STORE = {'research.TH.beauty': 'beautystores', 'research.TH.beauty_clinic': 'beautyclinic', 'research.TH.car_service': 'carservice', 'research.TH.cinema_theatre': 'cinematheatre',
          'research.TH.gold': 'goldshops', 'research.TH.hobby': 'hobbystores', 'research.TH.luxury': 'luxurybrands', 'research.TH.massage_spa': 'massagespa', 'research.TH.miscellaneous': 'services',
