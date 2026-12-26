@@ -124,7 +124,7 @@ test('the province series equal the figures the cards print', () => {
     assert.equal(v.slice(-12).reduce((s, p) => s + p[1], 0), d.visitors.twelve, `${code} visitors`);
     assert.equal(value(vehicles, code, '2026-10')[1], d.cars.oct2026, `${code} vehicles`);
     if (d.laoIncome.status === 'outside_source_scope') assert.ok(revenue.areas[code].every(p => p[2] === 'out_of_scope'), code);
-    else assert.equal(value(revenue, code, '2024')[1], d.laoIncome.fy2024Million, `${code} revenue`);
+    else assert.equal(value(revenue, code, d.laoIncome.latestYear)[1], d.laoIncome.latestMillion, `${code} revenue`);
   }
   assert.equal('TH' in visitors.areas, false, 'visitors are never added into a national count');
   assert.equal('TH' in revenue.areas, false, 'no national revenue while Bangkok is outside the source');

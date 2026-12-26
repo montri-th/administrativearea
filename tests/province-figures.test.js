@@ -105,7 +105,7 @@ test('what the family’s demos count comes from the market packs: the number on
     assert.ok(known <= whole && (whole - known) / whole <= 0.1, `${id}: more than one record in ten without a province`);
     if (whole > known) assert.ok(m.note.th.includes(`${(whole - known).toLocaleString('en-US')} จาก ${whole.toLocaleString('en-US')} รายการยังไม่รู้จังหวัด`), `${id} says how many records count in no province`);
     assert.ok(m.note.th && m.note.en && !m.lead && /ต่อ(แสน|พัน)คน$/.test(m.unit) && m.by.th.startsWith('CityMETER '), id);
-    assert.match(m.sources[0], /^CityMETER .+ ข้อมูลถึง .+ · ชุดอ่านตลาดของ Administrative Area 25 ธ\.ค\. 2569$/, id);
+    assert.match(m.sources[0], /^CityMETER .+ ข้อมูลถึง .+ · ชุดอ่านตลาดของ Administrative Area 26 ธ\.ค\. 2569$/, id);
     assert.match(market.sources.find(x => x.demo === set.split('.')[0]).commit, /^[0-9a-f]{40}$/, `${id}: the packs keep the demo’s commit`);
     for (const code of ['BKK', 'PTE', 'PKT', 'MSN']) near(doc.provinces[code][id][0], (k * counted[code].c[set]) / pop(code), `${code} ${id}`);
   }

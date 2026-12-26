@@ -151,8 +151,8 @@ const ADAPTERS = {
     write(n, rows, {TH: M.tally(all).inTotals ?? totals.length, P: tally(totals, P), D: tally(totals, D), noProvince: totals.filter(r => !P(r)).length}, {subBy: 'code'});
   },
   async grocery(n) {
-    // with the reviewed points of data/retail-refresh.json, as the page builds its model
-    const M = await load(n, 'js/model.js'), m = M.buildModel(json(n, 'data/grocery.json'), json(n, 'data/areas.json'), json(n, 'data/retail-refresh.json')), all = M.filterRows(m.rows);
+    // with the reviewed points of data/retail-refresh.json and the branches of data/register-refresh.json, as the page builds its model
+    const M = await load(n, 'js/model.js'), m = M.buildModel(json(n, 'data/grocery.json'), json(n, 'data/areas.json'), json(n, 'data/retail-refresh.json'), json(n, 'data/register-refresh.json')), all = M.filterRows(m.rows);
     const P = r => m.provinces[r.p].abbr, D = r => m.districts[r.d].code;
     const rows = all.map(r => ({id: r.id, on: 1, kind: r.type, p: P(r), d: D(r), s: '', lon: fin(r.lon), lat: fin(r.lat), w: null, a: r.brand}));
     write(n, rows, {TH: all.length, P: tally(all, P), D: tally(all, D), noProvince: 0});

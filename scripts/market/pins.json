@@ -1,6 +1,6 @@
 {
- "builtOn": "2026-12-25",
- "note": "The published commit of each sibling demo this layer was built from (origin/main of its repository, read 2026-12-25). A new commit is a new build of this layer.",
+ "builtOn": "2026-12-26",
+ "note": "The commit of each sibling demo this layer was built from: the released commit of its repository (ten of them read 2026-12-26, the others 2026-12-25). A new commit is a new build of this layer.",
  "demos": {
   "condominium": {
    "commit": "265b83e7e6ca453c9c3a7a8afcf3042304433bcf",
@@ -17,7 +17,7 @@
    ]
   },
   "hotel": {
-   "commit": "176d454a94e0375896e46198124732dacb8283b6",
+   "commit": "0551e5c51dc623e3603c23b86ed0087258defef6",
    "files": [
     "js",
     "tests/helpers.js",
@@ -28,7 +28,7 @@
    ]
   },
   "housingestate": {
-   "commit": "c15a5cd33fd81d76fbe03a58a5e061e6d13f89b7",
+   "commit": "0964d34c360f36bad6fb22259fdd45024d774320",
    "files": [
     "js",
     "tests/helpers.js",
@@ -141,7 +141,7 @@
    ]
   },
   "camera": {
-   "commit": "8d6e0247e12fa89e5ade66df11759c33e49b02b1",
+   "commit": "1c9ccb178a1d14fd89cb02575d0878af93e8fb55",
    "files": [
     "js",
     "package.json",
@@ -229,14 +229,15 @@
    ]
   },
   "grocery": {
-   "commit": "2630ffad9697cdcc997caaeddad00138e9e879b4",
+   "commit": "e8476636a9c4672b30acfb28f4877e36adf33897",
    "files": [
     "js",
     "tests/helpers.js",
     "package.json",
     "data/grocery.json",
     "data/areas.json",
-    "data/retail-refresh.json"
+    "data/retail-refresh.json",
+    "data/register-refresh.json"
    ]
   },
   "hobbystores": {
@@ -258,7 +259,7 @@
    ]
   },
   "marketfoodcourt": {
-   "commit": "0b2c680997f791cbb2e54734e941e76c76399f22",
+   "commit": "a205e6aaed3fd35a385048b58884a7b836cc0849",
    "files": [
     "js",
     "tests/helpers.js",
@@ -324,7 +325,7 @@
    ]
   },
   "restaurant": {
-   "commit": "c4f1c32777a2f5b50ceabae2994c8a2627441716",
+   "commit": "9e4348439ed675722203076b738f86d901c79730",
    "files": [
     "js",
     "tests/helpers.js",
@@ -392,7 +393,7 @@
    ]
   },
   "hospital": {
-   "commit": "3a07adb671fab5fa5fb37d3201ad558f916564cb",
+   "commit": "f114f8bf3fc0bc7c3cec20f13ce4b931f732e30d",
    "files": [
     "js",
     "tests/helpers.js",
@@ -405,7 +406,7 @@
    ]
   },
   "park": {
-   "commit": "131df9e930b0b04dfa14c3b943e15652d33f00d1",
+   "commit": "f141ac3cebfee84f2772e49a1f5dd50b9d1fb549",
    "files": [
     "js",
     "tests/helpers.js",
@@ -433,7 +434,7 @@
    ]
   },
   "school": {
-   "commit": "ef6f91bd34869c427f0c62b522fb0d4ac5415968",
+   "commit": "53940bbc1eba7c731294c3b5e83736db83582694",
    "files": [
     "js",
     "tests/helpers.js",
@@ -464,7 +465,7 @@
    ]
   },
   "university": {
-   "commit": "a5a014e46557d8a4f5d491b3e81e4429145bd617",
+   "commit": "5db20a9d96a076bbee6e2de6f8bad190a1f4b751",
    "files": [
     "js",
     "tests/helpers.js",

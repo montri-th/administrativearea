@@ -112,8 +112,8 @@ test('the people are the Population page’s: the latest month, December 2018 an
 
 test('counts: the country equals each demo’s own total, provinces add up to it, and districts to their province', () => {
   const th = area('TH');
-  const expected = {hotel: 30729, school: 40828, hospital: 41828, factory: 74047, pharmacy: 18136, bank: 7280, grocery: 27612, condominium: 8559, housingestate: 19753,
-    shoppingcenter: 6538, governmentoffice: 440005, temple: 52651, company: 1047140, opticalshops: 4258, restaurant: 97286, transit: 301, university: 421, population: 65627487};
+  const expected = {hotel: 30703, school: 40828, hospital: 41828, factory: 74047, pharmacy: 18136, bank: 7280, grocery: 28212, condominium: 8559, housingestate: 19753,
+    shoppingcenter: 6538, governmentoffice: 440005, temple: 52651, company: 1047140, opticalshops: 4258, restaurant: 97413, transit: 301, university: 421, population: 65627487};
   for (const [id, n] of Object.entries(expected)) assert.equal(th.c[id], n, id);
   for (const id of ids) assert.equal(th.c[id], index.datasets[id].count.TH, id);
   for (const id of ids) {
@@ -377,7 +377,7 @@ test('points: what a demo already shows with a coordinate, decoded inside the pr
     const cap = id === 'governmentoffice' ? frame.c['governmentoffice.office'] : frame.c[id];
     if (id !== 'restaurant') assert.ok(list.length <= cap, `${id}: ${list.length} points of ${cap} counted`);
   }
-  assert.equal(pointsOf(kkn.sets.hotel).length, 509);
+  assert.equal(pointsOf(kkn.sets.hotel).length, 513);
   for (const id of ['opticalshops', 'company', 'administrativearea', 'commercialdistrict', 'population', 'road', 'landexpropriation']) assert.ok(!kkn.sets[id], `${id} has no points here`);
   for (const [id, w] of Object.entries(index.withheld)) assert.equal(Object.values(w.why).reduce((a, b) => a + b, 0), w.points, id);
   assert.equal(index.withheld.temple.why.unverified, 6142);

@@ -1515,6 +1515,36 @@ def git_time(path):
     return commit, dt.datetime.fromisoformat(when).astimezone(ICT).isoformat(timespec='seconds')
 
 
+def revenue_file(prov, codes, src, digest, boundary):
+    """Revenue of the local governments in a province by fiscal year, Bangkok outside the source. Years to 2024 were read through
+    CityMETER production; from 2025 a year is added from the department's own document (scripts/add-local-revenue.py)."""
+    years = sorted({y for c in codes for y in (prov[c]['laoIncome'].get('years') or {})})
+
+    def rev(c, y):
+        if prov[c]['laoIncome'].get('status') == 'outside_source_scope':
+            return [y, None, 'out_of_scope']
+        v = (prov[c]['laoIncome'].get('years') or {}).get(y)
+        return point(y, v['total']) if v and v.get('total') is not None else [y, None, 'no_data']
+    revenue = {
+        'schema': SCHEMA,
+        'measure': {'id': 'local-revenue', 'th': 'รายได้ อปท. ในจังหวัด', 'en': 'Revenue of the local governments in the province', 'unit': 'ล้านบาท', 'unitEn': 'million baht', 'denominator': None, 'kind': 'S1', 'additive': True},
+'source': {'name': 'กรมส่งเสริมการปกครองท้องถิ่น · รายได้ อปท. ในจังหวัด ไม่รวม อบจ. (ปีงบ 2560–2567 ผ่าน CityMETER production · ปีงบ 2568 จากเอกสารของกรมฯ · ชีตวิจัย Administrative area แท็บ 18_PROVINCE_ANNUAL)',
+                   'nameEn': 'Department of Local Administration · revenue of the local governments in the province, without the provincial organisation', 'url': src['url'],
+                   'file': 'montri-th/administrativearea:data/provinces-data.json', 'retrievedAt': src['readAt'], 'sha256': digest, 'rights': src['rights']},
+        'time': {'mode': 'YEAR', 'grain': 'year', 'start': years[0], 'end': years[-1], 'preliminaryFrom': None, 'calendar': 'fiscal-th'},
+        'boundary': boundary,
+        'segments': [{'id': 'dla', 'from': years[0], 'to': years[-1], 'definition': 'รายได้รวมของ อปท. ที่อยู่ในฐานของจังหวัด (รายได้จัดเก็บเอง ภาษีจัดสรร และเงินอุดหนุน) ตามปีงบประมาณ ต.ค.–ก.ย.'}],
+        'areas': {c: [rev(c, y) for y in years] for c in codes},
+        'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES, 'question': 'รายได้ของท้องถิ่นในจังหวัดนี้เพิ่มหรือลดอย่างไรในแต่ละปีงบประมาณ',
+                    'questionEn': 'How has the local governments’ revenue in this province changed by fiscal year', 'table': True},
+        'direction': YEARLY,
+        'notes': ['ปีงบประมาณไทย (ต.ค.–ก.ย.) ปีในไฟล์เป็น ค.ศ. ของปีที่สิ้นสุด',
+                  'กรุงเทพมหานครไม่อยู่ในขอบเขตแหล่ง (out_of_scope) จึงไม่มียอดประเทศ',
+                  'รวมเฉพาะ อปท. ที่อยู่ในฐานของแหล่ง'],
+    }
+    return {'local-revenue.json': dump(revenue)}
+
+
 def province_files():
     path = ROOT / 'data/provinces-data.json'
     body = path.read_bytes()
@@ -1580,30 +1610,7 @@ def province_files():
     problems += bad
     files['sources-receipts.json'] = sources_receipts()
 
-    # local-government revenue: fiscal years, Bangkok outside the source
-    years = sorted({y for c in codes for y in (prov[c]['laoIncome'].get('years') or {})})
-
-    def rev(c, y):
-        if prov[c]['laoIncome'].get('status') == 'outside_source_scope':
-            return [y, None, 'out_of_scope']
-        v = (prov[c]['laoIncome'].get('years') or {}).get(y)
-        return point(y, v['total']) if v and v.get('total') is not None else [y, None, 'no_data']
-    revenue = {
-        'schema': SCHEMA,
-        'measure': {'id': 'local-revenue', 'th': 'รายได้ อปท. ในจังหวัด', 'en': 'Revenue of the local governments in the province', 'unit': 'ล้านบาท', 'unitEn': 'million baht', 'denominator': None, 'kind': 'S1', 'additive': True},
-        'source': source('lao_income_province_fy', 'กรมส่งเสริมการปกครองท้องถิ่น ผ่าน CityMETER production · รายได้ อปท. (ชีตวิจัย Administrative area แท็บ 18_PROVINCE_ANNUAL)'),
-        'time': {'mode': 'YEAR', 'grain': 'year', 'start': years[0], 'end': years[-1], 'preliminaryFrom': None, 'calendar': 'fiscal-th'},
-        'boundary': boundary,
-        'segments': [{'id': 'dla', 'from': years[0], 'to': years[-1], 'definition': 'รายได้รวมของ อปท. ที่อยู่ในฐานของจังหวัด (รายได้จัดเก็บเอง ภาษีจัดสรร และเงินอุดหนุน) ตามปีงบประมาณ ต.ค.–ก.ย.'}],
-        'areas': {c: [rev(c, y) for y in years] for c in codes},
-        'display': {'chart': 'bars', 'transform': 'none', 'scale': SERIES, 'question': 'รายได้ของท้องถิ่นในจังหวัดนี้เพิ่มหรือลดอย่างไรในแต่ละปีงบประมาณ',
-                    'questionEn': 'How has the local governments’ revenue in this province changed by fiscal year', 'table': True},
-        'direction': YEARLY,
-        'notes': ['ปีงบประมาณไทย (ต.ค.–ก.ย.) ปีในไฟล์เป็น ค.ศ. ของปีที่สิ้นสุด',
-                  'กรุงเทพมหานครไม่อยู่ในขอบเขตแหล่ง (out_of_scope) จึงไม่มียอดประเทศ',
-                  'รวมเฉพาะ อปท. ที่อยู่ในฐานของแหล่ง'],
-    }
-    files['local-revenue.json'] = dump(revenue)
+    files.update(revenue_file(prov, codes, src['lao_income_province_fy'], sha(body), boundary))
 
     # the cards print the same figures the files hold
     for c in codes:
@@ -1613,8 +1620,8 @@ def province_files():
             problems.append(f'{c}: 12-month visitors on the card ≠ the file')
         if cars[c]['2026-10'] != cr['oct2026'] or sum(cars[c][f'2026-{m:02d}'] for m in range(1, 11)) != cr['janOct2026']:
             problems.append(f'{c}: vehicles on the card ≠ the file')
-        if li.get('fy2024Million') is not None and li['years']['2024']['total'] != li['fy2024Million']:
-            problems.append(f'{c}: fiscal 2024 revenue on the card ≠ the file')
+        if li.get('latestYear') and (li['latestYear'] != max(li['years']) or li['years'][li['latestYear']]['total'] != li['latestMillion']):
+            problems.append(f'{c}: the latest revenue on the card ≠ the file')
     if visitors['areas']['BKK'][-1][1] != 5070255 or sum(p[1] for p in visitors['areas']['BKK'][-12:]) != 57287071:
         problems.append('acceptance: Bangkok visitors (October 2026 5,070,255 · 12 months 57,287,071)')
     return files, problems
@@ -1626,12 +1633,17 @@ def main():
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--raw', type=Path, default=RAW)
     ap.add_argument('--crosswalk', type=Path, default=ROOT.parent / 'CityMETER/.cache/crosswalk')
-    ap.add_argument('--only', choices=['condo', 'household'], help='build only the files of one source (condo: the condominium registrations, from their two snapshots; household: household income, from scripts/market/household.json)')
+    ap.add_argument('--only', choices=['condo', 'household', 'revenue'], help='build only the files of one source (revenue: local-government revenue, from data/provinces-data.json; condo: the condominium registrations, from their two snapshots; household: household income, from scripts/market/household.json)')
     a = ap.parse_args()
     if a.only:
         codes = sorted(json.loads((ROOT / 'data/provinces-data.json').read_text('utf-8'))['provinces'])
         boundary = {'level': 'province', 'version': 'CityMETER production base · 77 จังหวัด'}
-        files, problems = condo_files(codes, boundary) if a.only == 'condo' else household_files(codes, boundary)
+        if a.only == 'revenue':
+            text = (ROOT / 'data/provinces-data.json').read_bytes()
+            doc = json.loads(text)
+            files, problems = revenue_file(doc['provinces'], codes, doc['metadata']['sources']['lao_income_province_fy'], sha(text), boundary), []
+        else:
+            files, problems = condo_files(codes, boundary) if a.only == 'condo' else household_files(codes, boundary)
         for p in problems[:40]:
             print('PROBLEM', p)
         if problems:

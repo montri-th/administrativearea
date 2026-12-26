@@ -1484,8 +1484,8 @@
    "mode": "market",
    "grade": "B",
    "gradeWhy": {
-    "th": "รวมสาขาของ {brands} เครือค้าปลีกครบทั้งเครือทั่วประเทศ ร้านชำอิสระไม่อยู่ในชุดนี้",
-    "en": "every store of {brands} retail chains across the country; independent grocers are not in the set"
+    "th": "รวมสาขาของ {brands} เครือและแบรนด์ค้าปลีกทั่วประเทศ เครือใหญ่ครบทั้งเครือ แบรนด์ท้องถิ่นบางรายยังรู้ไม่ครบทุกสาขา ร้านชำอิสระไม่อยู่ในชุดนี้",
+    "en": "stores of {brands} retail chains and brands across the country: the large chains in full, some local brands only in part; independent grocers are not in the set"
    },
    "unitTh": "สาขา",
    "unitEn": "stores",
@@ -1534,8 +1534,8 @@
     "food_takehome",
     "drinks_home"
    ],
-   "sourceTh": "ตัวค้นหาสาขาของเครือค้าปลีก ผ่าน CityMETER · Grocery",
-   "sourceEn": "the chains’ store locators, through CityMETER · Grocery",
+   "sourceTh": "ตัวค้นหาสาขาของเครือค้าปลีก และทะเบียนวิจัย ผ่าน CityMETER · Grocery",
+   "sourceEn": "the chains’ store locators and the research register, through CityMETER · Grocery",
    "asOfFrom": "data/grocery.json#meta.asOf",
    "kinds": {
     "C_STORE": {
@@ -1553,6 +1553,10 @@
     "WHOLESALE": {
      "th": "ค้าส่ง",
      "en": "Wholesale"
+    },
+    "DEPARTMENT_STORE": {
+     "th": "ห้างสรรพสินค้า",
+     "en": "Department stores"
     }
    }
   },
