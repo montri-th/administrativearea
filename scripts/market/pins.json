@@ -1,6 +1,6 @@
 {
- "builtOn": "2026-12-26",
- "note": "The commit of each sibling demo this layer was built from: the released commit of its repository (ten of them read 2026-12-26, the others 2026-12-25). A new commit is a new build of this layer.",
+ "builtOn": "2026-12-30",
+ "note": "The commit of each sibling demo this layer was built from: the released commit of its repository (the two shophouse demos read 2026-12-30, ten of them 2026-12-26, the others 2026-12-25). A new commit is a new build of this layer.",
  "demos": {
   "condominium": {
    "commit": "265b83e7e6ca453c9c3a7a8afcf3042304433bcf",
@@ -73,7 +73,7 @@
    ]
   },
   "shophouserent": {
-   "commit": "4202a26580b007e53a886225cda4ca5701847555",
+   "commit": "a9a5a0cda15f7b2e5cdf07f005dc1b548b979f89",
    "files": [
     "js",
     "tests/helpers.js",
@@ -84,7 +84,7 @@
    ]
   },
   "shophousesale": {
-   "commit": "e852d8a7299d876c187e8a74d824216e6325413c",
+   "commit": "8022a2b8277960fe4a60d2b53c6d43f6f44bbece",
    "files": [
     "js",
     "tests/helpers.js",
