@@ -1,0 +1,1305 @@
+{
+ "schema": "citymeter-asked/1",
+ "readOn": "2026-12-31",
+ "note": {
+  "th": "คำตอบของคนที่แหล่งนั้นถาม ในที่และปีของเขา ไม่ใช่ลูกค้าของทุกร้าน",
+  "en": "What the people that source asked said, there and then; not the customers of every shop"
+ },
+ "fields": [
+  "slot",
+  "th",
+  "en",
+  "askedTh",
+  "source",
+  "year",
+  "countryTh",
+  "countryEn",
+  "url"
+ ],
+ "datasets": {
+  "apparel": [
+   [
+    "who",
+    "กลุ่มอายุ 20–30 ปีมีค่าเฉลี่ยความถี่ในการซื้อเสื้อผ้าสูงที่สุดในกลุ่มผู้ตอบ",
+    "Respondents aged 20–30 had the highest mean purchase frequency among the age groups",
+    "ผู้ซื้อเสื้อผ้า H&M และ Uniqlo ในกรุงเทพฯ 400 คน",
+    "วารสารวิชาการมหาวิทยาลัยอีสเทิร์นเอเชีย · ปัจจัยที่มีอิทธิพลต่อพฤติกรรมของผู้บริโภคในการซื้อเสื้อผ้าแฟชั่นสำเร็จรูป",
+    "2019",
+    "",
+    "",
+    "https://so01.tci-thaijo.org/index.php/EAUHJSocSci/article/download/195298/144077/645861#page=9"
+   ],
+   [
+    "when",
+    "ผู้ซื้อเสื้อผ้า 33.8% ระบุว่าซื้อน้อยกว่าเดือนละครั้ง",
+    "Of the surveyed clothing buyers, 33.8% bought clothes less than once a month",
+    "ผู้ซื้อเสื้อผ้า H&M และ Uniqlo ในกรุงเทพฯ 400 คน",
+    "วารสารวิชาการมหาวิทยาลัยอีสเทิร์นเอเชีย · ปัจจัยที่มีอิทธิพลต่อพฤติกรรมของผู้บริโภคในการซื้อเสื้อผ้าแฟชั่นสำเร็จรูป",
+    "2019",
+    "",
+    "",
+    "https://so01.tci-thaijo.org/index.php/EAUHJSocSci/article/download/195298/144077/645861#page=8"
+   ],
+   [
+    "far",
+    "ในเวสต์ซีแอตเทิล 43 จาก 70 เที่ยวที่ออกไปซื้อเสื้อผ้ามีการแวะจุดอื่นในเที่ยวเดียวกันด้วย",
+    "In West Seattle, 43 of 70 clothing shopping trips included another stop",
+    "ผู้ตอบเรื่องเสื้อผ้า 227 คนในเวสต์ซีแอตเทิล สหรัฐฯ เฉพาะการเดินทาง 70 เที่ยวในตาราง 4",
+    "Transportation Research Part A · Does proximity matter in shopping behavior?",
+    "2025",
+    "สหรัฐฯ",
+    "United States",
+    "https://urbanfreightlab.com/wp-content/uploads/2025/05/Does-Proximity-Matter-Shopping-Behavior.pdf#page=9"
+   ],
+   [
+    "together",
+    "ในศูนย์การค้าแคนาดา ร้านเสื้อผ้าสตรีและร้านเสื้อผ้ายูนิเซ็กซ์มักอยู่เป็นกลุ่ม ผู้วิจัยอธิบายว่าช่วยให้ลูกค้าเปรียบเทียบสินค้าได้ง่าย",
+    "Women’s wear and unisex clothing stores clustered in Canadian malls, a pattern the researchers linked to easier comparison shopping",
+    "ผังร้านในศูนย์การค้าระดับภูมิภาค 90 แห่งในห้าจังหวัดฝั่งตะวันตกของแคนาดา",
+    "Journal of Retailing and Consumer Services · An empirical examination of clustering and dispersion within Canadian shopping centers",
+    "2013",
+    "แคนาดา",
+    "Canada",
+    "https://experts.mcmaster.ca/scholarly-works/1441032"
+   ]
+  ],
+  "bank": [
+   [
+    "who",
+    "กลุ่มอายุที่พบมากที่สุดคือ 25–35 ปี มี 99 คนจาก 390 คน หรือ 25.4%",
+    "Ages 25–35 formed the largest group at 99 of 390 respondents (25.4%)",
+    "ลูกค้ากสิกรไทย สำนักงานราษฎร์บูรณะ กรุงเทพฯ 390 คน",
+    "วารสารรัฐประศาสนศาสตร์ มรภ.สวนสุนันทา 3(3) พฤติกรรมลูกค้ากสิกรไทย",
+    "2020",
+    "",
+    "",
+    "https://so04.tci-thaijo.org/index.php/SSRUJPD/article/download/248417/168913"
+   ],
+   [
+    "when",
+    "ช่วงที่ลูกค้าเลือกมากที่สุดคือ 10.31–12.30 น. มีผู้ตอบ 37.7%",
+    "The most frequently reported visit window was 10:31 am to 12:30 pm, chosen by 37.7% of respondents",
+    "ลูกค้ากสิกรไทย สำนักงานราษฎร์บูรณะ กรุงเทพฯ 390 คน",
+    "วารสารรัฐประศาสนศาสตร์ มรภ.สวนสุนันทา 3(3) พฤติกรรมลูกค้ากสิกรไทย",
+    "2020",
+    "",
+    "",
+    "https://so04.tci-thaijo.org/index.php/SSRUJPD/article/download/248417/168913"
+   ],
+   [
+    "far",
+    "ลูกค้า 67.4% เลือกใช้บริการเพราะมีสาขาใกล้บ้านหรือที่ทำงาน",
+    "For 67.4% of respondents, a branch near home or work was the reason for choosing the bank",
+    "ลูกค้ากสิกรไทย สำนักงานราษฎร์บูรณะ กรุงเทพฯ 390 คน",
+    "วารสารรัฐประศาสนศาสตร์ มรภ.สวนสุนันทา 3(3) พฤติกรรมลูกค้ากสิกรไทย",
+    "2020",
+    "",
+    "",
+    "https://so04.tci-thaijo.org/index.php/SSRUJPD/article/download/248417/168913"
+   ],
+   [
+    "together",
+    "สาขาที่ให้ดอกเบี้ยเงินฝากได้เปรียบคู่แข่งในพื้นที่มีเงินฝากโตเร็วกว่า งานนี้ให้น้ำหนักคู่แข่งที่อยู่ใกล้มากกว่า",
+    "Branches with more competitive deposit rates saw faster deposit growth. The measure gave more weight to nearby rivals",
+    "ข้อมูลสาขา FDIC ปี 2001–2019 จับคู่อัตราดอกเบี้ย RateWatch และรายงานธนาคารสหรัฐฯ",
+    "Economics Letters · Bank branch deposit competitiveness and deposit growth",
+    "2022",
+    "สหรัฐฯ",
+    "United States",
+    "https://www.sciencedirect.com/science/article/pii/S0165176521004389"
+   ]
+  ],
+  "beautyclinic": [
+   [
+    "who",
+    "กลุ่มอายุที่พบมากที่สุดของทั้งสองเครือคือ 20–30 ปี และผู้ตอบส่วนใหญ่เป็นผู้หญิง",
+    "Women predominated in both samples and 20–30 was the most common age bracket",
+    "ผู้ใช้บริการคลินิกสองเครือใน อ.เมืองนครราชสีมา เครือละ 200 คน รวม 400 คน",
+    "มทร.ธัญบุรี เปรียบเทียบการใช้บริการคลินิกความงามสองเครือในนครราชสีมา",
+    "2014",
+    "",
+    "",
+    "https://www.repository.rmutt.ac.th/dspace/bitstream/123456789/2705/1/RMUTT-147736.pdf"
+   ],
+   [
+    "when",
+    "ผู้ใช้บริการเครือวุฒิศักดิ์ในตัวอย่างนิยมไปวันจันทร์ถึงศุกร์ โดยงานวิจัยรายงานความถี่เดือนละสองครั้ง",
+    "Weekdays were popular among Wuttisak respondents, with a reported frequency of two visits per month",
+    "ผู้ใช้บริการคลินิกสองเครือใน อ.เมืองนครราชสีมา เครือละ 200 คน รวม 400 คน",
+    "มทร.ธัญบุรี เปรียบเทียบการใช้บริการคลินิกความงามสองเครือในนครราชสีมา",
+    "2014",
+    "",
+    "",
+    "https://www.repository.rmutt.ac.th/dspace/bitstream/123456789/2705/1/RMUTT-147736.pdf"
+   ],
+   [
+    "far",
+    "ในกลุ่มผู้หญิงที่ไปคลินิกเดียว 64 จาก 150 คนเลือกความใกล้บ้านหรือที่ทำงานเป็นเหตุผลหนึ่ง",
+    "Of 150 women who used just one clinic, 64 cited proximity to home or work as a reason",
+    "ผู้ใช้คลินิกเสริมความงามซ้ำใน อ.เมืองเชียงใหม่ 400 คน",
+    "มช. ความภักดีของลูกค้าต่อธุรกิจบริการเสริมความงามในอำเภอเมืองเชียงใหม่",
+    "2018",
+    "",
+    "",
+    "https://archive.lib.cmu.ac.th/full/T/2561/mba10961acht_full.pdf"
+   ],
+   [
+    "together",
+    "ผู้หญิง 158 จาก 308 คนใช้มากกว่าหนึ่งคลินิก ผู้วิจัยเสนอว่าปัญหาต่างกันอาจทำให้ต้องเลือกแพทย์ต่างความเชี่ยวชาญ",
+    "Of 308 women, 158 used multiple clinics. The study suggests that different needs may lead clients to different specialists",
+    "ผู้ใช้คลินิกเสริมความงามซ้ำใน อ.เมืองเชียงใหม่ 400 คน",
+    "มช. ความภักดีของลูกค้าต่อธุรกิจบริการเสริมความงามในอำเภอเมืองเชียงใหม่",
+    "2018",
+    "",
+    "",
+    "https://archive.lib.cmu.ac.th/full/T/2561/mba10961acht_full.pdf"
+   ],
+   [
+    "together",
+    "ในกลุ่มผู้หญิงที่ใช้หลายคลินิก 90 จาก 158 คนระบุว่าราคาแตกต่างกัน และ 89 คนระบุความเชี่ยวชาญของแพทย์",
+    "Among 158 women using multiple clinics, 90 cited price differences and 89 cited medical expertise",
+    "ผู้ใช้คลินิกเสริมความงามซ้ำใน อ.เมืองเชียงใหม่ 400 คน",
+    "มช. ความภักดีของลูกค้าต่อธุรกิจบริการเสริมความงามในอำเภอเมืองเชียงใหม่",
+    "2018",
+    "",
+    "",
+    "https://archive.lib.cmu.ac.th/full/T/2561/mba10961acht_full.pdf"
+   ]
+  ],
+  "beautystores": [
+   [
+    "who",
+    "ผู้ซื้อเครื่องสำอางที่ตอบแบบสอบถาม 71.60% อายุ 20–30 ปี",
+    "Shoppers aged 20–30 accounted for 71.60% of respondents",
+    "ผู้พำนักในไทยที่ซื้อเครื่องสำอางจากวัตสันในช่วง 3 ปีที่ผ่านมา ตอบออนไลน์ 405 คน",
+    "มธ. ปัจจัยที่มีผลต่อการตัดสินใจเลือกซื้อเครื่องสำอางผ่านร้านวัตสันของผู้บริโภคในประเทศไทย",
+    "2023",
+    "",
+    "",
+    "https://ethesisarchive.library.tu.ac.th/thesis/2023/TU_2023_6502030270_18129_27848.pdf"
+   ],
+   [
+    "when",
+    "กลุ่มที่ซื้อเครื่องสำอางจากวัตสันเดือนละหนึ่งถึงสองครั้งมีสัดส่วนมากที่สุดที่ 54.32%",
+    "Buying cosmetics at Watsons once or twice a month was the most common pattern at 54.32%",
+    "ผู้พำนักในไทยที่ซื้อเครื่องสำอางจากวัตสันในช่วง 3 ปีที่ผ่านมา ตอบออนไลน์ 405 คน",
+    "มธ. ปัจจัยที่มีผลต่อการตัดสินใจเลือกซื้อเครื่องสำอางผ่านร้านวัตสันของผู้บริโภคในประเทศไทย",
+    "2023",
+    "",
+    "",
+    "https://ethesisarchive.library.tu.ac.th/thesis/2023/TU_2023_6502030270_18129_27848.pdf"
+   ],
+   [
+    "far",
+    "ผู้ซื้อเครื่องสำอางญี่ปุ่นในกรุงเทพฯ เลือกห้างสรรพสินค้ามากที่สุด ร้านใกล้บ้านอยู่ลำดับสี่ รองจากห้าง ตัวแทนจำหน่าย และอินเทอร์เน็ต",
+    "Bangkok buyers of imported Japanese cosmetics most often bought from department stores. Shops near home ranked fourth, after department stores, distributors and online channels",
+    "ผู้ซื้อหรือใช้เครื่องสำอางนำเข้าจากญี่ปุ่นในกรุงเทพฯ กำหนดตัวอย่างขั้นต่ำ 400 คน โควตาเขตละ 80 ชุด",
+    "ม.ธุรกิจบัณฑิตย์ พฤติกรรมการซื้อและใช้เครื่องสำอางนำเข้าจากญี่ปุ่นในกรุงเทพฯ",
+    "2015",
+    "",
+    "",
+    "https://www.dpu.ac.th/grad/admin/upload/content/files/%E0%B8%9B%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B9%88%203%20%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88%203%20%E0%B9%80%E0%B8%A1%E0%B8%A9%E0%B8%B2%E0%B8%A2%E0%B8%99%20-%20%E0%B8%81%E0%B8%A3%E0%B8%81%E0%B8%8E%E0%B8%B2%E0%B8%84%E0%B8%A1%202558/Jour_V3_No_3_%E0%B8%9E%E0%B8%A4%E0%B8%95%E0%B8%B4%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%B3%E0%B8%AD%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B3%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B8%8D%E0%B8%B5%E0%B9%88%E0%B8%9B%E0%B8%B8%E0%B9%88%E0%B8%99.pdf#page=6"
+   ],
+   [
+    "together",
+    "ผู้ใหญ่หนึ่งในห้าเลือกร้านต่างกันตามชนิดสินค้าความงามหรือของใช้ดูแลตัวเองที่อยากซื้อ",
+    "One in five adults chose different retailers depending on the beauty or grooming product needed",
+    "ผู้ใหญ่ในบริเตนที่ Mintel รายงานพฤติกรรมการซื้อสินค้าเพื่อความงามและดูแลตัวเอง ข่าวไม่ระบุขนาดตัวอย่าง",
+    "Mintel · Beauty retail market, skimp and splash",
+    "2011",
+    "สหราชอาณาจักร",
+    "United Kingdom",
+    "https://www.mintel.com/press-centre/beauty-retail-market-preens-as-consumers-develop-a-skimp-and-splash-attitude-to-beauty/"
+   ]
+  ],
+  "camera": [
+   [
+    "who",
+    "ในกลุ่มนักศึกษาที่เคยซื้อกล้องดิจิทัล ผู้หญิงมีจำนวนมากกว่า และช่วงอายุที่พบมากคือ 21–23 ปี",
+    "Among student digital camera buyers, women outnumbered men and ages 21–23 were most common",
+    "นักศึกษา ม.ศิลปากร วิทยาเขตสารสนเทศเพชรบุรี ที่เคยซื้อกล้องดิจิทัล 370 คน",
+    "มหาวิทยาลัยศิลปากร · การตัดสินใจซื้อกล้องดิจิตอลของนักศึกษา",
+    "2009",
+    "",
+    "",
+    "https://sure.su.ac.th/xmlui/handle/123456789/15730"
+   ],
+   [
+    "when",
+    "ในแบบสำรวจญี่ปุ่น ผู้ตอบ 29% ระบุว่าการถ่ายกิจกรรมของลูกเป็นเหตุจูงใจให้ซื้อกล้องวิดีโอ",
+    "In a Japanese survey, 29% cited filming their children’s events as a motivation to buy a camcorder",
+    "ผู้ตอบแบบสำรวจ Kakaku.com ทั้งชุด 4,468 คนในญี่ปุ่น ไม่แยกจำนวนผู้ตอบข้อนี้ในเนื้อความ",
+    "Kakaku.com Research No.015 · Video Camera Survey",
+    "2008",
+    "ญี่ปุ่น",
+    "Japan",
+    "https://kakaku.com/research/backnumber015.html"
+   ],
+   [
+    "far",
+    "นักศึกษาที่สำรวจมักซื้อกล้องดิจิทัลที่ร้านกล้องใกล้ที่พัก แม้จะหาข้อมูลประกอบการตัดสินใจทางอินเทอร์เน็ต",
+    "Students surveyed typically bought from camera shops near home and used the internet for purchase information",
+    "นักศึกษา ม.ศิลปากร วิทยาเขตสารสนเทศเพชรบุรี ที่เคยซื้อกล้องดิจิทัล 370 คน",
+    "มหาวิทยาลัยศิลปากร · การตัดสินใจซื้อกล้องดิจิตอลของนักศึกษา",
+    "2009",
+    "",
+    "",
+    "https://sure.su.ac.th/xmlui/handle/123456789/15730"
+   ],
+   [
+    "together",
+    "ในชินจูกุ คนซื้อกล้องฟิล์มเดินระหว่างร้านใหญ่แล้วแวะร้านเล็กได้ในบ่ายเดียว ร้านเล็กมีรุ่นแปลกที่อาจไม่ได้ตั้งใจมาหา",
+    "In Shinjuku, shoppers can stop at a smaller store between major film camera shops in one afternoon and discover unusual models",
+    "บทความสำรวจร้านกล้องฟิล์มในชินจูกุ โตเกียว",
+    "Tokyo Weekender · Where To Buy Film Cameras in Tokyo",
+    "2026",
+    "ญี่ปุ่น",
+    "Japan",
+    "https://www.tokyoweekender.com/things-to-do-in-tokyo/where-to-buy-film-cameras-in-tokyo/"
+   ]
+  ],
+  "carservice": [
+   [
+    "who",
+    "ในกลุ่มเจ้าของรถคันแรกที่ใช้ศูนย์ทางเลือก ครึ่งหนึ่งใช้ศูนย์บริการเร่งด่วนเป็นหลัก",
+    "Among first-time car owners who used alternatives to authorised service centres, half mainly used fast-fit centres",
+    "ดิฟเฟอเรนเชียลสำรวจเจ้าของรถอายุรถไม่เกิน 2 ปีที่ยังมีประกันผู้ผลิตทั่วไทยกว่า 2,500 ราย",
+    "แนวหน้า รายงานผลสำรวจประสบการณ์ใช้ศูนย์บริการรถยนต์ของดิฟเฟอเรนเชียล",
+    "2025",
+    "",
+    "",
+    "https://www.naewna.com/business/909974"
+   ],
+   [
+    "when",
+    "เจ้าของรถใหม่ที่ยังมีประกัน 71% นำรถเข้ารับบริการเมื่อเลขไมล์ถึงกำหนด ส่วน 8% ใช้รอบเวลาทุกหกเดือนอย่างเดียว",
+    "Of surveyed owners with cars under warranty, 71% used mileage alone to schedule service and 8% used a six-month interval alone",
+    "ดิฟเฟอเรนเชียลสำรวจเจ้าของรถอายุรถไม่เกิน 2 ปีที่ยังมีประกันผู้ผลิตทั่วไทยกว่า 2,500 ราย",
+    "แนวหน้า รายงานผลสำรวจประสบการณ์ใช้ศูนย์บริการรถยนต์ของดิฟเฟอเรนเชียล",
+    "2025",
+    "",
+    "",
+    "https://www.naewna.com/business/909974"
+   ],
+   [
+    "far",
+    "ผู้ใช้ศูนย์บริการรถยนต์ส่วนใหญ่ในการศึกษานี้เลือกศูนย์ที่เดินทางสะดวก เช่น ใกล้บ้านหรือที่ทำงาน",
+    "Most customers in this qualitative study preferred easy-to-reach service centres, including those near home or work",
+    "สัมภาษณ์เชิงลึกและสนทนากลุ่มเรื่องศูนย์บริการรถยนต์ บทคัดย่อไม่ระบุจำนวนหรือพื้นที่",
+    "มหาวิทยาลัยมหิดล แนวทางการพัฒนาบริการหลังการขายของศูนย์บริการรถยนต์",
+    "2015",
+    "",
+    "",
+    "https://archive.cm.mahidol.ac.th/handle/123456789/1201"
+   ],
+   [
+    "together",
+    "รายงานอธิบายว่าลูกค้าไปย่านอู่ซ่อมรถเพราะหาบริการได้หลายแบบในที่เดียว และมีโอกาสเจออย่างน้อยหนึ่งร้านที่รับงานที่ต้องการ",
+    "The report explains that repair clusters attract customers by offering varied services in one place and improving the chance that a shop can handle the job",
+    "วิเคราะห์การกระจุกตัวของธุรกิจรถยนต์ที่ขึ้นทะเบียนกับ DMV ตามแนวถนนในนครนิวยอร์ก",
+    "Pratt Center · Under the Hood – A Look into New York City’s Auto Repair Industry",
+    "2017",
+    "สหรัฐฯ",
+    "United States",
+    "https://prattcenter.net/uploads/0420/f431d0f66a5c4a0b6f046b708035baf4450c50976a71c993f194529034ae0e96/Under_the_Hood_2-28-17_Final.pdf"
+   ]
+  ],
+  "cinematheatre": [
+   [
+    "who",
+    "ผู้ตอบส่วนใหญ่เป็นนักเรียนหรือนักศึกษา ช่วงอายุที่พบมากที่สุดคือ 15–19 ปี",
+    "Most surveyed viewers were students. The largest age group was 15–19",
+    "ลูกค้าเมเจอร์และเอสเอฟ อายุ 15–34 ปี ในกรุงเทพฯ 400 คน",
+    "จุฬาลงกรณ์มหาวิทยาลัย · การใช้ประโยชน์และความพึงพอใจของลูกค้าที่มีต่อโฆษณาในโรงภาพยนตร์ในเขตกรุงเทพมหานคร",
+    "2013",
+    "",
+    "",
+    "https://digital.car.chula.ac.th/chulaetd/19908/"
+   ],
+   [
+    "when",
+    "ผู้ตอบ 34% ไปโรงหนังเดือนละ 1–2 ครั้ง",
+    "Of those surveyed, 34% went to the cinema once or twice a month",
+    "ลูกค้าเมเจอร์และเอสเอฟ อายุ 15–34 ปี ในกรุงเทพฯ 400 คน",
+    "จุฬาลงกรณ์มหาวิทยาลัย · การใช้ประโยชน์และความพึงพอใจของลูกค้าที่มีต่อโฆษณาในโรงภาพยนตร์ในเขตกรุงเทพมหานคร",
+    "2013",
+    "",
+    "",
+    "https://digital.car.chula.ac.th/chulaetd/19908/"
+   ],
+   [
+    "far",
+    "ผู้ตอบ 32% เลือกโรงหนังเพราะเดินทางสะดวก เป็นเหตุผลที่พบมากที่สุด",
+    "Travel convenience topped the reasons for choosing a cinema at 32%",
+    "ลูกค้าเมเจอร์และเอสเอฟ อายุ 15–34 ปี ในกรุงเทพฯ 400 คน",
+    "จุฬาลงกรณ์มหาวิทยาลัย · การใช้ประโยชน์และความพึงพอใจของลูกค้าที่มีต่อโฆษณาในโรงภาพยนตร์ในเขตกรุงเทพมหานคร",
+    "2013",
+    "",
+    "",
+    "https://digital.car.chula.ac.th/chulaetd/19908/"
+   ],
+   [
+    "far",
+    "ผู้ตอบในเวลส์ 26.8% เดินทาง 3–5 ไมล์ไปยังสถานที่ที่ดูหนังเป็นประจำ เป็นช่วงระยะทางที่พบมากที่สุด",
+    "In Wales, 26.8% travelled 3–5 miles to their usual film venue, the most common distance band",
+    "ผู้ชมในเครือ Film Hub Wales ตอบออนไลน์ 1,404 ชุด ต.ค. 2014–มี.ค. 2015 ไม่ระบุจำนวนผู้ตอบรายข้อ",
+    "Film Hub Wales · Understanding Our Audiences",
+    "2015",
+    "สหราชอาณาจักร",
+    "United Kingdom",
+    "https://uhra.herts.ac.uk/id/eprint/12501/1/UOA_Wales_for_circulation_2.pdf#page=39"
+   ],
+   [
+    "together",
+    "ในเขตโตเกียว โรงหนังที่มีคู่แข่งใกล้กันมีผู้ชมน้อยลง ความสัมพันธ์นี้ยังพบเมื่อโรงห่างกัน 10 กม",
+    "In metropolitan Tokyo, nearby rivals were associated with lower cinema attendance even at a separation of 10 km",
+    "แบบจำลองจำนวนผู้ชมกับตำแหน่งโรงคู่แข่งในมหานครโตเกียว กรณีควบรวมปี 1951",
+    "Journal of Cultural Economics · Competition among movie theaters: an empirical investigation of the Toho–Subaru antitrust case",
+    "2012",
+    "ญี่ปุ่น",
+    "Japan",
+    "https://ideas.repec.org/a/kap/jculte/v36y2012i3p179-206.html"
+   ]
+  ],
+  "fitness": [
+   [
+    "who",
+    "พนักงานบริษัทเอกชนมี 206 คนจากผู้ใช้ฟิตเนสในกรุงเทพฯ ที่ตอบแบบสอบถาม 400 คน",
+    "Private-sector employees accounted for 206 of the 400 Bangkok gym users surveyed",
+    "ผู้ใช้ฟิตเนสในกรุงเทพฯ 400 คน งานศึกษาช่วง ก.พ.–เม.ย. 2017",
+    "มหาวิทยาลัยธุรกิจบัณฑิตย์ · รูปแบบการดำเนินชีวิตกับพฤติกรรมการเลือกใช้ฟิตเนสในกรุงเทพฯ",
+    "2017",
+    "",
+    "",
+    "https://www.dpu.ac.th/grad/admin/upload/content/files/%E0%B8%9B%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B9%88%205%20%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88%203%20%E0%B9%80%E0%B8%94%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%A1%E0%B8%A9%E0%B8%B2%E0%B8%A2%E0%B8%99%20-%20%E0%B8%81%E0%B8%A3%E0%B8%81%E0%B8%8E%E0%B8%B2%E0%B8%84%E0%B8%A1%202560/vol5-3-13.pdf#page=4"
+   ],
+   [
+    "when",
+    "ผู้ใช้ฟิตเนสในกรุงเทพฯ 325 จาก 400 คนบอกว่าออกกำลังกายที่ฟิตเนสช่วงเย็นเป็นประจำ",
+    "Of 400 Bangkok gym users, 325 regularly visited in the evening",
+    "ผู้ใช้ฟิตเนสในกรุงเทพฯ 400 คน งานศึกษาช่วง ก.พ.–เม.ย. 2017",
+    "มหาวิทยาลัยธุรกิจบัณฑิตย์ · รูปแบบการดำเนินชีวิตกับพฤติกรรมการเลือกใช้ฟิตเนสในกรุงเทพฯ",
+    "2017",
+    "",
+    "",
+    "https://www.dpu.ac.th/grad/admin/upload/content/files/%E0%B8%9B%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B9%88%205%20%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88%203%20%E0%B9%80%E0%B8%94%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%A1%E0%B8%A9%E0%B8%B2%E0%B8%A2%E0%B8%99%20-%20%E0%B8%81%E0%B8%A3%E0%B8%81%E0%B8%8E%E0%B8%B2%E0%B8%84%E0%B8%A1%202560/vol5-3-13.pdf#page=5"
+   ],
+   [
+    "far",
+    "ในกลุ่มผู้ใช้ฟิตเนสกรุงเทพฯ ทำเลใกล้ที่พักเป็นตัวเลือกที่พบบ่อยที่สุด",
+    "A location near home was the most common choice among the Bangkok gym users surveyed",
+    "ผู้ใช้ฟิตเนสในกรุงเทพฯ 400 คน งานศึกษาช่วง ก.พ.–เม.ย. 2017",
+    "มหาวิทยาลัยธุรกิจบัณฑิตย์ · รูปแบบการดำเนินชีวิตกับพฤติกรรมการเลือกใช้ฟิตเนสในกรุงเทพฯ",
+    "2017",
+    "",
+    "",
+    "https://www.dpu.ac.th/grad/admin/upload/content/files/%E0%B8%9B%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B9%88%205%20%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88%203%20%E0%B9%80%E0%B8%94%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%A1%E0%B8%A9%E0%B8%B2%E0%B8%A2%E0%B8%99%20-%20%E0%B8%81%E0%B8%A3%E0%B8%81%E0%B8%8E%E0%B8%B2%E0%B8%84%E0%B8%A1%202560/vol5-3-13.pdf#page=5"
+   ],
+   [
+    "together",
+    "หน่วยงานกำกับการแข่งขันของสหราชอาณาจักรประเมินว่าในตลาดส่วนใหญ่ที่ทั้งสองเครือเปิดทับกัน Pure Gym และ The Gym เป็นคู่แข่งที่ลูกค้าน่าจะใช้แทนกันมากที่สุด",
+    "The UK competition authority identified Pure Gym and The Gym as closest rivals in most overlapping local markets and expected substantial switching between them",
+    "การประเมินการแข่งขันระหว่าง Pure Gym กับ The Gym ในตลาดท้องถิ่นที่ทับซ้อนกัน สหราชอาณาจักร",
+    "Competition and Markets Authority · Pure Gym / The Gym merger decision",
+    "2014",
+    "สหราชอาณาจักร",
+    "United Kingdom",
+    "https://assets.publishing.service.gov.uk/media/5411599fed915d12db00000b/Pure_Gym-The_Gym-full_text_decision.pdf#page=17"
+   ]
+  ],
+  "furniture": [
+   [
+    "who",
+    "ผู้ซื้อเฟอร์นิเจอร์แต่งคอนโดที่สำรวจส่วนใหญ่อาศัยอยู่เองในห้องขนาด 31–60 ตารางเมตร",
+    "Most surveyed condo furniture buyers occupied their units themselves, typically in units of 31–60 square metres",
+    "ผู้เคยซื้อเฟอร์นิเจอร์แต่งคอนโดในอำเภอเมืองเชียงใหม่ 385 คน",
+    "ม.เชียงใหม่ · การซื้อเฟอร์นิเจอร์สำหรับคอนโดมิเนียม",
+    "2016",
+    "",
+    "",
+    "https://www.cmubs.cmu.ac.th/wp-content/uploads/2022/12/59-oct-dec-20.pdf#page=1"
+   ],
+   [
+    "when",
+    "ผู้ซื้อเฟอร์นิเจอร์ไม้ปาร์ติเกิลในเมืองเชียงใหม่มักเลือกดูหรือซื้อช่วงเย็น 17.00–21.00 น. และนิยมวันเสาร์อาทิตย์",
+    "Chiang Mai particleboard furniture buyers favoured weekends and the 5–9 pm window for browsing or buying",
+    "แบบสำรวจผู้ซื้อเฟอร์นิเจอร์ไม้ปาร์ติเกิล อำเภอเมืองเชียงใหม่ จำนวนตัวอย่างอ่านไม่ได้จากข้อความที่เปิดได้",
+    "ม.เชียงใหม่ · พฤติกรรมผู้บริโภคในการซื้อเฟอร์นิเจอร์ไม้ปาร์ติเกิล",
+    "2015",
+    "",
+    "",
+    "https://archive.lib.cmu.ac.th/full/T/2558/mark40258ps_abs.pdf#page=2"
+   ],
+   [
+    "far",
+    "เดือนธันวาคม 2021 ผู้เข้าร้านเฟอร์นิเจอร์และของแต่งบ้านในสหรัฐฯ เดินทางจากบ้านเฉลี่ย 7.2 ไมล์",
+    "In December 2021, US visitors to Furniture / Home Stores travelled an average of 7.2 miles from home",
+    "ข้อมูลการเข้าร้านในสหรัฐฯ ของ Foursquare เดือนธันวาคม 2021 ไม่ระบุจำนวนเที่ยวในกราฟ",
+    "Foursquare · Retail 2022",
+    "2022",
+    "สหรัฐฯ",
+    "United States",
+    "https://foursquare.com/wp-content/uploads/sites/2/2022/08/Retail_2022.pdf#page=22"
+   ],
+   [
+    "far",
+    "เมื่อของใกล้บ้านหมด ผู้ตอบในสหราชอาณาจักรยอมเดินทางหาเฟอร์นิเจอร์เฉลี่ย 4.93 ไมล์ ไกลที่สุดในห้าหมวดที่ถาม",
+    "When items were unavailable locally, UK respondents were willing to travel 4.93 miles on average for furniture, the furthest of five categories",
+    "Censuswide สำรวจผู้บริโภคในสหราชอาณาจักรอายุ 16 ปีขึ้นไป 2,010 คน วันที่ 3–6 มี.ค. 2023",
+    "7bridges · Consumer data report",
+    "2023",
+    "สหราชอาณาจักร",
+    "United Kingdom",
+    "https://content.the7bridges.com/hubfs/Reports/7bridges_Consumer%20data%20report.pdf?hsCtaAttrib=149977676654#page=6"
+   ],
+   [
+    "together",
+    "ที่ไฮพอยต์ ร้านเฟอร์นิเจอร์และเอาต์เล็ตอยู่ห่างกันเพียงไม่กี่นาที คนแต่งบ้านจึงดูสินค้าได้หลายยี่ห้อในทริปเดียว",
+    "High Point furniture stores and outlets are minutes apart, so shoppers can browse multiple brands on one trip",
+    "คำอธิบายเส้นทางซื้อเฟอร์นิเจอร์ใน High Point รัฐนอร์ทแคโรไลนา",
+    "Visit North Carolina · Furniture Shopping in High Point",
+    "",
+    "สหรัฐฯ",
+    "United States",
+    "https://www.visitnc.com/itinerary/furniture-shop-and-restaurant-hop-high-point"
+   ]
+  ],
+  "goldshops": [
+   [
+    "who",
+    "ลูกค้าชุมแพส่วนใหญ่เป็นผู้หญิง กลุ่มอายุที่พบมากคือ 30–39 ปี",
+    "Women predominated in Chum Phae. The most common age group was 30–39",
+    "ลูกค้าร้านทองรูปพรรณ อ.ชุมแพ ขอนแก่น 400 ชุดแบบสอบถาม",
+    "MBA-KKU Journal 7(1) พฤติกรรมซื้อทองรูปพรรณในชุมแพ",
+    "2014",
+    "",
+    "",
+    "https://so04.tci-thaijo.org/index.php/mbakkujournal/article/view/64475"
+   ],
+   [
+    "who",
+    "ลูกค้าที่สำรวจในเมืองแม่ฮ่องสอนส่วนใหญ่เป็นผู้หญิง กลุ่มอายุที่พบมากคือ 20–30 ปี",
+    "Women predominated in Mueang Mae Hong Son. The most common age group was 20–30",
+    "ลูกค้า 3 ร้านใน อ.เมืองแม่ฮ่องสอน 300 คน เลือกตามสะดวก",
+    "มช. พฤติกรรมการซื้อทองรูปพรรณในอำเภอเมืองแม่ฮ่องสอน",
+    "2013",
+    "",
+    "",
+    "https://archive.lib.cmu.ac.th/full/T/2556/mark40556sp_abs.pdf"
+   ],
+   [
+    "when",
+    "ผู้ตอบในเมืองแม่ฮ่องสอนซื้อทองรูปพรรณประมาณปีละ 1–2 ครั้ง โดยไม่ได้เจาะจงโอกาส",
+    "Respondents in Mueang Mae Hong Son bought gold jewellery about once or twice a year without a specific occasion",
+    "ลูกค้า 3 ร้านใน อ.เมืองแม่ฮ่องสอน 300 คน เลือกตามสะดวก",
+    "มช. พฤติกรรมการซื้อทองรูปพรรณในอำเภอเมืองแม่ฮ่องสอน",
+    "2013",
+    "",
+    "",
+    "https://archive.lib.cmu.ac.th/full/T/2556/mark40556sp_abs.pdf"
+   ],
+   [
+    "when",
+    "ลูกค้าชุมแพมักซื้อทองรูปพรรณปีละ 2–3 ครั้ง",
+    "Chum Phae respondents typically bought gold jewellery two to three times a year",
+    "ลูกค้าร้านทองรูปพรรณ อ.ชุมแพ ขอนแก่น 400 ชุดแบบสอบถาม",
+    "MBA-KKU Journal 7(1) พฤติกรรมซื้อทองรูปพรรณในชุมแพ",
+    "2014",
+    "",
+    "",
+    "https://so04.tci-thaijo.org/index.php/mbakkujournal/article/view/64475"
+   ],
+   [
+    "far",
+    "ลูกค้าประจำรายหนึ่งตั้งใจเดินทางจากบางบัวทองมาเยาวราชเพื่อซื้อทองคำแท่งหลังราคาลดลง",
+    "One repeat customer travelled from Bang Bua Thong to Yaowarat specifically to buy gold bars after prices fell",
+    "ผู้ซื้อที่ให้สัมภาษณ์ 1 รายในเยาวราช 24 ก.ค. 2015",
+    "Kapook Money ข่าวคิวซื้อทองเยาวราชหลังราคาลด",
+    "2015",
+    "",
+    "",
+    "https://money.kapook.com/view/125007"
+   ],
+   [
+    "together",
+    "ผู้ตอบส่วนใหญ่ไม่มีร้านทองประจำและเทียบราคาหลายร้านก่อนเลือกซื้อ",
+    "Most respondents had no regular gold shop and compared prices across shops before choosing",
+    "ลูกค้า 3 ร้านใน อ.เมืองแม่ฮ่องสอน 300 คน เลือกตามสะดวก",
+    "มช. พฤติกรรมการซื้อทองรูปพรรณในอำเภอเมืองแม่ฮ่องสอน",
+    "2013",
+    "",
+    "",
+    "https://archive.lib.cmu.ac.th/full/T/2556/mark40556sp_abs.pdf"
+   ]
+  ],
+  "grocery": [
+   [
+    "who",
+    "ในกลุ่มผู้ซื้อหน้ามหาวิทยาลัย อาชีพที่พบมากที่สุดคือนักเรียนหรือนักศึกษา ช่วงอายุที่พบมากที่สุดคือ 20–24 ปี",
+    "Students were the most common occupational group at the campus-front stores. The largest age group was 20–24",
+    "ผู้ซื้อ 7-Eleven หน้ามหาวิทยาลัย 3 แห่งในสงขลา สาขาละ 120 คน รวม 360 คน",
+    "JISSJA 1(1) · การใช้จ่ายที่ 7-Eleven หน้ามหาวิทยาลัยในสงขลา",
+    "2025",
+    "",
+    "",
+    "https://so11.tci-thaijo.org/index.php/JISSJA/article/view/1852"
+   ],
+   [
+    "when",
+    "ผู้ซื้อที่สาขาหน้ามหาวิทยาลัยในสงขลาส่วนใหญ่เข้าร้านสัปดาห์ละ 1–2 วัน",
+    "Most respondents at the Songkhla campus-front stores visited on one or two days a week",
+    "ผู้ซื้อ 7-Eleven หน้ามหาวิทยาลัย 3 แห่งในสงขลา สาขาละ 120 คน รวม 360 คน",
+    "JISSJA 1(1) · การใช้จ่ายที่ 7-Eleven หน้ามหาวิทยาลัยในสงขลา",
+    "2025",
+    "",
+    "",
+    "https://so11.tci-thaijo.org/index.php/JISSJA/article/view/1852"
+   ],
+   [
+    "far",
+    "ผู้ซื้อในอำเภอเมืองสมุทรปราการและเมืองชลบุรีเลือกสาขา 7-Eleven ใกล้บ้านมากที่สุด",
+    "A branch close to home was the most common choice among surveyed 7-Eleven customers in the two districts",
+    "ผู้ซื้อ 7-Eleven ในอำเภอเมืองสมุทรปราการและเมืองชลบุรี 400 คน",
+    "JISSJA 1(1) · การใช้จ่ายที่ 7-Eleven หน้ามหาวิทยาลัยในสงขลา",
+    "2025",
+    "",
+    "",
+    "https://so11.tci-thaijo.org/index.php/JISSJA/article/download/1852/566#page=10"
+   ],
+   [
+    "together",
+    "เมื่อ Walmart เปลี่ยนร้านเป็นซูเปอร์เซ็นเตอร์ ร้านขายของกินของใช้คู่แข่งมีรายได้รายสัปดาห์ลดลง 20% ส่วนใหญ่เพราะลูกค้ามาร้านน้อยครั้งลง",
+    "Competing grocery stores lost 20% of weekly revenue after Walmart supercenter conversions, mainly because customers visited less often",
+    "การเปลี่ยนแปลงรายได้ จำนวนครั้งเข้าร้าน และยอดซื้อต่อครั้งของร้านคู่แข่ง เทียบกลุ่มด้วยวิธีผลต่างสองชั้น",
+    "Management Science · The Impact of Walmart Supercenter Conversion on Consumer Shopping Behavior",
+    "2016",
+    "สหรัฐฯ",
+    "United States",
+    "https://ideas.repec.org/a/inm/ormnsc/v62y2016i3p817-828.html"
+   ]
+  ],
+  "hobbystores": [
+   [
+    "who",
+    "ลูกค้าที่ตอบแบบสอบถามร้านนายอินทร์สาขานี้ส่วนใหญ่เป็นผู้หญิง กลุ่มอาชีพที่พบมากคือนักเรียนและนักศึกษา",
+    "Women predominated in this Naiin branch survey, and students were the most common occupational group",
+    "ลูกค้าร้านนายอินทร์ สาขาเซ็นทรัลพลาซ่าเชียงใหม่ แอร์พอร์ต 400 คน",
+    "มหาวิทยาลัยแม่โจ้ · พฤติกรรมการใช้บริการร้านนายอินทร์ เชียงใหม่",
+    "2020",
+    "",
+    "",
+    "https://webpac.library.mju.ac.th/thesis/2563/chatchanin_thipsoontharanon/Abstract.pdf#page=1"
+   ],
+   [
+    "when",
+    "ลูกค้าที่สำรวจมาร้านหนังสือประมาณเดือนละครั้ง และมักเลือกช่วง 14.00–17.59 น",
+    "Respondents typically visited the bookstore about once a month, with 2:00–5:59 pm the preferred window",
+    "ลูกค้าร้านนายอินทร์ สาขาเซ็นทรัลพลาซ่าเชียงใหม่ แอร์พอร์ต 400 คน",
+    "มหาวิทยาลัยแม่โจ้ · พฤติกรรมการใช้บริการร้านนายอินทร์ เชียงใหม่",
+    "2020",
+    "",
+    "",
+    "https://webpac.library.mju.ac.th/thesis/2563/chatchanin_thipsoontharanon/Abstract.pdf#page=1"
+   ],
+   [
+    "far",
+    "ผู้ให้สัมภาษณ์คนหนึ่งเล่าว่า ตอนเด็กเขานั่งรถเมล์ไปเซ็นทรัลบางนาในวันหยุดสุดสัปดาห์เพื่ออ่านหนังสือในร้านทั้งวัน",
+    "One reader recalled taking a bus to Central Bangna at weekends as a child to spend the day in a bookstore",
+    "ผู้ให้สัมภาษณ์ 1 คน เล่าการไปร้านหนังสือในกรุงเทพฯ สมัยเด็ก",
+    "becommon · Somewhere bookshop",
+    "2021",
+    "",
+    "",
+    "https://becommon.co/life/space-somewhere-book-shop/"
+   ],
+   [
+    "together",
+    "ย่านจิมโบโจมีทั้งร้านหนังสือมือสองและร้านเฉพาะทาง คนอ่านจึงเดินหาหนังสือหลายแบบ รวมถึงหนังสือภาพพิมพ์ญี่ปุ่นได้ในย่านเดียว",
+    "Jimbocho combines secondhand and specialist shops, letting readers look for different subjects including Japanese prints on one walk",
+    "เส้นทางเดินสำรวจร้านหนังสือในจิมโบโจ โตเกียว ของสมาคมท่องเที่ยวชิโยดะ",
+    "Visit Chiyoda · Rediscover Jimbocho",
+    "2021",
+    "ญี่ปุ่น",
+    "Japan",
+    "https://visit-chiyoda.com/rediscover-historic-book-town-jimbocho/"
+   ]
+  ],
+  "hotel": [
+   [
+    "who",
+    "ผู้ตอบส่วนใหญ่เดินทางมาพักกับครอบครัว",
+    "Most respondents stayed with family",
+    "นักท่องเที่ยวไทย 400 คน อ.เมืองสุราษฎร์ธานี เลือกตัวอย่างแบบบังเอิญ",
+    "Thai-Journal Online · พฤติกรรมการเลือกที่พักแรมในเมืองสุราษฎร์ธานี",
+    "2019",
+    "",
+    "",
+    "https://www.tci-thaijo.org/articles/social03-144924"
+   ],
+   [
+    "when",
+    "ผู้ตอบส่วนใหญ่พักสองคืนในการเดินทางครั้งนั้น",
+    "Most respondents stayed for two nights",
+    "นักท่องเที่ยวไทย 400 คน อ.เมืองสุราษฎร์ธานี เลือกตัวอย่างแบบบังเอิญ",
+    "Thai-Journal Online · พฤติกรรมการเลือกที่พักแรมในเมืองสุราษฎร์ธานี",
+    "2019",
+    "",
+    "",
+    "https://www.tci-thaijo.org/articles/social03-144924"
+   ],
+   [
+    "far",
+    "รถยนต์ส่วนตัวเป็นวิธีเดินทางหลักของผู้ตอบที่ไปเที่ยวตราด",
+    "Private cars were the predominant mode of travel to Trat",
+    "นักท่องเที่ยวไทยในตราด บทคัดย่อไม่ระบุจำนวน",
+    "วารสารบัณฑิตศาส์น มมร. · ปัจจัยในการเลือกที่พักจังหวัดตราด",
+    "2019",
+    "",
+    "",
+    "https://so04.tci-thaijo.org/index.php/mgsj/article/view/177327"
+   ],
+   [
+    "together",
+    "ช่วงเศรษฐกิจถดถอย โรงแรมระดับบนได้ประโยชน์จากการอยู่รวมกันน้อยลง ส่วนโรงแรมระดับล่างได้ประโยชน์เพิ่มขึ้นเล็กน้อย",
+    "During recessions, clustering benefits weakened for high-end hotels and rose slightly for low-end properties",
+    "ข้อมูลรายเดือนของโรงแรม 3,690 แห่งในเท็กซัส ปี 2000–2023",
+    "Journal of Hospitality and Tourism Management · Evolving patterns of hotel agglomeration",
+    "2026",
+    "สหรัฐฯ",
+    "United States",
+    "https://research.polyu.edu.hk/en/publications/evolving-patterns-of-hotel-agglomeration-economic-cycles-and-tech/"
+   ]
+  ],
+  "luxurybrands": [
+   [
+    "who",
+    "ผู้ตอบที่ซื้อกระเป๋าหรูส่วนใหญ่เป็นผู้หญิง กลุ่มอายุที่พบมากที่สุดคือ 21–30 ปี",
+    "Women predominated among high-end handbag buyers surveyed. The most common age group was 21–30",
+    "ผู้เคยซื้อกระเป๋าไฮเอนด์ 460 คน ตอบออนไลน์แบบเลือกตามสะดวก ส่วนใหญ่อยู่กรุงเทพฯ",
+    "มหาวิทยาลัยมหิดล · ปัจจัยที่มีผลต่อการตัดสินใจซื้อกระเป๋าแบรนด์เนมประเภทไฮเอนด์ของผู้บริโภค",
+    "2021",
+    "",
+    "",
+    "https://archive.cm.mahidol.ac.th/handle/123456789/4064"
+   ],
+   [
+    "when",
+    "ผู้หญิงที่ให้สัมภาษณ์ซื้อแฟชั่นแบรนด์เนมปีละ 1–5 ครั้ง ส่วนผู้ชายซื้อปีละ 3–5 ครั้ง",
+    "Interviewed women bought designer fashion 1–5 times annually and men 3–5 times",
+    "สัมภาษณ์ผู้ซื้อแฟชั่นราคา 30,000 บาทขึ้นไป อายุ 20–39 ปี 15 คน หญิง 11 ชาย 4",
+    "วารสารการสื่อสารและการจัดการ นิด้า 5(1) · เส้นทางการตัดสินใจซื้อสินค้าที่มีความเกี่ยวพันสูง",
+    "2019",
+    "",
+    "",
+    "https://gscm.nida.ac.th/wp-content/uploads/2025/09/UaUVu-Year5-No1-1.pdf#page=56"
+   ],
+   [
+    "far",
+    "ผู้มาเยือนถนนร้านหรู 53% มาจากนอกเมืองในประเทศเดียวกัน เทียบกับ 50% บนถนนร้านค้าทั่วไป",
+    "Domestic visitors from outside the city made up 53% of visitors to luxury streets versus 50% on mass-market streets",
+    "ข้อมูลมือถือบนถนนตัวอย่างในลอนดอน ปารีส และมิลาน",
+    "CBRE · Luxury Real Estate 2024",
+    "2024",
+    "สหราชอาณาจักร ฝรั่งเศส และอิตาลี",
+    "United Kingdom, France and Italy",
+    "https://mediaassets.cbre.com/-/media/project/cbre/shared-site/insights/reports/2024-report-media-folder/luxury-real-estate-report-2024.pdf?rev=1aa8fd5b393b42e6a4d17406af552fa2#page=26"
+   ],
+   [
+    "together",
+    "CBRE ระบุว่าร้านหรูที่รวมกันในย่านช้อปปิ้งหลักช่วยดึงคนมาซื้อของในย่านมากขึ้น",
+    "CBRE reports that concentrations of luxury stores in core shopping districts draw more shoppers",
+    "บทวิเคราะห์ตลาดค้าปลีกหรูในเอเชียแปซิฟิก ไม่ระบุจำนวนผู้ซื้อ",
+    "CBRE · The Future of Luxury Retail in Asia Pacific",
+    "2015",
+    "เอเชียแปซิฟิก",
+    "Asia Pacific",
+    "https://www.aprea.asia/wp-content/uploads/2025/03/CBRE_2015-11_Asia-Pacific_Major-Report-The-Future-of-Luxury-Retail-in-Asia-Pacific_November_2015.pdf#page=7"
+   ]
+  ],
+  "marketfoodcourt": [
+   [
+    "who",
+    "ผู้ซื้อที่ตอบแบบสอบถามในตลาดลำพูนจตุจักรส่วนใหญ่เป็นผู้หญิง ช่วงอายุที่พบมากคือ 20–39 ปี",
+    "Most respondents at Lamphun Chatuchak Market were women. The predominant age group was 20–39",
+    "ผู้ซื้อที่ตลาดลำพูนจตุจักร อ.เมืองลำพูน 300 คน เลือกตามที่พบในตลาด",
+    "มหาวิทยาลัยเชียงใหม่ · ปัจจัยที่มีผลต่อพฤติกรรมผู้ซื้อสินค้าในตลาดลำพูนจตุจักร",
+    "2008",
+    "",
+    "",
+    "https://archive.lib.cmu.ac.th/full/T/2551/poleco0551sb_abs.pdf#page=1"
+   ],
+   [
+    "when",
+    "ผู้ซื้อที่ตลาดลำพูนจตุจักรนิยมมาช่วงเย็นถึงค่ำ และส่วนใหญ่ไม่ได้มาซื้อเป็นประจำตามรอบที่แน่นอน",
+    "Evening was the most popular shopping time at Lamphun Chatuchak Market, and most respondents had no fixed buying schedule",
+    "ผู้ซื้อที่ตลาดลำพูนจตุจักร อ.เมืองลำพูน 300 คน เลือกตามที่พบในตลาด",
+    "มหาวิทยาลัยเชียงใหม่ · ปัจจัยที่มีผลต่อพฤติกรรมผู้ซื้อสินค้าในตลาดลำพูนจตุจักร",
+    "2008",
+    "",
+    "",
+    "https://archive.lib.cmu.ac.th/full/T/2551/poleco0551sb_abs.pdf#page=1"
+   ],
+   [
+    "far",
+    "ผู้ซื้อที่ตลาดลำพูนจตุจักรส่วนใหญ่เดินทางด้วยรถยนต์ งานวิจัยรายงานเวลาเดินทาง 30–60 นาที",
+    "Car was the most common travel mode at Lamphun Chatuchak Market. The study reports a travel time of 30–60 minutes",
+    "ผู้ซื้อที่ตลาดลำพูนจตุจักร อ.เมืองลำพูน 300 คน เลือกตามที่พบในตลาด",
+    "มหาวิทยาลัยเชียงใหม่ · ปัจจัยที่มีผลต่อพฤติกรรมผู้ซื้อสินค้าในตลาดลำพูนจตุจักร",
+    "2008",
+    "",
+    "",
+    "https://archive.lib.cmu.ac.th/full/T/2551/poleco0551sb_abs.pdf#page=1"
+   ],
+   [
+    "together",
+    "งานศึกษาศูนย์อาหารในกรุงเทพฯ อธิบายว่าการรวมร้านอาหารที่คนรู้จักไว้ในจุดเดียวช่วยดึงคนให้มากินที่ศูนย์อาหาร",
+    "The Bangkok study describes gathering familiar food vendors in one place as a way to attract diners",
+    "สังเกตการใช้พื้นที่ 451 ชุดในศูนย์อาหารย่านรามอินทรา บางนา และบางแค",
+    "Asian Creative Architecture, Art and Design · พฤติกรรมการใช้พื้นที่บริเวณศูนย์อาหารภายในศูนย์การค้าเขตกรุงเทพฯ",
+    "2012",
+    "",
+    "",
+    "https://so04.tci-thaijo.org/index.php/archkmitl/article/view/4157"
+   ]
+  ],
+  "massagespa": [
+   [
+    "who",
+    "ครึ่งหนึ่งของผู้ตอบที่เคยนวดแผนไทยในเขตเทศบาลนครขอนแก่นมีอายุ 30–39 ปี",
+    "Half of the Thai massage users surveyed in Khon Kaen municipality were aged 30–39",
+    "ผู้เคยใช้บริการนวดแผนไทยในเขตเทศบาลนครขอนแก่น 400 คน พ.ย.–ธ.ค. 2013",
+    "MBA-KKU Journal 7(1) · การเลือกใช้บริการนวดแผนไทยในเขตเทศบาลนครขอนแก่น",
+    "2014",
+    "",
+    "",
+    "https://so04.tci-thaijo.org/index.php/mbakkujournal/article/download/64480/52894#page=7"
+   ],
+   [
+    "when",
+    "ช่วงที่ผู้ตอบในขอนแก่นไปนวดมากที่สุดคือ 16.01–18.00 น. คิดเป็น 41.75% ของผู้ตอบ",
+    "The most commonly reported time for a massage in Khon Kaen was 16:01–18:00, selected by 41.75% of respondents",
+    "ผู้เคยใช้บริการนวดแผนไทยในเขตเทศบาลนครขอนแก่น 400 คน พ.ย.–ธ.ค. 2013",
+    "MBA-KKU Journal 7(1) · การเลือกใช้บริการนวดแผนไทยในเขตเทศบาลนครขอนแก่น",
+    "2014",
+    "",
+    "",
+    "https://so04.tci-thaijo.org/index.php/mbakkujournal/article/download/64480/52894#page=8"
+   ],
+   [
+    "far",
+    "ความสะดวกจากการที่ร้านนวดอยู่ใกล้บ้านหรือที่ทำงานเป็นเหตุผลที่ผู้ตอบในขอนแก่นยกขึ้นมาบ่อยที่สุด",
+    "Proximity to home or work was the most frequently cited reason for choosing a massage shop in Khon Kaen",
+    "ผู้เคยใช้บริการนวดแผนไทยในเขตเทศบาลนครขอนแก่น 400 คน พ.ย.–ธ.ค. 2013",
+    "MBA-KKU Journal 7(1) · การเลือกใช้บริการนวดแผนไทยในเขตเทศบาลนครขอนแก่น",
+    "2014",
+    "",
+    "",
+    "https://so04.tci-thaijo.org/index.php/mbakkujournal/article/download/64480/52894#page=9"
+   ],
+   [
+    "together",
+    "ตัวแทนร้านนวดในภูเก็ตเล่าว่าลูกค้าหันไปเลือกร้านในพื้นที่ที่ติดราคา 150 บาทต่อชั่วโมง ขณะที่ร้านของกลุ่มคิด 300 บาทต่อชั่วโมง",
+    "Phuket massage operators said customers chose a local competitor advertising 150 baht per hour while their shops charged 300",
+    "คำให้สัมภาษณ์ตัวแทนผู้ประกอบการที่เข้าร้องเรียนเรื่องราคานวดในภูเก็ต 19 ส.ค. 2022",
+    "ผู้จัดการออนไลน์ ภาคใต้ · ผู้ประกอบการร้านนวดภูเก็ตร้องเรื่องตัดราคา",
+    "2022",
+    "",
+    "",
+    "https://mgronline.com/south/detail/9650000079586"
+   ]
+  ],
+  "nail": [
+   [
+    "who",
+    "กลุ่มหญิงที่ตอบแบบสอบถามในจตุจักรมีช่วงอายุเด่น 26–32 ปี และพบอาชีพพนักงานบริษัทเอกชนเป็นหลัก",
+    "Women aged 26–32 and private-sector employees featured prominently among the Chatuchak respondents",
+    "ผู้หญิงที่เคยใช้ร้านทำเล็บในเขตจตุจักร กรุงเทพฯ 400 คน เลือกตามสะดวก",
+    "วารสารรังสิตบัณฑิตศึกษาในกลุ่มธุรกิจและสังคมศาสตร์ 2(1) · พฤติกรรมลูกค้าร้านทำเล็บเขตจตุจักร",
+    "2016",
+    "",
+    "",
+    "https://rsujournals.rsu.ac.th/index.php/jdbs/article/download/205/135/#page=1"
+   ],
+   [
+    "when",
+    "ลูกค้าหญิงในจตุจักรนิยมทำเล็บเดือนละ 2–3 ครั้ง วันเสาร์และอาทิตย์เป็นวันที่นิยมที่สุด",
+    "Two to three visits a month were common among the women surveyed in Chatuchak. Weekends were the most popular days",
+    "ผู้หญิงที่เคยใช้ร้านทำเล็บในเขตจตุจักร กรุงเทพฯ 400 คน เลือกตามสะดวก",
+    "วารสารรังสิตบัณฑิตศึกษาในกลุ่มธุรกิจและสังคมศาสตร์ 2(1) · พฤติกรรมลูกค้าร้านทำเล็บเขตจตุจักร",
+    "2016",
+    "",
+    "",
+    "https://rsujournals.rsu.ac.th/index.php/jdbs/article/download/205/135/#page=1"
+   ],
+   [
+    "far",
+    "ผู้ให้สัมภาษณ์ส่วนใหญ่ในไครสต์เชิร์ชเริ่มดูร้านใกล้บ้านหรือที่ทำงาน แล้วพิจารณาความสะอาด คุณภาพงานและรีวิวประกอบ",
+    "Most interviewees in Christchurch first considered salons near home or work, taking cleanliness, workmanship and reviews into account",
+    "สัมภาษณ์ผู้ใช้ร้านทำเล็บอย่างน้อยเดือนละครั้ง 12 คน อายุ 30–44 ปี ในไครสต์เชิร์ช",
+    "มหาวิทยาลัยธรรมศาสตร์ · การเลือกร้านทำเล็บในไครสต์เชิร์ช",
+    "2024",
+    "นิวซีแลนด์",
+    "New Zealand",
+    "https://ethesisarchive.library.tu.ac.th/thesis/2024/TU_2024_6733140286_19664_29712.pdf#page=68"
+   ],
+   [
+    "together",
+    "ลูกค้ารายหนึ่งในไครสต์เชิร์ชเล่าว่าเมื่อมีร้านใกล้กันจะลองเข้าร้านที่คนเยอะก่อน ถ้าไม่มีคิวว่างก็เดินไปร้านข้างเคียงที่ทำให้ได้ทันที",
+    "One Christchurch customer tried the busier salon first and walked to a nearby alternative if the first had no immediate opening",
+    "สัมภาษณ์ผู้ใช้ร้านทำเล็บอย่างน้อยเดือนละครั้ง 12 คน อายุ 30–44 ปี ในไครสต์เชิร์ช",
+    "มหาวิทยาลัยธรรมศาสตร์ · การเลือกร้านทำเล็บในไครสต์เชิร์ช",
+    "2024",
+    "นิวซีแลนด์",
+    "New Zealand",
+    "https://ethesisarchive.library.tu.ac.th/thesis/2024/TU_2024_6733140286_19664_29712.pdf#page=68"
+   ]
+  ],
+  "nonbank": [
+   [
+    "who",
+    "ผู้กู้อายุ 41–50 ปีเป็นกลุ่มใหญ่ที่สุด คิดเป็น 44% ของผู้ตอบในจันทบุรี",
+    "Borrowers aged 41–50 were the largest group in Chanthaburi at 44% of respondents",
+    "ผู้ใช้สินเชื่อทะเบียนรถยนต์ AAM จัดไฟแนนซ์ จันทบุรี 300 คน",
+    "มรภ.รำไพพรรณี ปัจจัยตัดสินใจใช้สินเชื่อทะเบียนรถยนต์ AAM",
+    "2013",
+    "",
+    "",
+    "https://etheses.rbru.ac.th/pdf-uploads/allfile-15-file01-2015-09-24-10-19-29.pdf"
+   ],
+   [
+    "when",
+    "งานสำรวจเชียงใหม่รายงานการใช้สินเชื่อช่วงกลางเดือน โดยมีความถี่หนึ่งครั้งต่อไตรมาส",
+    "The Chiang Mai study reported mid-month borrowing at a frequency of once per quarter",
+    "ผู้บริโภคเชียงใหม่ 340 ตัวอย่าง งานสินเชื่อส่วนบุคคลของนอนแบงก์จดทะเบียนในตลาดหลักทรัพย์",
+    "วารสารการวิจัยประยุกต์ มหาวิทยาลัยนอร์ทกรุงเทพ 2(1) สินเชื่อส่วนบุคคลเชียงใหม่",
+    "2023",
+    "",
+    "",
+    "https://so07.tci-thaijo.org/index.php/arj/article/view/2170"
+   ],
+   [
+    "far",
+    "ประมาณ 80% ของสัญญากู้หน้าร้านมาจากลูกค้าที่อยู่ห่างออกไปไม่เกิน 3.2 ไมล์ในแนวตรง",
+    "About 80% of storefront loans went to customers living within 3.2 miles of the store in a straight line",
+    "ที่อยู่ผู้กู้เทียบจุดให้กู้ของ 5 รายใหญ่ในสหราชอาณาจักร รอบ 12 เดือนสิ้นสุด ส.ค. 2013",
+    "UK Competition Commission · Payday lending, Local competition working paper",
+    "2014",
+    "สหราชอาณาจักร",
+    "United Kingdom",
+    "https://assets.publishing.service.gov.uk/media/5329df7ee5274a226b00028f/140219_local_competition_wp_excised.pdf"
+   ],
+   [
+    "together",
+    "ผู้ตอบในเชียงใหม่ให้ความสำคัญกับดอกเบี้ยที่ต่ำกว่าเจ้าอื่นเมื่อเลือกผู้ให้สินเชื่อ",
+    "Chiang Mai respondents valued a lower interest rate than competing lenders offered",
+    "ผู้บริโภคเชียงใหม่ 340 ตัวอย่าง งานสินเชื่อส่วนบุคคลของนอนแบงก์จดทะเบียนในตลาดหลักทรัพย์",
+    "วารสารการวิจัยประยุกต์ มหาวิทยาลัยนอร์ทกรุงเทพ 2(1) สินเชื่อส่วนบุคคลเชียงใหม่",
+    "2023",
+    "",
+    "",
+    "https://so07.tci-thaijo.org/index.php/arj/article/view/2170"
+   ]
+  ],
+  "office": [
+   [
+    "who",
+    "ผู้เช่าสำนักงานขนาดเล็กที่ตอบแบบสอบถาม 36.23% ทำธุรกิจอัญมณี",
+    "Gem businesses accounted for 36.23% of surveyed micro-office tenants",
+    "แบบสอบถามผู้เช่าสำนักงานขนาดเล็ก 138 ชุด จาก 8 อาคารในย่านธุรกิจใจกลางกรุงเทพฯ",
+    "Chula ETD · การเลือกเช่าพื้นที่สำนักงานขนาดเล็กในเขตศูนย์กลางธุรกิจ",
+    "2011",
+    "",
+    "",
+    "https://digital.car.chula.ac.th/chulaetd/71698/"
+   ],
+   [
+    "who",
+    "ผู้ใช้สำนักงานร่วม 40% ทำธุรกิจส่วนตัว เป็นเจ้าของกิจการ หรือทำสตาร์ตอัป",
+    "People running their own businesses or startups accounted for 40% of users",
+    "ผู้ใช้สำนักงานร่วมในกรุงเทพฯ 200 คน ตอบแบบสอบถาม",
+    "CMMU Digital Archive · พฤติกรรมผู้ใช้ Co-working space ในกรุงเทพมหานคร",
+    "2016",
+    "",
+    "",
+    "https://archive.cm.mahidol.ac.th/handle/123456789/1892"
+   ],
+   [
+    "when",
+    "รูปแบบที่พบมากคือใช้สำนักงานร่วมสัปดาห์ละสองครั้ง ครั้งละสามชั่วโมง",
+    "A common pattern was two visits a week, lasting three hours each",
+    "ผู้ใช้สำนักงานร่วมในกรุงเทพฯ 200 คน ตอบแบบสอบถาม",
+    "CMMU Digital Archive · พฤติกรรมผู้ใช้ Co-working space ในกรุงเทพมหานคร",
+    "2016",
+    "",
+    "",
+    "https://archive.cm.mahidol.ac.th/handle/123456789/1892"
+   ],
+   [
+    "far",
+    "ผู้ใช้สำนักงานร่วมส่วนใหญ่เดินทางด้วยรถไฟฟ้า",
+    "Most surveyed coworking users travelled by urban rail",
+    "ผู้ใช้สำนักงานร่วมในกรุงเทพฯ 200 คน ตอบแบบสอบถาม",
+    "CMMU Digital Archive · พฤติกรรมผู้ใช้ Co-working space ในกรุงเทพมหานคร",
+    "2016",
+    "",
+    "",
+    "https://archive.cm.mahidol.ac.th/handle/123456789/1892"
+   ],
+   [
+    "together",
+    "ผู้เช่ากลุ่มอัญมณีให้ความสำคัญกับการอยู่ใกล้ธุรกิจประเภทเดียวกันมากที่สุด ส่วนกลุ่มคอมพิวเตอร์และอินเทอร์เน็ตให้ความสำคัญกับสิ่งอำนวยความสะดวกมากที่สุด",
+    "Gem tenants prioritised proximity to similar firms, while computer and internet businesses put amenities first",
+    "แบบสอบถามผู้เช่าสำนักงานขนาดเล็ก 138 ชุด จาก 8 อาคารในย่านธุรกิจใจกลางกรุงเทพฯ",
+    "Chula ETD · การเลือกเช่าพื้นที่สำนักงานขนาดเล็กในเขตศูนย์กลางธุรกิจ",
+    "2011",
+    "",
+    "",
+    "https://digital.car.chula.ac.th/chulaetd/71698/"
+   ],
+   [
+    "together",
+    "ธุรกิจการเงินในลอนดอนให้ความสำคัญกับการอยู่ใกล้ลูกค้าและคู่ค้า เพราะช่วยให้พบกันต่อเนื่องและรักษาความสัมพันธ์ทางธุรกิจ",
+    "London financial firms valued proximity to clients and suppliers for regular face-to-face contact and business relationships",
+    "แบบสอบถามและการสัมภาษณ์ ณ สถานที่จริง 39 ครั้ง ครอบคลุมบริษัท สถาบันวิชาชีพ และหน่วยงานที่เกี่ยวข้องในลอนดอน",
+    "Corporation of London · Financial Services Clustering and its Significance for London",
+    "2003",
+    "สหราชอาณาจักร",
+    "United Kingdom",
+    "https://gawc.lboro.ac.uk/wp-content/uploads/2024/09/Clustersfinalreport_print.pdf"
+   ]
+  ],
+  "pet": [
+   [
+    "who",
+    "ผู้ตอบที่ใช้สถานพยาบาลสัตว์ในสระบุรีส่วนใหญ่เป็นผู้หญิง และอาชีพที่พบมากที่สุดคือพนักงานบริษัท",
+    "Most Saraburi respondents were women. Company employees were the most common occupational group",
+    "ผู้เลี้ยงสัตว์อายุ 25–45 ปีในสระบุรีที่เคยใช้สถานพยาบาลสัตว์ 385 คน เลือกเจาะจงทางออนไลน์",
+    "ม.ธุรกิจบัณฑิตย์ งานประชุมบัณฑิตศึกษาสายสังคมศาสตร์ ครั้งที่ 3 วิจัยความภักดีต่อสถานพยาบาลสัตว์ในสระบุรี",
+    "2024",
+    "",
+    "",
+    "https://www.dpu.ac.th/graduatecon/document/Final_conference_proceeding_26April.pdf"
+   ],
+   [
+    "when",
+    "ผู้ตอบในสระบุรีมักพาสัตว์ไปใช้บริการปีละ 2–3 ครั้ง เหตุผลที่พบมากที่สุดคือการป้องกันโรค เช่น ฉีดวัคซีนหรือถ่ายพยาธิ",
+    "Saraburi respondents typically reported two to three visits a year. Preventive care such as vaccination or deworming was the most common purpose",
+    "ผู้เลี้ยงสัตว์อายุ 25–45 ปีในสระบุรีที่เคยใช้สถานพยาบาลสัตว์ 385 คน เลือกเจาะจงทางออนไลน์",
+    "ม.ธุรกิจบัณฑิตย์ งานประชุมบัณฑิตศึกษาสายสังคมศาสตร์ ครั้งที่ 3 วิจัยความภักดีต่อสถานพยาบาลสัตว์ในสระบุรี",
+    "2024",
+    "",
+    "",
+    "https://www.dpu.ac.th/graduatecon/document/Final_conference_proceeding_26April.pdf"
+   ],
+   [
+    "far",
+    "ผู้ตอบในสระบุรีมักเลือกคลินิกสัตว์ใกล้บ้าน โดยให้เหตุผลว่าเดินทางสะดวก",
+    "Saraburi respondents tended to choose veterinary clinics close to home for ease of travel",
+    "ผู้เลี้ยงสัตว์อายุ 25–45 ปีในสระบุรีที่เคยใช้สถานพยาบาลสัตว์ 385 คน เลือกเจาะจงทางออนไลน์",
+    "ม.ธุรกิจบัณฑิตย์ งานประชุมบัณฑิตศึกษาสายสังคมศาสตร์ ครั้งที่ 3 วิจัยความภักดีต่อสถานพยาบาลสัตว์ในสระบุรี",
+    "2024",
+    "",
+    "",
+    "https://www.dpu.ac.th/graduatecon/document/Final_conference_proceeding_26April.pdf"
+   ],
+   [
+    "together",
+    "ผู้เลี้ยงสัตว์เลือกทดแทนกันได้ในระยะที่พาสัตว์ไปถึง หน่วยงานการแข่งขันอังกฤษพบว่าคลินิกด่านแรก 85% มีคู่แข่งในพื้นที่อย่างน้อยสามราย",
+    "Owners can substitute clinics within travelling range. The UK regulator estimated that 85% of first-opinion practices faced at least three local competitors",
+    "CMA วิเคราะห์คลินิกสัตว์ด่านแรกในสหราชอาณาจักรตามระยะเวลาขับรถและกลุ่มเจ้าของ",
+    "CMA · Vets Market Investigation – Analysis of Local Competition",
+    "2025",
+    "สหราชอาณาจักร",
+    "United Kingdom",
+    "https://assets.publishing.service.gov.uk/media/67a3e7177da1f1ac64e5ff31/Analysis_of_local_competition.pdf"
+   ]
+  ],
+  "pharmacy": [
+   [
+    "who",
+    "ในกลุ่มผู้ตอบที่กรุงเทพฯ ช่วงอายุที่พบมากที่สุดคือ 41–50 ปี และอาชีพที่พบมากที่สุดคือพนักงานบริษัทเอกชน",
+    "The most common age band in the Bangkok sample was 41–50. Private-sector employees were the largest occupational group",
+    "ผู้เคยใช้ร้านยาและอาศัยในกรุงเทพฯ 400 คน ตอบออนไลน์แบบเลือกตามสะดวก",
+    "วารสารสมาคมนักวิจัย คุณลักษณะที่ยั่งยืนของร้านขายยาที่มีผลต่อการเลือกใช้บริการของผู้บริโภคในพื้นที่กรุงเทพมหานคร",
+    "2024",
+    "",
+    "",
+    "https://www.tci-thaijo.org/articles/social04-273063"
+   ],
+   [
+    "when",
+    "ผู้ตอบในเมืองตรัง 219 จาก 400 คนเลือกใช้ร้านยาช่วง 19.01–21.00 น. ซึ่งเป็นช่วงที่มีคนเลือกมากที่สุด",
+    "In Mueang Trang, 219 of 400 respondents selected 19:01–21:00, the most frequently reported pharmacy visit window",
+    "ผู้เคยใช้ร้านยาแผนปัจจุบัน อายุ 15 ปีขึ้นไป อ.เมืองตรัง 400 คน เลือกตามสะดวก",
+    "มสธ. พฤติกรรมการซื้อยาจากร้านขายยาแผนปัจจุบันของผู้บริโภคในจังหวัดตรัง",
+    "2011",
+    "",
+    "",
+    "https://ir.stou.ac.th/bitstream/123456789/8311/1/fulltext_128309.pdf"
+   ],
+   [
+    "far",
+    "ผู้ตอบในเมืองตรัง 216 จาก 400 คนเลือกร้านยาใกล้ที่พัก เทียบกับ 48 คนที่เลือกใกล้ที่ทำงาน",
+    "In Mueang Trang, 216 of 400 chose a pharmacy near home and 48 chose one near work",
+    "ผู้เคยใช้ร้านยาแผนปัจจุบัน อายุ 15 ปีขึ้นไป อ.เมืองตรัง 400 คน เลือกตามสะดวก",
+    "มสธ. พฤติกรรมการซื้อยาจากร้านขายยาแผนปัจจุบันของผู้บริโภคในจังหวัดตรัง",
+    "2011",
+    "",
+    "",
+    "https://ir.stou.ac.th/bitstream/123456789/8311/1/fulltext_128309.pdf"
+   ],
+   [
+    "together",
+    "แบบจำลองประเมินว่าการแข่งขันในพื้นที่ที่เข้มขึ้นอธิบายหนึ่งในสามของจำนวนร้านยาที่ลดลงช่วงปี 2004–2016 ขณะที่ระยะทางของผู้ซื้อไปร้านที่ใกล้ที่สุดเพิ่มเพียงเล็กน้อย",
+    "The model attributed a third of the 2004–2016 decline in pharmacy numbers to stronger local interaction. Distance to the nearest pharmacy rose only marginally",
+    "แบบจำลองตำแหน่งร้านยาในเมืองใหญ่เยอรมนี ศึกษาหลังเปลี่ยนกติกาการแข่งขันราคายาที่ไม่ต้องมีใบสั่งแพทย์",
+    "CRC TR 224 Discussion Paper 195 · Spatial Effects of Price Regulations and Competition",
+    "2020",
+    "เยอรมนี",
+    "Germany",
+    "https://econpapers.repec.org/paper/bonboncrc/crctr224_5f2020_5f195.htm"
+   ]
+  ],
+  "playground": [
+   [
+    "who",
+    "ผู้ใหญ่ที่ตอบแบบสอบถามในสนามเด็กเล่นเป็นผู้หญิง 69.9%",
+    "Women represented 69.9% of adult playground survey respondents",
+    "ผู้ใหญ่ที่มาใช้สนามเด็กเล่น 60 แห่งในสหรัฐฯ ฤดูร้อน 2021 วิเคราะห์ 1,350 คน",
+    "Journal of Urban Health · Playground Location and Patterns of Use",
+    "2023",
+    "สหรัฐฯ",
+    "United States",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10322796/"
+   ],
+   [
+    "when",
+    "กลุ่มที่อยู่ห่างสนามไม่เกินหนึ่งในสี่ไมล์ 66.1% มาอย่างน้อยสัปดาห์ละครั้ง เทียบกับ 14.1% ในกลุ่มไกลกว่าหนึ่งไมล์",
+    "Weekly or more frequent visits were reported by 66.1% within a quarter mile versus 14.1% beyond one mile",
+    "ผู้ใหญ่ที่มาใช้สนามเด็กเล่น 60 แห่งในสหรัฐฯ ฤดูร้อน 2021 วิเคราะห์ 1,350 คน",
+    "Journal of Urban Health · Playground Location and Patterns of Use",
+    "2023",
+    "สหรัฐฯ",
+    "United States",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10322796/"
+   ],
+   [
+    "far",
+    "กลุ่มที่อยู่ห่างสนามเกินหนึ่งไมล์ 88.5% มาโดยยานยนต์ เทียบกับ 22.9% ในกลุ่มที่อยู่ไม่เกินหนึ่งในสี่ไมล์",
+    "Motorized transport was used by 88.5% living over a mile away versus 22.9% within a quarter mile",
+    "ผู้ใหญ่ที่มาใช้สนามเด็กเล่น 60 แห่งในสหรัฐฯ ฤดูร้อน 2021 วิเคราะห์ 1,350 คน",
+    "Journal of Urban Health · Playground Location and Patterns of Use",
+    "2023",
+    "สหรัฐฯ",
+    "United States",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10322796/"
+   ],
+   [
+    "together",
+    "เด็กที่มักข้ามสวนใกล้บ้านที่สุดไปเล่นที่อื่น ไปสวนที่มีเครื่องเล่นและสิ่งอำนวยความสะดวกมากกว่าสวนใกล้บ้าน",
+    "For children who bypassed their nearest park, their usual park had more play equipment and amenities than the nearest alternative",
+    "ผู้ปกครองระบุสวนที่เด็กอายุ 9–11 ปีไปบ่อยในเมลเบิร์น ปี 2014–15 ตรวจสวนเป็นคู่สำหรับเด็ก 86 คนที่มักข้ามสวนใกล้บ้าน",
+    "Urban Forestry & Urban Greening · Comparing the features of parks that children usually visit with those that are closest to home",
+    "2020",
+    "ออสเตรเลีย",
+    "Australia",
+    "https://www.sciencedirect.com/science/article/abs/pii/S1618866719304789"
+   ]
+  ],
+  "restaurant": [
+   [
+    "who",
+    "ผู้ตอบเรื่องร้านไก่ย่างหนองเรือ 42.5% อายุ 40–49 ปี เป็นช่วงอายุที่พบมากที่สุด",
+    "The largest age group among Nong Ruea grilled chicken customers was 40–49 years (42.5%)",
+    "นักท่องเที่ยวที่ตอบแบบสอบถามเรื่องร้านไก่ย่างหนองเรือ ขอนแก่น 400 คน",
+    "วารสารวิชาการการท่องเที่ยวไทยนานาชาติ 18(2) · ไก่ย่างหนองเรือ",
+    "2022",
+    "",
+    "",
+    "https://so02.tci-thaijo.org/index.php/jitt/article/download/256119/174259#page=11"
+   ],
+   [
+    "when",
+    "ผู้ตอบ 48.8% มาในวันเสาร์หรืออาทิตย์ เป็นช่วงวันที่มีคนเลือกมากที่สุด",
+    "Weekends were the most common visit period, reported by 48.8% of respondents",
+    "นักท่องเที่ยวที่ตอบแบบสอบถามเรื่องร้านไก่ย่างหนองเรือ ขอนแก่น 400 คน",
+    "วารสารวิชาการการท่องเที่ยวไทยนานาชาติ 18(2) · ไก่ย่างหนองเรือ",
+    "2022",
+    "",
+    "",
+    "https://so02.tci-thaijo.org/index.php/jitt/article/download/256119/174259#page=13"
+   ],
+   [
+    "far",
+    "ผู้ตอบ 65.3% เดินทางมาร้านไก่ย่างด้วยรถส่วนตัว",
+    "Private vehicles accounted for 65.3% of respondents’ trips to the grilled chicken restaurants",
+    "นักท่องเที่ยวที่ตอบแบบสอบถามเรื่องร้านไก่ย่างหนองเรือ ขอนแก่น 400 คน",
+    "วารสารวิชาการการท่องเที่ยวไทยนานาชาติ 18(2) · ไก่ย่างหนองเรือ",
+    "2022",
+    "",
+    "",
+    "https://so02.tci-thaijo.org/index.php/jitt/article/download/256119/174259#page=13"
+   ],
+   [
+    "together",
+    "งานวิจัยเสนอว่าร้านอาหารแบบนั่งกินทั่วไปอาจได้ประโยชน์จากการอยู่ใกล้กัน ถ้าไม่แย่งลูกค้ากันมากเกินไป ส่วนร้านบริการด่วนได้ประโยชน์จากการกระจายตัว",
+    "The authors suggest that casual dining clusters can help if competition does not erode demand too much, while quick-service restaurants benefit from dispersion",
+    "วิเคราะห์ตำแหน่งร้านแยกตามระดับบริการด้วย Ripley’s K และแบบจำลอง Tobit",
+    "Boston University · To Cluster or Not to Cluster? Understanding Geographic Clustering by Restaurant Segment",
+    "2019",
+    "สหรัฐฯ",
+    "United States",
+    "https://www.bu.edu/hospitality/2019/01/12/to-cluster-or-not-to-cluster-understanding-geographic-clustering-by-restaurant-segment/"
+   ]
+  ],
+  "salonbarber": [
+   [
+    "who",
+    "ผู้ตอบส่วนใหญ่อายุ 16–25 ปี และอาชีพที่พบมากคือพนักงานบริษัท",
+    "Most respondents were aged 16–25 and company employees were the most common occupational group",
+    "ผู้ตอบแบบสอบถามเรื่องร้านตัดผมชาย อ.บางพลี สมุทรปราการ 400 คน",
+    "Journal of Administration and Social Science Review · Male Barbershop in Bang Phli",
+    "2023",
+    "",
+    "",
+    "https://so03.tci-thaijo.org/index.php/assr/article/view/265743"
+   ],
+   [
+    "when",
+    "รูปแบบที่พบบ่อยคือไปตัดผมเดือนละครั้ง โดยเฉพาะวันอาทิตย์",
+    "The typical visit pattern was monthly, especially on Sundays",
+    "ผู้ตอบแบบสอบถามเรื่องร้านตัดผมชาย อ.บางพลี สมุทรปราการ 400 คน",
+    "Journal of Administration and Social Science Review · Male Barbershop in Bang Phli",
+    "2023",
+    "",
+    "",
+    "https://so03.tci-thaijo.org/index.php/assr/article/view/265743"
+   ],
+   [
+    "far",
+    "ผู้ตอบนิยมเลือกร้านตัดผมชายใกล้บ้าน",
+    "Respondents typically visited a barbershop near home",
+    "ผู้ตอบแบบสอบถามเรื่องร้านตัดผมชาย อ.บางพลี สมุทรปราการ 400 คน",
+    "Journal of Administration and Social Science Review · Male Barbershop in Bang Phli",
+    "2023",
+    "",
+    "",
+    "https://so03.tci-thaijo.org/index.php/assr/article/view/265743"
+   ],
+   [
+    "together",
+    "ในกลุ่มที่ลองใช้บริการช่างคนอื่น 57% กลับไปหาช่างผมคนเดิม",
+    "Among clients who tried a different provider, 57% returned to their original hair professional",
+    "สำรวจออนไลน์ พ.ค. 2024 ผู้ใหญ่สหรัฐฯ 2,009 คน แคนาดา 1,002 คน ไม่ระบุขนาดกลุ่มย่อยที่ลองเปลี่ยนช่าง",
+    "American Salon · ผลสำรวจ Client Loyalty in the Beauty Industry ของ Square",
+    "2024",
+    "สหรัฐฯ และแคนาดา",
+    "United States and Canada",
+    "https://www.americansalon.com/salon-news/poll-1-3-clients-open-relationship-their-stylist"
+   ]
+  ],
+  "sportstores": [
+   [
+    "who",
+    "ในกลุ่มผู้เล่นกีฬาหรือกำลังซื้ออุปกรณ์ที่อุบลราชธานี ผู้ตอบส่วนใหญ่เป็นชายและช่วงอายุที่พบมากคือ 21–31 ปี",
+    "Men predominated among Ubon Ratchathani players and shoppers. Ages 21–31 were most common",
+    "ผู้เล่นกีฬาหรือผู้กำลังซื้ออุปกรณ์กีฬาในอุบลราชธานี 400 คน",
+    "วารสารการจัดการและการพัฒนา มรภ.อุบลราชธานี",
+    "2024",
+    "",
+    "",
+    "https://so06.tci-thaijo.org/index.php/JMDUBRU/article/view/280392"
+   ],
+   [
+    "when",
+    "ช่วงฟุตบอลโลกปี 2006 ร้านชุดกีฬาข้างสนามศุภชลาศัยรายงานว่าลูกค้าถามหาเสื้อทีมบราซิล โดยเฉพาะเสื้อหมายเลข 10",
+    "During the 2006 World Cup, shops near Suphachalasai Stadium reported requests for Brazil jerseys, especially number 10",
+    "รายงานจากย่านสนามศุภชลาศัย กรุงเทพฯ และคำบอกเล่าของร้านชุดกีฬา ไม่ระบุจำนวนลูกค้า",
+    "MGR Online · เก็บยอดนักเตะในดวงใจ สวมใส่เป็นคอลเลกชัน",
+    "2006",
+    "",
+    "",
+    "https://mgronline.com/live/detail/9490000079989"
+   ],
+   [
+    "far",
+    "แฟนบอลมาที่กลุ่มร้านข้างสนามศุภชลาศัยเพื่อหาเสื้อทีมชาติที่ต้องการ บางคนระบุหมายเลขเสื้อไว้แล้ว",
+    "Fans came to the shops beside Suphachalasai Stadium looking for national team shirts, some with a particular number in mind",
+    "รายงานจากย่านสนามศุภชลาศัย กรุงเทพฯ และคำบอกเล่าของร้านชุดกีฬา ไม่ระบุจำนวนลูกค้า",
+    "MGR Online · เก็บยอดนักเตะในดวงใจ สวมใส่เป็นคอลเลกชัน",
+    "2006",
+    "",
+    "",
+    "https://mgronline.com/live/detail/9490000079989"
+   ],
+   [
+    "far",
+    "เดือนธันวาคม 2021 ผู้เข้าร้านอุปกรณ์กีฬาในสหรัฐฯ เดินทางจากบ้านเฉลี่ย 10.9 ไมล์",
+    "In December 2021, US visitors to Sporting Goods Shops travelled an average of 10.9 miles from home",
+    "ข้อมูลการเข้าร้านในสหรัฐฯ ของ Foursquare เดือนธันวาคม 2021 ไม่ระบุจำนวนเที่ยวในกราฟ",
+    "Foursquare · Retail 2022",
+    "2022",
+    "สหรัฐฯ",
+    "United States",
+    "https://foursquare.com/wp-content/uploads/sites/2/2022/08/Retail_2022.pdf#page=22"
+   ],
+   [
+    "together",
+    "ที่คันดะ คนซื้ออุปกรณ์สกีเดินดูร้านเฉพาะทางหลายร้านได้ในบ่ายเดียว จึงเทียบราคาและยี่ห้อได้ก่อนเลือก",
+    "In Kanda, ski shoppers can visit several specialist shops in an afternoon to compare brands and prices",
+    "บทความพาเดินย่านอุปกรณ์กีฬาคันดะ โตเกียว",
+    "Tokyo Weekender · Kanda: Tokyo’s Winter Sports Hub",
+    "2025",
+    "ญี่ปุ่น",
+    "Japan",
+    "https://www.tokyoweekender.com/tw-collabs/kanda-tokyos-winter-sports-hub-hidden-in-plain-sight/"
+   ]
+  ],
+  "opticalshops": [
+   [
+    "who",
+    "นักเรียนและนักศึกษาเป็นกลุ่มอาชีพใหญ่ที่สุดในตัวอย่าง คิดเป็น 49%",
+    "Students were the largest occupational group at 49% of respondents",
+    "ผู้ซื้อแว่นสายตา อ.เมืองเชียงใหม่ กำหนดชายหญิงเท่ากัน บทสรุปไม่ระบุจำนวน",
+    "มช. พฤติกรรมการซื้อแว่นสายตาในอำเภอเมืองเชียงใหม่ บทที่ 5",
+    "2013",
+    "",
+    "",
+    "https://archive.lib.cmu.ac.th/full/T/2556/mark40956ts_ch5.pdf"
+   ],
+   [
+    "when",
+    "ผู้ตอบ 56.7% ซื้อแว่นคู่ที่ใช้อยู่เพราะพบปัญหาการมองเห็น",
+    "Vision problems prompted 56.7% of respondents to buy their current glasses",
+    "ผู้ซื้อแว่นสายตา อ.เมืองเชียงใหม่ กำหนดชายหญิงเท่ากัน บทสรุปไม่ระบุจำนวน",
+    "มช. พฤติกรรมการซื้อแว่นสายตาในอำเภอเมืองเชียงใหม่ บทที่ 5",
+    "2013",
+    "",
+    "",
+    "https://archive.lib.cmu.ac.th/full/T/2556/mark40956ts_ch5.pdf"
+   ],
+   [
+    "far",
+    "ในอำเภอเมืองเชียงใหม่ ลูกค้าใช้ร้านแว่นใกล้บ้านบ่อยที่สุด",
+    "In Mueang Chiang Mai, shops near home were the most frequent choice for optical services",
+    "ผู้ใช้ร้านแว่นในเมืองเชียงใหม่ในรอบปีที่ผ่านมา 400 คน อายุ 20–60 ปี เลือกตามสะดวก",
+    "วารสารบริหารธุรกิจ มช. 11(2) พฤติกรรมเลือกใช้ร้านแว่นในเมืองเชียงใหม่",
+    "2025",
+    "",
+    "",
+    "https://apps.cmubs.cmu.ac.th/academic/ittipon/is/articles_file/25680829113710.pdf"
+   ],
+   [
+    "together",
+    "แบบจำลองชี้ว่าร้านที่มีคู่แข่งใกล้ ๆ สองหรือสามรายอาจมีกรอบให้เลือกต่อร้านมากที่สุด ผู้วิจัยเสนอว่าลูกค้าเทียบแบบได้ง่ายขึ้นเมื่อร้านอยู่ติดกัน",
+    "The model suggests frame variety per shop may peak with two or three nearby rivals. The paper proposes lower search costs for shoppers as an explanation",
+    "ร้านแว่น 572 แห่งใน 44 ตลาดภาคกลางตอนเหนือของสหรัฐฯ เลือกสำรวจกรอบสำหรับผู้ใหญ่เป้าหมาย 342 ร้าน",
+    "CSIO Working Paper 0047 · Product variety and competition in the retail market for eyeglasses",
+    "2004",
+    "สหรัฐฯ",
+    "United States",
+    "https://www.econstor.eu/bitstream/10419/38676/1/505134918.pdf"
+   ]
+  ]
+ }
+}

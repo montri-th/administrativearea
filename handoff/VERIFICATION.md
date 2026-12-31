@@ -1,5 +1,7 @@
 # CityMETER Administrative Area — Verification
 
+**Release 0.18.0 (2026-12-31, cache tag `20261231-r7`):** citymeter-shell 0.13.0. Neighbourhoods for six further kinds (Optical Shops, sights, places to learn, hospitals, condominiums, housing estates), what stands round each kind, what customers told those who asked, and clusters of factories and new companies. The projection of December 2030 in every neighbourhood is the middle of its range: 4,618 of 5,438 had held the low end. This demo's own tests pass.
+
 **Release 0.17.8 (2026-12-31, cache tag `20261231-r5`):** citymeter-shell 0.12.0: how much the page is used is counted in totals, without knowing who; a line under the answer says what is counted and turns it off. The neighbourhoods of each area include the 69 that joined the registry on 31 December (`data/context/members.json`). This demo's own tests pass.
 
 **Release 0.17.7 (2026-12-31, cache tag `20261231-r1`):** citymeter-shell 0.11.0: a name typed opens what it means, every view has a short link to send, a place can be kept and set beside another, and the market section says its findings as cards with the people who live round a point. The names of areas and brands, the homes in squares and the neighbourhoods of 25 kinds of business are new files (`data/market/`). This demo's own tests pass.

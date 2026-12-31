@@ -34,7 +34,7 @@
    },
    "market": 3338,
    "repository": "montri-th/apparel",
-   "commit": "6eaf4a9ca4a003f9833ace2dd28ad953ff99c127",
+   "commit": "8ba582e76712c9bc80bd1262e83558a085ce362f",
    "th": "ร้านเสื้อผ้า",
    "en": "Apparel stores"
   },
@@ -56,9 +56,9 @@
    "field": {
     "checked": "meta.countRule"
    },
-   "market": null,
+   "market": 1208,
    "repository": "montri-th/artsedutainment",
-   "commit": "def1e9625daea23dedc2ca67ae42706d2954fa5d",
+   "commit": "f0c67891a4e2eb02c98972cda35c0f3fb52f419a",
    "th": "ศิลปะและแหล่งเรียนรู้",
    "en": "Arts and edutainment"
   },
@@ -89,7 +89,7 @@
    },
    "market": 7280,
    "repository": "montri-th/bank",
-   "commit": "7898fe0590748ca944b5bea30fb025e5f7d665df",
+   "commit": "23ffc501179949791597680a82000e74d3f71f26",
    "th": "ธนาคาร",
    "en": "Banks"
   },
@@ -121,7 +121,7 @@
    },
    "market": 1283,
    "repository": "montri-th/beautyclinic",
-   "commit": "bb0d618076dc730a2b5cd268415f2e1023d2f7b9",
+   "commit": "66cc07889464effcd14ebbe00d0a8818faae4d97",
    "th": "คลินิกความงาม",
    "en": "Beauty clinics"
   },
@@ -152,7 +152,7 @@
    },
    "market": 4534,
    "repository": "montri-th/beautystores",
-   "commit": "b0bdce1e7c413bd3be8ee533c49dc859c54060fe",
+   "commit": "6ebe968b1fe9f7bad02a34e945fd1e5445a6c847",
    "th": "ร้านความงาม",
    "en": "Beauty stores"
   },
@@ -184,7 +184,7 @@
    },
    "market": 5961,
    "repository": "montri-th/carservice",
-   "commit": "16518579540bbadb0e9ae11adf090ad0b637b0ff",
+   "commit": "a12be694b575f7cc0c8f9673b98151e93bafcf47",
    "th": "ศูนย์บริการรถ",
    "en": "Car services"
   },
@@ -215,7 +215,7 @@
    },
    "market": 389,
    "repository": "montri-th/cinematheatre",
-   "commit": "25488317d7d66fe57633e54810b9cacc56097e8a",
+   "commit": "2d9eb49d8af4bec26c1237f580dda1dc560c68c2",
    "th": "โรงหนังและโรงละคร",
    "en": "Cinemas and theatres"
   },
@@ -246,7 +246,7 @@
    },
    "market": 4278,
    "repository": "montri-th/furniture",
-   "commit": "e4d260b7a6c5662fa92fe7094b0f13316ff86f35",
+   "commit": "283c48c167e23eea4dfa21f26b8951a29246a086",
    "th": "เฟอร์นิเจอร์และของแต่งบ้าน",
    "en": "Furniture and DIY"
   },
@@ -277,7 +277,7 @@
    },
    "market": 2953,
    "repository": "montri-th/goldshops",
-   "commit": "a119da1693ca6ee172ac5098358db71047173df2",
+   "commit": "81dbaf2c6da58718b762da92335667e7294afac6",
    "th": "ร้านทอง",
    "en": "Gold shops"
   },
@@ -309,7 +309,7 @@
    },
    "market": 3302,
    "repository": "montri-th/hobbystores",
-   "commit": "ee45570e5e86e8e41f8dcc62f84adf88806b1625",
+   "commit": "608898f2e1b3f93790b42fbcaae2bac3adf647c3",
    "th": "ร้านหนังสือ ของเล่น และของขวัญ",
    "en": "Hobby stores"
   },
@@ -333,7 +333,7 @@
    },
    "market": 843,
    "repository": "montri-th/luxurybrands",
-   "commit": "f6a52525e22bbd824a8c4f959d294c48d0354035",
+   "commit": "8bfd4ae3ed4fd1c346b60206c903496ffaa46228",
    "th": "แบรนด์หรู",
    "en": "Luxury brands"
   },
@@ -364,7 +364,7 @@
    },
    "market": 571,
    "repository": "montri-th/massagespa",
-   "commit": "4e296d57db1a1aeac90495b672b6314b2b99e254",
+   "commit": "304d64cffbf3ec1f0cbd9cbbe76721f144e68b7d",
    "th": "นวดและสปา",
    "en": "Massage and spa"
   },
@@ -395,7 +395,7 @@
    },
    "market": 227,
    "repository": "montri-th/nail",
-   "commit": "d8fc12b17c670dce65aa56e072c5a2dbce015073",
+   "commit": "93841d13087faa93ccae66cb679c3bce23d999ae",
    "th": "ร้านทำเล็บ",
    "en": "Nail salons"
   },
@@ -426,7 +426,7 @@
    },
    "market": 24838,
    "repository": "montri-th/nonbank",
-   "commit": "0a97e739d6b00d071dd3252e9d48e669d680d860",
+   "commit": "ea0a868726db5889adbb975130410d4e3f7b7009",
    "th": "นอนแบงก์",
    "en": "Non-bank lenders"
   },
@@ -450,7 +450,7 @@
    },
    "market": 608,
    "repository": "montri-th/office",
-   "commit": "3144db7a55b745788acab0421bb22616712aaa5c",
+   "commit": "c6ce5364c327fcfa26ada03ac1e417bfecd84276",
    "th": "สำนักงาน",
    "en": "Offices"
   },
@@ -474,7 +474,7 @@
    },
    "market": null,
    "repository": "montri-th/park",
-   "commit": "b9f1eb4ded32d9cf48e4817f596b685ad1f9cb0c",
+   "commit": "dda3665e68c7e9f12c78828dba3cf1cdd8925439",
    "th": "สวนสาธารณะ",
    "en": "Parks"
   },
@@ -506,7 +506,7 @@
    },
    "market": 573,
    "repository": "montri-th/pet",
-   "commit": "0b1145f297048a578904cb6a859d6e76caa2a053",
+   "commit": "3bd0c00b2f4e93d959fe364cafb753f5ac1ef84d",
    "th": "ร้านและคลินิกสัตว์เลี้ยง",
    "en": "Pet shops and care"
   },
@@ -536,7 +536,7 @@
    },
    "market": 411,
    "repository": "montri-th/playground",
-   "commit": "2385d8169ac1896fad7caf8f14a39bf524b70c85",
+   "commit": "4652e74c5c8b56efe917d974579ed96b760f1513",
    "th": "สนามเด็กเล่นและที่เล่นของครอบครัว",
    "en": "Playgrounds"
   },
@@ -564,7 +564,7 @@
    },
    "market": 97413,
    "repository": "montri-th/restaurant",
-   "commit": "3c05f9f6bb21c733d67b470d55bb8d5053bde46a",
+   "commit": "4a8cbd6ae51d8d9132156ce533d8793f5492abab",
    "th": "ร้านอาหาร",
    "en": "Restaurants"
   },
@@ -595,7 +595,7 @@
    },
    "market": 822,
    "repository": "montri-th/salonbarber",
-   "commit": "2767eb302a66a17000703b37b6d88cae29120ce3",
+   "commit": "d20cf8ef5b08d6fdacfc566c3dda1eb67194ab75",
    "th": "ร้านทำผมและบาร์เบอร์",
    "en": "Hair salons and barbers"
   },
@@ -625,7 +625,7 @@
    },
    "market": 1090,
    "repository": "montri-th/sportstores",
-   "commit": "afa839dc017de927d5825f0fe5366c02365837a5",
+   "commit": "401a5ac5bbda664be75d7400c041afae0990b550",
    "th": "ร้านกีฬา",
    "en": "Sport stores"
   }

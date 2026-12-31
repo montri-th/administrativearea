@@ -3,9 +3,11 @@
 
     python3 -I scripts/build-notes.py --family <folder of the demos' checkouts> [--noted-on YYYY-MM-DD] [--check]
 
-  data/market/zones/index.json    what the neighbourhoods of 25 kinds of business are made of: how an id is made and kept, what
-                                  the letter of a name's source means, the licence of the outlines, and for each kind its file
-                                  with SHA-256, the day of its data and how much of the register had a point
+  data/market/zones/index.json    what the neighbourhoods of 31 kinds are made of: how an id is made and kept, what the letter of
+                                  a name's source means, the licence of the outlines, and for each kind its file with SHA-256,
+                                  the day of its data, how much of the register had a point, which rows were left out, how many
+                                  differences from other businesses were found and how many surveys of customers were read; and
+                                  the same for the clusters of factories and new companies (data/market/clusters)
   data/market/count-rules.json    one sentence for each dataset that says which rows are counted, which are not, and the field
                                   that tells them apart in the demo's own file
   data/market/zones/<kind>.json   the English names the base map does not have are filled in (scripts/market/zone_english.py)
@@ -57,6 +59,7 @@ def zones(noted):
         kinds[pack['dataset']] = {'th': cfg['th'], 'en': cfg['en'], 'file': path.name, 'sha256': hashlib.sha256(text.encode()).hexdigest(), 'builtOn': pack['builtOn'], 'asOf': pack['asOf'],
                                   'counted': pack['counted'], 'placed': pack['placed'], 'placedShare': round(share, 3), 'use': 'count' if share >= .7 else 'atLeast' if share >= .3 else 'whereOnly',
                                   'neighbourhoods': len(pack['zones']), 'alike': len(pack['openings']), 'likenessAuc': (pack.get('fit') or {}).get('auc'), 'namesFrom': dict(sorted(names.items())),
+                                  **({'readBy': pack['rule']} if pack.get('rule') else {}), 'whyRows': len(pack['why']['rows']) if pack.get('why') else None, 'askedRows': len(pack.get('asked') or []),
                                   'pointsFrom': {'th': cfg['sourceTh'], 'en': cfg['sourceEn']}}
     if left:
         raise SystemExit('no English name in scripts/market/names-en.json: ' + ' | '.join(sorted(set(left))[:20]))
@@ -68,7 +71,8 @@ def zones(noted):
         'nameFrom': {'r': {'th': 'ชื่อย่านในทะเบียนย่านของ CityMETER', 'en': 'the neighbourhood registry of CityMETER', 'draft': True},
                      'c': {'th': 'ชื่อศูนย์การค้าที่ตั้งอยู่ตรงนั้น', 'en': 'the centre that stands there', 'draft': True}, 'm': {'th': 'ชื่อตลาดที่ตั้งอยู่ตรงนั้น', 'en': 'the market that stands there', 'draft': True},
                      's': {'th': 'ชื่อสถานีที่ใกล้ที่สุด', 'en': 'the nearest station', 'draft': True}, 'w': {'th': 'ชื่อถนนหรือซอยที่ร้านเรียงอยู่ กับตำบลหรือแขวง', 'en': 'the road or lane the shops stand on, with the subdistrict', 'draft': True},
-                     'a': {'th': 'ชื่อตำบลหรือแขวง เมื่อไม่มีชื่ออื่น', 'en': 'the subdistrict, when there is no other name', 'draft': True}},
+                     'a': {'th': 'ชื่อตำบลหรือแขวง เมื่อไม่มีชื่ออื่น', 'en': 'the subdistrict, when there is no other name', 'draft': True},
+                     'p': {'th': 'ชื่อโรงพยาบาลที่ใหญ่สุดในย่าน', 'en': 'the largest hospital of the neighbourhood', 'draft': True}},
         'nameState': {'th': 'ทุกชื่อเป็นชื่อร่าง ชื่อ r มาจากทะเบียนย่านซึ่งยังรอคนในพื้นที่ตรวจ ชื่ออื่นยืมจากสิ่งที่อยู่ตรงนั้น ใช้บอกตำแหน่งได้ ไม่ใช่ชื่อย่านที่คนในพื้นที่ยืนยัน',
                       'en': 'Every name is a draft. A name from r is the registry’s, which waits for local people; the others are borrowed from what stands there: good for saying where, not a neighbourhood name local people have confirmed.'},
         'outline': {'th': 'ผูกร้านกับอาคารก่อน แล้ววาดตามขอบอาคารบวกราว 11 ม. ช่อง ring เป็นเส้นย่อ', 'en': 'shops are tied to their buildings first; the line follows the building edges plus about 11 m; `ring` holds it in short form',
@@ -77,8 +81,21 @@ def zones(noted):
                    'en': 'The points are read from the files of each demo: lists that brands, retailers or agencies publish, and the research sheets of CityMETER, which hold the source of every row. They state where a place is; no licence to reuse the whole list of any source is claimed.'},
         'use': {'count': {'th': 'มีจุดตั้งแต่ 70% ของรายการ ใช้นับและเรียงได้', 'en': '70% of the records or more have a point: count and rank'}, 'atLeast': {'th': 'มีจุด 30–69% พูดว่าอย่างน้อย ไม่ใช้จัดอันดับ', 'en': '30–69%: say “at least”, do not rank'},
                 'whereOnly': {'th': 'มีจุดไม่ถึง 30% ใช้บอกได้ว่าอยู่ตรงไหน ไม่ใช้บอกว่าที่ไหนมากกว่า', 'en': 'under 30%: says where some stand, not where there are more'}},
+        'why': {'th': 'why คือสิ่งที่รอบร้านของชนิดนั้นมีต่างจากธุรกิจอื่นสองแห่งในอำเภอเดียวกัน ซึ่งอยู่ในหรือนอกศูนย์การค้าเหมือนกัน เป็นค่ากลางของที่พบ ไม่ใช่สาเหตุ · asked คือคำตอบของลูกค้าที่แบบสอบถามหรืองานวิจัยเผยแพร่ พร้อมประเทศ ปี และลิงก์',
+                'en': '`why` holds what the shops of the kind have round them that two other businesses of the same district have not, both inside or both outside a shopping centre: middle values of what is there, not a cause. `asked` holds what customers told a survey or a study that published it, with its country, year and page.'},
+        'clusters': clusters(index),
         'kinds': kinds})
     return files
+
+
+def clusters(index):
+    """The clusters of factories and new companies: subdistricts, not streets; their own file each."""
+    out = {}
+    for path in sorted((ROOT / 'data/market/clusters').glob('*.json')):
+        pack, cfg = read(path), index['datasets'][path.stem]
+        out[path.stem] = {'th': cfg['th'], 'en': cfg['en'], 'file': f'../clusters/{path.name}', 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'builtOn': pack['builtOn'], 'asOf': pack['asOf'], 'counted': pack['counted'], 'readAsALine': pack['read'],
+                          'inside': pack['inside'], 'lines': len(pack['groups']), 'clusters': len(pack['clusters']), 'rule': pack['rule']}
+    return {'read': {'th': 'คลัสเตอร์คือตำบลที่ติดกัน ซึ่งสายธุรกิจเดียวหนาแน่นกว่าส่วนแบ่งทั้งประเทศของมันชัดเจน บอกที่อยู่ตามทะเบียน ไม่ได้บอกว่าซื้อขายกัน · รหัสเป็นแบบเดียวกับย่าน', 'en': 'A cluster is subdistricts that touch, where one line of business is clearly thicker than its share of the whole country. It states registered addresses, not that they trade with each other. Its id is made as a neighbourhood’s.'}, 'files': out}
 
 
 def count_rules(family, noted, market):
