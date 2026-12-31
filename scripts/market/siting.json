@@ -1,0 +1,735 @@
+{
+ "schema": "citymeter-siting/1",
+ "about": {
+  "th": "สิ่งที่แบรนด์ งานวิจัย และข่าวบอกเรื่องการเลือกทำเลของธุรกิจแต่ละชนิด หนึ่งบรรทัดต่อหนึ่งแหล่ง · slot: A ชอบอยู่ใกล้อะไร · B ทำเลแบบไหน · E ย่านเกิดและเปลี่ยนอย่างไร · เป็นตัวอย่างของแบรนด์หรือแหล่งนั้น ไม่ใช่กฎของทั้งธุรกิจ",
+  "en": "What brands, research and news say of where each kind of business sites itself, one line for one source; examples of that brand or source, never a rule for the whole trade"
+ },
+ "readOn": "2026-12-30",
+ "datasets": {
+  "apparel": [
+   {
+    "slot": "A",
+    "th": "ยูนิโคล่เลือกเปิดร้านริมถนนเพื่อเข้าถึงชุมชนที่ยังไม่มีสาขาของแบรนด์",
+    "en": "Uniqlo uses roadside stores to reach communities without a local branch",
+    "source": "PPTV HD36 · ยูนิโคล่ประเทศไทย",
+    "year": "2021",
+    "url": "https://www.pptvhd36.com/wealth/economic/157652",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "ยูนิโคล่เปิดร้านริมถนนร่วมกับบุญถาวรที่ปิ่นเกล้า นอกเหนือจากรูปแบบสาขาในห้าง",
+    "en": "Uniqlo partnered with Boonthavorn for a roadside store in Pinklao alongside its mall format",
+    "source": "ผู้จัดการออนไลน์ · ยูนิโคล่และบุญถาวร",
+    "year": "2019",
+    "url": "https://mgronline.com/business/detail/9620000029587",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "ยูนิโคล่ขยายทั้งสาขาห้างและสาขาริมถนน โดยสำรวจชุมชนก่อนเลือกจุดเปิดร้านนอกห้าง",
+    "en": "Uniqlo expands both in malls and along roads, surveying communities before selecting roadside locations",
+    "source": "PPTV HD36 · ยูนิโคล่ประเทศไทย",
+    "year": "2021",
+    "url": "https://www.pptvhd36.com/wealth/economic/157652",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "bank": [
+   {
+    "slot": "A",
+    "th": "ไทยพาณิชย์มีแผนจัดสาขาใกล้ชุมชนและตลาดไว้รองรับลูกค้าเอสเอ็มอีและเอสเอสเอ็มอี",
+    "en": "Siam Commercial Bank planned branches near communities and markets for small-business customers",
+    "source": "โพสต์ทูเดย์ · แผนสาขาไทยพาณิชย์",
+    "year": "2018",
+    "url": "https://www.posttoday.com/finance/news/573550",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "ซีไอเอ็มบี ไทยเปิดสาขาชั้นหนึ่งในเซ็นทรัล เวสต์วิลล์ ด้านหน้ารับธุรกรรมทั่วไป ด้านในให้คำปรึกษาการลงทุน",
+    "en": "CIMB Thai’s first-floor Central Westville branch puts everyday banking at the front and investment advice in private rooms further inside",
+    "source": "Wealthy Thai · CIMB Thai Central Westville",
+    "year": "2024",
+    "url": "https://www.wealthythai.com/en/updates/banking/26817",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "ไทยพาณิชย์เสนอให้เปลี่ยนจากสาขาที่ทำทุกอย่างเหมือนกันเป็นสาขาตามกลุ่มลูกค้า ทั้งลูกค้ารายย่อย ผู้มีความมั่งคั่ง และเอสเอ็มอี",
+    "en": "SCB proposed replacing its uniform full-service model with formats tailored to retail, wealth and SME customers",
+    "source": "โพสต์ทูเดย์ · แผนสาขาไทยพาณิชย์",
+    "year": "2018",
+    "url": "https://www.posttoday.com/finance/news/573550",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "beautyclinic": [
+   {
+    "slot": "A",
+    "th": "สาขาส่วนใหญ่ของ AES CLASS อยู่ในห้าง เพราะลูกค้าเข้ารับบริการได้สะดวก",
+    "en": "Most AES CLASS clinics were in malls for ease of access",
+    "source": "บ้านเมือง · PRINC / AES CLASS Clinic",
+    "year": "2024",
+    "url": "https://www.banmuang.co.th/news/relation/367724",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "LBC เลือกชั้น 6 ของสยามสแควร์วันสำหรับคลินิกใจกลางเมือง เพื่อให้ลูกค้าเดินทางมารับบริการได้ง่าย",
+    "en": "LBC chose the sixth floor of Siam Square One for convenient access to its city-centre clinic",
+    "source": "LBC Clinic · สาขาสยาม",
+    "year": "2025",
+    "url": "https://lbc-clinic.com/blog/lbc-new-branch-siam/",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "หลังรวมสองเครือที่มีสาขาส่วนใหญ่อยู่ในห้าง AES CLASS วางแผนเพิ่มยอดสาขาเดิมก่อน แล้วค่อยขยายเครือข่าย",
+    "en": "After combining two predominantly mall-based chains, AES CLASS planned to grow sales at existing clinics before adding branches",
+    "source": "บ้านเมือง · PRINC / AES CLASS Clinic",
+    "year": "2024",
+    "url": "https://www.banmuang.co.th/news/relation/367724",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "beautystores": [
+   {
+    "slot": "A",
+    "th": "อีฟแอนด์บอยใช้คอมมูนิตี้มอลล์ใกล้ย่านที่อยู่อาศัยเพื่อให้ลูกค้าเดินทางสะดวก",
+    "en": "EVEANDBOY uses community malls near residential areas for convenient access",
+    "source": "EVEANDBOY · แผนขยายสาขา ผ่าน ThaiPR",
+    "year": "2026",
+    "url": "https://www.thaipr.net/business/3778895",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "อีฟแอนด์บอยเปิดทั้งในห้างท้องถิ่น ห้างเครือใหญ่ และอาคารพาณิชย์นอกห้างที่มีคนผ่านมาก",
+    "en": "EVEANDBOY uses local malls, large chain malls and standalone premises in busy commercial areas",
+    "source": "EVEANDBOY · แผนขยายสาขา ผ่าน ThaiPR",
+    "year": "2026",
+    "url": "https://www.thaipr.net/business/3778895",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "อีฟแอนด์บอยเพิ่มร้านชั่วคราวในย่านท่องเที่ยวสีลมและทดลองร้านที่มีคาเฟ่ เพื่อให้คนมาใช้เวลาและร่วมกิจกรรมในร้าน",
+    "en": "EVEANDBOY is adding a pop-up in Silom’s tourist area and testing a café format to encourage visits for activities as well as shopping",
+    "source": "กรุงเทพธุรกิจ · อีฟแอนด์บอย 3 รูปแบบใหม่",
+    "year": "2026",
+    "url": "https://www.bangkokbiznews.com/business/1235177",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "camera": [
+   {
+    "slot": "A",
+    "th": "บิ๊ก คาเมร่าเปิดร้านในโซนเครื่องใช้ไฟฟ้าและไอทีของเพาเวอร์ มอลล์ เพื่อเข้าถึงลูกค้าหลายวัยที่มาซื้อสินค้าในโซนเดียวกัน",
+    "en": "BIG Camera opened outlets in Power Mall’s electronics and IT sections to reach shoppers of different ages",
+    "source": "BIG Camera · ลักษณะการประกอบธุรกิจ",
+    "year": "",
+    "url": "https://investor.bigcamera.co.th/nature-business",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "บิ๊ก คาเมร่ามีทั้งร้านในศูนย์การค้าขนาดใหญ่ เช่น สยามพารากอน และร้านในห้างค้าปลีก เช่น บิ๊กซี",
+    "en": "BIG Camera operates in major malls such as Siam Paragon and in large retail stores such as Big C",
+    "source": "BIG Camera · ลักษณะการประกอบธุรกิจ",
+    "year": "",
+    "url": "https://investor.bigcamera.co.th/nature-business",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "บิ๊ก คาเมร่าหันไปเน้นห้างใหญ่และปรับตำแหน่งร้านให้ตรงกลุ่มลูกค้า โดยระบุในปี 2569 ว่าไม่มีแผนเพิ่มจำนวนสาขาในปีถัดไป",
+    "en": "BIG Camera is shifting towards large malls and repositioning stores to match local customers. In 2026 it said it had no plans to increase its store count the following year",
+    "source": "Forbes Thailand · ตลาดกล้องและกลยุทธ์บิ๊ก คาเมร่า",
+    "year": "2026",
+    "url": "https://forbesthailand.com/news/marketing/gen-z-revives-compact-camera-trend-as-big-camera-targets-10-percent-revenue-growth",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "carservice": [
+   {
+    "slot": "A",
+    "th": "ผู้บริหาร Auto1 ระบุว่าผู้ใช้รถให้ความสำคัญกับศูนย์ที่ไปสะดวกใกล้บ้านหรือที่ทำงาน",
+    "en": "Auto1 reports that drivers value easy access to a service centre near home or work",
+    "source": "Autoinfo – Auto1 เซนทรัล ชิดลม",
+    "year": "2026",
+    "url": "https://www.autoinfo.co.th/online/572205",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "Auto1 เปิดศูนย์ในห้างเซ็นทรัล ชิดลม ให้ลูกค้าฝากรถไว้ระหว่างทำงานหรือซื้อของได้",
+    "en": "Auto1 opened inside Central Chidlom so drivers can leave their cars for service while working or shopping",
+    "source": "Autoinfo – Auto1 เซนทรัล ชิดลม",
+    "year": "2026",
+    "url": "https://www.autoinfo.co.th/online/572205",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "ขณะที่หลายรายขยายออกนอกเมือง Auto1 ทดลองนำบริการเข้าไปในห้างใจกลางเมือง และวางแผนใช้รูปแบบนี้กับโครงการที่รวมหลายกิจกรรมไว้ด้วยกัน",
+    "en": "While many operators expand on the outskirts, Auto1 is testing an inner-city mall format and plans to extend it to mixed-use developments",
+    "source": "Autoinfo – Auto1 เซนทรัล ชิดลม",
+    "year": "2026",
+    "url": "https://www.autoinfo.co.th/online/572205",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "cinematheatre": [
+   {
+    "slot": "A",
+    "th": "เมเจอร์เลือกอยู่กับโลตัสและบิ๊กซีในต่างจังหวัด เพราะนอกจากซื้อของแล้ว ครอบครัวยังมานัดพบและพักผ่อนที่นี่",
+    "en": "Major partners with Lotus’s and Big C in the provinces because families gather and relax there as well as shop",
+    "source": "Major Cineplex Group · ธุรกิจโรงภาพยนตร์",
+    "year": "",
+    "url": "https://investor.majorcineplex.com/th/business-characteristics/cinema-business",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "เมเจอร์รุ่นแรกใช้ตึกเดี่ยว 7–10 ชั้น รวมโรงหนัง ร้านค้า และร้านอาหารไว้ในอาคารเดียวบนที่ดินเช่าระยะยาว",
+    "en": "Major’s original format combined cinemas, shops and restaurants in standalone buildings of seven to ten floors on long-term leased land",
+    "source": "Major Cineplex Group · ธุรกิจโรงภาพยนตร์",
+    "year": "",
+    "url": "https://investor.majorcineplex.com/th/business-characteristics/cinema-business",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "เมเจอร์เปลี่ยนจากการเน้นเมืองใหญ่ไปจับมือกับห้างค้าปลีกเพื่อเปิดโรงหนังในอำเภอที่มีศักยภาพ เช่น ที่บิ๊กซี วังน้ำเย็น",
+    "en": "Major shifted from a big-city focus to partnerships with retailers in promising districts, such as Big C in Wang Nam Yen",
+    "source": "ประชาชาติธุรกิจ · บิ๊กซีและเมเจอร์ วังน้ำเย็น",
+    "year": "2017",
+    "url": "https://www.prachachat.net/hilight-prachachat/news-84069",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "fitness": [
+   {
+    "slot": "A",
+    "th": "Fitness First ระบุว่าผู้ใช้บริการส่วนใหญ่เลือกฟิตเนสที่เดินทางสะดวกและใกล้บ้านหรือที่ทำงาน",
+    "en": "Fitness First says most members choose a club that is easy to reach and near home or work",
+    "source": "Fitness First Thailand ผ่าน ThaiPR / RYT9 · สาทร",
+    "year": "2013",
+    "url": "https://www.ryt9.com/s/prg/1738981",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "คลับสาทรสแควร์อยู่ตรงแยกสาทร–ช่องนนทรี เชื่อมกับทั้ง BTS ช่องนนทรีและ BRT สาทร",
+    "en": "The Sathorn Square club sits at the Sathorn–Chong Nonsi junction with direct links to Chong Nonsi BTS and Sathorn BRT",
+    "source": "Fitness First Thailand ผ่าน ThaiPR / RYT9 · สาทร",
+    "year": "2013",
+    "url": "https://www.ryt9.com/s/prg/1738981",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "Fitness First วางแผนปรับปรุงคลับเดิมทั้งในอาคารสำนักงานและห้าง พร้อมเปิดคลับในโครงการ The Central ย่านพหลโยธินในปี 2570",
+    "en": "Fitness First plans to renovate existing office and mall clubs and open a club at The Central on Phahonyothin in 2027",
+    "source": "THE STANDARD · แผนลงทุน Fitness First",
+    "year": "2026",
+    "url": "https://thestandard.co/fitness-first-invests-330-million-baht/",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "furniture": [
+   {
+    "slot": "A",
+    "th": "อิเกีย สุขุมวิทอยู่ห่างจากสถานีบีทีเอสพร้อมพงษ์ 450 เมตร ลูกค้าใช้ทางออก 6 ไปที่สโตร์ได้",
+    "en": "IKEA Sukhumvit is 450 metres from Phrom Phong BTS station and can be reached via Exit 6",
+    "source": "IKEA Thailand · อิเกีย สุขุมวิท",
+    "year": "",
+    "url": "https://www.ikea.com/th/th/stores/sukhumvit/",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "อิเกียเปิดร้านในเมืองบนชั้น 3 ของศูนย์การค้าดิ เอ็มสเฟียร์ และให้ลูกค้าที่ขับรถมาจอดที่ชั้น 4",
+    "en": "IKEA’s city store occupies the third floor of EmSphere, with car parking on the fourth floor",
+    "source": "IKEA Thailand · อิเกีย สุขุมวิท",
+    "year": "",
+    "url": "https://www.ikea.com/th/th/stores/sukhumvit/",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "อิเกียขยายสาขาขนาดเล็กไปที่แม็คโคร หางดงและโลตัส ขอนแก่น ให้ลูกค้าลองวัสดุและใช้บริการออกแบบก่อนสั่งออนไลน์",
+    "en": "IKEA expanded through compact stores at Makro Hang Dong and Lotus’s Khon Kaen, where shoppers can inspect materials and get design advice before ordering online",
+    "source": "Marketeer · กลยุทธ์อิเกียในไทยปีที่ 15",
+    "year": "2026",
+    "url": "https://marketeeronline.co/archives/495409",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "goldshops": [
+   {
+    "slot": "A",
+    "th": "ออโรร่าระบุตลาดเป็นหนึ่งในทำเลสาขาชุมชน ร่วมกับชุมชนใหญ่และพื้นที่ใกล้โรงงาน",
+    "en": "Aurora lists markets as community branch locations alongside large settlements and areas near factories",
+    "source": "ออโรร่า ดีไซน์ · เอกสาร ก.ล.ต. ข้อมูลสิ้นปี 2568",
+    "year": "",
+    "url": "https://market.sec.or.th/public/ipos/IPOSGetFile.aspx?TransFileSeq=85&TransID=735222",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "ออโรร่ามีทั้งร้านในศูนย์การค้า ห้างและไฮเปอร์มาร์เก็ต รวมถึงศูนย์การค้าท้องถิ่นในต่างจังหวัด",
+    "en": "Aurora operates in malls, department stores and hypermarkets, including regional shopping centres",
+    "source": "ออโรร่า ดีไซน์ · เอกสาร ก.ล.ต. ข้อมูลสิ้นปี 2568",
+    "year": "",
+    "url": "https://market.sec.or.th/public/ipos/IPOSGetFile.aspx?TransFileSeq=85&TransID=735222",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "ออโรร่าเริ่มจากร้านในย่านอุดมสุข แล้วขยายเข้าห้างและซูเปอร์มาร์เก็ต ต่อมาจึงขายออนไลน์ควบคู่กับหน้าร้าน",
+    "en": "Aurora moved from a neighbourhood shop in Udom Suk into malls and supermarkets, later adding online sales alongside stores",
+    "source": "Forbes Thailand · บทสัมภาษณ์ AURA",
+    "year": "2023",
+    "url": "https://www.forbesthailand.com/people/the-next-tycoons/%E0%B8%AD%E0%B8%99%E0%B8%B4%E0%B8%9E%E0%B8%B1%E0%B8%97%E0%B8%A2%E0%B9%8C-%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%98%E0%B8%A3%E0%B8%A3%E0%B8%A1-%E0%B8%AD%E0%B8%AD%E0%B9%82%E0%B8%A3%E0%B8%A3%E0%B9%88%E0%B8%B2-%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%A7%E0%B8%B1%E0%B8%95%E0%B8%B4-%E0%B8%97%E0%B8%AD%E0%B8%87%E0%B8%95%E0%B8%B9%E0%B9%89%E0%B9%81%E0%B8%94%E0%B8%87%E0%B8%AA%E0%B8%B9%E0%B9%88-aura",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "grocery": [
+   {
+    "slot": "A",
+    "th": "ร้านสะดวกซื้อขยายสาขาไปยังสนามบิน รถไฟฟ้า โรงพยาบาล และอาคารสำนักงานเพื่อเข้าถึงลูกค้า",
+    "en": "Convenience chains add outlets at airports, urban rail stations, hospitals and office buildings to reach customers",
+    "source": "วิจัยกรุงศรี · ธุรกิจร้านค้าปลีกสมัยใหม่",
+    "year": "2026",
+    "url": "https://www.krungsri.com/th/research/industry/industry-outlook/wholesale-retail/modern-trade/io/modern-trade-2026",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "โลตัสวางแผนใช้โก เฟรชแบบมินิซูเปอร์มาร์เก็ตให้เข้าถึงชุมชนได้มากขึ้น",
+    "en": "Lotus’s planned to use the Go Fresh mini-supermarket format to reach more neighbourhoods",
+    "source": "วิจัยกรุงศรี · ธุรกิจร้านค้าปลีกสมัยใหม่",
+    "year": "2026",
+    "url": "https://www.krungsri.com/th/research/industry/industry-outlook/wholesale-retail/modern-trade/io/modern-trade-2026",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "เครือค้าปลีกขยายตามชุมชนแล้วใช้สาขาเป็นจุดส่งสินค้าให้ลูกค้าใกล้ร้าน ย่านบริการจึงรวมคนที่สั่งจากบ้านด้วย",
+    "en": "Retail chains expand into neighbourhoods and use stores to dispatch nearby online orders, extending their reach to people shopping from home",
+    "source": "วิจัยกรุงศรี · ธุรกิจร้านค้าปลีกสมัยใหม่",
+    "year": "2026",
+    "url": "https://www.krungsri.com/th/research/industry/industry-outlook/wholesale-retail/modern-trade/io/modern-trade-2026",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "hobbystores": [
+   {
+    "slot": "A",
+    "th": "ศูนย์หนังสือวลัยลักษณ์อาศัยความต้องการตำราและเอกสารประกอบการสอนในมหาวิทยาลัย และขายของที่ระลึกของมหาวิทยาลัยด้วย",
+    "en": "Walailak University Book Center draws on campus demand for textbooks and course materials and also sells university souvenirs",
+    "source": "มหาวิทยาลัยวลัยลักษณ์ · WU Book Center",
+    "year": "",
+    "url": "https://wu.ac.th/en/news/9781/WU-book-center",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "ร้านหนังสือเอกชนเปิดในมหาวิทยาลัยได้ เช่น บุ๊คพ้อยท์เปิดร้านภายในมหาวิทยาลัยราชภัฏพระนครเพื่อเชื่อมงานพิมพ์ การจัดจำหน่าย และการขายปลีก",
+    "en": "A private bookstore can operate on campus. Book Point opened inside Phranakhon Rajabhat University to link publishing, distribution and retail",
+    "source": "The Reader by Praphansarn · ศูนย์หนังสือมหาวิทยาลัยราชภัฏพระนคร",
+    "year": "2012",
+    "url": "https://praphansarn.com/home/content/240",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "นายอินทร์ยังมองหาพื้นที่และสัญญาเช่าที่เหมาะเพื่อขยายสาขา ควบคู่กับการขายทั้งหนังสือเล่มและดิจิทัลทางออนไลน์",
+    "en": "Naiin continues to seek suitable sites and lease terms for expansion while selling print and digital books online",
+    "source": "อมรินทร์ คอร์เปอเรชั่นส์ · รายงานประชุมผู้ถือหุ้น 2568",
+    "year": "2025",
+    "url": "https://amarin.co.th/app/uploads/2025/05/Amarin%20Minutes%20of%20AGM%202568%20%28TH%29%2002052025%20%5BFinal%5D_PP_SB_09.05.2568.pdf#page=12",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "hotel": [
+   {
+    "slot": "A",
+    "th": "ในกลุ่มโรงแรมเล็ก 32 แห่งที่ดัดแปลงจากอาคารเก่าในกรุงเทพฯ ส่วนใหญ่อยู่ห่างป้ายรถเมล์ไม่ถึง 400 เมตร",
+    "en": "Most of the 32 small hotels converted from heritage buildings in Bangkok were less than 400 m from a bus stop",
+    "source": "EASTS Proceedings Vol. 11 – Location and Accessibility of Small Adaptively Reused Hotels in Bangkok",
+    "year": "2017",
+    "url": "https://easts.info/on-line/proceedings/vol.11/pdf/PP1775_H1.pdf",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "โรงแรมที่ดัดแปลงจากอาคารเก่าในกรุงเทพฯ ส่วนใหญ่อยู่เขตชั้นใน และ 81% เข้าถึงได้ทั้งทางรถและทางเดินเท้า",
+    "en": "Most of the converted heritage hotels studied were in inner Bangkok, and 81% were accessible both by car and on foot",
+    "source": "EASTS Proceedings Vol. 11 – Location and Accessibility of Small Adaptively Reused Hotels in Bangkok",
+    "year": "2017",
+    "url": "https://easts.info/on-line/proceedings/vol.11/pdf/PP1775_H1.pdf",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "ห้องพักยังกระจุกในกรุงเทพฯ ภูเก็ต และชลบุรี แต่การพัฒนาระบบขนส่งและสนามบินภูมิภาคช่วยดึงการลงทุนไปเชียงใหม่ กระบี่ และเกาะสมุยด้วย",
+    "en": "Rooms remain concentrated in Bangkok, Phuket and Chonburi, but better transport and regional airports have also drawn hotel investment to Chiang Mai, Krabi and Ko Samui",
+    "source": "Krungsri Research – Hotel Business 2026–2028",
+    "year": "2026",
+    "url": "https://www.krungsri.com/en/research/industry/industry-outlook/services/hotels/io/2026-2028",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "luxurybrands": [
+   {
+    "slot": "A",
+    "th": "โรงแรมหรูในโครงการที่มีทั้งที่พักและร้านค้าช่วยดึงนักเดินทางต่างชาติมายังพื้นที่ค้าปลีก เช่น โครงการดุสิต เซ็นทรัล พาร์คในกรุงเทพฯ",
+    "en": "Luxury hotels in mixed-use projects draw international visitors to retail areas, as illustrated by Dusit Central Park in Bangkok",
+    "source": "Vogue · Setting Up Shop in Bangkok",
+    "year": "2026",
+    "url": "https://www.vogue.com/article/setting-up-shop-in-bangkok",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "สยามพารากอนเป็นหนึ่งในห้างแรก ๆ ในกรุงเทพฯ ที่ให้แบรนด์หรูเปิดร้านเดียวต่อเนื่องกันสองหรือสามชั้น",
+    "en": "Siam Paragon was among the first Bangkok malls to offer luxury brands stores spanning two or three floors",
+    "source": "Vogue · Setting Up Shop in Bangkok",
+    "year": "2026",
+    "url": "https://www.vogue.com/article/setting-up-shop-in-bangkok",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "ผู้บริหารห้างรายใหญ่แข่งขันกันดึงแบรนด์หรูมาอยู่ในห้าง แต่ในปี 2567 หลุยส์ วิตตองและดิออร์เพิ่มร้านที่มองเห็นได้จากระดับถนนในกรุงเทพฯ",
+    "en": "Major mall operators compete to attract luxury brands. In 2024 Louis Vuitton and Dior added street-level stores in Bangkok",
+    "source": "Vogue · Setting Up Shop in Bangkok",
+    "year": "2026",
+    "url": "https://www.vogue.com/article/setting-up-shop-in-bangkok",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "marketfoodcourt": [
+   {
+    "slot": "A",
+    "th": "ตลาดนัดหัวมุมอยู่ท่ามกลางย่านพักอาศัยและดึงคนจากหลายเขตที่เดินทางมาสะดวก",
+    "en": "Huamum Market sits amid housing and draws visitors from several districts with convenient access",
+    "source": "มหาวิทยาลัยธรรมศาสตร์ – การจัดการพื้นที่ตลาด กรณีศึกษาตลาดนัดหัวมุม Market & More กรุงเทพมหานคร",
+    "year": "2017",
+    "url": "https://ethesisarchive.library.tu.ac.th/thesis/2017/TU_2017_5916031023_7708_7518.pdf",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "ตลาดนัดหัวมุมเชื่อมกับทั้งถนนสายหลักและสายรอง ลูกค้านิยมใช้รถส่วนตัวเข้าตลาด",
+    "en": "Huamum Market connects to main and secondary roads. Visitors generally prefer private vehicles",
+    "source": "มหาวิทยาลัยธรรมศาสตร์ – การจัดการพื้นที่ตลาด กรณีศึกษาตลาดนัดหัวมุม Market & More กรุงเทพมหานคร",
+    "year": "2017",
+    "url": "https://ethesisarchive.library.tu.ac.th/thesis/2017/TU_2017_5916031023_7708_7518.pdf",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "เมื่อชุมชนกรุงเทพฯ ขยายจากริมน้ำไปตามถนน ตลาดและร้านค้าก็กระจุกตามถนนจนเกิดย่านการค้า",
+    "en": "As Bangkok settlements spread from waterways to roads, markets and shops clustered along roads to form commercial districts",
+    "source": "มหาวิทยาลัยธรรมศาสตร์ – การจัดการพื้นที่ตลาด กรณีศึกษาตลาดนัดหัวมุม Market & More กรุงเทพมหานคร",
+    "year": "2017",
+    "url": "https://ethesisarchive.library.tu.ac.th/thesis/2017/TU_2017_5916031023_7708_7518.pdf",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "massagespa": [
+   {
+    "slot": "A",
+    "th": "สยามเวลเนสกรุ๊ปเลือกที่ติดโรงแรมและมีโรงแรมหรูหลายแห่งล้อมรอบสำหรับโครงการสุขภาพและสปาที่นาจอมเทียน",
+    "en": "Siam Wellness Group selected a site next to a hotel in a cluster of luxury hotels for its Na Jomtien wellness and spa project",
+    "source": "กรุงเทพธุรกิจ · สยามเวลเนสกรุ๊ป นาจอมเทียน",
+    "year": "",
+    "url": "https://www.bangkokbiznews.com/business/business/1209043",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "แผนสาขาราชดำริของ Let’s Relax ใช้ชั้น 9 ของโรงแรมที่มองเห็นสนามม้า และมีพื้นที่พอสำหรับทั้งออนเซ็นและสปา",
+    "en": "Let’s Relax planned its Ratchadamri onsen and spa on a hotel’s ninth floor overlooking the racecourse",
+    "source": "กรุงเทพธุรกิจ · สยามเวลเนสกรุ๊ป นาจอมเทียน",
+    "year": "",
+    "url": "https://www.bangkokbiznews.com/business/business/1209043",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "Let’s Relax ขยายในย่านโรงแรมกรุงเทพฯ ผ่านการรับบริหารสปาในโรงแรม เช่น สาขาเรเนซองส์ ราชประสงค์ในไตรมาสแรกปี 2569",
+    "en": "Let’s Relax expanded in Bangkok hotel districts through spa management contracts, including Renaissance Ratchaprasong in the first quarter of 2026",
+    "source": "Take A Rich · ผลประกอบการ SPA ไตรมาส 1",
+    "year": "2026",
+    "url": "https://www.take-a-rich.com/content/39326/spa-%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%81%E0%B8%A5%E0%B8%A2%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B9%8C%E0%B8%82%E0%B8%A2%E0%B8%B2%E0%B8%A2%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B8%A5%E0%B8%B9%E0%B8%81%E0%B8%84%E0%B9%89%E0%B8%B2-%E0%B8%94%E0%B8%B1%E0%B8%99%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%9B%E0%B8%B5-2569-%E0%B8%AA%E0%B8%94%E0%B9%83%E0%B8%AA-%E0%B9%80%E0%B8%AB%E0%B9%87%E0%B8%99%E0%B8%9C%E0%B8%A5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B9%84%E0%B8%95%E0%B8%A3%E0%B8%A1%E0%B8%B2%E0%B8%AA%E0%B9%81%E0%B8%A3%E0%B8%81",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "nail": [
+   {
+    "slot": "A",
+    "th": "Nail it! TOKYO เลือกจุดที่คนมองเห็นและเดินทางง่าย เช่น สถานีรถไฟฟ้า ห้าง และอาคารสำนักงาน",
+    "en": "Nail it! TOKYO seeks visible, accessible sites at rail stations, malls and office buildings",
+    "source": "G-ACA Thailand · Nail it! TOKYO Franchise",
+    "year": "",
+    "url": "https://g-aca-th.com/archives/24087",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "Bare Nail Spa ใช้พื้นที่ชั้นหนึ่งที่เดอะพรอมานาดใกล้แฟชั่นไอส์แลนด์ ลูกค้าแวะทำเล็บในทริปเดินห้างได้",
+    "en": "Bare Nail Spa operates on the first floor of The Promenade near Fashion Island so shoppers can add a nail appointment to their trip",
+    "source": "Bare Nail Spa · คู่มือ 3 สาขา",
+    "year": "",
+    "url": "https://barenailspa.com/%E0%B8%97%E0%B8%B3%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%9A%E0%B8%97%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%95%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B9%84%E0%B8%9B%E0%B9%84/",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "Nail it! TOKYO ใช้จุดสัญจรอย่างสถานีและห้างเป็นฐาน แล้วขยายออกต่างจังหวัดผ่านเครือข่ายที่มีทั้งร้านแฟรนไชส์และสาขาอื่น",
+    "en": "Nail it! TOKYO uses transit and shopping locations and is expanding beyond Bangkok through a network that includes franchises",
+    "source": "G-ACA Thailand · Nail it! TOKYO Franchise",
+    "year": "",
+    "url": "https://g-aca-th.com/archives/24087",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "nonbank": [
+   {
+    "slot": "A",
+    "th": "ศักดิ์สยามลิสซิ่งระบุว่าเลือกสาขาใกล้ชุมชน โดยมีตลาดหรือธนาคารอยู่ใกล้ ๆ",
+    "en": "Saksiam Leasing identifies community locations near markets or banks as branch sites",
+    "source": "ศักดิ์สยามลิสซิ่ง · เอกสาร ก.ล.ต. ข้อมูลปี 2566",
+    "year": "",
+    "url": "https://market.sec.or.th/public/ipos/IPOSGetFile.aspx?TransFileSeq=85&TransID=537361",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "สาขาสินเชื่อของศักดิ์สยามต้องมองเห็นชัด เดินทางสะดวก และให้ลูกค้าจอดรถได้ง่าย",
+    "en": "Saksiam looks for visible lending offices that are easy to reach and have convenient parking",
+    "source": "ศักดิ์สยามลิสซิ่ง · เอกสาร ก.ล.ต. ข้อมูลปี 2566",
+    "year": "",
+    "url": "https://market.sec.or.th/public/ipos/IPOSGetFile.aspx?TransFileSeq=85&TransID=537361",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "เมืองไทย แคปปิตอลวางแผนขยายบริการทั่วประเทศด้วยสาขาใหญ่ สาขาย่อยและศูนย์บริการ จึงมีจุดบริการหลายขนาด",
+    "en": "Muangthai Capital plans nationwide coverage through main branches, sub-branches and service centres, creating several sizes of service point",
+    "source": "เมืองไทย แคปปิตอล · เกี่ยวกับเรา",
+    "year": "",
+    "url": "https://muangthaicap.com/about-us/",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "office": [
+   {
+    "slot": "A",
+    "th": "อาคารสำนักงานวัน แบงค็อกมีทางเชื่อมตรงถึงสถานี MRT ลุมพินี และมีรถรับส่งไป BTS เพลินจิต",
+    "en": "One Bangkok offices have a direct link to MRT Lumphini and a shuttle to BTS Phloen Chit",
+    "source": "One Bangkok – Workplace",
+    "year": "",
+    "url": "https://www.onebangkok.com/en/workplace/",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "สำนักงานในย่านธุรกิจกลางกรุงเทพฯ มักอยู่ร่วมกับห้างขนาดใหญ่ โรงแรมระดับบน และที่พักอาศัย",
+    "en": "Offices in Bangkok’s central business district often sit alongside major malls, upscale hotels and housing",
+    "source": "Krungsri Research – Office Building in BMR 2026–2028",
+    "year": "2026",
+    "url": "https://www.krungsri.com/en/research/industry/industry-outlook/real-estate/commercial-buildings-in-bmr/io/office-building-2026-2028",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "ถนนและขนส่งสาธารณะที่ดีขึ้นช่วยให้สำนักงานขยายจากใจกลางกรุงเทพฯ ไปตามแนวรัชดาภิเษก พหลโยธิน และบางนา",
+    "en": "Better roads and public transport have helped office development spread beyond central Bangkok to Ratchadaphisek, Phahonyothin and Bang Na",
+    "source": "Krungsri Research – Office Building in BMR 2026–2028",
+    "year": "2026",
+    "url": "https://www.krungsri.com/en/research/industry/industry-outlook/real-estate/commercial-buildings-in-bmr/io/office-building-2026-2028",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "pet": [
+   {
+    "slot": "A",
+    "th": "เพ็ทคลับร่วมกับกูร์เมต์ มาร์เก็ตและโฮมโปรเพื่อเข้าถึงผู้เลี้ยงสัตว์ผ่านร้านค้าปลีกที่มีอยู่แล้ว",
+    "en": "PETClub partners with Gourmet Market and HomePro to reach pet owners through existing retailers",
+    "source": "PETClub · เกี่ยวกับเรา",
+    "year": "",
+    "url": "https://www.petclub.co.th/aboutus",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "โรงพยาบาลสัตว์ทองหล่อ สาขาปิ่นเกล้า อยู่ริมถนนสิรินธรขาเข้า ก่อนถึงสะพานข้ามแยกบางพลัดราว 500 เมตร ทำให้เดินทางมาจากฝั่งธนบุรีได้สะดวก",
+    "en": "Thonglor Pet Hospital’s Pinklao branch is on inbound Sirindhorn Road about 500 metres before the Bang Phlat overpass, giving easy access from Thon Buri",
+    "source": "BrandAge · โรงพยาบาลสัตว์ทองหล่อ ปิ่นเกล้า",
+    "year": "2026",
+    "url": "https://brandage.gamerxp.in.th/article/48486",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "ที่ปิ่นเกล้า โรงพยาบาลสัตว์ทองหล่อรวมร้านขายของสัตว์เลี้ยง บริการตัดขน และสระว่ายน้ำไว้ด้วยกัน ทำให้เจ้าของมีเหตุผลมาแม้สัตว์ไม่ป่วย",
+    "en": "At Pinklao, Thonglor Pet Hospital combines a pet shop, grooming and a pool, giving owners reasons to visit even when their pets are well",
+    "source": "BrandAge · โรงพยาบาลสัตว์ทองหล่อ ปิ่นเกล้า",
+    "year": "2026",
+    "url": "https://brandage.gamerxp.in.th/article/48486",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "pharmacy": [
+   {
+    "slot": "A",
+    "th": "เฮลท์ลีดมีร้านในพลาซ่าหน้าตลาดถนอมมิตรและที่ตลาดบางใหญ่",
+    "en": "Healthlead lists stores in the plaza in front of Thanom Mit Market and at Bang Yai Market",
+    "source": "Healthlead · รายชื่อสาขา",
+    "year": "",
+    "url": "https://www.healthleadgroup.com/th/branches/",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "มีตัวอย่างร้านยาอยู่ชั้นหนึ่งของฟู้ดวิลล่า ราชพฤกษ์ และชั้นหนึ่งของเทสโก้โลตัส ลาดกระบัง",
+    "en": "Examples include ground-floor pharmacies at Food Villa Ratchaphruek and Tesco Lotus Lat Krabang",
+    "source": "Healthlead · รายชื่อสาขา",
+    "year": "",
+    "url": "https://www.healthleadgroup.com/th/branches/",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "เฮลท์ลีดขยายสาขาให้ครอบคลุมชุมชน โดยให้ร้านใกล้บ้านมีสินค้าครบและเป็นที่พึ่งด้านยา",
+    "en": "Healthlead aims to expand neighbourhood coverage with well-stocked pharmacies that residents can turn to for help",
+    "source": "Healthlead · รายงานประชุมผู้ถือหุ้น",
+    "year": "2024",
+    "url": "https://www.healthleadgroup.com/storage/document/shareholder-meetings/2024/hl-agm2024-minutes-th.pdf",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "playground": [
+   {
+    "slot": "A",
+    "th": "ฮาร์เบอร์แลนด์เปิดสนามเด็กเล่นในร่มที่เซ็นทรัล กระบี่ เพื่อรองรับความต้องการของครอบครัว",
+    "en": "HarborLand opened an indoor playground in Central Krabi to serve demand from families",
+    "source": "HarborLand · Central Krabi",
+    "year": "2026",
+    "url": "https://harborlandgroup.com/%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89-harborland-central-krabi-th/",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "ฮาร์เบอร์แลนด์กำหนดให้แฟรนไชส์ต่างประเทศในอาคารเดี่ยวมีพื้นที่มากกว่า 600 ตร.ม. สูงอย่างน้อย 6 เมตร และมองเห็นง่าย",
+    "en": "HarborLand requires overseas standalone franchises to have more than 600 sq m of space, at least 6 m of height and good visibility",
+    "source": "HarborLand · เงื่อนไขแฟรนไชส์ต่างประเทศ",
+    "year": "",
+    "url": "https://harborlandgroup.com/harborland-franchise-th/",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "ฮาร์เบอร์แลนด์ขยายสาขาทั้งในกรุงเทพฯ และต่างจังหวัด ในปี 2569 เปิดสาขาในห้างที่กระบี่โดยใช้ธีมเทศกาลท้องถิ่น",
+    "en": "HarborLand has expanded in Bangkok and the provinces. In 2026 it opened a mall playground in Krabi with a local festival theme",
+    "source": "HarborLand · Central Krabi",
+    "year": "2026",
+    "url": "https://harborlandgroup.com/%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89-harborland-central-krabi-th/",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "restaurant": [
+   {
+    "slot": "A",
+    "th": "เชสเตอร์เปิดสาขาในปั๊มน้ำมัน ปตท. ราชพฤกษ์ 3",
+    "en": "Chester’s opened a branch in the PTT filling station at Ratchaphruek 3",
+    "source": "กรุงเทพธุรกิจ · เชสเตอร์เปิด 4 สาขา",
+    "year": "2021",
+    "url": "https://www.bangkokbiznews.com/pr-news/biz2u/961878",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "ย่านบรรทัดทองมีร้านเรียงอยู่สองข้างถนน คนเดินแวะได้หลายร้านในเที่ยวเดียว",
+    "en": "Restaurants line both sides of Banthat Thong Road, so visitors can walk between several stops",
+    "source": "สำนักงานจัดการทรัพย์สิน จุฬาฯ · บรรทัดทอง–สวนหลวง–สามย่าน",
+    "year": "2021",
+    "url": "https://pmcu.co.th/news/21104/",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "ย่านนี้มีร้านเก่าแก่เปิดมานานกว่า 60 ปีเป็นฐาน แล้วมีร้านแนวใหม่เข้ามาเสริมจนคนเดินเลือกร้านได้ตลอดแนว",
+    "en": "Longstanding eateries, some over 60 years old, formed the base of the district. Newer venues joined them along the same walking route",
+    "source": "สำนักงานจัดการทรัพย์สิน จุฬาฯ · บรรทัดทอง–สวนหลวง–สามย่าน",
+    "year": "2021",
+    "url": "https://pmcu.co.th/news/21104/",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "salonbarber": [
+   {
+    "slot": "A",
+    "th": "The Cutz Station เลือกใต้สถานีรามคำแหง เพราะเข้าถึงได้ทั้งคนในย่านและผู้โดยสารที่ผ่านสถานี",
+    "en": "The Cutz Station chose a site under Ramkhamhaeng station to reach both locals and passengers",
+    "source": "MarkeTimes Asia · The Cutz Station",
+    "year": "2026",
+    "url": "https://marketimesasia.com/the-cutz-station-%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B8%B1%E0%B8%94%E0%B8%9C%E0%B8%A1%E0%B8%8A%E0%B8%B2%E0%B8%A2-arl-%E0%B8%A3%E0%B8%B2%E0%B8%A1%E0%B8%84%E0%B8%B3%E0%B9%81%E0%B8%AB/",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "CEO Barber Shop รับทั้งห้องแถวที่ดัดแปลงได้และที่ดินว่างที่วางร้านตู้คอนเทนเนอร์ได้",
+    "en": "CEO Barber Shop accepts convertible shophouses or vacant plots for container shops",
+    "source": "CEO Barber Shop · Franchise",
+    "year": "",
+    "url": "https://ceo-barber.com/franchise",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "CEO Barber Shop เปิดรับแฟรนไชส์ในชลบุรีเพื่อเปลี่ยนพื้นที่ว่างเป็นร้านตัดผม ทั้งแบบตู้คอนเทนเนอร์และอาคารเดิม",
+    "en": "CEO Barber Shop is recruiting franchisees in Chon Buri to turn unused sites into barbershops in containers or existing buildings",
+    "source": "CEO Barber Shop · Franchise",
+    "year": "",
+    "url": "https://ceo-barber.com/franchise",
+    "readOn": "2026-12-30"
+   }
+  ],
+  "sportstores": [
+   {
+    "slot": "A",
+    "th": "ซูเปอร์สปอร์ตให้ความสำคัญกับแฟชั่นไอส์แลนด์เพราะมีทั้งโรงเรียนและกลุ่มคนเล่นกีฬารอบศูนย์",
+    "en": "Supersports prioritises Fashion Island because schools and sports communities surround the mall",
+    "source": "มติชน · Supersports Fashion Island",
+    "year": "2025",
+    "url": "https://www.matichon.co.th/sport/news_5263068",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "B",
+    "th": "ซูเปอร์สปอร์ตสาขาเมกาบางนาใช้พื้นที่ขนาดใหญ่ในศูนย์การค้า แยกสินค้าเป็นหมวดและให้ลูกค้าทดลองก่อนซื้อ",
+    "en": "Supersports uses a large mall unit at Megabangna, arranging products by category and allowing shoppers to try them before buying",
+    "source": "ฐานเศรษฐกิจ · Supersports เมกาบางนา",
+    "year": "2024",
+    "url": "https://www.thansettakij.com/business/marketing/612050",
+    "readOn": "2026-12-30"
+   },
+   {
+    "slot": "E",
+    "th": "ที่แฟชั่นไอส์แลนด์ ซูเปอร์สปอร์ตขยายร้านเดิมให้เป็นจุดรวมอุปกรณ์หลายกีฬา แบ่งโซนตามชนิดกีฬาและให้ลูกค้าทดลองสินค้า",
+    "en": "At Fashion Island, Supersports enlarged its existing store into a multi-sport destination with sport-specific zones and product trials",
+    "source": "มติชน · Supersports Fashion Island",
+    "year": "2025",
+    "url": "https://www.matichon.co.th/sport/news_5263068",
+    "readOn": "2026-12-30"
+   }
+  ]
+ }
+}

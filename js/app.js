@@ -34,6 +34,8 @@ import {membersFile, validMembers} from './members.js';
 import {LENS_CARDS_FILE, validAreaCards, areaCardsHTML, districtCode} from './area-cards.js';
 import {validProvinceFigures, provinceFiguresHTML} from './province-context.js';
 import {pageTitle} from './shell/title.js';
+import {installFinder} from './shell/finder.js';
+import * as FIND from './find.js';
 import {createMarket} from './shell/market.js';
 import {pageFreshness} from './shell/fresh-line.js';
 import {roomier} from './shell/camera.js';
@@ -92,7 +94,8 @@ function restore(own) {
   let unit = -1;
   if (lao) unit = state.index.byRef.get(`M:${lao}`) ?? -1;
   if (unit < 0 && khw) unit = state.index.byRef.get(`S:${khw}`) ?? -1;
-  const province = unit >= 0 ? u.province[unit] : (state.index.provinceById.has(own.get('province')) ? own.get('province') : '');
+  const byCode = khw && unit < 0 ? state.index.provinces.find(p => String(p.code) === khw.slice(0, 2))?.id || '' : '';      // the first two digits of a subdistrict are its province
+  const province = unit >= 0 ? u.province[unit] : (state.index.provinceById.has(own.get('province')) ? own.get('province') : byCode);
   state.unit = unit;
   state.province = province;
   state.level = unit >= 0 ? 'unit' : province ? 'province' : 'country';
@@ -870,6 +873,8 @@ async function init() {
     applyTheme();
     fillMeasureSelect();
     wireEvents();
+    // A name typed opens what it names (js/shell/finder.js; the names of this page: js/find.js).
+    state.finder = installFinder({register: FIND, context: () => ({index: state.index})});
     $('toggle-3d').setAttribute('aria-pressed', String(state.view3d));
     $('map').closest('.map-panel').classList.toggle('is-3d', state.view3d);
     update();
