@@ -35,14 +35,33 @@ SCHEMA = 'citymeter-zones/1'
 M_LAT, M_LON = 110574.0, 111320.0
 KINDS = ['apparel', 'bank', 'beautyclinic', 'beautystores', 'camera', 'carservice', 'cinematheatre', 'fitness', 'furniture', 'goldshops', 'grocery', 'hobbystores', 'hotel',
          'luxurybrands', 'marketfoodcourt', 'massagespa', 'nail', 'nonbank', 'office', 'pet', 'pharmacy', 'playground', 'restaurant', 'salonbarber', 'sportstores']
-# the yardstick “any business there”: every kind with points of its own (Optical Shops keeps its points to itself, and its own groups)
-BRAND = {'restaurant': 'c', 'hotel': None, 'office': None, 'marketfoodcourt': None}
+# the yardstick “any business there”: every kind of KINDS
+BRAND = {'restaurant': 'c', 'hotel': None, 'office': None, 'marketfoodcourt': None, 'touristdestination': None, 'artsedutainment': None, 'condominium': None, 'housingestate': None, 'hospital': None}
+# Kinds read beside the yardstick and never a part of it, so that one more changes no file of the others until a data round takes it in.
+#   spot   the most rows one spot may hold: with more, the spot is a stand-in for an area (the middle of a district), not a place
+#   one    one row a spot: several legal persons or registrations of one project
+#   sorts  the sorts of record that are read; weigh = what a neighbourhood must hold together of the register's own measure
+#   link, walk, least   for what lies wider than a street of shops; else read from the points as for every kind
+#   own    what stands round it that is the kind itself, and so says nothing
+#   called  a neighbourhood without a known name is called after its largest place
+#   idle   what stands by half of them and says nothing of why a place of this kind is there: a school beside a temple
+#   open   places that look the same and have none yet: for shops only
+GUESTS = {
+    'opticalshops': {'open': True},
+    'touristdestination': {'spot': 4, 'own': 'sights', 'idle': ('school', 'hospital', 'factories', 'homes', 'offices')},
+    'artsedutainment': {'spot': 4, 'waiting': True, 'idle': ('school', 'hospital', 'factories', 'homes')},
+    'hospital': {'sorts': ('regional', 'private', 'public_other', 'community'), 'link': 600, 'walk': 1200, 'least': 2, 'weigh': 400, 'own': 'hospital', 'called': True, 'idle': ('school', 'sights', 'factories', 'homes')},
+    'condominium': {'one': True},
+    'housingestate': {'spot': 4, 'link': 500, 'walk': 2500, 'least': 8},
+}
+ORDER = KINDS + list(GUESTS)          # a kind's place here is the seed of its sample: add at the end
 MANY = 10_000                      # a kind with more places than this needs five for a neighbourhood, five times as many eight, the others three
 # what stands round a shop: flag → (within metres, words of the page are in js/shell/zones.js)
 WITHIN = {'centre': 200, 'market': 300, 'station': 500, 'hospital': 400, 'university': 500, 'school': 400, 'sights': 300, 'road': 60}
 HOTELS, HOTELS_M, OFFICES, OFFICES_M, WORKERS, WORKERS_M, HOMES_M = 10, 500, 2, 500, 1000, 1500, 1000
 FLAGS = ['centre', 'market', 'station', 'hospital', 'university', 'school', 'sights', 'hotels', 'offices', 'factories', 'road', 'homes']
 SURE_Z = 3.0
+STEADY_AGES = 3000                 # a subdistrict with fewer registered people is read by its district
 SOON_M, NEAR_M, OPEN_M = 1000, 300, 500
 
 
@@ -202,7 +221,7 @@ class World:
         T['xyz'] = Z.sphere(T['lon'], T['lat'])
         T['d'] = G.d_of[T['sub']]
         T['p'] = np.array([self.code(i) for i in range(G.n)], dtype=object)[T['sub']]
-        self.T = T
+        self.T, self.base = T, len(T['kind'])
 
     def code(self, i):
         return self.G.addr[i].split('/')[0] if i else ''
@@ -254,33 +273,76 @@ class World:
         self.hood_shapes = shapes
 
     def flags(self):
-        T, xyz = self.T, self.T['xyz']
-        n = len(xyz)
-        F = {}
+        """What stands round every place of the yardstick; `ring` keeps the trees, so that a kind read beside it is read alike."""
+        T = self.T
         tree = lambda rows: cKDTree(Z.sphere(np.array([r[3] for r in rows]), np.array([r[4] for r in rows])))
         self.tree = {k: tree(v) for k, v in self.anchor.items()}
-        near = lambda k, m: np.isfinite(self.tree[k].query(xyz, distance_upper_bound=m)[0])
-        for f in ('centre', 'market', 'station', 'hospital', 'university'):
-            F[f] = near(f, WITHIN[f])
         def located(name, least=None):
             c = self.R.raw[name]
             lon, lat = (np.array([np.nan if v is None else v for v in c[x]], dtype=float) for x in ('lon', 'lat'))
             w = np.array([0 if v is None else v for v in c['w']], dtype=float)
             ok = c['on'] & np.isfinite(lon) & (w >= least if least is not None else True)
             return Z.sphere(lon[ok], lat[ok]), w[ok]
-        F['school'] = np.isfinite(cKDTree(located('school', 1000)[0]).query(xyz, distance_upper_bound=WITHIN['school'])[0])
-        F['sights'] = np.isfinite(cKDTree(located('touristdestination')[0]).query(xyz, distance_upper_bound=WITHIN['sights'])[0])
-        F['hotels'] = cKDTree(xyz[T['kind'] == KINDS.index('hotel')]).query_ball_point(xyz, HOTELS_M, return_length=True) >= HOTELS
-        F['offices'] = cKDTree(xyz[T['kind'] == KINDS.index('office')]).query_ball_point(xyz, OFFICES_M, return_length=True) >= OFFICES
         fx, fw = located('factory', 1)
-        ft = cKDTree(fx)
-        F['factories'] = np.array([fw[js].sum() if js else 0 for js in ft.query_ball_point(xyz, WORKERS_M)]) >= WORKERS
-        F['road'] = np.isfinite(self.main.query(xyz, distance_upper_bound=WITHIN['road'])[0])
+        self.ring = {'school': cKDTree(located('school', 1000)[0]), 'sights': cKDTree(located('touristdestination')[0]), 'hotels': cKDTree(T['xyz'][T['kind'] == KINDS.index('hotel')]),
+                     'offices': cKDTree(T['xyz'][T['kind'] == KINDS.index('office')]), 'factories': (cKDTree(fx), fw)}
         T['people'] = self.homes.at(T['lon'], T['lat'], T['p'].astype(str))
         self.homes_least = int(np.nanpercentile(T['people'], 75) // 1000 * 1000)
-        F['homes'] = np.nan_to_num(T['people']) >= self.homes_least
-        self.F = np.column_stack([F[f] for f in FLAGS])
-        self.every = cKDTree(xyz)
+        self.F = self.around(T['xyz'], T['people'])
+        self.every = cKDTree(T['xyz'])
+
+    def around(self, xyz, people):
+        near = lambda t, m: np.isfinite(t.query(xyz, distance_upper_bound=m)[0])
+        F, R = {f: near(self.tree[f], WITHIN[f]) for f in ('centre', 'market', 'station', 'hospital', 'university')}, self.ring
+        F['school'], F['sights'] = near(R['school'], WITHIN['school']), near(R['sights'], WITHIN['sights'])
+        F['hotels'] = R['hotels'].query_ball_point(xyz, HOTELS_M, return_length=True) >= HOTELS
+        F['offices'] = R['offices'].query_ball_point(xyz, OFFICES_M, return_length=True) >= OFFICES
+        ft, fw = R['factories']
+        F['factories'] = np.array([fw[js].sum() if js else 0 for js in ft.query_ball_point(xyz, WORKERS_M)]) >= WORKERS
+        F['road'] = near(self.main, WITHIN['road'])
+        F['homes'] = np.nan_to_num(people) >= self.homes_least
+        return np.column_stack([F[f] for f in FLAGS])
+
+    def guest(self, name):
+        """This world with the places of one more kind behind those of the yardstick (`base` of them): its number is the last."""
+        from copy import copy
+        g, c = GUESTS[name], self.R.raw[name]
+        lon, lat = (np.array([np.nan if v is None else v for v in c[x]], dtype=float) for x in ('lon', 'lat'))
+        on = c['on'] & (np.isin(c['kind'], g['sorts']) if 'sorts' in g else True)
+        there = on & np.isfinite(lon) & np.isfinite(lat) & (np.array([not h or bool(g.get('waiting')) for h in c['held']]))
+        sub = np.array(self.R.point[name])
+        if g.get('waiting'):                                 # a point that waits for a check is drawn by its demo, and read here for where it lies
+            miss = np.flatnonzero(there & (sub < 0))
+            sub[miss] = self.G.subdistrict_at(lon[miss], lat[miss], np.asarray(self.R.at[name][0])[miss])
+        there &= sub >= 0
+        rows = np.flatnonzero(there)
+        spots = [(round(lon[i], 5), round(lat[i], 5)) for i in rows]
+        many, first = Counter(spots), {}
+        for i, q in zip(rows, spots):
+            first.setdefault(q, i)
+        rows = np.array([i for i, q in zip(rows, spots) if many[q] <= g.get('spot', 10 ** 9) and (first[q] == i or not g.get('one'))], dtype=int)
+        W, T, n = copy(self), self.T, len(rows)
+        lead = {'touristdestination': 'tourism', 'artsedutainment': 'arts-edutainment', 'hospital': 'hospitals', 'condominium': 'records'}.get(name)
+        called = {}
+        if lead:
+            J = self.show(name, f'data/{lead}.json')['cols']
+            called = dict(zip(J['key'] if 'key' in J else J['id'], zip(J['name'], J.get('nameEn') or [''] * len(J['name']))))
+        col = BRAND.get(name, 'a')
+        more = {'kind': np.full(n, len(KINDS)), 'lon': lon[rows], 'lat': lat[rows], 'sub': sub[rows].astype(T['sub'].dtype), 'brand': np.array([str(c[col][i] or '').strip() if col else '' for i in rows], dtype=object),
+                'venue': np.array([v if v.startswith('SC-') else '' for v in (str(c['b'][i] or '') for i in rows)] if col else [''] * n, dtype=object)}
+        more['xyz'], more['d'] = Z.sphere(more['lon'], more['lat']), self.G.d_of[more['sub']]
+        more['p'] = np.array([self.code(i) for i in range(self.G.n)], dtype=object)[more['sub']]
+        more['people'] = self.homes.at(more['lon'], more['lat'], more['p'].astype(str))
+        W.T = {k: np.concatenate([T[k], more[k]]) for k in more}
+        F = self.around(more['xyz'], more['people'])
+        if 'own' in g:
+            F[:, FLAGS.index(g['own'])] = False
+        W.F, W.base, W.own = np.vstack([self.F, F]), self.base, g.get('own')
+        W.weight = np.concatenate([np.zeros(self.base), np.array([0 if c['w'][i] is None else c['w'][i] for i in rows], dtype=float)])
+        W.called = [None] * self.base + [called.get(c['id'][i]) for i in rows]
+        W.total, W.unplaced = {**self.total, name: int(on.sum())}, {**self.unplaced, name: Counter(int(x) for x in self.R.at[name][1][on & ~there])}
+        W.left_out = {'standIns': int(sum(v for q, v in many.items() if v > g.get('spot', 10 ** 9))), 'sameSpot': int(sum(v - 1 for v in many.values())) if g.get('one') else 0, 'waiting': int(sum(1 for i in rows if c['held'][i]))}
+        return W
 
 
 def likes(W, k):
@@ -288,10 +350,13 @@ def likes(W, k):
     T, F = W.T, W.F
     mine = np.flatnonzero(T['kind'] == k)
     n = len(mine)
-    size = np.bincount(T['d'], minlength=W.G.n)
+    n0 = W.base
+    size = np.bincount(T['d'][:n0], minlength=W.G.n)
     out = []
     for j, f in enumerate(FLAGS):
-        rate = np.bincount(T['d'], weights=F[:, j], minlength=W.G.n) / np.maximum(size, 1)
+        if f == getattr(W, 'own', None):
+            continue
+        rate = np.bincount(T['d'][:n0], weights=F[:n0, j], minlength=W.G.n) / np.maximum(size, 1)
         use = mine[size[T['d'][mine]] >= 20]
         if len(use) < 30:
             continue
@@ -317,7 +382,7 @@ def main():
     need((cache / 'footprints').is_dir(), 'the footprints of the buildings are missing: <cache>/footprints/<x>_<y>.npz (scripts/market/outline.py says how they are written)')
     from zone_pack import build
     W = World(a, cache)
-    only = [x for x in a.only.split(',') if x] or KINDS
+    only = [x for x in a.only.split(',') if x] or KINDS + list(GUESTS)
     files, report = build(W, only, sys.modules[__name__])
     if a.report:
         Path(a.report).write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')

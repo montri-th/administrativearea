@@ -100,8 +100,8 @@ def grow(xyz, link):
     return np.where(f >= TAIL * f[top], top, -1), f
 
 
-def neighbourhoods(xyz, brand, link, least):
-    """The neighbourhoods of a kind as lists of its shops (places in `xyz`), the most crowded peak first in each."""
+def neighbourhoods(xyz, brand, link, least, walk=WALK):
+    """The neighbourhoods of a kind as lists of its shops (places in `xyz`), the most crowded peak first in each; none reaches farther than `walk` from it."""
     out, todo = [], [(np.arange(len(xyz)), link)]
     while todo:
         rows, at = todo.pop()
@@ -112,7 +112,7 @@ def neighbourhoods(xyz, brand, link, least):
                     continue
                 mine = mine[np.lexsort((mine, -np.round(f[mine], 9)))]
                 far = np.linalg.norm(xyz[rows[mine]] - xyz[rows[mine[0]]], axis=1).max()
-                if far > WALK and at > 80:
+                if far > walk and at > 80:
                     todo.append((rows[np.sort(mine)], at * 0.7))
                     continue
                 out.append(rows[mine])

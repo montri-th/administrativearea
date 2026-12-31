@@ -26,7 +26,7 @@ const both = (o, what) => assert.ok(o && typeof o.th === 'string' && o.th && typ
 
 test('the files: one index, the country with its 77 provinces, and an area pack and a point pack per province, each within its limit', () => {
   assert.equal(codes.length, 77);
-  assert.deepEqual(readdirSync(join(ROOT, DIR)).sort(), ['TH.json', 'areas', 'count-rules.json', 'homes', 'index.json', 'names.json', 'points', 'zones']);
+  assert.deepEqual(readdirSync(join(ROOT, DIR)).sort(), ['TH.json', 'areas', 'clusters', 'count-rules.json', 'homes', 'index.json', 'names.json', 'points', 'zones']);
   for (const folder of ['areas', 'homes', 'points']) assert.deepEqual(readdirSync(join(ROOT, DIR, folder)).sort(), codes.map(c => `${c}.json`));
   assert.ok(size(`${DIR}/index.json`) <= 400_000, 'index.json');
   for (const c of codes) {

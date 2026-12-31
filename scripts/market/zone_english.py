@@ -6,6 +6,7 @@ import re
 
 NAMES = json.loads((Path(__file__).with_name('names-en.json')).read_text(encoding='utf-8'))['names']
 THAI = re.compile('[ก-๙]')
+ROUND = 'รอบ'                       # a medical neighbourhood is called after its largest hospital
 ROAD = re.compile(r'^(?P<road>.+?) (?:ต\.|แขวง)[^·(]+?(?: · ใกล้(?P<near>.+?))?(?: \(\d+\))?$')
 
 
@@ -15,6 +16,8 @@ def english(name, sub_en):
         return name
     if name in NAMES:
         return NAMES[name]
+    if name.startswith(ROUND) and name[len(ROUND):] in NAMES:
+        return f'Round {NAMES[name[len(ROUND):]]}'
     m = ROAD.match(name)
     if not m or m['road'] not in NAMES:
         return ''
