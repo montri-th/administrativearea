@@ -1,5 +1,7 @@
 # CityMETER Administrative Area — Verification
 
+**Release 0.18.2 (2027-01-01, cache tag `20270101-r2`):** the shopping centres and neighbourhoods of each area include the 79 places and the 46 neighbourhoods that joined their registers on 31 December 2026 (`data/context/members.json`: 527 centres by name, 5,775 other places counted by group, 1,019 neighbourhoods). Otherwise this page is as before. This demo's own tests pass.
+
 **Release 0.18.1 (2027-01-01, cache tag `20270101-r1`):** citymeter-shell 0.14.0. The line under the answer that says use is counted also names the page of terms of use of the data. Otherwise shared code only: this page looks and works as before. This demo's own tests pass.
 
 **Release 0.18.0 (2026-12-31, cache tag `20261231-r7`):** citymeter-shell 0.13.0. Neighbourhoods for six further kinds (Optical Shops, sights, places to learn, hospitals, condominiums, housing estates), what stands round each kind, what customers told those who asked, and clusters of factories and new companies. The projection of December 2030 in every neighbourhood is the middle of its range: 4,618 of 5,438 had held the low end. This demo's own tests pass.
