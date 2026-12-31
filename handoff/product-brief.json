@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "documentType": "product-brief",
   "productId": "citymeter-administrativearea",
-  "productVersion": "0.17.7",
-  "releaseTag": "20261231-r1",
+  "productVersion": "0.17.8",
+  "releaseTag": "20261231-r5",
   "updatedOn": "2026-12-31",
   "liveUrl": "https://montri-th.github.io/administrativearea/",
   "familyUrl": "https://citymeter.pages.dev/administrativearea/",
@@ -93,7 +93,7 @@
     "A17 a pan far outside Thailand eases back; the zoom floor shows the whole country"
   ],
   "localeInsight": {
-    "basis": "owner review 2026-12-02 18:43 (AGENTS.md, VERBATIM): a Locale Insight section like Commercial District, adapted to อปท./แขวง and provinces; visuals, charts, icons and colours over text; Thailand view, nationwide province indicators and the map frame: owner review 2026-12-02 21:56 (AGENTS.md, VERBATIM)",
+    "basis": "owner review 2026-12-02 18:43 (AGENTS.md): a Locale Insight section like Commercial District, adapted to อปท./แขวง and provinces; visuals, charts, icons and colours over text; Thailand view, nationwide province indicators and the map frame: owner review 2026-12-02 21:56 (AGENTS.md)",
     "country": [
       "first finding as two share bars with map actions",
       "tiles: million people, km², local governments + khwaeng, layers",

@@ -2,9 +2,7 @@
  * CityMETER · Administrative Area — Locale Insight of a unit, a province and the country, read with pictures first (0.2.0;
  * pure: HTML strings, no DOM, no map).
  *
- * Owner 2026-12-02 18:43 (VERBATIM): “ผมดูตัวอย่างใน web browsing แล้ว ไม่เอาแบบนี้ ควรให้มี section "Locale Insight" ในลักษณะเดียวกับ
- * demo web = Commercial district แต่ปรับให้เข้า อปท/แขวง และจังหวัด / เน้น visualization, charts, icon, symbol, images, colors
- * เพื่อลด text ให้กระชับเข้าใจง่าย ได้ aha moment และ user ได้ insight ที่สำคัญอย่างรวดเร็ว”.
+ * Owner 2026-12-02 18:43: replace the preview with Commercial District-style Locale Insight for provinces, local authorities and khwaeng; use charts, icons, symbols, images and colour to reduce text and convey key findings quickly.
  *
  * The parts and their looks are Commercial District's neighbourhood panel (montri-th/commercialdistrict 0.10.3): the head
  * card and its tiles, «เด่นเรื่อง», the five-step meter “ระดับเทียบ NN/100”, «ใครคือคนหลัก» with the week strips, and

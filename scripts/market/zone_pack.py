@@ -13,6 +13,7 @@ import shapely
 
 import outline as O
 import zones as Z
+from zone_english import fill
 
 FIELDS = ['id', 'province', 'district', 'subdistrict', 'name', 'nameEn', 'by', 'lon', 'lat', 'shops', 'brands', 'top', 'how', 'inCentre', 'anchors', 'beside', 'people', 'change', 'soon', 'span', 'edge', 'ring', 'hood']
 OPEN_FIELDS = ['id', 'province', 'district', 'subdistrict', 'name', 'nameEn', 'by', 'lon', 'lat', 'like', 'because', 'anchors', 'beside', 'people', 'unplaced', 'nearestM']
@@ -401,6 +402,9 @@ def build(W, only, S):
         k = S.KINDS.index(name)
         near = {x['id'].split('.')[0]: x['lift'] for x in W.index['datasets'][name].get('near', []) if isinstance(x, dict) and 'id' in x and 'lift' in x}
         J = pack(W, k, C, X, namer, near)
+        left = fill(J, {c: W.G.name_en[i] for c, i in W.G.s_index.items()})
+        if left:
+            print(name, 'no English name in names-en.json:', ' | '.join(sorted(set(left))[:12]), flush=True)
         files[f'{name}.json'] = S.dumps(J)
         report['kinds'][name] = {'placed': J['placed'], 'zones': len(J['zones']), 'inside': J['inside'], 'gather': J['gather'], 'likes': J['likes']['rows'], 'fit': J['fit'], 'openings': len(J['openings']),
                                  'how': Counter(r[12] for r in J['zones']), 'by': Counter(r[6] for r in J['zones']), 'bytes': len(files[f'{name}.json'].encode())}

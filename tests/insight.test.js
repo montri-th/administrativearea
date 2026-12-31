@@ -182,7 +182,7 @@ test('numbers in words: full figures below a million, ล้าน and ล้า
 
 test('Thailand (0.3.0): every province reachable from its type group; sums of the provinces; concentration from 50 records', () => {
   const ctx = context();
-  // owner 2026-12-02 21:56: “ตรง "..." ควรให้คลิกดูว่า 26 จังหวัดมีจังหวัดอะไรบ้าง ให้ได้ครบด้วย”
+  // owner 2026-12-02 21:56: let readers select the ellipsis to see all 26 provinces
   const mix = characterMix(ctx.index, ctx.character);
   const ids = [...mix.matchAll(/data-action="open-province" data-id="([A-Z]{3})"/g)].map(m => m[1]);
   assert.equal(ids.length, 77, 'every province is a button once');
