@@ -1,9 +1,7 @@
 /**
  * CityMETER · Administrative Area — «ใครน่าจะอยู่ตรงนี้», the profiles a unit's counts suggest (0.2.0; pure: no DOM).
  *
- * Owner 2026-12-02 18:43 (VERBATIM): “ควรให้มี section "Locale Insight" ในลักษณะเดียวกับ demo web = Commercial district
- * แต่ปรับให้เข้า อปท/แขวง และจังหวัด / เน้น visualization, charts, icon, symbol, images, colors เพื่อลด text ให้กระชับเข้าใจง่าย
- * ได้ aha moment และ user ได้ insight ที่สำคัญอย่างรวดเร็ว”.
+ * Owner 2026-12-02 18:43: adapt Commercial District Locale Insight for provinces, local authorities and khwaeng; use charts, icons, symbols, images and colour to shorten text and reveal important findings quickly.
  *
  * The profiles, their groups (คนอยู่ · ผู้มาเยือน · คนมาทำงานและเรียน), words, pictograms and weeks are Commercial
  * District's (montri-th/commercialdistrict js/personas.js PERSONAS, 0.9.0), read here on the 46 layers of a unit instead of a

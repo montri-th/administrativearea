@@ -1,0 +1,689 @@
+{
+ "schema": "citymeter-zones-index/1",
+ "notedOn": "2026-12-31",
+ "id": {
+  "th": "Z ตามด้วย geohash 8 ตัวของจุดกลางย่าน ส่วนบริเวณที่คล้ายกันแต่ยังไม่มีร้านขึ้นต้นด้วย O · สร้างใหม่ทุกรอบข้อมูล รหัสคงเดิมเมื่อจุดกลางยังอยู่ในช่องเดิม (ราว 38 × 19 ม.) · รหัสเก่าที่ย้ายแล้วยังเปิดย่านที่อยู่ตรงนั้นวันนี้ได้ เพราะรหัสบอกตำแหน่งในตัว และ moved บอกคู่เก่า→ใหม่ของรอบล่าสุด",
+  "en": "Z and the eight-letter geohash of the middle of the neighbourhood; O for a place that looks the same and has none. Built again in every data round: an id stays while the middle stays in its cell (about 38 × 19 m). An id that has moved still opens the neighbourhood that stands there today, because it says where it is, and `moved` lists the pairs of the latest round, old → new."
+ },
+ "moved": {
+  "from": null,
+  "to": "2026-12-30",
+  "pairs": {},
+  "note": {
+   "th": "รอบแรก ยังไม่มีรหัสที่ย้าย",
+   "en": "the first round: nothing has moved"
+  }
+ },
+ "nameFrom": {
+  "r": {
+   "th": "ชื่อย่านในทะเบียนย่านของ CityMETER",
+   "en": "the neighbourhood registry of CityMETER",
+   "draft": true
+  },
+  "c": {
+   "th": "ชื่อศูนย์การค้าที่ตั้งอยู่ตรงนั้น",
+   "en": "the centre that stands there",
+   "draft": true
+  },
+  "m": {
+   "th": "ชื่อตลาดที่ตั้งอยู่ตรงนั้น",
+   "en": "the market that stands there",
+   "draft": true
+  },
+  "s": {
+   "th": "ชื่อสถานีที่ใกล้ที่สุด",
+   "en": "the nearest station",
+   "draft": true
+  },
+  "w": {
+   "th": "ชื่อถนนหรือซอยที่ร้านเรียงอยู่ กับตำบลหรือแขวง",
+   "en": "the road or lane the shops stand on, with the subdistrict",
+   "draft": true
+  },
+  "a": {
+   "th": "ชื่อตำบลหรือแขวง เมื่อไม่มีชื่ออื่น",
+   "en": "the subdistrict, when there is no other name",
+   "draft": true
+  }
+ },
+ "nameState": {
+  "th": "ทุกชื่อเป็นชื่อร่าง ชื่อ r มาจากทะเบียนย่านซึ่งยังรอคนในพื้นที่ตรวจ ชื่ออื่นยืมจากสิ่งที่อยู่ตรงนั้น ใช้บอกตำแหน่งได้ ไม่ใช่ชื่อย่านที่คนในพื้นที่ยืนยัน",
+  "en": "Every name is a draft. A name from r is the registry’s, which waits for local people; the others are borrowed from what stands there: good for saying where, not a neighbourhood name local people have confirmed."
+ },
+ "outline": {
+  "th": "ผูกร้านกับอาคารก่อน แล้ววาดตามขอบอาคารบวกราว 11 ม. ช่อง ring เป็นเส้นย่อ",
+  "en": "shops are tied to their buildings first; the line follows the building edges plus about 11 m; `ring` holds it in short form",
+  "license": "ODbL 1.0",
+  "credit": "© OpenStreetMap contributors",
+  "also": "CityMETER Building V4 where the unit rules say so"
+ },
+ "points": {
+  "th": "จุดของร้านอ่านจากไฟล์ของเดโมแต่ละชุด ซึ่งมาจากรายชื่อที่แบรนด์ ผู้ค้าปลีก หรือหน่วยงานเผยแพร่ และชีตวิจัยของ CityMETER ที่เก็บแหล่งของทุกแถว · เป็นข้อเท็จจริงเรื่องที่ตั้ง ไม่ได้อ้างสิทธิ์อนุญาตให้ใช้รายชื่อทั้งชุดของแหล่งใด",
+  "en": "The points are read from the files of each demo: lists that brands, retailers or agencies publish, and the research sheets of CityMETER, which hold the source of every row. They state where a place is; no licence to reuse the whole list of any source is claimed."
+ },
+ "use": {
+  "count": {
+   "th": "มีจุดตั้งแต่ 70% ของรายการ ใช้นับและเรียงได้",
+   "en": "70% of the records or more have a point: count and rank"
+  },
+  "atLeast": {
+   "th": "มีจุด 30–69% พูดว่าอย่างน้อย ไม่ใช้จัดอันดับ",
+   "en": "30–69%: say “at least”, do not rank"
+  },
+  "whereOnly": {
+   "th": "มีจุดไม่ถึง 30% ใช้บอกได้ว่าอยู่ตรงไหน ไม่ใช้บอกว่าที่ไหนมากกว่า",
+   "en": "under 30%: says where some stand, not where there are more"
+  }
+ },
+ "kinds": {
+  "apparel": {
+   "th": "ร้านเสื้อผ้า",
+   "en": "Apparel stores",
+   "file": "apparel.json",
+   "sha256": "6eb1e9effb99770f6af89622a360f66233d159ccc399a9e326dce1da6f91f214",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-11-07",
+   "counted": 3338,
+   "placed": 1711,
+   "placedShare": 0.513,
+   "use": "atLeast",
+   "neighbourhoods": 85,
+   "alike": 45,
+   "likenessAuc": 0.89,
+   "namesFrom": {
+    "c": 84,
+    "r": 1
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "bank": {
+   "th": "ธนาคาร",
+   "en": "Banks",
+   "file": "bank.json",
+   "sha256": "89b2292ef5cb0b75a0c9bf399a288024a02fa7d10783db4db511f3b64b5f5274",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-10-22",
+   "counted": 7280,
+   "placed": 6427,
+   "placedShare": 0.883,
+   "use": "count",
+   "neighbourhoods": 653,
+   "alike": 111,
+   "likenessAuc": 0.715,
+   "namesFrom": {
+    "a": 103,
+    "c": 186,
+    "m": 87,
+    "r": 154,
+    "s": 21,
+    "w": 102
+   },
+   "pointsFrom": {
+    "th": "ทะเบียนสาขา ธนาคารแห่งประเทศไทย และตัวค้นหาสาขาของธนาคาร ผ่าน CityMETER · Bank",
+    "en": "Bank of Thailand branch register and the banks’ own finders, through CityMETER · Bank"
+   }
+  },
+  "beautyclinic": {
+   "th": "คลินิกความงาม",
+   "en": "Beauty clinics",
+   "file": "beautyclinic.json",
+   "sha256": "24bdd179a69af807368b9260b23e9d333580285cde26b2a04286894c63ce49a7",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-11-08",
+   "counted": 1283,
+   "placed": 619,
+   "placedShare": 0.482,
+   "use": "atLeast",
+   "neighbourhoods": 53,
+   "alike": 10,
+   "likenessAuc": 0.91,
+   "namesFrom": {
+    "c": 53
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "beautystores": {
+   "th": "ร้านความงาม",
+   "en": "Beauty stores",
+   "file": "beautystores.json",
+   "sha256": "59512431572f8027ed83a7c96a0fdac6c0fbccae3c856d4509171277247af260",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-11-03",
+   "counted": 4534,
+   "placed": 2234,
+   "placedShare": 0.493,
+   "use": "atLeast",
+   "neighbourhoods": 178,
+   "alike": 9,
+   "likenessAuc": 0.945,
+   "namesFrom": {
+    "a": 1,
+    "c": 173,
+    "m": 1,
+    "r": 1,
+    "w": 2
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "camera": {
+   "th": "ร้านกล้อง",
+   "en": "Camera shops",
+   "file": "camera.json",
+   "sha256": "8edd5fe10f97bc42f7ba27054fcccc38e5effbd720c130a14f28c0db6681e160",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-10-23",
+   "counted": 252,
+   "placed": 236,
+   "placedShare": 0.937,
+   "use": "count",
+   "neighbourhoods": 18,
+   "alike": 2,
+   "likenessAuc": 0.971,
+   "namesFrom": {
+    "c": 17,
+    "r": 1
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "carservice": {
+   "th": "ศูนย์บริการรถ",
+   "en": "Car services",
+   "file": "carservice.json",
+   "sha256": "3f9947a67f4a7ffb0cfb2464d819b98c40d3bb731dbab7f3f1d089932cfae8d6",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-11-08",
+   "counted": 5961,
+   "placed": 3784,
+   "placedShare": 0.635,
+   "use": "atLeast",
+   "neighbourhoods": 183,
+   "alike": 158,
+   "likenessAuc": 0.732,
+   "namesFrom": {
+    "a": 65,
+    "c": 32,
+    "m": 13,
+    "r": 13,
+    "s": 11,
+    "w": 49
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "cinematheatre": {
+   "th": "โรงหนังและโรงละคร",
+   "en": "Cinemas and theatres",
+   "file": "cinematheatre.json",
+   "sha256": "c79057cfb1c1f199b69e5412289601c7f9bd4d63f4a63f753919629bde217a39",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-11-13",
+   "counted": 389,
+   "placed": 295,
+   "placedShare": 0.758,
+   "use": "count",
+   "neighbourhoods": 1,
+   "alike": 18,
+   "likenessAuc": 0.955,
+   "namesFrom": {
+    "c": 1
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "fitness": {
+   "th": "ฟิตเนส",
+   "en": "Fitness",
+   "file": "fitness.json",
+   "sha256": "a3e664d1bf6b42e2a2264b71746dbac23b8df2752b8f8b535581f1e24cb446a2",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-10-26",
+   "counted": 358,
+   "placed": 149,
+   "placedShare": 0.416,
+   "use": "atLeast",
+   "neighbourhoods": 2,
+   "alike": 23,
+   "likenessAuc": 0.922,
+   "namesFrom": {
+    "c": 2
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "furniture": {
+   "th": "เฟอร์นิเจอร์และของแต่งบ้าน",
+   "en": "Furniture and DIY",
+   "file": "furniture.json",
+   "sha256": "28b18329b9d4f68478163030e893f85c785f251f85eadcb0ac826422f86f8107",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-12-20",
+   "counted": 4278,
+   "placed": 2063,
+   "placedShare": 0.482,
+   "use": "atLeast",
+   "neighbourhoods": 26,
+   "alike": 32,
+   "likenessAuc": 0.902,
+   "namesFrom": {
+    "c": 26
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "goldshops": {
+   "th": "ร้านทอง",
+   "en": "Gold shops",
+   "file": "goldshops.json",
+   "sha256": "be0665cb62f0497da8a66ab1721ebd75a2a1ebc15ecf93d169f0576aa9ddaad6",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-12-19",
+   "counted": 2953,
+   "placed": 1363,
+   "placedShare": 0.462,
+   "use": "atLeast",
+   "neighbourhoods": 95,
+   "alike": 44,
+   "likenessAuc": 0.808,
+   "namesFrom": {
+    "a": 1,
+    "c": 70,
+    "m": 6,
+    "r": 13,
+    "w": 5
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "grocery": {
+   "th": "ร้านสะดวกซื้อและซูเปอร์มาร์เก็ต",
+   "en": "Grocery",
+   "file": "grocery.json",
+   "sha256": "1a6bf57191630ac27f5117148a7863e1f37d2ae348f83b59e30e4ebbb62c7d17",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-10-22",
+   "counted": 28212,
+   "placed": 28144,
+   "placedShare": 0.998,
+   "use": "count",
+   "neighbourhoods": 416,
+   "alike": 1,
+   "likenessAuc": 0.594,
+   "namesFrom": {
+    "a": 117,
+    "c": 60,
+    "m": 90,
+    "r": 75,
+    "s": 35,
+    "w": 39
+   },
+   "pointsFrom": {
+    "th": "ตัวค้นหาสาขาของเครือค้าปลีก และทะเบียนวิจัย ผ่าน CityMETER · Grocery",
+    "en": "the chains’ store locators and the research register, through CityMETER · Grocery"
+   }
+  },
+  "hobbystores": {
+   "th": "ร้านหนังสือ ของเล่น และของขวัญ",
+   "en": "Hobby stores",
+   "file": "hobbystores.json",
+   "sha256": "6b3873c19cb1c5f95ee0addd122beddc7c84000729a7fd32203c586f3fc93fea",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-12-20",
+   "counted": 3302,
+   "placed": 2500,
+   "placedShare": 0.757,
+   "use": "count",
+   "neighbourhoods": 144,
+   "alike": 33,
+   "likenessAuc": 0.945,
+   "namesFrom": {
+    "a": 1,
+    "c": 135,
+    "r": 5,
+    "w": 3
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "hotel": {
+   "th": "โรงแรมและที่พัก",
+   "en": "Hotels and lodging",
+   "file": "hotel.json",
+   "sha256": "8c966a619e4343f37103be203f274c4a379cea0b91ed51179407b4f35a882011",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-11-08",
+   "counted": 30703,
+   "placed": 29525,
+   "placedShare": 0.962,
+   "use": "count",
+   "neighbourhoods": 627,
+   "alike": 126,
+   "likenessAuc": 0.651,
+   "namesFrom": {
+    "a": 216,
+    "c": 21,
+    "m": 25,
+    "r": 256,
+    "s": 13,
+    "w": 96
+   },
+   "pointsFrom": {
+    "th": "ทะเบียนที่พักของ ททท. และชุดข้อมูลโรงแรม CityMETER ผ่าน CityMETER · Hotel",
+    "en": "the Tourism Authority’s accommodation register and CityMETER’s hotel data, through CityMETER · Hotel"
+   }
+  },
+  "luxurybrands": {
+   "th": "แบรนด์หรู",
+   "en": "Luxury brands",
+   "file": "luxurybrands.json",
+   "sha256": "41af3679800d3851cde695f57ef764c3eb6265fbfbcc3b4daa43d33fef01e816",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-12-19",
+   "counted": 843,
+   "placed": 802,
+   "placedShare": 0.951,
+   "use": "count",
+   "neighbourhoods": 45,
+   "alike": 9,
+   "likenessAuc": 0.944,
+   "namesFrom": {
+    "a": 1,
+    "c": 40,
+    "r": 2,
+    "w": 2
+   },
+   "pointsFrom": {
+    "th": "ตัวค้นหาร้านของแบรนด์ ผ่าน CityMETER · Luxury Brands",
+    "en": "brand store locators, through CityMETER · Luxury Brands"
+   }
+  },
+  "marketfoodcourt": {
+   "th": "ตลาดและศูนย์อาหาร",
+   "en": "Markets and food courts",
+   "file": "marketfoodcourt.json",
+   "sha256": "ba87d60dfc72694e0cf9f093cb74c6486c0f032160108c33c296e888dcda1d9c",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-12-14",
+   "counted": 4346,
+   "placed": 4075,
+   "placedShare": 0.938,
+   "use": "count",
+   "neighbourhoods": 67,
+   "alike": 0,
+   "likenessAuc": 1.0,
+   "namesFrom": {
+    "c": 8,
+    "m": 27,
+    "r": 32
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "massagespa": {
+   "th": "นวดและสปา",
+   "en": "Massage and spa",
+   "file": "massagespa.json",
+   "sha256": "b9cbf3b3706bfaa96c5d41cfc59d0348e62be1b418e1ed3b4228670c0d7359fd",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-11-08",
+   "counted": 571,
+   "placed": 138,
+   "placedShare": 0.242,
+   "use": "whereOnly",
+   "neighbourhoods": 7,
+   "alike": 0,
+   "likenessAuc": null,
+   "namesFrom": {
+    "c": 7
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "nail": {
+   "th": "ร้านทำเล็บ",
+   "en": "Nail salons",
+   "file": "nail.json",
+   "sha256": "684bd536323dc45851aa6257e405fc680216f9b71508c84c65024a89fa1d7d23",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-11-07",
+   "counted": 227,
+   "placed": 50,
+   "placedShare": 0.22,
+   "use": "whereOnly",
+   "neighbourhoods": 3,
+   "alike": 0,
+   "likenessAuc": null,
+   "namesFrom": {
+    "c": 3
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "nonbank": {
+   "th": "นอนแบงก์",
+   "en": "Non-bank lenders",
+   "file": "nonbank.json",
+   "sha256": "f5a907cdbe98d2e27fca166abe97d4ab148cf589e2d35d881f2def73fde818fb",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-12-25",
+   "counted": 24838,
+   "placed": 2927,
+   "placedShare": 0.118,
+   "use": "whereOnly",
+   "neighbourhoods": 34,
+   "alike": 0,
+   "likenessAuc": null,
+   "namesFrom": {
+    "a": 14,
+    "c": 9,
+    "m": 6,
+    "r": 1,
+    "w": 4
+   },
+   "pointsFrom": {
+    "th": "รายชื่อสาขาบนเว็บของแบรนด์ ทะเบียนสาขานิติบุคคล กรมพัฒนาธุรกิจการค้า และทะเบียนพิโกไฟแนนซ์ สำนักงานเศรษฐกิจการคลัง ผ่าน CityMETER · Non-bank",
+    "en": "The brands’ own branch lists, the company branch register of the Department of Business Development and the pico-finance register of the Fiscal Policy Office, through CityMETER · Non-bank"
+   }
+  },
+  "office": {
+   "th": "สำนักงาน",
+   "en": "Offices",
+   "file": "office.json",
+   "sha256": "3fbeac552a1d7f9e77fc4513a8f04f33fde195d5d54c1584c47155ac1c596ec6",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-11-20",
+   "counted": 608,
+   "placed": 427,
+   "placedShare": 0.702,
+   "use": "count",
+   "neighbourhoods": 33,
+   "alike": 0,
+   "likenessAuc": 0.887,
+   "namesFrom": {
+    "a": 3,
+    "c": 12,
+    "m": 1,
+    "r": 12,
+    "s": 4,
+    "w": 1
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "pet": {
+   "th": "ร้านและคลินิกสัตว์เลี้ยง",
+   "en": "Pet shops and care",
+   "file": "pet.json",
+   "sha256": "13f6ac92dc7534844e30681f57515f6c3a7962d40829087e78df523d7a6deb7b",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-11-04",
+   "counted": 573,
+   "placed": 155,
+   "placedShare": 0.271,
+   "use": "whereOnly",
+   "neighbourhoods": 5,
+   "alike": 0,
+   "likenessAuc": null,
+   "namesFrom": {
+    "c": 5
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "pharmacy": {
+   "th": "ร้านยา",
+   "en": "Pharmacies",
+   "file": "pharmacy.json",
+   "sha256": "cc587eb7ee251942232afde91e6c0a78c1f840c5bac56b29fc27541f61de9243",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-05-28",
+   "counted": 18136,
+   "placed": 2546,
+   "placedShare": 0.14,
+   "use": "whereOnly",
+   "neighbourhoods": 49,
+   "alike": 0,
+   "likenessAuc": null,
+   "namesFrom": {
+    "a": 7,
+    "c": 18,
+    "m": 14,
+    "r": 6,
+    "w": 4
+   },
+   "pointsFrom": {
+    "th": "ทะเบียน ขย.1 สำนักงานคณะกรรมการอาหารและยา ผ่าน CityMETER · Pharmacy",
+    "en": "FDA pharmacy licence register, through CityMETER · Pharmacy"
+   }
+  },
+  "playground": {
+   "th": "สนามเด็กเล่นและที่เล่นของครอบครัว",
+   "en": "Playgrounds",
+   "file": "playground.json",
+   "sha256": "85781f6acbf8e06f908d1d0293327a163d33f7f3c0650359e33a3f95e31e0b01",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-11-04",
+   "counted": 411,
+   "placed": 252,
+   "placedShare": 0.613,
+   "use": "atLeast",
+   "neighbourhoods": 21,
+   "alike": 14,
+   "likenessAuc": 0.931,
+   "namesFrom": {
+    "c": 21
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "restaurant": {
+   "th": "ร้านอาหาร",
+   "en": "Restaurants",
+   "file": "restaurant.json",
+   "sha256": "f07b2bf4928c75aec638d38f97dfb1a2df519a50770842e98d1c36ecccf88aed",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-10-22",
+   "counted": 97413,
+   "placed": 93566,
+   "placedShare": 0.961,
+   "use": "count",
+   "neighbourhoods": 2621,
+   "alike": 1,
+   "likenessAuc": 0.784,
+   "namesFrom": {
+    "a": 1082,
+    "c": 348,
+    "m": 237,
+    "r": 155,
+    "s": 360,
+    "w": 439
+   },
+   "pointsFrom": {
+    "th": "ชั้นแผนที่ร้านอาหารและทะเบียนร้านเครือ ผ่าน CityMETER · Restaurants",
+    "en": "restaurant map layer and chain register, through CityMETER · Restaurants"
+   }
+  },
+  "salonbarber": {
+   "th": "ร้านทำผมและบาร์เบอร์",
+   "en": "Hair salons and barbers",
+   "file": "salonbarber.json",
+   "sha256": "a642636d86da8b2bd4e15b101a4bd7b94e945abc8eaca32ac9b96b1e2ac26798",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-11-07",
+   "counted": 822,
+   "placed": 315,
+   "placedShare": 0.383,
+   "use": "atLeast",
+   "neighbourhoods": 26,
+   "alike": 28,
+   "likenessAuc": 0.834,
+   "namesFrom": {
+    "c": 24,
+    "s": 2
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  },
+  "sportstores": {
+   "th": "ร้านกีฬา",
+   "en": "Sport stores",
+   "file": "sportstores.json",
+   "sha256": "94682eb466f13b9eeb1d539fa5cc932a39b12f36d2d47dc8deab58d59378b84b",
+   "builtOn": "2026-12-30",
+   "asOf": "2026-11-03",
+   "counted": 1090,
+   "placed": 510,
+   "placedShare": 0.468,
+   "use": "atLeast",
+   "neighbourhoods": 46,
+   "alike": 3,
+   "likenessAuc": 0.953,
+   "namesFrom": {
+    "c": 44,
+    "s": 1,
+    "w": 1
+   },
+   "pointsFrom": {
+    "th": "ชีตวิจัย CityMETER",
+    "en": "CityMETER research register"
+   }
+  }
+ }
+}
