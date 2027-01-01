@@ -1,9 +1,9 @@
 {
- "builtOn": "2026-12-30",
- "note": "The commit of each sibling demo this layer was built from: the released commit of its repository (the two shophouse demos read 2026-12-30, ten of them 2026-12-26, the others 2026-12-25). A new commit is a new build of this layer.",
+ "builtOn": "2027-01-01",
+ "note": "The commit of each sibling demo this layer was built from: the released commit of its repository, read 2027-01-01. A new commit is a new build of this layer.",
  "demos": {
   "condominium": {
-   "commit": "265b83e7e6ca453c9c3a7a8afcf3042304433bcf",
+   "commit": "080f6b63a8b588e38719ad2fa45e2100367a8896",
    "files": [
     "js",
     "tests/helpers.js",
@@ -17,7 +17,7 @@
    ]
   },
   "hotel": {
-   "commit": "0551e5c51dc623e3603c23b86ed0087258defef6",
+   "commit": "8e721abd4b6e3582add057dee2f9b5ba5026ce48",
    "files": [
     "js",
     "tests/helpers.js",
@@ -28,7 +28,7 @@
    ]
   },
   "housingestate": {
-   "commit": "0964d34c360f36bad6fb22259fdd45024d774320",
+   "commit": "0519a37be4bd2c59a46502d69ad8ab547db89563",
    "files": [
     "js",
     "tests/helpers.js",
@@ -44,7 +44,7 @@
    ]
   },
   "industrialestate": {
-   "commit": "0186546620416d08b897059e5608c14930a64eb5",
+   "commit": "61d595e81ab3db75bc103be3250e8a4d62b3e300",
    "inside": "factory",
    "path": "industrialestate/",
    "files": [
@@ -54,15 +54,26 @@
    ]
   },
   "landexpropriation": {
-   "commit": "2a2c00f5fa1ebe09aa0c3ce42ec23008f1ce2579",
+   "commit": "b9a069d6253b820233d90cf06bf35514101be556",
    "files": [
     "js",
     "package.json",
     "data/landexpropriation.json"
    ]
   },
+  "landsale": {
+   "commit": "fd06bcf5198a6cb8e434276384bffdccafd0cec7",
+   "files": [
+    "js",
+    "tests/helpers.js",
+    "package.json",
+    "data/listings.json",
+    "data/area-index.json",
+    "data/provinces.geojson"
+   ]
+  },
   "office": {
-   "commit": "28b00a7670b1a3f06bfeb0ec7c7b03bdde92b537",
+   "commit": "a8ba5635bf973c0ae78fe2d9f6e5a112aaaa2532",
    "files": [
     "js",
     "tests/helpers.js",
@@ -73,7 +84,7 @@
    ]
   },
   "shophouserent": {
-   "commit": "a9a5a0cda15f7b2e5cdf07f005dc1b548b979f89",
+   "commit": "b5c392b8c8aeb89d33792a1d6e43e77770d8f29e",
    "files": [
     "js",
     "tests/helpers.js",
@@ -84,7 +95,7 @@
    ]
   },
   "shophousesale": {
-   "commit": "8022a2b8277960fe4a60d2b53c6d43f6f44bbece",
+   "commit": "667f741ec37bd62df34f80e70c8a50a58f7b9f65",
    "files": [
     "js",
     "tests/helpers.js",
@@ -95,7 +106,7 @@
    ]
   },
   "shoppingcenter": {
-   "commit": "92102a636ddec19102697b6edba03640056c9725",
+   "commit": "d42670c5bf39bd076f56446bd798c512f0849949",
    "files": [
     "js",
     "package.json",
@@ -105,7 +116,7 @@
    ]
   },
   "apparel": {
-   "commit": "7da4a5015aca5013f3f6c8b321f47b8a28a0170c",
+   "commit": "d2e58876f3f031f82f7eab89a496e22f166b06ec",
    "files": [
     "js",
     "package.json",
@@ -114,7 +125,7 @@
    ]
   },
   "bank": {
-   "commit": "dcdcfde10b715970c3dd1832821da1af22132d10",
+   "commit": "2b135501406a9f7d31088a570410205f400a2e0a",
    "files": [
     "js",
     "package.json",
@@ -123,7 +134,7 @@
    ]
   },
   "beautyclinic": {
-   "commit": "d5542837254a9bb57b992bd5dbaf8df773e7bb87",
+   "commit": "0117565aae54d44c8ec0b8e6be8658d4692b7cd3",
    "files": [
     "js",
     "package.json",
@@ -132,7 +143,7 @@
    ]
   },
   "beautystores": {
-   "commit": "b3a7c731eb9b02cef296a90b685762896e4dbd11",
+   "commit": "6533961174af65bf3d76820d79aec113af2c23a9",
    "files": [
     "js",
     "package.json",
@@ -141,7 +152,7 @@
    ]
   },
   "camera": {
-   "commit": "1c9ccb178a1d14fd89cb02575d0878af93e8fb55",
+   "commit": "09ec6d08d27f896345ace1177e88bbce662fe1c5",
    "files": [
     "js",
     "package.json",
@@ -150,7 +161,7 @@
    ]
   },
   "carservice": {
-   "commit": "9149876469be2fc1379363cedeeb8508e6118a50",
+   "commit": "78851ce6963e291733ec1a3a72c7fbfe746e8043",
    "files": [
     "js",
     "package.json",
@@ -159,7 +170,7 @@
    ]
   },
   "cinematheatre": {
-   "commit": "cbcf52fcd1dfb9c08d33cf5aa213f6ad93a5d45b",
+   "commit": "c320249aa9c07eb4f81038daf9304b5584fadd55",
    "files": [
     "js",
     "package.json",
@@ -168,7 +179,7 @@
    ]
   },
   "commercialdistrict": {
-   "commit": "307c8bc893c10d66aa273c150249598c2fed5104",
+   "commit": "6fa3be16ecd786a4621005848eb37a1d8e0b45ec",
    "files": [
     "js",
     "tests/helpers.js",
@@ -180,7 +191,7 @@
    ]
   },
   "company": {
-   "commit": "7d05b8d550e8306a24a8a465b1c405a3de32d645",
+   "commit": "0cf3c58ec64bcfe591ff655c5e98543852cc13af",
    "files": [
     "js",
     "tests/helpers.js",
@@ -189,7 +200,7 @@
    ]
   },
   "factory": {
-   "commit": "0186546620416d08b897059e5608c14930a64eb5",
+   "commit": "61d595e81ab3db75bc103be3250e8a4d62b3e300",
    "files": [
     "js",
     "tests/helpers.js",
@@ -200,7 +211,7 @@
    ]
   },
   "fitness": {
-   "commit": "38a235c77e9c894c16b9ed36a6459528a188fd31",
+   "commit": "57b278af9697328e0d899e3359f9d2a71858613f",
    "files": [
     "js",
     "tests/helpers.js",
@@ -211,7 +222,7 @@
    ]
   },
   "furniture": {
-   "commit": "6eeacb4ba461c12a59d6739d9b4b4f8c152fe29d",
+   "commit": "5ca2426abaf3fcaf76be03cbe7cab1bae88f6d73",
    "files": [
     "js",
     "package.json",
@@ -220,7 +231,7 @@
    ]
   },
   "goldshops": {
-   "commit": "52ce4d6f72033894e91bfa04e00d30dee03fde3b",
+   "commit": "cf3565a26981d481c21bb4658210685e3a0d49a8",
    "files": [
     "js",
     "package.json",
@@ -229,7 +240,7 @@
    ]
   },
   "grocery": {
-   "commit": "e8476636a9c4672b30acfb28f4877e36adf33897",
+   "commit": "31202c840cd0eda4f22fc5e5ac303610efe56c80",
    "files": [
     "js",
     "tests/helpers.js",
@@ -241,7 +252,7 @@
    ]
   },
   "hobbystores": {
-   "commit": "a22f67da10582c8c4902e5c1e6749d17f92c8a01",
+   "commit": "75c0c0e62836ccd3c4cffa169b367a16d4690201",
    "files": [
     "js",
     "package.json",
@@ -250,7 +261,7 @@
    ]
   },
   "luxurybrands": {
-   "commit": "4493cb871c0dbe7e86b0c562ecc36f46e034e00b",
+   "commit": "e2d3b7578372d37ec78744b7472ed8a2d5f33310",
    "files": [
     "js",
     "package.json",
@@ -259,7 +270,7 @@
    ]
   },
   "marketfoodcourt": {
-   "commit": "a205e6aaed3fd35a385048b58884a7b836cc0849",
+   "commit": "18b754b331465d00e2caa9a0a68ac58e1f0e5d0d",
    "files": [
     "js",
     "tests/helpers.js",
@@ -269,7 +280,7 @@
    ]
   },
   "massagespa": {
-   "commit": "330ff733ab9ac32f316fa5c39b19d7a07c38cd70",
+   "commit": "f63af249b6fefc8e2024014b60604266804b3677",
    "files": [
     "js",
     "package.json",
@@ -278,7 +289,7 @@
    ]
   },
   "nail": {
-   "commit": "f104efcfeeff69900e3b7663ec0f21e4c07f19ae",
+   "commit": "28e5d4e78e3ed3ef141cc9760024ee5278be921d",
    "files": [
     "js",
     "package.json",
@@ -287,7 +298,7 @@
    ]
   },
   "nonbank": {
-   "commit": "cca4fac0f4b51d8e9c5a6acc9b967ef3e0451f6c",
+   "commit": "ec05a24cdef7b9656d6faf1c9fc1379cb4164a0d",
    "files": [
     "js",
     "package.json",
@@ -296,7 +307,7 @@
    ]
   },
   "opticalshops": {
-   "commit": "1555cf914176e6d9062b80695eee8689711f2e11",
+   "commit": "c8eb52d35633911ba2144e189de4e2225779460b",
    "files": [
     "js",
     "package.json",
@@ -305,7 +316,7 @@
    ]
   },
   "pet": {
-   "commit": "60ab86256e8ea99b3d2fe263435031cdce98ea32",
+   "commit": "e64eab243c33c2437f065446aaffca80d584fcbb",
    "files": [
     "js",
     "package.json",
@@ -314,7 +325,7 @@
    ]
   },
   "pharmacy": {
-   "commit": "970942797e92704229091ec80115fec4d007e953",
+   "commit": "13d6f59e84cbb91ae7e2a01e81adc4ab71f59a97",
    "files": [
     "js",
     "tests/helpers.js",
@@ -325,7 +336,7 @@
    ]
   },
   "playground": {
-   "commit": "9f0e37ce314eb596d31d4f47b7e3743836e8e05b",
+   "commit": "508e190838007a2ec848e7cada7ce7593c575162",
    "files": [
     "js",
     "package.json",
@@ -334,7 +345,7 @@
    ]
   },
   "restaurant": {
-   "commit": "76e0998e65cd0af01ecf6588036eef94bb7946e1",
+   "commit": "2de2da38e971a0c05439391005e6a498adb2dceb",
    "files": [
     "js",
     "tests/helpers.js",
@@ -349,7 +360,7 @@
    ]
   },
   "salonbarber": {
-   "commit": "112593136043f954369030f5200b744c89784dbd",
+   "commit": "3334aa60868879d69a77a4ab3db301ed58898d80",
    "files": [
     "js",
     "package.json",
@@ -358,7 +369,7 @@
    ]
   },
   "sportstores": {
-   "commit": "e6acc2c787a5283f84b124d279cc15958f3cf434",
+   "commit": "b042367452ba4ddad116c172a2109b90746e94ec",
    "files": [
     "js",
     "package.json",
@@ -367,7 +378,7 @@
    ]
   },
   "touristdestination": {
-   "commit": "0c68592fc0a40d6b3af5f0b5780332ed237b68fc",
+   "commit": "b4a25e878f1e2e8c26a67ae83b357e7aeb376760",
    "files": [
     "js",
     "tests/helpers.js",
@@ -378,7 +389,7 @@
    ]
   },
   "artsedutainment": {
-   "commit": "fbf0c9230c46348785d962b32e079fb7746fbad8",
+   "commit": "0d4c4e37b7546187321c45c7c850837970f8d5fb",
    "files": [
     "js",
     "tests/helpers.js",
@@ -389,7 +400,7 @@
    ]
   },
   "governmentoffice": {
-   "commit": "1ef035cb3525bbe115f88b26b4d1f8fe2d911c38",
+   "commit": "190f232cc8cf96ee4846630e76d8d373ae3ba235",
    "files": [
     "js",
     "tests/helpers.js",
@@ -402,7 +413,7 @@
    ]
   },
   "hospital": {
-   "commit": "f114f8bf3fc0bc7c3cec20f13ce4b931f732e30d",
+   "commit": "f0bace0477c222eaf33bbb6d0cf75cd2dcfce5c3",
    "files": [
     "js",
     "tests/helpers.js",
@@ -415,7 +426,7 @@
    ]
   },
   "park": {
-   "commit": "f141ac3cebfee84f2772e49a1f5dd50b9d1fb549",
+   "commit": "717daa23323465bfaf5d8d5057f724d4fe941e96",
    "files": [
     "js",
     "tests/helpers.js",
@@ -426,7 +437,7 @@
    ]
   },
   "population": {
-   "commit": "cc31b77f9dca110b0f952d84f810bceba31aa3af",
+   "commit": "c63d8d4d8153eabb59cc8ca170682b26189ca865",
    "files": [
     "js",
     "package.json",
@@ -435,7 +446,7 @@
    ]
   },
   "road": {
-   "commit": "be874cccc2a3d2f138d336170d723adabcecfbbb",
+   "commit": "bfb1c03480717b505afc335bbbd5242ed38ae0e1",
    "files": [
     "js",
     "package.json",
@@ -443,7 +454,7 @@
    ]
   },
   "school": {
-   "commit": "53940bbc1eba7c731294c3b5e83736db83582694",
+   "commit": "2a47c8ae5856b56c49ea4e8d8bf6bc8aacd82cbf",
    "files": [
     "js",
     "tests/helpers.js",
@@ -455,7 +466,7 @@
    ]
   },
   "temple": {
-   "commit": "746fa70588bca589f2f79163469a36b323befa57",
+   "commit": "aef01e21273501ed83c4ba4529d8ff7dda697d96",
    "files": [
     "js",
     "tests/helpers.js",
@@ -466,7 +477,7 @@
    ]
   },
   "transit": {
-   "commit": "262500f6fe875af81e5f9b3ad679f4e1e1f4377d",
+   "commit": "c5aa962d02908e8ce743e9b2cb7f8133ec8fce3e",
    "files": [
     "js",
     "package.json",
@@ -474,7 +485,7 @@
    ]
   },
   "university": {
-   "commit": "5db20a9d96a076bbee6e2de6f8bad190a1f4b751",
+   "commit": "afd89cf0a335b75dd71aab1a067513ed0b0828ca",
    "files": [
     "js",
     "tests/helpers.js",

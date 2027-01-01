@@ -37,15 +37,22 @@ test('zones: what a kind likes is a share against the same districts; an opening
   }
 });
 
+/** The shares a page shows (js/shell/zones.js): sure, and clearly more or clearly less than in the same districts. */
+const shown = p => p.likes.some(l => l.sure && (l.lift >= 1.2 && l.share >= 0.1 || l.lift <= 0.75 && l.expected >= 0.1));
+
 test('zones: what stands round a kind is a difference that is there, in both languages; what customers said names who asked, when and where (0.18.0)', () => {
-  let answers = 0, thai = 0;
+  let answers = 0, thai = 0, bare = 0;
   for (const [d, p] of packs) {
-    assert.ok(p.why && p.why.n <= 1800 && p.why.n === p.why.shops * 2, d); for (const r of p.why.rows) assert.ok(Math.abs(r.more) >= 0.1 && Math.abs(r.z) >= 3 && Math.sign(r.more) === Math.sign(r.z), `${d} ${r.what}`);
+    // no second reading where it finds nothing and the shares against the same districts have already said what differs
+    if (!p.why) { bare++; assert.ok(shown(p), d); assert.equal(readWhy(p, {cfg: index.datasets[d]}), null, d); } else {
+    assert.ok(p.why.rows.length || !shown(p), d);
+    assert.ok(p.why.n <= 1800 && p.why.n === p.why.shops * 2, d); for (const r of p.why.rows) assert.ok(Math.abs(r.more) >= 0.1 && Math.abs(r.z) >= 3 && Math.sign(r.more) === Math.sign(r.z), `${d} ${r.what}`);
     for (const lang of ['th', 'en']) { const w = readWhy(p, {lang, cfg: index.datasets[d]}); assert.ok(w.title && w.note && w.rows.length <= 5, d); for (const r of w.rows) assert.ok(r.text && r.mine !== r.others && r.own <= 1 && r.other <= 1, `${d} ${r.what}`); if (lang === 'en') assert.doesNotMatch(JSON.stringify(w), /[ก-๙]/, d); }
+    }
     for (const a of p.asked) { answers++; thai += !a.countryEn || a.countryEn === 'Thailand'; assert.ok(a.th && a.en && a.source && /^https?:\/\//.test(a.url) && /^(who|when|far|together)$/.test(a.slot), d); assert.doesNotMatch(a.en, /[ก-๙]/); }
     assert.equal(readAsked(p).reduce((s, g) => s + g.rows.length, 0), p.asked.length, d);
   }
-  assert.ok(answers >= 100 && thai > answers / 2, `${answers} ${thai}`);
+  assert.ok(answers >= 100 && thai > answers / 2, `${answers} ${thai}`); assert.ok(bare >= 8 && bare <= 16, `${bare} kinds whose second reading found nothing`);
 });
 
 test('clusters: subdistricts that touch, where one line is thicker than in the country; every number adds up and every place exists (0.18.0)', () => {
@@ -77,7 +84,9 @@ test('zones: the index says what a reader of the packs needs — the file and it
   }
   for (const k of ['id', 'nameState', 'outline', 'points']) both(note[k], k);
   for (const k of Object.values(note.use)) both(k, 'use');
-  assert.equal(note.outline.license, 'ODbL 1.0'); assert.match(note.outline.credit, /OpenStreetMap/); assert.equal(note.moved.to, packs.get('bank').builtOn); for (const [a, b] of Object.entries(note.moved.pairs)) { assert.match(a, ZONE_ID); assert.match(b, ZONE_ID); }
+  assert.equal(note.outline.license, 'ODbL 1.0'); assert.match(note.outline.credit, /OpenStreetMap/); assert.equal(note.moved.to, packs.get('bank').builtOn); assert.ok(note.moved.from < note.moved.to); both(note.moved.note, 'moved');
+  // an id of the release before that no neighbourhood of its kind carries now leads to one that does, or to nothing
+  for (const [d, pairs] of Object.entries(note.moved.pairs)) { const now = new Set(packs.get(d).zones.map(z => z.id)); for (const [a, b] of Object.entries(pairs)) { assert.match(a, ZONE_ID); assert.ok(!now.has(a) && (b === null || now.has(b)), `${d} ${a}`); } }
 });
 
 test('count rules: one sentence for each dataset says which rows count, with the numbers of its own file (0.17.8)', () => {

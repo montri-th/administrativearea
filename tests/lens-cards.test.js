@@ -130,6 +130,17 @@ test('the figures on the cards are the figures of the files', () => {
   assert.match(lensCardText(doc, doc.places.PTE.find(c => c[0] === 'inc-down')), /ลดลง 4\.4% จากปี 2560 และต่ำกว่ารอบก่อน \(2560: 41,484 · 2566: 45,729 · 2568: 39,646 บาทต่อเดือน\)/);
 });
 
+test('a province that lives on visitors is in the top fifth by visits a person, and its visits once fell by half or more (0.19.0)', () => {
+  const figures = readJSON('data/context/province-figures.json'), years = readJSON('data/trend/visitors-year.json').areas, {index} = load();
+  let n = 0;
+  for (const p of index.provinces) {
+    const c = doc.places[p.id].find(x => x[0] === 'visit-swing'), v = figures.provinces[p.id].visPc, y = Object.fromEntries(years[p.id].map(x => [x[0], x[1]])), low = ['2020', '2021', '2022'].sort((a, b) => y[a] - y[b])[0];
+    assert.equal(Boolean(c), v[1] >= 80 && y[low] < y['2019'] / 2, p.id);
+    if (c) { n++; assert.deepEqual([c[3], c[4], doc.labels[c[5]].en, c[6]], [v[2], y['2019'], low, y[low]], p.id); }
+  }
+  assert.ok(n >= 10 && n <= 16, `${n}`);
+});
+
 test('how close people live and what can drive to a place are the two demos’ own figures, compared with areas of the same kind', () => {
   const ground = readJSON('data/context/ground.json'), near = readJSON('data/context/nearby-proxies.json'), {index} = load(), u = index.units;
   assert.equal(ground.schema, 'citymeter-ground/1');

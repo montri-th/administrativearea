@@ -33,7 +33,10 @@ const put = (kind, list) => { out[kind] = list.filter(r => r[1] && r[3] != null 
 { const H = await load('hospital', 'tests/helpers.js'), M = await load('hospital', 'js/model.js'), L = H.load();
   put('hospital', M.filterRows(L.data.rows).filter(r => r.beds >= 30).map(r => [r.id, tidy(r.name), tidy(r.nameEn), at(r.longitude), at(r.latitude), r.beds])); }
 { const H = await load('university', 'tests/helpers.js'), M = await load('university', 'js/model.js'), L = H.load();
-  put('university', M.filterSites(L.data.sites, {}).map(s => [s.id, tidy(s.uni?.name || s.name), tidy(s.uni?.nameEn || s.nameEn), at(s.longitude ?? s.lon), at(s.latitude ?? s.lat), tidy(s.name)])); }
+  // a campus is where students come: not a service branch of a university taught at a distance, an office, a research station or a field camp
+  const AWAY = ['research_station', 'field_training_site', 'coordination_office', 'academic_unit_contact_office', 'academic_unit_published_partner_contact_site'];
+  const campus = s => !AWAY.includes(s.siteKind) && !/(สาขา|ศูนย์|หน่วย)วิทยบริการ|หน่วยประสานงาน/.test(s.name);
+  put('university', M.filterSites(L.data.sites, {}).filter(campus).map(s => [s.id, tidy(s.uni?.name || s.name), tidy(s.uni?.nameEn || s.nameEn), at(s.longitude ?? s.lon), at(s.latitude ?? s.lat), tidy(s.name)])); }
 { const M = await load('industrialestate', 'js/model.js'), d = M.decodeData(json('industrialestate', 'data/estates.json'), json('industrialestate', 'data/area-index.json'));
   put('estate', M.filterEstates(d.estates, {}).map(e => [e.id, tidy(e.name), tidy(e.nameEn), at(e.label?.[0]), at(e.label?.[1])])); }
 // Only to call a place by: a Buddhist temple of the register or a school people know, where nothing nearer has a name.

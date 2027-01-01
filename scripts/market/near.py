@@ -20,7 +20,7 @@ Z_MIN = 3.0             # the share must stand three standard errors above the e
 EARTH = 6371008.8
 clean = lambda v: re.sub(r'[\W_]+', '', str(v or '').lower())
 # registers of places that are not shops or services to walk into: they do not make the yardstick “all business places”
-NOT_BUSINESS = ('condominium', 'housingestate', 'factory', 'industrialestate', 'shophouserent', 'shophousesale', 'office', 'touristdestination')
+NOT_BUSINESS = ('condominium', 'housingestate', 'factory', 'industrialestate', 'shophouserent', 'shophousesale', 'landsale', 'office', 'touristdestination')
 # registers of destinations: one place is often in two of them (a museum is in Arts and Edutainment and in Tourist Destination, a
 # theme park in Playground too), so between these a place within TWIN_M is taken as the same place whatever its name
 SAME_PLACE = ('touristdestination', 'artsedutainment', 'park', 'temple', 'marketfoodcourt', 'playground', 'cinematheatre')

@@ -67,8 +67,9 @@ def commit_of(repo):
 
 
 def version_of(repo):
+    """The release of the commit that is named beside it, not of a working copy that is ahead of it."""
     try:
-        return json.loads((Path(repo) / 'package.json').read_text(encoding='utf-8')).get('version', '')
+        return json.loads(subprocess.check_output(['git', '-C', str(repo), 'show', 'HEAD:package.json'], text=True)).get('version', '')
     except Exception:
         return ''
 

@@ -1,6 +1,6 @@
 {
  "schema": "citymeter-count-rules/1",
- "notedOn": "2026-12-31",
+ "notedOn": "2027-01-01",
  "read": {
   "th": "checked คือแถวที่ผ่านกติกานับของชุดนั้น ใช้เป็นจำนวนที่ยืนยันได้ · onThePage คือที่หน้าเว็บแสดงรวมแถวรอตรวจ พร้อมบอกจำนวนที่ตรวจแล้วเสมอ · market คือที่ส่วนอ่านตลาดนับ รวมแถวรอตรวจ · จังหวัดที่ไม่มีแถวแปลว่ายังไม่ได้เก็บ ไม่ใช่ไม่มี",
   "en": "`checked` are the rows that pass the counting rule of the dataset: the number to rely on. `onThePage` is what the page shows with the rows that still wait, always beside the number checked; `market` is what the market section counts, waiting rows too. A province without a row has not been collected; it does not mean there is none."
@@ -10,7 +10,7 @@
    "file": "data/shops.json",
    "asOf": "2026-11-07",
    "records": 3338,
-   "onThePage": 3240,
+   "onThePage": 3306,
    "checked": 1970,
    "waiting": 1368,
    "counted": {
@@ -27,24 +27,24 @@
     "point": "placed = \"own\", \"venue\" or \"host\""
    },
    "checkedPoints": {
-    "host": 472,
+    "host": 618,
     "own": 984,
     "unverified": 18,
     "venue": 259
    },
    "market": 3338,
    "repository": "montri-th/apparel",
-   "commit": "8ba582e76712c9bc80bd1262e83558a085ce362f",
+   "commit": "d2e58876f3f031f82f7eab89a496e22f166b06ec",
    "th": "ร้านเสื้อผ้า",
    "en": "Apparel stores"
   },
   "artsedutainment": {
    "file": "data/arts-edutainment.json",
-   "asOf": "2026-11-08",
+   "asOf": "2027-01-01",
    "records": 1307,
    "onThePage": null,
-   "checked": 100,
-   "waiting": 1207,
+   "checked": 506,
+   "waiting": 801,
    "counted": {
     "th": "นับหนึ่งรายการต่อสถานที่เข้าชมอิสระที่แหล่งหลักของสถานที่นั้นระบุ ในขอบเขตที่ทะเบียนวิจัยรับไว้ (รายการที่ทะเบียนจัดว่านับได้) ไม่นับคู่ที่อาจซ้ำหรือที่อยู่ขัดกัน บันทึกย้อนหลัง โครงการ ส่วนประกอบของสถานที่อื่น จุดบริการของเครือข่าย รายการที่มีแต่ในสารบบ และไม่เผยแพร่รายการจากแหล่งที่มีเงื่อนไขสิทธิ์",
     "en": "One count per independently visitable place that its own primary source lists, within the scope the research master has accepted (the rows the master marks as countable). Possible duplicates and address conflicts, historical records, projects, components of another place, network service points and directory-only listings are not counted, and rows from a source with rights conditions are not published at all."
@@ -56,9 +56,9 @@
    "field": {
     "checked": "meta.countRule"
    },
-   "market": 1208,
+   "market": 1156,
    "repository": "montri-th/artsedutainment",
-   "commit": "f0c67891a4e2eb02c98972cda35c0f3fb52f419a",
+   "commit": "0d4c4e37b7546187321c45c7c850837970f8d5fb",
    "th": "ศิลปะและแหล่งเรียนรู้",
    "en": "Arts and edutainment"
   },
@@ -89,7 +89,7 @@
    },
    "market": 7280,
    "repository": "montri-th/bank",
-   "commit": "23ffc501179949791597680a82000e74d3f71f26",
+   "commit": "2b135501406a9f7d31088a570410205f400a2e0a",
    "th": "ธนาคาร",
    "en": "Banks"
   },
@@ -97,7 +97,7 @@
    "file": "data/shops.json",
    "asOf": "2026-11-08",
    "records": 1323,
-   "onThePage": 1277,
+   "onThePage": 1280,
    "checked": 1019,
    "waiting": 304,
    "counted": {
@@ -114,14 +114,14 @@
     "point": "placed = \"own\", \"venue\" or \"host\""
    },
    "checkedPoints": {
-    "host": 2,
-    "own": 101,
+    "host": 107,
+    "own": 103,
     "unverified": 13,
     "venue": 516
    },
    "market": 1283,
    "repository": "montri-th/beautyclinic",
-   "commit": "66cc07889464effcd14ebbe00d0a8818faae4d97",
+   "commit": "0117565aae54d44c8ec0b8e6be8658d4692b7cd3",
    "th": "คลินิกความงาม",
    "en": "Beauty clinics"
   },
@@ -129,7 +129,7 @@
    "file": "data/shops.json",
    "asOf": "2026-11-03",
    "records": 4876,
-   "onThePage": 4187,
+   "onThePage": 4486,
    "checked": 3240,
    "waiting": 1636,
    "counted": {
@@ -146,13 +146,14 @@
     "point": "placed = \"own\", \"venue\" or \"host\""
    },
    "checkedPoints": {
+    "host": 370,
     "own": 1291,
-    "unverified": 27,
+    "unverified": 29,
     "venue": 947
    },
-   "market": 4534,
+   "market": 4529,
    "repository": "montri-th/beautystores",
-   "commit": "6ebe968b1fe9f7bad02a34e945fd1e5445a6c847",
+   "commit": "6533961174af65bf3d76820d79aec113af2c23a9",
    "th": "ร้านความงาม",
    "en": "Beauty stores"
   },
@@ -160,7 +161,7 @@
    "file": "data/shops.json",
    "asOf": "2026-11-08",
    "records": 5961,
-   "onThePage": 5917,
+   "onThePage": 5921,
    "checked": 5697,
    "waiting": 264,
    "counted": {
@@ -177,14 +178,14 @@
     "point": "placed = \"own\", \"venue\" or \"host\""
    },
    "checkedPoints": {
-    "host": 271,
-    "own": 3479,
+    "host": 282,
+    "own": 3495,
     "unverified": 12,
     "venue": 45
    },
    "market": 5961,
    "repository": "montri-th/carservice",
-   "commit": "a12be694b575f7cc0c8f9673b98151e93bafcf47",
+   "commit": "78851ce6963e291733ec1a3a72c7fbfe746e8043",
    "th": "ศูนย์บริการรถ",
    "en": "Car services"
   },
@@ -209,13 +210,14 @@
     "point": "placed = \"own\", \"venue\" or \"host\""
    },
    "checkedPoints": {
+    "host": 8,
     "own": 91,
-    "unverified": 6,
+    "unverified": 7,
     "venue": 204
    },
    "market": 389,
    "repository": "montri-th/cinematheatre",
-   "commit": "2d9eb49d8af4bec26c1237f580dda1dc560c68c2",
+   "commit": "c320249aa9c07eb4f81038daf9304b5584fadd55",
    "th": "โรงหนังและโรงละคร",
    "en": "Cinemas and theatres"
   },
@@ -223,9 +225,9 @@
    "file": "data/shops.json",
    "asOf": "2026-12-20",
    "records": 4301,
-   "onThePage": 4278,
-   "checked": 2353,
-   "waiting": 1948,
+   "onThePage": 4272,
+   "checked": 2352,
+   "waiting": 1949,
    "counted": {
     "th": "นับหนึ่งรายการต่อสาขาร้านเฟอร์นิเจอร์ ของแต่งบ้าน วัสดุปรับปรุงบ้าน และเครื่องครัว ตามรายชื่อที่แบรนด์หรือผู้ค้าปลีกเผยแพร่ ที่ระบุจังหวัดได้ ไม่รวมรายการที่ทะเบียนวิจัยพักไว้ เคาน์เตอร์ของแบรนด์ในร้านอื่น และสาขาที่แหล่งเพิ่งประกาศเปิด",
     "en": "One count per store of a furniture, home-decoration, home-improvement or kitchenware brand, as the brand or a retailer publishes it, with a province; listings the research register holds, a brand's counters inside another store and stores a source only announces are not counted."
@@ -240,13 +242,14 @@
     "point": "placed = \"own\", \"venue\" or \"host\""
    },
    "checkedPoints": {
-    "own": 1997,
+    "host": 2,
+    "own": 2008,
     "unverified": 195,
-    "venue": 66
+    "venue": 64
    },
-   "market": 4278,
+   "market": 4272,
    "repository": "montri-th/furniture",
-   "commit": "283c48c167e23eea4dfa21f26b8951a29246a086",
+   "commit": "5ca2426abaf3fcaf76be03cbe7cab1bae88f6d73",
    "th": "เฟอร์นิเจอร์และของแต่งบ้าน",
    "en": "Furniture and DIY"
   },
@@ -271,13 +274,13 @@
     "point": "placed = \"own\", \"venue\" or \"host\""
    },
    "checkedPoints": {
-    "host": 147,
-    "own": 1191,
+    "host": 157,
+    "own": 1195,
     "venue": 25
    },
    "market": 2953,
    "repository": "montri-th/goldshops",
-   "commit": "81dbaf2c6da58718b762da92335667e7294afac6",
+   "commit": "cf3565a26981d481c21bb4658210685e3a0d49a8",
    "th": "ร้านทอง",
    "en": "Gold shops"
   },
@@ -285,9 +288,9 @@
    "file": "data/shops.json",
    "asOf": "2026-12-20",
    "records": 3329,
-   "onThePage": 3286,
-   "checked": 2841,
-   "waiting": 488,
+   "onThePage": 3289,
+   "checked": 2840,
+   "waiting": 489,
    "counted": {
     "th": "นับหนึ่งรายการต่อร้านงานอดิเรกที่แหล่งของแบรนด์ยังระบุ ทั้งร้านหนังสือ เครื่องเขียน ของเล่น ของสะสม ของขวัญ และร้านวาไรตี้ ที่ระบุจังหวัดได้ ร้านที่ติดหลายป้ายนับครั้งเดียว",
     "en": "One count per hobby store a brand's own source still lists — books, stationery, toys, collectibles, gifts and variety stores — with a province; a store under several brands is counted once."
@@ -302,14 +305,14 @@
     "point": "placed = \"own\", \"venue\" or \"host\""
    },
    "checkedPoints": {
-    "host": 334,
-    "own": 2147,
+    "host": 366,
+    "own": 2150,
     "unverified": 4,
     "venue": 19
    },
-   "market": 3302,
+   "market": 3296,
    "repository": "montri-th/hobbystores",
-   "commit": "608898f2e1b3f93790b42fbcaae2bac3adf647c3",
+   "commit": "75c0c0e62836ccd3c4cffa169b367a16d4690201",
    "th": "ร้านหนังสือ ของเล่น และของขวัญ",
    "en": "Hobby stores"
   },
@@ -333,20 +336,20 @@
    },
    "market": 843,
    "repository": "montri-th/luxurybrands",
-   "commit": "8bfd4ae3ed4fd1c346b60206c903496ffaa46228",
+   "commit": "e2d3b7578372d37ec78744b7472ed8a2d5f33310",
    "th": "แบรนด์หรู",
    "en": "Luxury brands"
   },
   "massagespa": {
    "file": "data/shops.json",
-   "asOf": "2026-11-08",
-   "records": 571,
-   "onThePage": 552,
-   "checked": 385,
-   "waiting": 186,
+   "asOf": "2026-12-31",
+   "records": 1703,
+   "onThePage": 1688,
+   "checked": 1055,
+   "waiting": 648,
    "counted": {
-    "th": "นับหนึ่งรายการต่อจุดบริการนวด สปา หรือออนเซ็นตามรายชื่อของแหล่งหลัก รวมสปาในโรงแรมและรีสอร์ต ที่ระบุจังหวัดได้ ไม่รวมรายการที่ทะเบียนวิจัยพักไว้หรือตัดออก",
-    "en": "One count per massage, spa or onsen location a primary source lists, hotel and resort spas included, with a province; listings the research register holds or removed are not counted."
+    "th": "นับหนึ่งรายการต่อจุดบริการนวด สปา หรือออนเซ็นตามรายชื่อของแหล่งหลัก รวมสปาในโรงแรมและรีสอร์ต ที่ระบุจังหวัดได้ ไม่รวมรายการที่ทะเบียนวิจัยพักไว้หรือตัดออก · ร้านที่มีแต่แผนที่เปิด OpenStreetMap ระบุ นับเมื่อมีคนแก้ข้อมูลร้านนั้นตั้งแต่ปี 2566 และยังไม่ยืนยันว่าเปิดอยู่",
+    "en": "One count per massage, spa or onsen location a primary source lists, hotel and resort spas included, with a province; listings the research register holds or removed are not counted. A place only OpenStreetMap names is counted when somebody edited it there since 2023; that it is open is not confirmed."
    },
    "page": {
     "th": "หน้าเว็บนับทุกรายการที่ไม่ใช่ส่วนหนึ่งของรายการอื่น พร้อมบอกว่าตรวจแล้วกี่รายการ",
@@ -358,26 +361,26 @@
     "point": "placed = \"own\", \"venue\" or \"host\""
    },
    "checkedPoints": {
-    "host": 36,
-    "own": 56,
-    "venue": 46
+    "host": 79,
+    "own": 687,
+    "venue": 43
    },
-   "market": 571,
+   "market": 1702,
    "repository": "montri-th/massagespa",
-   "commit": "304d64cffbf3ec1f0cbd9cbbe76721f144e68b7d",
+   "commit": "f63af249b6fefc8e2024014b60604266804b3677",
    "th": "นวดและสปา",
    "en": "Massage and spa"
   },
   "nail": {
    "file": "data/shops.json",
-   "asOf": "2026-11-07",
-   "records": 228,
-   "onThePage": 201,
-   "checked": 100,
-   "waiting": 128,
+   "asOf": "2026-12-31",
+   "records": 315,
+   "onThePage": 300,
+   "checked": 176,
+   "waiting": 139,
    "counted": {
-    "th": "นับหนึ่งรายการต่อร้านทำเล็บที่แหล่งยังระบุ ที่ระบุจังหวัดได้ ร้านที่ติดหลายป้ายนับครั้งเดียว ไม่รวมรายการที่ทะเบียนวิจัยพักไว้และรายการในอดีต",
-    "en": "One count per nail salon a source still lists, with a province; a salon under several brands is counted once, and held or historical listings are not counted."
+    "th": "นับหนึ่งรายการต่อร้านทำเล็บที่แหล่งยังระบุ ที่ระบุจังหวัดได้ ร้านที่ติดหลายป้ายนับครั้งเดียว ไม่รวมรายการที่ทะเบียนวิจัยพักไว้และรายการในอดีต · ร้านที่มีแต่แผนที่เปิด OpenStreetMap ระบุ นับเมื่อมีคนแก้ข้อมูลร้านนั้นตั้งแต่ปี 2566 และยังไม่ยืนยันว่าเปิดอยู่",
+    "en": "One count per nail salon a source still lists, with a province; a salon under several brands is counted once, and held or historical listings are not counted. A place only OpenStreetMap names is counted when somebody edited it there since 2023; that it is open is not confirmed."
    },
    "page": {
     "th": "หน้าเว็บนับทุกรายการที่ไม่ใช่ส่วนหนึ่งของรายการอื่น พร้อมบอกว่าตรวจแล้วกี่รายการ",
@@ -389,13 +392,13 @@
     "point": "placed = \"own\", \"venue\" or \"host\""
    },
    "checkedPoints": {
-    "host": 6,
-    "own": 1,
+    "host": 15,
+    "own": 68,
     "venue": 43
    },
-   "market": 227,
+   "market": 314,
    "repository": "montri-th/nail",
-   "commit": "93841d13087faa93ccae66cb679c3bce23d999ae",
+   "commit": "28e5d4e78e3ed3ef141cc9760024ee5278be921d",
    "th": "ร้านทำเล็บ",
    "en": "Nail salons"
   },
@@ -426,7 +429,7 @@
    },
    "market": 24838,
    "repository": "montri-th/nonbank",
-   "commit": "ea0a868726db5889adbb975130410d4e3f7b7009",
+   "commit": "ec05a24cdef7b9656d6faf1c9fc1379cb4164a0d",
    "th": "นอนแบงก์",
    "en": "Non-bank lenders"
   },
@@ -450,7 +453,7 @@
    },
    "market": 608,
    "repository": "montri-th/office",
-   "commit": "c6ce5364c327fcfa26ada03ac1e417bfecd84276",
+   "commit": "a8ba5635bf973c0ae78fe2d9f6e5a112aaaa2532",
    "th": "สำนักงาน",
    "en": "Offices"
   },
@@ -474,20 +477,20 @@
    },
    "market": null,
    "repository": "montri-th/park",
-   "commit": "dda3665e68c7e9f12c78828dba3cf1cdd8925439",
+   "commit": "717daa23323465bfaf5d8d5057f724d4fe941e96",
    "th": "สวนสาธารณะ",
    "en": "Parks"
   },
   "pet": {
    "file": "data/shops.json",
-   "asOf": "2026-11-04",
-   "records": 573,
-   "onThePage": 530,
-   "checked": 360,
-   "waiting": 213,
+   "asOf": "2026-12-31",
+   "records": 883,
+   "onThePage": 824,
+   "checked": 492,
+   "waiting": 391,
    "counted": {
-    "th": "นับหนึ่งรายการต่อร้านหรือสถานบริการสัตว์เลี้ยงที่แหล่งยังระบุ ทั้งร้านสินค้า โรงพยาบาลและคลินิกสัตว์ อาบน้ำตัดขน และฝากเลี้ยง ที่ระบุจังหวัดได้ ร้านที่ติดหลายป้ายนับครั้งเดียว",
-    "en": "One count per pet store or service a source still lists — retail, animal hospitals and clinics, grooming and boarding — with a province; a place under several brands is counted once."
+    "th": "นับหนึ่งรายการต่อร้านหรือสถานบริการสัตว์เลี้ยงที่แหล่งยังระบุ ทั้งร้านสินค้า โรงพยาบาลและคลินิกสัตว์ อาบน้ำตัดขน และฝากเลี้ยง ที่ระบุจังหวัดได้ ร้านที่ติดหลายป้ายนับครั้งเดียว · ร้านที่มีแต่แผนที่เปิด OpenStreetMap ระบุ นับเมื่อมีคนแก้ข้อมูลร้านนั้นตั้งแต่ปี 2566 และยังไม่ยืนยันว่าเปิดอยู่",
+    "en": "One count per pet store or service a source still lists — retail, animal hospitals and clinics, grooming and boarding — with a province; a place under several brands is counted once. A place only OpenStreetMap names is counted when somebody edited it there since 2023; that it is open is not confirmed."
    },
    "page": {
     "th": "หน้าเว็บนับทุกรายการที่ไม่ใช่ส่วนหนึ่งของรายการอื่น พร้อมบอกว่าตรวจแล้วกี่รายการ",
@@ -499,14 +502,14 @@
     "point": "placed = \"own\", \"venue\" or \"host\""
    },
    "checkedPoints": {
-    "host": 32,
-    "own": 61,
+    "host": 45,
+    "own": 179,
     "unverified": 3,
     "venue": 62
    },
-   "market": 573,
+   "market": 883,
    "repository": "montri-th/pet",
-   "commit": "3bd0c00b2f4e93d959fe364cafb753f5ac1ef84d",
+   "commit": "e64eab243c33c2437f065446aaffca80d584fcbb",
    "th": "ร้านและคลินิกสัตว์เลี้ยง",
    "en": "Pet shops and care"
   },
@@ -514,7 +517,7 @@
    "file": "data/shops.json",
    "asOf": "2026-11-04",
    "records": 574,
-   "onThePage": 404,
+   "onThePage": 407,
    "checked": 306,
    "waiting": 268,
    "counted": {
@@ -531,12 +534,13 @@
     "point": "placed = \"own\", \"venue\" or \"host\""
    },
    "checkedPoints": {
-    "own": 39,
+    "host": 14,
+    "own": 40,
     "venue": 213
    },
    "market": 411,
    "repository": "montri-th/playground",
-   "commit": "4652e74c5c8b56efe917d974579ed96b760f1513",
+   "commit": "508e190838007a2ec848e7cada7ce7593c575162",
    "th": "สนามเด็กเล่นและที่เล่นของครอบครัว",
    "en": "Playgrounds"
   },
@@ -564,7 +568,7 @@
    },
    "market": 97413,
    "repository": "montri-th/restaurant",
-   "commit": "4a8cbd6ae51d8d9132156ce533d8793f5492abab",
+   "commit": "2de2da38e971a0c05439391005e6a498adb2dceb",
    "th": "ร้านอาหาร",
    "en": "Restaurants"
   },
@@ -572,7 +576,7 @@
    "file": "data/shops.json",
    "asOf": "2026-11-07",
    "records": 822,
-   "onThePage": 789,
+   "onThePage": 792,
    "checked": 667,
    "waiting": 155,
    "counted": {
@@ -589,13 +593,14 @@
     "point": "placed = \"own\", \"venue\" or \"host\""
    },
    "checkedPoints": {
-    "own": 167,
+    "host": 32,
+    "own": 168,
     "unverified": 3,
     "venue": 148
    },
    "market": 822,
    "repository": "montri-th/salonbarber",
-   "commit": "d20cf8ef5b08d6fdacfc566c3dda1eb67194ab75",
+   "commit": "3334aa60868879d69a77a4ab3db301ed58898d80",
    "th": "ร้านทำผมและบาร์เบอร์",
    "en": "Hair salons and barbers"
   },
@@ -603,7 +608,7 @@
    "file": "data/shops.json",
    "asOf": "2026-11-03",
    "records": 1099,
-   "onThePage": 1079,
+   "onThePage": 1086,
    "checked": 719,
    "waiting": 380,
    "counted": {
@@ -620,12 +625,13 @@
     "point": "placed = \"own\", \"venue\" or \"host\""
    },
    "checkedPoints": {
-    "own": 255,
+    "host": 120,
+    "own": 277,
     "venue": 259
    },
    "market": 1090,
    "repository": "montri-th/sportstores",
-   "commit": "401a5ac5bbda664be75d7400c041afae0990b550",
+   "commit": "b042367452ba4ddad116c172a2109b90746e94ec",
    "th": "ร้านกีฬา",
    "en": "Sport stores"
   }

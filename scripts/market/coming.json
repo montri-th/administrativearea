@@ -1,0 +1,6666 @@
+{
+ "about": "What is coming, what opened in 2026 and what has closed, as the owners, the agencies and the press say it: the public rows behind data/market/coming.json (scripts/build-coming.py adds the railway stations being built from CityMETER Transit and the area of every point). A row is a place with the day it is said to open or to close, who says so and where that was read; no row without a year and a source. lines: when the railways being built are expected to open.",
+ "readOn": "2027-01-01",
+ "lines": {
+  "MRT_ORANGE_WEST": {
+   "open": "2030-07",
+   "state": "building",
+   "on": "2026-11-30",
+   "by": "government",
+   "src": [
+    [
+     "สำนักข่าวอิศรา รายงานข้อมูล รฟม.",
+     "Isra News Agency, on MRTA figures",
+     "https://www.isranews.org/article/isranews/151144-transport-20.html",
+     "2026-12-31"
+    ]
+   ]
+  },
+  "MRT_ORANGE_EAST": {
+   "open": "2028-01",
+   "state": "building",
+   "on": "2026-11-30",
+   "by": "government",
+   "src": [
+    [
+     "สำนักข่าวอิศรา รายงานข้อมูล รฟม.",
+     "Isra News Agency, on MRTA figures",
+     "https://www.isranews.org/article/isranews/151144-transport-20.html",
+     "2026-12-31"
+    ]
+   ]
+  },
+  "MRT_PURPLE_SOUTH": {
+   "open": "2030-11",
+   "state": "building",
+   "on": "2026-11-30",
+   "by": "government",
+   "src": [
+    [
+     "สำนักข่าวอิศรา รายงานข้อมูล รฟม.",
+     "Isra News Agency, on MRTA figures",
+     "https://www.isranews.org/article/isranews/151144-transport-20.html",
+     "2026-12-31"
+    ]
+   ]
+  },
+  "THAI_CHINA_HSR_PHASE1": {
+   "open": "2030",
+   "state": "building",
+   "on": "2026-12-11",
+   "by": "government",
+   "src": [
+    [
+     "กรมการขนส่งทางราง",
+     "Department of Rail Transport",
+     "https://www.drt.go.th/public-relations/%E0%B9%84%E0%B8%97%E0%B8%A2-%E0%B8%A5%E0%B8%B2%E0%B8%A7-%E0%B8%88%E0%B8%B5%E0%B8%99-%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%9B%E0%B8%A3",
+     "2026-12-11"
+    ]
+   ],
+   "note": {
+    "th": "สำนักงานบริหารหนี้สาธารณะคาด 2574 (2 ก.ค. 2569)",
+    "en": "the Public Debt Management Office expects 2031 (2 Jul 2026)"
+   }
+  },
+  "SRT_DENCHAI_CHIANGRAI_CHIANGKHONG": {
+   "open": "2028",
+   "state": "building",
+   "on": "2026-10-31",
+   "by": "government",
+   "src": [
+    [
+     "กรมการขนส่งทางราง",
+     "Department of Rail Transport",
+     "https://www.drt.go.th/public-relations/%E0%B8%82%E0%B8%A3-%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A3%E0%B9%88%E0%B8%A7%E0%B8%A1%E0%B8%A5%E0%B8%87%E0%B8%9E%E0%B8%B7%E0%B9%89%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%95%E0%B8%A3%E0%B8%A7",
+     "2026-11-11"
+    ]
+   ]
+  },
+  "SRT_BANPHAI_NAKHONPHANOM": {
+   "open": "2030",
+   "state": "building",
+   "on": "2026-12-06",
+   "by": "government",
+   "src": [
+    [
+     "เสียงมวลชน",
+     "Siang Muanchon",
+     "https://www.seingmualchon.com/199481/",
+     "2026-12-02"
+    ]
+   ]
+  },
+  "SRT_MAPKABAO_CHIRA": {
+   "open": "2027",
+   "state": "building",
+   "on": "2026-11-18",
+   "by": "government",
+   "src": [
+    [
+     "กรมการขนส่งทางราง",
+     "Department of Rail Transport",
+     "https://www.drt.go.th/public-relations/%E0%B8%81%E0%B8%A3%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%82%E0%B8%99%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%A5%E0%B8%87%E0%B8%9E%E0%B8%B7-13",
+     "2026-11-18"
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "Fa1701909",
+   "kind": "centre",
+   "what": "redo",
+   "th": "อยุธยาซิตี้พาร์ค",
+   "en": "Ayutthaya City Park",
+   "p": "AYA",
+   "d": "1401",
+   "state": "announced",
+   "on": "2026-11-24",
+   "open": "2029",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "ซีพี แอ็กซ์ตร้า",
+     "CP Axtra",
+     "https://www.cpaxtra.com/th/newsroom/news/846/%E0%B8%8B%E0%B8%B5%E0%B8%9E%E0%B8%B5-%E0%B9%81%E0%B8%AD%E0%B9%87%E0%B8%81%E0%B8%8B%E0%B9%8C%E0%B8%95%E0%B8%A3%E0%B9%89%E0%B8%B2-%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B8%A3%E0%B8%B8%E0%B8%81%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B9%81%E0%B8%81%E0%B8%A3%E0%B9%88%E0%B8%87%E0%B8%9E%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B8%9B%E0%B8%A5%E0%B8%B5%E0%B8%81-%E0%B8%9C%E0%B8%99%E0%B8%B6%E0%B8%81-%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B8%8B%E0%B8%B4%E0%B8%95%E0%B8%B5%E0%B9%89%E0%B8%9E%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%84-%E0%B8%9E%E0%B8%A5%E0%B8%B4%E0%B8%81%E0%B9%82%E0%B8%89%E0%B8%A1%E0%B8%A8%E0%B8%B9%E0%B8%99%E0%B8%A2%E0%B9%8C%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B9%89%E0%B8%B2-%E0%B8%AA%E0%B8%B9%E0%B9%88%E0%B9%81%E0%B8%A5%E0%B8%99%E0%B8%94%E0%B9%8C%E0%B8%A1%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%81%E0%B9%84%E0%B8%A5%E0%B8%9F%E0%B9%8C%E0%B8%AA%E0%B9%84%E0%B8%95%E0%B8%A5%E0%B9%8C%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88",
+     "2026-11-24"
+    ],
+    [
+     "สำนักงานประชาสัมพันธ์จังหวัดพระนครศรีอยุธยา",
+     "Ayutthaya public relations office",
+     "https://ayutthaya.prd.go.th/th/content/category/detail/id/9/iid/562955",
+     "2026-11-23"
+    ]
+   ],
+   "lon": 100.609874,
+   "lat": 14.336363,
+   "at": "site",
+   "size": 147.0,
+   "unit": "land_rai"
+  },
+  {
+   "id": "F23d518de",
+   "kind": "road",
+   "sub": "motorway",
+   "what": "new",
+   "th": "มอเตอร์เวย์ M6 บางปะอิน–นครราชสีมา",
+   "en": "Motorway M6 Bang Pa-in–Nakhon Ratchasima",
+   "p": "AYA",
+   "d": "",
+   "state": "opened_partly",
+   "on": "2026-12-25",
+   "open": "2027-Q2",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.motorway.go.th/%E0%B8%81%E0%B8%A3%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%A7%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B8%9F%E0%B8%A3%E0%B8%B5%E0%B8%A1/",
+     "2026-12-28"
+    ],
+    [
+     "กรมทางหลวง ผ่านเว็บไซต์รัฐบาลไทย",
+     "Department of Highways, via the Thai government’s website",
+     "https://www.thaigov.go.th/th/news/171861",
+     "2026-12-01"
+    ]
+   ],
+   "also": [
+    [
+     "SRI",
+     ""
+    ],
+    [
+     "NMA",
+     ""
+    ]
+   ],
+   "line": [
+    "{nmuAux{dR{LqWuRkVgz@mo@yqBsvB_pAoiAo_QeePyOiRmiB{kCcf@ad@_kEstEixH}rJ}kGaaHeLaWaFuYo@soBs|@_xE}Ai{DqDu]kLeZewDahG{o@ekBcOgWkfAiaA}R{LyXmHgtAqN}WuFeuJskDqd@cRqtAgr@oRePcMyR_HyTmAgM}@e`@hAci@tD{Sld@qzAdj@yvC`B{e@_EquBfTybBk]qaKrAadA_BmrBkE}k@_VqiA_L_rC_GmSyV_[eG_Pc[srCqqAskJ}HoPqy@egAsaCmgAah@yIqQaIwf@ei@{cEolDul@mb@s^iL{mHksAgKyFuGeH_Xgk@wI}Iew@gLqVsHiZw@qJiBupBucAcP{M}GsI_HmLqGcQ}j@uhBgs@miAe|BuzBgKiPwy@cdDgqB_aJc`DgoL{zJu_a@k@}PnAeN|vBsxLTm\\aUyiC",
+    "}mfxAwiphRcDfa@ye@zeCgl@huBRvpAnHhZ|HlNdYdWjfBh{@t`KhqD`UbGf}AnP~UdG`VlN`fA|`AtOzW~o@lkB~tD|dGhMtYxEva@~Bv|Dj|@xxELhlBpFd[dLxVndGjxGf_ItzJ|tFf}F`wBd{ClkSljRhzBx~Bfo@ne@xPrQ",
+    "_bnuAq~heRmM|B{a@uCaI`A{nAzh@g`B~~@",
+    "ieuuAq{eeRjsAcv@bpAaj@~K_Ble@nCp[yL",
+    "atfxAwjthRZvX",
+    "}fmzAimymRdUriC_@x^{uB|vLOfb@|wJjv`@pbD`vLbqBl`Jdx@x`D~KpRz{Bz{Bhs@jiArs@|zBlMfSrR`QxpBvcAle@bDjVpHrv@nKxJdJtYlm@rUxO|jHdrAtb@pNhX|PprExxDdj@`l@`RxHlf@hIb{BtbAtP|Nvp@~~@jJfXpnAzaJj[tsCvFpNzWv\\jFbSpJtkCdUhhAdG~p@bBhqBuAvfAjYfxH"
+   ],
+   "size": 196.0,
+   "unit": "km"
+  },
+  {
+   "id": "F5b1435f4",
+   "kind": "road",
+   "sub": "junction",
+   "what": "new",
+   "th": "ทางขึ้นลง M6 ด่านวังน้อย",
+   "en": "M6 Wang Noi interchange",
+   "p": "AYA",
+   "d": "",
+   "state": "opened",
+   "on": "2026-12-04",
+   "open": "2026-Q4",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.motorway.go.th/11640-2/",
+     "2026-12-02"
+    ],
+    [
+     "กรมทางหลวง ผ่านเว็บไซต์รัฐบาลไทย",
+     "Department of Highways, via the Thai government’s website",
+     "https://www.thaigov.go.th/th/news/171861",
+     "2026-12-01"
+    ]
+   ],
+   "line": [
+    "wrcvA{kqeRuHgDaQ[aDoA",
+    "y_evAwxreRbFnDpE`@bDqAfDqE"
+   ]
+  },
+  {
+   "id": "F62256602",
+   "kind": "road",
+   "sub": "road",
+   "what": "more",
+   "th": "ขยายถนน อย.3046 ทางหลวง 309–บ้านตลิ่งชัน",
+   "en": "Road AY 3046 widened, Highway 309–Ban Taling Chan",
+   "p": "AYA",
+   "d": "1411",
+   "state": "building",
+   "on": "2026-05-22",
+   "open": "2027",
+   "by": "government",
+   "grade": "C",
+   "src": [
+    [
+     "ไทยรัฐ",
+     "Thairath",
+     "https://www.thairath.co.th/news/governmentpolicy/2934649",
+     "2026-05-22"
+    ],
+    [
+     "FM91",
+     "FM91",
+     "https://www.fm91bkk.com/newsarticle/72373",
+     "2026-05-22"
+    ]
+   ],
+   "also": [
+    [
+     "AYA",
+     "1406"
+    ]
+   ],
+   "size": 7.2,
+   "unit": "km"
+  },
+  {
+   "id": "F64a7ea81",
+   "kind": "venue",
+   "what": "redo",
+   "th": "พิพิธภัณฑสถานแห่งชาติ เจ้าสามพระยา",
+   "en": "Chao Sam Phraya National Museum",
+   "p": "AYA",
+   "d": "1401",
+   "state": "opened",
+   "on": "2026-12-09",
+   "open": "2026-12",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "สำนักงานประชาสัมพันธ์จังหวัดพระนครศรีอยุธยา",
+     "Ayutthaya public relations office",
+     "https://ayutthaya.prd.go.th/th/content/category/detail/id/9/iid/567522",
+     "2026-12-09"
+    ]
+   ],
+   "lon": 100.561818,
+   "lat": 14.351007,
+   "at": "site"
+  },
+  {
+   "id": "F4ce87920",
+   "kind": "airport",
+   "what": "more",
+   "th": "ท่าอากาศยานดอนเมือง",
+   "en": "Don Mueang Airport",
+   "p": "BKK",
+   "d": "1036",
+   "state": "announced",
+   "on": "2026-11-02",
+   "open": "2034",
+   "by": "news",
+   "grade": "A",
+   "src": [
+    [
+     "ทอท. ผ่านเว็บไซต์รัฐบาลไทย",
+     "Airports of Thailand, via the Thai government’s website",
+     "https://www.thaigov.go.th/th/news/165627",
+     "2026-06-25"
+    ],
+    [
+     "อินโฟเควสท์ ผ่าน RYT9",
+     "InfoQuest, via RYT9",
+     "https://www.ryt9.com/s/iq/12853693",
+     "2026-11-02"
+    ]
+   ],
+   "lon": 100.605556,
+   "lat": 13.914444,
+   "at": "site"
+  },
+  {
+   "id": "F0e9e4179",
+   "kind": "campus",
+   "what": "more",
+   "th": "มหาวิทยาลัยเกษตรศาสตร์ บางเขน ส่วนขยายอุทยานการแพทย์",
+   "en": "Kasetsart University Bang Khen, medical park extension",
+   "p": "BKK",
+   "d": "1030",
+   "state": "building",
+   "on": "2026-12-29",
+   "open": "2028",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "มหาวิทยาลัยเกษตรศาสตร์",
+     "Kasetsart University",
+     "https://www.ku.ac.th/th/news1/view/%E0%B8%84%E0%B8%A3%E0%B8%A1-%E0%B9%84%E0%B8%9F%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%A7-1-801-%E0%B8%AD%E0%B8%B1%E0%B8%95%E0%B8%A3%E0%B8%B2-%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2-%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%9E%E0%B8%97%E0%B8%A2%E0%B9%8C-%E0%B8%A1%E0%B8%81-%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B9%84%E0%B8%97%E0%B8%A2",
+     "2026-12-29"
+    ],
+    [
+     "คณะแพทยศาสตร์ ม.เกษตรศาสตร์",
+     "Faculty of Medicine, Kasetsart University",
+     "https://medicine.ku.ac.th/kumed/signing-a-contract/",
+     "2025-06-13"
+    ]
+   ],
+   "lon": 100.571942,
+   "lat": 13.84705,
+   "at": "site"
+  },
+  {
+   "id": "F009eb30a",
+   "kind": "centre",
+   "what": "new",
+   "th": "เดอะ คัลเลอร์ แจ้งวัฒนะ",
+   "en": "The Color Chaeng Watthana",
+   "p": "BKK",
+   "d": "1041",
+   "state": "building",
+   "on": "2026-11-26",
+   "open": "2027-Q2",
+   "by": "news",
+   "grade": "A",
+   "src": [
+    [
+     "Big C",
+     "Big C",
+     "https://corporate.bigc.co.th/news/798/%E0%B8%9A%E0%B8%B4%E0%B9%8A%E0%B8%81%E0%B8%8B%E0%B8%B5-%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B2%E0%B8%A8%E0%B8%A7%E0%B8%B4%E0%B8%AA%E0%B8%B1%E0%B8%A2%E0%B8%97%E0%B8%B1%E0%B8%A8%E0%B8%99%E0%B9%8C%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%97%E0%B8%A5%E0%B8%A2%E0%B8%B8%E0%B8%84%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%82%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B8%A3%E0%B8%B5%E0%B9%82%E0%B8%99%E0%B9%80%E0%B8%A7%E0%B8%97%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%97%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B8%A3%E0%B8%B8%E0%B8%81%E0%B9%84%E0%B8%A5%E0%B8%9F%E0%B9%8C%E0%B8%AA%E0%B9%84%E0%B8%95%E0%B8%A5%E0%B9%8C%E0%B8%A1%E0%B8%AD%E0%B8%A5%E0%B8%A5%E0%B9%8C-%E2%80%9CThe-Color%E2%80%9D-%E0%B8%9B%E0%B8%B1%E0%B8%81%E0%B8%AB%E0%B8%A1%E0%B8%B8%E0%B8%94%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%A7%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B0-%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%A5%E0%B8%99%E0%B8%94%E0%B9%8C%E0%B8%A1%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%81%E0%B8%84%E0%B8%99%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87?lang=en",
+     "2026-02-16"
+    ],
+    [
+     "บลูชิพออนไลน์",
+     "Bluechip Online",
+     "https://www.bluechipthai.com/news-%E0%B8%9A%E0%B8%B4%E0%B9%8A%E0%B8%81%E0%B8%8B%E0%B8%B5%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E2%80%9CTheCol-3636353836",
+     "2026-11-26"
+    ]
+   ],
+   "lon": 100.56018,
+   "lat": 13.8941,
+   "at": "site"
+  },
+  {
+   "id": "F05923d36",
+   "kind": "centre",
+   "what": "new",
+   "th": "เดอะ เอสเซนส์ แอท คิงสแควร์",
+   "en": "The Essence at Kingsquare",
+   "p": "BKK",
+   "d": "1012",
+   "state": "opened",
+   "on": "2026-12-15",
+   "open": "2026-02",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "ผู้จัดการออนไลน์",
+     "MGR Online",
+     "https://mgronline.com/business/detail/9690000016141",
+     "2026-02-17"
+    ],
+    [
+     "THE STANDARD LIFE",
+     "THE STANDARD LIFE",
+     "https://thestandard.co/life/now-next-bangkok-openings-2026/",
+     "2026-12-15"
+    ]
+   ],
+   "lon": 100.529381,
+   "lat": 13.692786,
+   "at": "site"
+  },
+  {
+   "id": "F0f2f943b",
+   "kind": "centre",
+   "what": "new",
+   "th": "ลิตเติล วอล์ค พรานนก–พุทธมณฑล",
+   "en": "Little Walk Phrannok–Phutthamonthon",
+   "p": "BKK",
+   "d": "1019",
+   "state": "opened",
+   "on": "2026-08-11",
+   "open": "2026-Q1",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "อินเด็กซ์ ลิฟวิ่งมอลล์ · คำอธิบายฝ่ายจัดการ",
+     "Index Living Mall, management discussion",
+     "https://weblink.set.or.th/dat/news/202608/1503NWS110820261716361870T.pdf#page=8",
+     "2026-08-11"
+    ],
+    [
+     "Tops",
+     "Tops",
+     "https://corporate.tops.co.th/th/news/tops-strengthens-its-west-bangkok-presence-with-a-new-store-at-little-walk-prannok-phutthamonthon/",
+     "2026-02-14"
+    ]
+   ],
+   "lon": 100.443529,
+   "lat": 13.751849,
+   "at": "site"
+  },
+  {
+   "id": "F14a1ac70",
+   "kind": "centre",
+   "what": "new",
+   "th": "คลาวด์ 11",
+   "en": "Cloud 11",
+   "p": "BKK",
+   "d": "1009",
+   "state": "opened",
+   "on": "2026-12-15",
+   "open": "2026-07",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "MQDC",
+     "MQDC",
+     "https://mqdc.com/th/news/809-mqdc-unveils-cloud-11-a-new-creative-landmark-transforming-south-sukhumvit-into-asia-s-next-hub-for-innovation-and-the-creative-economy",
+     "2026-07-15"
+    ],
+    [
+     "THE STANDARD LIFE",
+     "THE STANDARD LIFE",
+     "https://thestandard.co/life/now-next-bangkok-openings-2026/",
+     "2026-12-15"
+    ]
+   ],
+   "lon": 100.608305,
+   "lat": 13.683375,
+   "at": "site"
+  },
+  {
+   "id": "F167b4a50",
+   "kind": "centre",
+   "what": "new",
+   "th": "เวิ้งนครเกษม เยาวราช",
+   "en": "Woeng Nakornkasem Yaowaraj",
+   "p": "BKK",
+   "d": "1013",
+   "state": "building",
+   "on": "2026-07-16",
+   "open": "2029",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "Asset World Corp",
+     "Asset World Corp",
+     "https://www.assetworldcorp-th.com/en/newsroom/news-activities/882/awc-commences-first-piling-for-woeng-nakornkasem-yaowaraj-chinatown-s-largest-mixed-use-development-with-a-thb-16000-million-investment-to-transform-the-historic-site-into-a-world-class-landmark-opening-2029",
+     "2025-01-23"
+    ],
+    [
+     "ธนาคารไทยพาณิชย์",
+     "Siam Commercial Bank",
+     "https://www.scb.co.th/th/about-us/news/jul-2569/woeng-nakhon-kasem-yaowaraj.html",
+     "2026-07-16"
+    ]
+   ],
+   "lon": 100.504448,
+   "lat": 13.7451,
+   "at": "site",
+   "size": 14.0,
+   "unit": "land_rai"
+  },
+  {
+   "id": "F260f729f",
+   "kind": "centre",
+   "what": "new",
+   "th": "เซ็นทรัล เซ็นทรัล",
+   "en": "Central Central",
+   "p": "BKK",
+   "d": "1007",
+   "state": "building",
+   "on": "2026-11-09",
+   "open": "2027",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "เซ็นทรัลพัฒนา · คำอธิบายฝ่ายจัดการ ไตรมาส 3",
+     "Central Pattana, management discussion Q3",
+     "https://weblink.set.or.th/dat/news/202611/0481NWS091120260830514310T.pdf#page=8",
+     "2026-11-09"
+    ],
+    [
+     "Central Group",
+     "Central Group",
+     "https://www.centralgroup.com/en/newsroom/corporate-news/741/central-pattana-and-mitsubishi-estate-unveil-central-central-a-new-project-designed-to-strengthen-siam-square-s-position-as-a-global-youth-culture-destination",
+     "2026-07-08"
+    ]
+   ],
+   "lon": 100.531135,
+   "lat": 13.745231,
+   "at": "site",
+   "size": 30000.0,
+   "unit": "nla"
+  },
+  {
+   "id": "F274c7936",
+   "kind": "centre",
+   "what": "new",
+   "th": "ลิตเติล วอล์ค เลียบคลองสอง",
+   "en": "Little Walk Liap Khlong Song",
+   "p": "BKK",
+   "d": "1046",
+   "state": "announced",
+   "on": "2026-10-22",
+   "open": "2027",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "Index Living Mall",
+     "Index Living Mall",
+     "https://investor.indexlivingmall.com/th/updates/press-releases/505/index-living-mall-diversifies-into-new-business-with-talent-sport-academy-at-the-walk-ratchapruek",
+     "2026-10-22"
+    ],
+    [
+     "Wealthy Thai",
+     "Wealthy Thai",
+     "https://www.wealthythai.com/en/updates/stock/stock-of-the-day/53074",
+     "2026-10-22"
+    ]
+   ]
+  },
+  {
+   "id": "F27a88d75",
+   "kind": "centre",
+   "what": "new",
+   "th": "เดอะ เซ็นทรัล พหลโยธิน",
+   "en": "The Central Phahonyothin",
+   "p": "BKK",
+   "d": "1030",
+   "state": "delayed",
+   "on": "2026-11-09",
+   "open": "2027",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "เซ็นทรัลพัฒนา · คำอธิบายฝ่ายจัดการ ไตรมาส 3",
+     "Central Pattana, management discussion Q3",
+     "https://weblink.set.or.th/dat/news/202611/0481NWS091120260830514310T.pdf#page=8",
+     "2026-11-09"
+    ],
+    [
+     "เซ็นทรัลพัฒนา · ประชุมผู้ถือหุ้น 2569",
+     "Central Pattana, shareholders’ meeting 2026",
+     "https://investor.centralpattana.co.th/storage/document/shareholder-meetings/agm2026/cpn-agm2026-minutes-th.pdf#page=5",
+     "2026-04-29"
+    ]
+   ],
+   "lon": 100.563418,
+   "lat": 13.821779,
+   "at": "site",
+   "size": 100000.0,
+   "unit": "nla"
+  },
+  {
+   "id": "F27f5cc32",
+   "kind": "centre",
+   "what": "redo",
+   "th": "มาร์เก็ต เพลส ทองหล่อ",
+   "en": "Market Place Thonglor",
+   "p": "BKK",
+   "d": "1039",
+   "state": "opened",
+   "on": "2026-03-31",
+   "open": "2026-03",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Central Pattana",
+     "Central Pattana",
+     "https://www.centralpattana.co.th/th/shopping/shopping-update/lifestyle-activities/1594/market-place-thonglor-a-flagship-community-mall-model-from-central-pattana-with-a-curated-tenant-mix-that-addresses-urban-day-to-night-lifestyle-needs",
+     "2026-03-31"
+    ],
+    [
+     "Siam Future Development",
+     "Siam Future Development",
+     "https://investor.centralpattana.co.th/storage/document/siam-future-invitation-to-shareholders-meeting/2026/sfd-agm2026-minutes-th.pdf#page=3",
+     "2026-04-28"
+    ]
+   ],
+   "lon": 100.582596,
+   "lat": 13.734348,
+   "at": "site",
+   "size": 14257.0,
+   "unit": "gfa"
+  },
+  {
+   "id": "F2d5632ab",
+   "kind": "centre",
+   "what": "new",
+   "th": "ริวา รามคำแหง",
+   "en": "Riva Ramkhamhaeng",
+   "p": "BKK",
+   "d": "1010",
+   "state": "announced",
+   "on": "2026-11-09",
+   "open": "2028-Q1",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Central Retail",
+     "Central Retail",
+     "https://www.centralretail.com/th/newsroom/news-and-activities/1518/%E0%B9%82%E0%B8%A3%E0%B8%9A%E0%B8%B4%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B8%A3%E0%B8%B8%E0%B8%81%E0%B8%9B%E0%B8%B5-2570-%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2-4000-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%97-%E0%B8%82%E0%B8%B1%E0%B8%9A%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99-complete-retail-ecosystem-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%9E%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-2-%E0%B9%82%E0%B8%A1%E0%B9%80%E0%B8%94%E0%B8%A5%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-ploen-%E0%B9%81%E0%B8%A5%E0%B8%B0-riva-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B8%AD%E0%B8%B1%E0%B8%95%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%93%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B9%83%E0%B8%99%E0%B8%A8%E0%B8%B9%E0%B8%99%E0%B8%A2%E0%B9%8C%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%AB%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4",
+     "2026-11-05"
+    ],
+    [
+     "ฐานเศรษฐกิจ",
+     "Thansettakij",
+     "https://www.thansettakij.com/business/marketing/673309",
+     "2026-11-09"
+    ]
+   ],
+   "lon": 100.73682,
+   "lat": 13.81237,
+   "at": "road",
+   "size": 24.0,
+   "unit": "land_rai"
+  },
+  {
+   "id": "F3801b33d",
+   "kind": "centre",
+   "what": "redo",
+   "th": "แพลทินัม ป๊อป",
+   "en": "Platinum Pop",
+   "p": "BKK",
+   "d": "1007",
+   "state": "opened",
+   "on": "2026-12-15",
+   "open": "2026-06",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "เดอะ แพลทินัม กรุ๊ป · คำอธิบายฝ่ายจัดการ ไตรมาส 3",
+     "The Platinum Group, management discussion Q3",
+     "https://weblink.set.or.th/dat/news/202611/1252NWS131120261736552260T.pdf#page=2",
+     "2026-11-13"
+    ],
+    [
+     "THE STANDARD LIFE",
+     "THE STANDARD LIFE",
+     "https://thestandard.co/life/now-next-bangkok-openings-2026/",
+     "2026-12-15"
+    ]
+   ],
+   "lon": 100.54198,
+   "lat": 13.747699,
+   "at": "site"
+  },
+  {
+   "id": "F3e95b7df",
+   "kind": "centre",
+   "what": "new",
+   "th": "คอมมูนิตี้มอลล์บนที่ตั้งฮอลลีวูดสตรีทเดิม",
+   "en": "Community mall on the former Hollywood Street site",
+   "p": "BKK",
+   "d": "1037",
+   "state": "announced",
+   "on": "2026-04-18",
+   "open": "2028",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "มติชน",
+     "Matichon",
+     "https://www.matichon.co.th/economy/news_5681591",
+     "2026-04-18"
+    ],
+    [
+     "มติชน",
+     "Matichon",
+     "https://www.matichon.co.th/economy/news_5603698",
+     "2026-02-20"
+    ]
+   ],
+   "lon": 100.532088,
+   "lat": 13.75106,
+   "at": "site"
+  },
+  {
+   "id": "F4f769269",
+   "kind": "centre",
+   "what": "redo",
+   "th": "เดอะมอลล์ รามคำแหง 3 (1981 โซล แอนด์ โซลด์)",
+   "en": "The Mall Ramkhamhaeng 3 (1981 Soul & Sold)",
+   "p": "BKK",
+   "d": "1006",
+   "state": "opened",
+   "on": "2026-12-10",
+   "open": "2026-07",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "กรุงเทพธุรกิจ",
+     "Krungthep Turakij",
+     "https://www.bangkokbiznews.com/business/1264381",
+     "2026-12-10"
+    ],
+    [
+     "Marketeer",
+     "Marketeer",
+     "https://marketeeronline.co/archives/475622",
+     "2026-07-03"
+    ]
+   ],
+   "lon": 100.609623,
+   "lat": 13.752601,
+   "at": "site"
+  },
+  {
+   "id": "F693a5e3f",
+   "kind": "centre",
+   "what": "new",
+   "th": "แบงค็อก มอลล์",
+   "en": "Bangkok Mall",
+   "p": "BKK",
+   "d": "1047",
+   "state": "building",
+   "on": "2026-11-29",
+   "open": "2028-12",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "The Nation",
+     "The Nation",
+     "https://www.nationthailand.com/business/40074055",
+     "2026-11-29"
+    ],
+    [
+     "ศูนย์ข้อมูลอสังหาริมทรัพย์",
+     "Real Estate Information Center",
+     "https://reic.or.th/News/RealEstate/470763",
+     "2026-04-23"
+    ]
+   ],
+   "lon": 100.610117,
+   "lat": 13.673347,
+   "at": "site"
+  },
+  {
+   "id": "F79f8516a",
+   "kind": "centre",
+   "what": "more",
+   "th": "เซ็นทรัล พระราม 9 ส่วนขยาย",
+   "en": "Central Rama 9, expansion",
+   "p": "BKK",
+   "d": "1017",
+   "state": "building",
+   "on": "2026-11-09",
+   "open": "2028",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "เซ็นทรัลพัฒนา · คำอธิบายฝ่ายจัดการ ไตรมาส 3",
+     "Central Pattana, management discussion Q3",
+     "https://weblink.set.or.th/dat/news/202611/0481NWS091120260830514310T.pdf#page=8",
+     "2026-11-09"
+    ],
+    [
+     "Central Group",
+     "Central Group",
+     "https://www.centralgroup.com/th/newsroom/corporate-news/713/%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%A5%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2-%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B2%E0%B8%A8%E0%B8%A7%E0%B8%B4%E0%B8%AA%E0%B8%B1%E0%B8%A2%E0%B8%97%E0%B8%B1%E0%B8%A8%E0%B8%99%E0%B9%8C-a-future-led-ecosystem-%E0%B8%82%E0%B8%B1%E0%B8%9A%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3-mega-scale-%E0%B8%97%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8-%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%99-%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87-%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%84%E0%B8%95-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99-5-%E0%B8%9B%E0%B8%B5%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2-110000-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%97",
+     "2026-03-26"
+    ]
+   ],
+   "lon": 100.566177,
+   "lat": 13.758595,
+   "at": "site",
+   "size": 34000.0,
+   "unit": "nla"
+  },
+  {
+   "id": "F80176705",
+   "kind": "centre",
+   "what": "redo",
+   "th": "โฮมโปร × เมกาโฮม มีนบุรี",
+   "en": "HomePro × Mega Home Minburi",
+   "p": "BKK",
+   "d": "1010",
+   "state": "opened",
+   "on": "2026-09-21",
+   "open": "2026-09",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Construction Thailand",
+     "Construction Thailand",
+     "https://www.constructionthailand.net/news/megahome-minburi-hybrid-store-homepro/",
+     "2026-09-21"
+    ],
+    [
+     "โฮมโปร · แผนที่สาขา",
+     "HomePro, store map",
+     "https://static.homepro.co.th/storeimage/map_pdf/00126_m006_megahome_minburi.pdf#page=1",
+     ""
+    ]
+   ],
+   "lon": 100.735245,
+   "lat": 13.819689,
+   "at": "site"
+  },
+  {
+   "id": "F8d22682b",
+   "kind": "centre",
+   "what": "new",
+   "th": "ไลฟ์ รามอินทรา",
+   "en": "LIVE Ramintra",
+   "p": "BKK",
+   "d": "1043",
+   "state": "opened",
+   "on": "2026-12-12",
+   "open": "2026-11",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Treasure Factory Thailand",
+     "Treasure Factory Thailand",
+     "https://www.trefac-th.com/blog/7654/",
+     "2026-12-12"
+    ],
+    [
+     "LIVE Ramintra",
+     "LIVE Ramintra",
+     "https://luma.com/fjq98l8k?locale=th",
+     ""
+    ]
+   ],
+   "lon": 100.659726,
+   "lat": 13.840639,
+   "at": "site"
+  },
+  {
+   "id": "F8e5f52d6",
+   "kind": "centre",
+   "what": "new",
+   "th": "โลตัส โอเอซิส พัฒนาการ 30",
+   "en": "Lotus’s Oasis Phatthanakan 30",
+   "p": "BKK",
+   "d": "1034",
+   "state": "opened",
+   "on": "2026-02-18",
+   "open": "2026-02",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "ซีพี แอ็กซ์ตร้า",
+     "CP Axtra",
+     "https://www.cpaxtra.com/th/newsroom/news/681/%E0%B9%82%E0%B8%A5%E0%B8%95%E0%B8%B1%E0%B8%AA-%E0%B8%9B%E0%B8%B1%E0%B8%81%E0%B8%AB%E0%B8%A1%E0%B8%B8%E0%B8%94%E0%B9%81%E0%B8%A5%E0%B8%99%E0%B8%94%E0%B9%8C%E0%B8%A1%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%84%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-%E0%B9%82%E0%B8%A5%E0%B8%95%E0%B8%B1%E0%B8%AA-%E0%B9%82%E0%B8%AD%E0%B9%80%E0%B8%AD%E0%B8%8B%E0%B8%B4%E0%B8%AA-%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3-30-%E0%B8%8A%E0%B8%B9%E0%B8%9E%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%A1%E0%B8%B5%E0%B8%A2%E0%B8%A1%E0%B8%8B%E0%B8%B8%E0%B8%9B%E0%B9%80%E0%B8%9B%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%A1%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%81%E0%B9%87%E0%B8%95%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%84%E0%B8%B4%E0%B8%94-pavilion-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%95%E0%B8%AD%E0%B8%9A%E0%B9%82%E0%B8%88%E0%B8%97%E0%B8%A2%E0%B9%8C-%E0%B8%81%E0%B8%B4%E0%B8%99%E0%B8%94%E0%B8%B5-%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B8%94%E0%B8%B5-%E0%B8%94%E0%B8%B9%E0%B8%94%E0%B8%B5-%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B8%88%E0%B8%9A%E0%B9%83%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A7",
+     "2026-02-18"
+    ]
+   ]
+  },
+  {
+   "id": "F9447d90d",
+   "kind": "centre",
+   "what": "new",
+   "th": "โซล ทรงวาด",
+   "en": "Soul Songwat",
+   "p": "BKK",
+   "d": "1013",
+   "state": "opened",
+   "on": "2026-12-15",
+   "open": "2026",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "THE STANDARD LIFE",
+     "THE STANDARD LIFE",
+     "https://thestandard.co/life/soul-songwat-riverside-community/",
+     "2026-05-26"
+    ],
+    [
+     "THE STANDARD LIFE",
+     "THE STANDARD LIFE",
+     "https://thestandard.co/life/now-next-bangkok-openings-2026/",
+     "2026-12-15"
+    ]
+   ]
+  },
+  {
+   "id": "F9ae3cfcd",
+   "kind": "centre",
+   "what": "closing",
+   "th": "โลตัส มีนบุรี",
+   "en": "Lotus’s Min Buri",
+   "p": "BKK",
+   "d": "1010",
+   "state": "closing",
+   "on": "2026-09-24",
+   "open": "2026-10-18",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "สยามนิวส์",
+     "Siam News",
+     "https://www.siamnews.com/news/economy/53923",
+     "2026-09-24"
+    ]
+   ],
+   "lon": 100.728646,
+   "lat": 13.81669,
+   "at": "site"
+  },
+  {
+   "id": "Fa13cae15",
+   "kind": "centre",
+   "what": "closing",
+   "th": "บิ๊กซี ดอนเมือง (สะพานใหม่)",
+   "en": "Big C Don Mueang (Saphan Mai)",
+   "p": "BKK",
+   "d": "1005",
+   "state": "closing",
+   "on": "2025-03-20",
+   "open": "2025-12-31",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "ผู้จัดการออนไลน์",
+     "MGR Online",
+     "https://mgronline.com/onlinesection/detail/9680000026681",
+     "2025-03-20"
+    ],
+    [
+     "ประชาชาติธุรกิจ",
+     "Prachachat Turakij",
+     "https://www.prachachat.net/prachachat-top-story/news-1758356",
+     "2025-02-21"
+    ]
+   ],
+   "lon": 100.60627,
+   "lat": 13.890994,
+   "at": "site"
+  },
+  {
+   "id": "Fa3013240",
+   "kind": "centre",
+   "what": "new",
+   "th": "แพลทินัม พาเลซ",
+   "en": "Platinum Palais",
+   "p": "BKK",
+   "d": "1037",
+   "state": "building",
+   "on": "2026-11-13",
+   "open": "2028",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "เดอะ แพลทินัม กรุ๊ป · คำอธิบายฝ่ายจัดการ ไตรมาส 3",
+     "The Platinum Group, management discussion Q3",
+     "https://weblink.set.or.th/dat/news/202611/1252NWS131120261736552260T.pdf#page=2",
+     "2026-11-13"
+    ],
+    [
+     "ประชาชาติธุรกิจ ผ่านศูนย์ข้อมูลอสังหาริมทรัพย์",
+     "Prachachat Turakij, via the Real Estate Information Center",
+     "https://www.reic.or.th/News/RealEstate/470875",
+     "2026-06-18"
+    ]
+   ],
+   "lon": 100.540704,
+   "lat": 13.750855,
+   "at": "site",
+   "size": 7.0,
+   "unit": "land_rai"
+  },
+  {
+   "id": "Faf35cb34",
+   "kind": "centre",
+   "what": "new",
+   "th": "ออน อนุ",
+   "en": "Onn Anu",
+   "p": "BKK",
+   "d": "1037",
+   "state": "opened",
+   "on": "2026-10-16",
+   "open": "2026-09",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Forbes Thailand",
+     "Forbes Thailand",
+     "https://www.forbesthailand.com/news/property/owner-of-center-one-invests-480-million-baht-to-develop-onn-anu-aiming-to-enhance-the-victory-monument-area",
+     "2026-10-16"
+    ]
+   ],
+   "lon": 100.538534,
+   "lat": 13.764443,
+   "at": "road"
+  },
+  {
+   "id": "Fb33def6e",
+   "kind": "centre",
+   "what": "more",
+   "th": "มาร์เก็ต เพลส เทพรักษ์",
+   "en": "Market Place Thep Rak",
+   "p": "BKK",
+   "d": "1005",
+   "state": "announced",
+   "on": "2026-04-28",
+   "open": "2026",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Siam Future Development",
+     "Siam Future Development",
+     "https://investor.centralpattana.co.th/storage/document/siam-future-invitation-to-shareholders-meeting/2026/sfd-agm2026-minutes-th.pdf#page=3",
+     "2026-04-28"
+    ],
+    [
+     "Wine Connection",
+     "Wine Connection",
+     "https://wineconnection.co.th/pages/market-place-theprak",
+     ""
+    ]
+   ],
+   "lon": 100.646176,
+   "lat": 13.877114,
+   "at": "site"
+  },
+  {
+   "id": "Fe1131c2e",
+   "kind": "centre",
+   "what": "closed",
+   "th": "ตั้งฮั่วเส็ง บางลำพู",
+   "en": "Tang Hua Seng Banglamphu",
+   "p": "BKK",
+   "d": "1001",
+   "state": "closed",
+   "on": "2025-11-24",
+   "open": "2025-11-20",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "TNN",
+     "TNN",
+     "https://www.tnnthailand.com/wealth/economy/218194/",
+     "2025-11-24"
+    ],
+    [
+     "โพสต์ทูเดย์",
+     "Post Today",
+     "https://www.posttoday.com/smart-sme/733777",
+     "2025-11-21"
+    ]
+   ],
+   "lon": 100.49757,
+   "lat": 13.7612,
+   "at": "site"
+  },
+  {
+   "id": "Ff9a071ca",
+   "kind": "centre",
+   "what": "redo",
+   "th": "เซ็นทรัล ปิ่นเกล้า",
+   "en": "Central Pinklao",
+   "p": "BKK",
+   "d": "1020",
+   "state": "opened",
+   "on": "2026-12-15",
+   "open": "2026-01",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "Central Group",
+     "Central Group",
+     "https://www.centralgroup.com/th/newsroom/corporate-news/709/%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%AF-%E0%B8%8A%E0%B8%B1%E0%B8%8A%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%A3%E0%B9%88%E0%B8%A7%E0%B8%A1%E0%B8%A2%E0%B8%B4%E0%B8%99%E0%B8%94%E0%B8%B5-%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%A5-%E0%B8%9B%E0%B8%B4%E0%B9%88%E0%B8%99%E0%B9%80%E0%B8%81%E0%B8%A5%E0%B9%89%E0%B8%B2-%E0%B8%89%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B8%8F%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B8%97%E0%B8%A3%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B9%8C%E0%B8%9F%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%A1%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%A2%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%8A%E0%B8%A7%E0%B9%8C%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%81%E0%B8%8B%E0%B9%8C%E0%B8%84%E0%B8%A5%E0%B8%B9%E0%B8%8B%E0%B8%B5%E0%B8%9F%E0%B8%88%E0%B8%B2%E0%B8%81-%E0%B9%80%E0%B8%88%E0%B8%A1%E0%B8%B5%E0%B9%84%E0%B8%99%E0%B8%99%E0%B9%8C-%E0%B8%8B%E0%B8%B5-%E0%B8%99%E0%B8%B8%E0%B8%99%E0%B8%B4%E0%B8%A7-and-%E0%B8%99%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%8B%E0%B8%99-%E0%B9%81%E0%B8%A5%E0%B8%B0-%E0%B9%80%E0%B8%95%E0%B8%B4%E0%B9%89%E0%B8%A5-%E0%B9%80%E0%B8%9F%E0%B8%B4%E0%B8%A3%E0%B9%8C%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%99",
+     "2026-01-26"
+    ],
+    [
+     "THE STANDARD LIFE",
+     "THE STANDARD LIFE",
+     "https://thestandard.co/life/now-next-bangkok-openings-2026/",
+     "2026-12-15"
+    ]
+   ],
+   "lon": 100.475752,
+   "lat": 13.777323,
+   "at": "site"
+  },
+  {
+   "id": "F8bca01a2",
+   "kind": "government",
+   "what": "more",
+   "th": "ศูนย์ราชการเฉลิมพระเกียรติฯ แจ้งวัฒนะ โซน C",
+   "en": "Government Complex Chaeng Watthana, Zone C",
+   "p": "BKK",
+   "d": "1041",
+   "state": "opened",
+   "on": "2026-12-01",
+   "open": "2026-12",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "กรมสอบสวนคดีพิเศษ",
+     "Department of Special Investigation",
+     "https://www.dsi.go.th/th/Detail/05f69dd31b53938eb7e3631928446e8a",
+     "2026-12-01"
+    ],
+    [
+     "กระทรวงการท่องเที่ยวและกีฬา",
+     "Ministry of Tourism and Sports",
+     "https://www.mots.go.th/news/1003198",
+     "2026-01-26"
+    ]
+   ],
+   "lon": 100.568615,
+   "lat": 13.881011,
+   "at": "site"
+  },
+  {
+   "id": "F16a7965f",
+   "kind": "hospital",
+   "what": "new",
+   "th": "โรงพยาบาลมหาวิทยาลัยเกษตรศาสตร์",
+   "en": "Kasetsart University Hospital",
+   "p": "BKK",
+   "d": "1030",
+   "state": "building",
+   "on": "2026-12-29",
+   "open": "2029",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "มหาวิทยาลัยเกษตรศาสตร์",
+     "Kasetsart University",
+     "https://www.ku.ac.th/th/news1/view/%E0%B8%84%E0%B8%A3%E0%B8%A1-%E0%B9%84%E0%B8%9F%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%A7-1-801-%E0%B8%AD%E0%B8%B1%E0%B8%95%E0%B8%A3%E0%B8%B2-%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2-%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%9E%E0%B8%97%E0%B8%A2%E0%B9%8C-%E0%B8%A1%E0%B8%81-%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B9%84%E0%B8%97%E0%B8%A2",
+     "2026-12-29"
+    ],
+    [
+     "คณะแพทยศาสตร์ ม.เกษตรศาสตร์",
+     "Faculty of Medicine, Kasetsart University",
+     "https://medicine.ku.ac.th/kumed/en/%E0%B8%84%E0%B8%93%E0%B8%B0%E0%B9%81%E0%B8%9E%E0%B8%97%E0%B8%A2%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C-%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2-76/",
+     "2026-09-16"
+    ]
+   ],
+   "size": 100.0,
+   "unit": "beds"
+  },
+  {
+   "id": "F1d3655cb",
+   "kind": "hospital",
+   "what": "more",
+   "th": "ทัณฑสถานโรงพยาบาลราชทัณฑ์ แห่งที่ 2",
+   "en": "Correctional Hospital 2",
+   "p": "BKK",
+   "d": "1030",
+   "state": "building",
+   "on": "2026-12-14",
+   "open": "2027",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "เว็บไซต์รัฐบาลไทย",
+     "The Thai government’s website",
+     "https://www.thaigov.go.th/th/news/172282",
+     "2026-12-14"
+    ],
+    [
+     "เว็บไซต์รัฐบาลไทย",
+     "The Thai government’s website",
+     "https://www.thaigov.go.th/th/news/165340",
+     "2026-06-18"
+    ]
+   ],
+   "lon": 100.554938,
+   "lat": 13.849961,
+   "at": "site",
+   "size": 120.0,
+   "unit": "beds"
+  },
+  {
+   "id": "F4286b915",
+   "kind": "hospital",
+   "what": "more",
+   "th": "โรงพยาบาลเกษมราษฎร์ รามคำแหง",
+   "en": "Kasemrad Hospital Ramkhamhaeng",
+   "p": "BKK",
+   "d": "1044",
+   "state": "announced",
+   "on": "2026-04-23",
+   "open": "2028",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "BCH · รายงานประชุมผู้ถือหุ้น 2569",
+     "BCH, shareholders’ meeting 2026",
+     "https://www.bangkokchainhospital.com/storage/document/shareholder-meeting/agm2026/bch-agm2026-minute-en.pdf#page=14",
+     "2026-04-23"
+    ]
+   ],
+   "lon": 100.676748,
+   "lat": 13.779094,
+   "at": "site",
+   "size": 120.0,
+   "unit": "beds"
+  },
+  {
+   "id": "F52fc187a",
+   "kind": "hospital",
+   "what": "more",
+   "th": "โรงพยาบาลตากสิน",
+   "en": "Taksin Hospital",
+   "p": "BKK",
+   "d": "1018",
+   "state": "opened",
+   "on": "2026-09-30",
+   "open": "2026-01",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "สำนักการแพทย์ กรุงเทพมหานคร",
+     "Medical Service Department, Bangkok",
+     "https://policy.bangkok.go.th/health/site/projectview?ID=58446",
+     "2026-09-30"
+    ],
+    [
+     "สำนักการแพทย์ กรุงเทพมหานคร",
+     "Medical Service Department, Bangkok",
+     "https://webportal.bangkok.go.th/msdbangkok/page/sub/22924/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1/0/info/503778/%E0%B9%80%E0%B8%A2%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%81%E0%B8%B3%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B9%83%E0%B8%88%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3-%E0%B8%A3%E0%B8%9E%E0%B8%95%E0%B8%B2%E0%B8%81%E0%B8%AA%E0%B8%B4%E0%B8%99-%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%A1%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AD%E0%B8%B2%E0%B8%84%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88",
+     "2025-12-22"
+    ]
+   ],
+   "lon": 100.507978,
+   "lat": 13.73074,
+   "at": "site"
+  },
+  {
+   "id": "F8755aed6",
+   "kind": "hospital",
+   "what": "more",
+   "th": "โรงพยาบาลรัตนประชารักษ์",
+   "en": "Rattana Pracharak Hospital",
+   "p": "BKK",
+   "d": "1046",
+   "state": "opened",
+   "on": "2026-09-30",
+   "open": "2026",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "สำนักการแพทย์ กรุงเทพมหานคร",
+     "Medical Service Department, Bangkok",
+     "https://policy.bangkok.go.th/health/site/projectview?ID=58446",
+     "2026-09-30"
+    ],
+    [
+     "โรงพยาบาลรัตนประชารักษ์",
+     "Rattana Pracharak Hospital",
+     "https://webportal.bangkok.go.th/rphhosp/page/sub/32402/%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%A1%E0%B8%B2",
+     ""
+    ]
+   ],
+   "lon": 100.735053,
+   "lat": 13.873606,
+   "at": "site"
+  },
+  {
+   "id": "F8e7387c9",
+   "kind": "hospital",
+   "what": "new",
+   "th": "โรงพยาบาลทุ่งครุ",
+   "en": "Thung Khru Hospital",
+   "p": "BKK",
+   "d": "1049",
+   "state": "approved",
+   "on": "2026-09-30",
+   "open": "2029",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "สำนักการแพทย์ กรุงเทพมหานคร",
+     "Medical Service Department, Bangkok",
+     "https://policy.bangkok.go.th/health/site/projectview?ID=58446",
+     "2026-09-30"
+    ],
+    [
+     "สำนักการแพทย์ กรุงเทพมหานคร",
+     "Medical Service Department, Bangkok",
+     "https://webportal.bangkok.go.th/msdbangkok/page/sub/22924/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1/0/info/523693/-%E0%B8%81%E0%B8%97%E0%B8%A1.%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B8%A8%E0%B8%B4%E0%B8%A5%E0%B8%B2%E0%B8%A4%E0%B8%81%E0%B8%A9%E0%B9%8C%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%A3%E0%B8%B8%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%9E%E0%B8%97%E0%B8%A2%E0%B9%8C%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%8A%E0%B8%99%E0%B9%83%E0%B8%99%E0%B8%9E%E0%B8%B7%E0%B9%89%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%A3%E0%B8%B8%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%9E%E0%B8%B7%E0%B9%89%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%83%E0%B8%81%E0%B8%A5%E0%B9%89%E0%B9%80%E0%B8%84%E0%B8%B5%E0%B8%A2%E0%B8%87",
+     "2026-05-11"
+    ]
+   ],
+   "size": 100.0,
+   "unit": "beds"
+  },
+  {
+   "id": "Fedcbcb5e",
+   "kind": "hospital",
+   "what": "more",
+   "th": "โรงพยาบาลนคราภิบาล",
+   "en": "Nakharaphiban Hospital",
+   "p": "BKK",
+   "d": "1011",
+   "state": "opened",
+   "on": "2026-09-30",
+   "open": "2026",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "สำนักการแพทย์ กรุงเทพมหานคร",
+     "Medical Service Department, Bangkok",
+     "https://policy.bangkok.go.th/health/site/projectview?ID=58446",
+     "2026-09-30"
+    ],
+    [
+     "สำนักการแพทย์ กรุงเทพมหานคร",
+     "Medical Service Department, Bangkok",
+     "https://webportal.bangkok.go.th/public/msdbangkok/page/sub/23327",
+     ""
+    ]
+   ],
+   "lon": 100.7841,
+   "lat": 13.722538,
+   "at": "site"
+  },
+  {
+   "id": "Ff3f0bb61",
+   "kind": "hospital",
+   "what": "more",
+   "th": "โรงพยาบาลรามาธิบดีและย่านนวัตกรรมโยธี",
+   "en": "Ramathibodi Hospital and Yothi Medical Innovation District",
+   "p": "BKK",
+   "d": "1037",
+   "state": "building",
+   "on": "2026-08-13",
+   "open": "2030",
+   "by": "news",
+   "grade": "A",
+   "src": [
+    [
+     "มติชน",
+     "Matichon",
+     "https://www.matichon.co.th/local/quality-life/news_5844592",
+     "2026-08-13"
+    ],
+    [
+     "มูลนิธิรามาธิบดี",
+     "Ramathibodi Foundation",
+     "https://www.ramafoundation.or.th/donation/donate_detail/33",
+     ""
+    ]
+   ],
+   "size": 821.0,
+   "unit": "beds"
+  },
+  {
+   "id": "F0e947562",
+   "kind": "hotel",
+   "what": "new",
+   "th": "โครงการโอ อ่อนนุช ส่วนโรงแรม",
+   "en": "Project O On Nut, hotel",
+   "p": "BKK",
+   "d": "1033",
+   "state": "building",
+   "on": "2026-10-08",
+   "open": "2027",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Cushman & Wakefield · MarketBeat ไตรมาส 3",
+     "Cushman & Wakefield, MarketBeat Q3",
+     "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/apac-and-gc/bangkok-hotel-mb-3q2026-final-th.pdf?rev=ddf0d4d7f69144f4b15ea395764621d9#page=2",
+     "2026-10-08"
+    ],
+    [
+     "Thailand Hotel News",
+     "Thailand Hotel News",
+     "https://thailandhotel.news/new-hotel-brands-caption-by-hyatt-and-motto-by-hilton-to-debut-in-thailand/",
+     ""
+    ]
+   ],
+   "lon": 100.601004,
+   "lat": 13.705625,
+   "at": "road",
+   "size": 400.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F3d8556f4",
+   "kind": "hotel",
+   "what": "new",
+   "th": "แฟร์มอนท์ แบงคอก สุขุมวิท",
+   "en": "Fairmont Bangkok Sukhumvit",
+   "p": "BKK",
+   "d": "1033",
+   "state": "opened",
+   "on": "2026-08-18",
+   "open": "2026-08",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "Asset World Corp",
+     "Asset World Corp",
+     "https://www.assetworldcorp-th.com/en/newsroom/news-activities/1122/awc-and-fairmont-hotels-and-resorts-unveil-fairmont-bangkok-sukhumvit-thailand-s-first-fairmont-hotel-and-new-luxury-lifestyle-and-mice-destination",
+     "2026-08-18"
+    ],
+    [
+     "Cushman & Wakefield · MarketBeat ไตรมาส 3",
+     "Cushman & Wakefield, MarketBeat Q3",
+     "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/apac-and-gc/bangkok-hotel-mb-3q2026-final-th.pdf?rev=ddf0d4d7f69144f4b15ea395764621d9#page=2",
+     "2026-10-08"
+    ]
+   ],
+   "lon": 100.56371,
+   "lat": 13.73328,
+   "at": "site",
+   "size": 416.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F5ba97e61",
+   "kind": "hotel",
+   "what": "new",
+   "th": "โวโค กรุงเทพ สยาม",
+   "en": "voco Bangkok Siam",
+   "p": "BKK",
+   "d": "1007",
+   "state": "announced",
+   "on": "2025-12-18",
+   "open": "2029",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "Tokyo Tatemono",
+     "Tokyo Tatemono",
+     "https://tatemono.com/english/news/20251218.html",
+     "2025-12-18"
+    ],
+    [
+     "SCX Corporation",
+     "SCX Corporation",
+     "https://www.scx.co.th/en/news/scx-ihg",
+     ""
+    ]
+   ],
+   "size": 350.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F766d3b54",
+   "kind": "hotel",
+   "what": "new",
+   "th": "สวิสโซเทล ประตูน้ำ กรุงเทพ",
+   "en": "Swissôtel Pratunam Bangkok",
+   "p": "BKK",
+   "d": "1037",
+   "state": "announced",
+   "on": "2026-08-26",
+   "open": "2027",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Bangkok Hotel News",
+     "Bangkok Hotel News",
+     "https://bangkokhotel.news/is-swissotel-bangkok-pratunam-on-hold-questions-grow-over-major-pratunam-hotel-project/",
+     "2026-08-26"
+    ],
+    [
+     "PROMM Group",
+     "PROMM Group",
+     "https://prommgroup.com/industry-articles/expanding-horizons-with-swiss-elegance-in-the-heart-of-bangkok/",
+     ""
+    ]
+   ],
+   "lon": 100.542414,
+   "lat": 13.750564,
+   "at": "site",
+   "size": 325.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F80892f2a",
+   "kind": "hotel",
+   "what": "new",
+   "th": "ซิกเนีย ฮิลตัน กรุงเทพ",
+   "en": "Signia Hilton Bangkok",
+   "p": "BKK",
+   "d": "1047",
+   "state": "announced",
+   "on": "2026-11-26",
+   "open": "2032",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Asset World Corp",
+     "Asset World Corp",
+     "https://www.assetworldcorp-th.com/en/newsroom/news-activities/1157/awc-and-hilton-sign-1000-key-framework-agreement-bringing-luxury-experience-mice-with-signia-hilton-to-thailand-for-the-first-time",
+     "2026-11-26"
+    ]
+   ],
+   "size": 404.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F8748d1db",
+   "kind": "hotel",
+   "what": "new",
+   "th": "แกรนด์ นิกโก้ กรุงเทพ สาทร",
+   "en": "Grand Nikko Bangkok Sathorn",
+   "p": "BKK",
+   "d": "1028",
+   "state": "opened",
+   "on": "2026-04-12",
+   "open": "2026-04",
+   "by": "news",
+   "grade": "A",
+   "src": [
+    [
+     "Meetings & Conventions Asia",
+     "Meetings & Conventions Asia",
+     "https://www.meetings-conventions-asia.com/News/Hotels-and-Resorts/Grand-Nikko-arrives-in-Bangkok",
+     "2026-04-12"
+    ],
+    [
+     "Grand Nikko Bangkok Sathorn",
+     "Grand Nikko Bangkok Sathorn",
+     "https://bangkok.grandnikko.com/",
+     ""
+    ]
+   ],
+   "lon": 100.5352,
+   "lat": 13.722666,
+   "at": "site",
+   "size": 405.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "Fa6ed2eb4",
+   "kind": "hotel",
+   "what": "new",
+   "th": "มาม่า เชลเตอร์ แบงค็อก แพลทินัม",
+   "en": "Mama Shelter Bangkok Platinum",
+   "p": "BKK",
+   "d": "1037",
+   "state": "building",
+   "on": "2025-07-23",
+   "open": "2029",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "Ennismore",
+     "Ennismore",
+     "https://ennismore.com/stories/mama-shelter-will-open-its-doors-in-thailand-in-2029/",
+     "2025-07-23"
+    ],
+    [
+     "The Platinum Group",
+     "The Platinum Group",
+     "https://theplatinumgroup.co.th/the-platinum-group-is-gearing-up-to-expand-its-empire-revitalizing-pratunam-area/",
+     ""
+    ]
+   ],
+   "lon": 100.54073,
+   "lat": 13.75091,
+   "at": "site",
+   "size": 578.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "Faf4b35d2",
+   "kind": "hotel",
+   "what": "new",
+   "th": "แกรนด์ เซนเตอร์ พอยต์ ไชน่าทาวน์",
+   "en": "Grande Centre Point Chinatown Bangkok",
+   "p": "BKK",
+   "d": "1013",
+   "state": "announced",
+   "on": "2026-09-18",
+   "open": "2028",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "A E Asia",
+     "A E Asia",
+     "https://aeasia.co.th/portfolio-items/grande-centre-point-chinatown/",
+     "2026-09-18"
+    ],
+    [
+     "LH Mall & Hotel",
+     "LH Mall & Hotel",
+     "https://lhmh.co.th/portfolio/grande-centre-point-chinatown",
+     ""
+    ]
+   ],
+   "lon": 100.512072,
+   "lat": 13.739768,
+   "at": "site",
+   "size": 351.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "Fcc121b46",
+   "kind": "hotel",
+   "what": "new",
+   "th": "ทเวนตี้ไฟว์อาวร์ส โฮเทล กรุงเทพ",
+   "en": "25hours Hotel Bangkok",
+   "p": "BKK",
+   "d": "1007",
+   "state": "announced",
+   "on": "2026-09-01",
+   "open": "2029-Q1",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Ennismore",
+     "Ennismore",
+     "https://ennismore.com/ennismore-continues-asia-growth-with-the-signing-of-25hours-hotel-in-bangkok/",
+     "2026-09-01"
+    ],
+    [
+     "Central Group",
+     "Central Group",
+     "https://www.centralgroup.com/en/newsroom/corporate-news/741/central-pattana-and-mitsubishi-estate-unveil-central-central-a-new-project-designed-to-strengthen-siam-square-s-position-as-a-global-youth-culture-destination",
+     "2026-07-08"
+    ]
+   ],
+   "lon": 100.53117,
+   "lat": 13.74541,
+   "at": "site",
+   "size": 345.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "Fd5db20db",
+   "kind": "hotel",
+   "what": "new",
+   "th": "เดอะ ควอเตอร์ นานา",
+   "en": "The Quarter Nana",
+   "p": "BKK",
+   "d": "1033",
+   "state": "building",
+   "on": "2026-09-01",
+   "open": "2027-Q4",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Biz Focus Magazine",
+     "Biz Focus Magazine",
+     "https://www.bizfocusmagazine.com/index.php/biz-category-layout/property-category/uhg-2-550-4-the-quarter-20",
+     "2026-09-01"
+    ],
+    [
+     "Cushman & Wakefield · MarketBeat ไตรมาส 3",
+     "Cushman & Wakefield, MarketBeat Q3",
+     "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/apac-and-gc/bangkok-hotel-mb-3q2026-final-th.pdf?rev=ddf0d4d7f69144f4b15ea395764621d9#page=2",
+     "2026-10-08"
+    ]
+   ],
+   "size": 300.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "Fe15c5d48",
+   "kind": "hotel",
+   "what": "new",
+   "th": "เจดับบลิว แมริออท แบงก์ค็อก รัชดาภิเษก",
+   "en": "JW Marriott Hotel Bangkok Ratchadapisek",
+   "p": "BKK",
+   "d": "1017",
+   "state": "building",
+   "on": "2026-10-08",
+   "open": "2028",
+   "by": "news",
+   "grade": "A",
+   "src": [
+    [
+     "Asset World Corp",
+     "Asset World Corp",
+     "https://www.assetworldcorp-th.com/en/newsroom/news-activities/918/awc-and-marriott-international-to-launch-bangkok-s-first-and-largest-recreation-led-leisure-mice-destination-with-jw-marriott-at-jubilee-prestige-tower",
+     "2025-05-06"
+    ],
+    [
+     "Cushman & Wakefield · MarketBeat ไตรมาส 3",
+     "Cushman & Wakefield, MarketBeat Q3",
+     "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/apac-and-gc/bangkok-hotel-mb-3q2026-final-th.pdf?rev=ddf0d4d7f69144f4b15ea395764621d9#page=2",
+     "2026-10-08"
+    ]
+   ],
+   "lon": 100.574056,
+   "lat": 13.776037,
+   "at": "site",
+   "size": 386.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "Fe60827da",
+   "kind": "hotel",
+   "what": "new",
+   "th": "คอนราด กรุงเทพ สุขุมวิท ควีนส์พาร์ค",
+   "en": "Conrad Bangkok Sukhumvit Queen’s Park",
+   "p": "BKK",
+   "d": "1033",
+   "state": "building",
+   "on": "2026-10-29",
+   "open": "2027-Q1",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "Hilton",
+     "Hilton",
+     "https://stories.hilton.com/releases/new-hilton-openings-in-2027",
+     "2026-10-29"
+    ],
+    [
+     "Cushman & Wakefield · MarketBeat ไตรมาส 3",
+     "Cushman & Wakefield, MarketBeat Q3",
+     "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/apac-and-gc/bangkok-hotel-mb-3q2026-final-th.pdf?rev=ddf0d4d7f69144f4b15ea395764621d9#page=2",
+     "2026-10-08"
+    ]
+   ],
+   "lon": 100.567071,
+   "lat": 13.732054,
+   "at": "site",
+   "size": 300.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F113bb082",
+   "kind": "office",
+   "what": "new",
+   "th": "คลาวด์ 11 ส่วนสำนักงาน",
+   "en": "Cloud 11, offices",
+   "p": "BKK",
+   "d": "1009",
+   "state": "opened",
+   "on": "2026-07-15",
+   "open": "2026-07",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "MQDC",
+     "MQDC",
+     "https://mqdc.com/th/news/809-mqdc-unveils-cloud-11-a-new-creative-landmark-transforming-south-sukhumvit-into-asia-s-next-hub-for-innovation-and-the-creative-economy",
+     "2026-07-15"
+    ],
+    [
+     "Office Space Bangkok",
+     "Office Space Bangkok",
+     "https://officespacebangkok.com/property/cloud-11/",
+     ""
+    ]
+   ],
+   "lon": 100.608285,
+   "lat": 13.683424,
+   "at": "site",
+   "size": 61426.0,
+   "unit": "nla"
+  },
+  {
+   "id": "F4044aebb",
+   "kind": "office",
+   "what": "new",
+   "th": "โอ-เมช ราชดำริ",
+   "en": "O-MESH Ratchadamri",
+   "p": "BKK",
+   "d": "1007",
+   "state": "building",
+   "on": "2026-10-08",
+   "open": "2029-12",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Forbes Thailand",
+     "Forbes Thailand",
+     "https://www.forbesthailand.com/news/property/marketing/o-mesh-ratchadamri-thb-8-b-mixed-use-project-by-obayashi",
+     "2026-09-07"
+    ],
+    [
+     "Cushman & Wakefield · MarketBeat ไตรมาส 3",
+     "Cushman & Wakefield, MarketBeat Q3",
+     "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/apac-and-gc/bangkok-office-mb-3q2026-final-th.pdf?rev=cbb1fc65f082406baef94fb5bda180ab#page=2",
+     "2026-10-08"
+    ]
+   ],
+   "lon": 100.53945,
+   "lat": 13.73947,
+   "at": "road",
+   "size": 40000.0,
+   "unit": "nla"
+  },
+  {
+   "id": "F51ec6b1f",
+   "kind": "office",
+   "what": "new",
+   "th": "วัน แบงค็อก ทาวเวอร์ 5",
+   "en": "One Bangkok Tower 5",
+   "p": "BKK",
+   "d": "1007",
+   "state": "opened",
+   "on": "2026-11-11",
+   "open": "2026-Q1",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "ALLY REIT · คำอธิบายฝ่ายจัดการ ไตรมาส 3",
+     "ALLY REIT, management discussion Q3",
+     "https://weblink.set.or.th/dat/news/202611/1541NWS111120262041556510T.pdf#page=4",
+     "2026-11-11"
+    ],
+    [
+     "JLL",
+     "JLL",
+     "https://property.jll.co.th/en-TH/listings/one-bangkok-tower-5-1032-rama-4-road-lumphini",
+     ""
+    ]
+   ],
+   "lon": 100.547492,
+   "lat": 13.728384,
+   "at": "site",
+   "size": 100534.0,
+   "unit": "nla"
+  },
+  {
+   "id": "F591dc52c",
+   "kind": "office",
+   "what": "new",
+   "th": "บุญมิตร สีลม",
+   "en": "Boonmitr Silom",
+   "p": "BKK",
+   "d": "1004",
+   "state": "delayed",
+   "on": "2026-10-23",
+   "open": "2027-Q1",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "Cushman & Wakefield · MarketBeat ไตรมาส 3",
+     "Cushman & Wakefield, MarketBeat Q3",
+     "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/apac-and-gc/bangkok-office-mb-3q2026-final-th.pdf?rev=cbb1fc65f082406baef94fb5bda180ab#page=2",
+     "2026-10-08"
+    ],
+    [
+     "Boonmitr Silom",
+     "Boonmitr Silom",
+     "https://www.boonmitrsilom.com/",
+     ""
+    ]
+   ],
+   "lon": 100.529939,
+   "lat": 13.727611,
+   "at": "site",
+   "size": 24868.0,
+   "unit": "nla"
+  },
+  {
+   "id": "F74b3169a",
+   "kind": "office",
+   "what": "new",
+   "th": "เอไอเอ คอนเนค",
+   "en": "AIA Connect",
+   "p": "BKK",
+   "d": "1017",
+   "state": "opened",
+   "on": "2026-07-23",
+   "open": "2026-07",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "JLL ผ่าน RYT9",
+     "JLL, via RYT9",
+     "https://www.ryt9.com/en/prg/12832069",
+     "2026-07-23"
+    ],
+    [
+     "Knight Frank · สำนักงาน ไตรมาส 3",
+     "Knight Frank, offices Q3",
+     "https://www.knightfrank.co.th/site-assets/research-pdfs/q326-bangkok-office-en.pdf#page=4",
+     ""
+    ]
+   ],
+   "size": 53500.0,
+   "unit": "nla"
+  },
+  {
+   "id": "F84b3be39",
+   "kind": "office",
+   "what": "more",
+   "th": "เซ็นทรัล เอ็มบาสซี เฟส 2 ส่วนสำนักงาน",
+   "en": "Central Embassy Phase 2",
+   "p": "BKK",
+   "d": "1007",
+   "state": "announced",
+   "on": "2026-11-13",
+   "open": "2029-Q4",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Cushman & Wakefield · MarketBeat ไตรมาส 3",
+     "Cushman & Wakefield, MarketBeat Q3",
+     "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/apac-and-gc/bangkok-office-mb-3q2026-final-th.pdf?rev=cbb1fc65f082406baef94fb5bda180ab#page=2",
+     "2026-10-08"
+    ],
+    [
+     "The Nation",
+     "The Nation",
+     "https://www.nationthailand.com/business/40073484",
+     "2026-11-13"
+    ]
+   ],
+   "size": 60000.0,
+   "unit": "nla"
+  },
+  {
+   "id": "Fc5b717a7",
+   "kind": "office",
+   "what": "new",
+   "th": "โครงการโอ อ่อนนุช",
+   "en": "Project O On Nut, offices",
+   "p": "BKK",
+   "d": "1033",
+   "state": "delayed",
+   "on": "2026-10-23",
+   "open": "2027-Q4",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Cushman & Wakefield · MarketBeat ไตรมาส 3",
+     "Cushman & Wakefield, MarketBeat Q3",
+     "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/apac-and-gc/bangkok-office-mb-3q2026-final-th.pdf?rev=cbb1fc65f082406baef94fb5bda180ab#page=2",
+     "2026-10-08"
+    ],
+    [
+     "Prop2Morrow อ้าง Knight Frank",
+     "Prop2Morrow, citing Knight Frank",
+     "https://prop2morrow.com/871512/",
+     "2026-10-23"
+    ]
+   ],
+   "lon": 100.601004,
+   "lat": 13.705625,
+   "at": "road",
+   "size": 21000.0,
+   "unit": "nla"
+  },
+  {
+   "id": "Fd5814189",
+   "kind": "office",
+   "what": "new",
+   "th": "วัน แบงค็อก ทาวเวอร์ 2",
+   "en": "One Bangkok Tower 2",
+   "p": "BKK",
+   "d": "1007",
+   "state": "building",
+   "on": "2026-10-08",
+   "open": "2026-Q4",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Cushman & Wakefield · MarketBeat ไตรมาส 3",
+     "Cushman & Wakefield, MarketBeat Q3",
+     "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/apac-and-gc/bangkok-office-mb-3q2026-final-th.pdf?rev=cbb1fc65f082406baef94fb5bda180ab#page=2",
+     "2026-10-08"
+    ],
+    [
+     "One Bangkok",
+     "One Bangkok",
+     "https://www.onebangkok.com/en/press-media/one-bangkok-welcomes-chubb-samaggi-insurance-to--its-growing-com/",
+     "2026-12-14"
+    ]
+   ],
+   "lon": 100.54666,
+   "lat": 13.72591,
+   "at": "road",
+   "size": 70880.0,
+   "unit": "nla"
+  },
+  {
+   "id": "Fe6ed63b3",
+   "kind": "office",
+   "what": "new",
+   "th": "เซ็นทรัล เซ็นทรัล ออฟฟิศ",
+   "en": "Central Central Offices",
+   "p": "BKK",
+   "d": "1007",
+   "state": "building",
+   "on": "2026-10-08",
+   "open": "2027-Q4",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "Central Group",
+     "Central Group",
+     "https://www.centralgroup.com/en/newsroom/corporate-news/741/central-pattana-and-mitsubishi-estate-unveil-central-central-a-new-project-designed-to-strengthen-siam-square-s-position-as-a-global-youth-culture-destination",
+     "2026-07-08"
+    ],
+    [
+     "Cushman & Wakefield",
+     "Cushman & Wakefield",
+     "https://www.cushmanwakefield.com/en/thailand/properties/for-lease/mixed-use/bangkok/pathum-wan/rama-i-road-wang-mai/central-central-l",
+     ""
+    ]
+   ],
+   "lon": 100.531135,
+   "lat": 13.745231,
+   "at": "site",
+   "size": 28000.0,
+   "unit": "nla"
+  },
+  {
+   "id": "Fed473a63",
+   "kind": "office",
+   "what": "new",
+   "th": "วัน แบงค็อก ซิกเนเจอร์ ทาวเวอร์",
+   "en": "One Bangkok Signature Tower",
+   "p": "BKK",
+   "d": "1007",
+   "state": "building",
+   "on": "2026-10-08",
+   "open": "2030-Q4",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Cushman & Wakefield · MarketBeat ไตรมาส 3",
+     "Cushman & Wakefield, MarketBeat Q3",
+     "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/apac-and-gc/bangkok-office-mb-3q2026-final-th.pdf?rev=cbb1fc65f082406baef94fb5bda180ab#page=2",
+     "2026-10-08"
+    ],
+    [
+     "กรุงเทพธุรกิจ",
+     "Krungthep Turakij",
+     "https://www.bangkokbiznews.com/business/property/1242912",
+     "2026-08-10"
+    ]
+   ],
+   "lon": 100.54666,
+   "lat": 13.72591,
+   "at": "road",
+   "size": 145000.0,
+   "unit": "nla"
+  },
+  {
+   "id": "F04fa3a75",
+   "kind": "road",
+   "sub": "road",
+   "what": "new",
+   "th": "ทางยกระดับอ่อนนุช–ลาดกระบัง",
+   "en": "On Nut–Lat Krabang elevated road",
+   "p": "BKK",
+   "d": "1011",
+   "state": "opened",
+   "on": "2026-06-03",
+   "open": "2026-Q2",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "สำนักการโยธา กรุงเทพมหานคร",
+     "Public Works Department, Bangkok",
+     "https://webportal.bangkok.go.th/yota/page/sub/24257/0/0/info/530610/30-%E0%B8%9E%E0%B8%84-69--%E0%B8%81%E0%B8%B3%E0%B8%AB%E0%B8%99%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%88%E0%B8%A3%E0%B8%B2%E0%B8%88%E0%B8%A3%E0%B8%9A%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%AD%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%99%E0%B8%B8%E0%B8%8A---%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%B1%E0%B8%87",
+     "2026-05-30"
+    ],
+    [
+     "กรุงเทพธุรกิจ",
+     "Krungthep Turakij",
+     "https://www.bangkokbiznews.com/news/news-update/1236799",
+     "2026-06-03"
+    ]
+   ],
+   "size": 3.5,
+   "unit": "km"
+  },
+  {
+   "id": "F07210462",
+   "kind": "road",
+   "sub": "bridge",
+   "what": "new",
+   "th": "สะพานเกียกกาย ข้ามแม่น้ำเจ้าพระยา",
+   "en": "Kiak Kai Bridge over the Chao Phraya",
+   "p": "BKK",
+   "d": "",
+   "state": "building",
+   "on": "2026-09-30",
+   "open": "2027-Q4",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "กรุงเทพมหานคร · BMA Monitor",
+     "Bangkok Metropolitan Administration, BMA Monitor",
+     "https://policy.bangkok.go.th/watch/tbproject/view?ID=57293",
+     "2026-09-30"
+    ],
+    [
+     "สยามรัฐ",
+     "Siamrath",
+     "https://siamrath.co.th/quality-of-life/335728",
+     "2026-11-15"
+    ]
+   ],
+   "line": [
+    "skfsAgvndRlIcP",
+    "ilfsAmvndRlIkP"
+   ]
+  },
+  {
+   "id": "F3410927f",
+   "kind": "road",
+   "sub": "expressway",
+   "what": "new",
+   "th": "ทางพิเศษพระราม 3–ดาวคะนอง ช่วงสะพานทศมราชัน–บางมด",
+   "en": "Rama III–Dao Khanong Expressway, Thotsamarachan Bridge–Bang Mot",
+   "p": "BKK",
+   "d": "",
+   "state": "building",
+   "on": "2026-11-04",
+   "open": "2027",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/6332556/",
+     "2026-11-04"
+    ],
+    [
+     "สนข. · รายงานการประชุม",
+     "Office of Transport and Traffic Policy, meeting record",
+     "https://otp.go.th/post/view/13649",
+     ""
+    ]
+   ],
+   "line": [
+    "senrAknndRtYrTpE~G~BpHz@fN}Bdz@kCdRs[`jAiEzEwQdGqCnC"
+   ]
+  },
+  {
+   "id": "F3845a3b1",
+   "kind": "road",
+   "sub": "expressway",
+   "what": "new",
+   "th": "ทางพิเศษพระราม 3–ดาวคะนอง ช่วงบางขุนเทียน–บางมด",
+   "en": "Rama III–Dao Khanong Expressway, Bang Khun Thian–Bang Mot",
+   "p": "BKK",
+   "d": "",
+   "state": "opened_partly",
+   "on": "2026-12-25",
+   "open": "2026-Q4",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "เว็บไซต์รัฐบาลไทย",
+     "The Thai government’s website",
+     "https://www.thaigov.go.th/th/news/172613",
+     "2026-12-25"
+    ],
+    [
+     "การทางพิเศษฯ ผ่านกระทรวงคมนาคม",
+     "Expressway Authority, via the Ministry of Transport",
+     "https://www.mot.go.th/PRNews/1892",
+     ""
+    ]
+   ],
+   "line": [
+    "}wjrAk}~cR{xBgiEmFkQqHid@QmDv@qD",
+    "aaorA}igdR_@lI`Ive@|ExOtxBbiE"
+   ],
+   "size": 9.0,
+   "unit": "km"
+  },
+  {
+   "id": "F3f902ac9",
+   "kind": "road",
+   "sub": "junction",
+   "what": "new",
+   "th": "ทางเชื่อมพุทธมณฑลสาย 3 เข้าถนนพรานนก",
+   "en": "Phutthamonthon Sai 3 ramp to Phran Nok Road",
+   "p": "BKK",
+   "d": "1048",
+   "state": "opened",
+   "on": "2026-01-30",
+   "open": "2026-Q1",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "สำนักการโยธา กรุงเทพมหานคร",
+     "Public Works Department, Bangkok",
+     "https://webportal.bangkok.go.th/yota/page/sub/24257/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1/2/info/513765/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99_Bangkok-PORTAL.pdf",
+     "2026-01-30"
+    ],
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/5552391/",
+     "2026-01-30"
+    ]
+   ]
+  },
+  {
+   "id": "F536134a3",
+   "kind": "road",
+   "sub": "road",
+   "what": "new",
+   "th": "ถนนพรานนก–พุทธมณฑลสาย 4 ช่วงสาย 3–สาย 4",
+   "en": "Phran Nok–Phutthamonthon Sai 4 Road, Sai 3–Sai 4",
+   "p": "BKK",
+   "d": "1048",
+   "state": "building",
+   "on": "2026-09-30",
+   "open": "2026-Q4",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "กรุงเทพมหานคร · BMA Monitor",
+     "Bangkok Metropolitan Administration, BMA Monitor",
+     "https://policy.bangkok.go.th/watch/tbproject/view?ID=57303",
+     "2026-09-30"
+    ],
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/5608025/",
+     "2026-02-16"
+    ]
+   ],
+   "line": [
+    "iu|rAapjcRqX{oD",
+    "}l}rAeapcRhX`pD"
+   ],
+   "size": 3.0,
+   "unit": "km"
+  },
+  {
+   "id": "F885deca1",
+   "kind": "road",
+   "sub": "expressway",
+   "what": "new",
+   "th": "ทางพิเศษฉลองรัชต่อขยาย จตุโชติ–ลำลูกกา",
+   "en": "Chalong Rat Expressway extension, Chatu Chot–Lam Luk Ka",
+   "p": "BKK",
+   "d": "",
+   "state": "building",
+   "on": "2026-11-30",
+   "open": "2028-Q4",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "การทางพิเศษฯ ผ่านกระทรวงคมนาคม",
+     "Expressway Authority, via the Ministry of Transport",
+     "https://www.mot.go.th/PRNews/802",
+     "2024-08-22"
+    ],
+    [
+     "Sangson",
+     "Sangson",
+     "https://www.sangson.com/news/chalerm-maha-nakhon-expressway-extension-chatuchot-lam-lukka-2028",
+     "2026-12-08"
+    ]
+   ],
+   "also": [
+    [
+     "PTE",
+     ""
+    ]
+   ],
+   "line": [
+    "{gysAgymeRWyjAsBuU_Rg_AmIii@mImx@sd@ckCcRi_Ba^mzAc{BkdE",
+    "ogatAmmffRl{BtdE|]fzAhRv_Bpd@vjClIhx@vI|i@pQj~@pBrV?vr@"
+   ],
+   "size": 16.2,
+   "unit": "km"
+  },
+  {
+   "id": "Fbb58b21c",
+   "kind": "road",
+   "sub": "road",
+   "what": "new",
+   "th": "ถนนพรานนก–พุทธมณฑลสาย 4 ช่วงสาย 2–สาย 3",
+   "en": "Phran Nok–Phutthamonthon Sai 4 Road, Sai 2–Sai 3",
+   "p": "BKK",
+   "d": "1048",
+   "state": "opened",
+   "on": "2026-02-19",
+   "open": "2026-Q1",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "สำนักการโยธา กรุงเทพมหานคร",
+     "Public Works Department, Bangkok",
+     "https://webportal.bangkok.go.th/yota/page/sub/24257/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1/0/info/507434/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99_Bangkok-PORTAL.pdf",
+     "2026-01-10"
+    ],
+    [
+     "ประชาชาติธุรกิจ",
+     "Prachachat Turakij",
+     "https://www.prachachat.net/hilight-prachachat/news-1966570",
+     "2026-02-19"
+    ]
+   ],
+   "line": [
+    "_q}rA{opcRrKkpE",
+    "kc}rAiawcRRzNgKn`E"
+   ],
+   "size": 3.4,
+   "unit": "km"
+  },
+  {
+   "id": "F0067c632",
+   "kind": "venue",
+   "what": "redo",
+   "th": "สยามอะเมซิ่งพาร์ค",
+   "en": "Siam Amazing Park",
+   "p": "BKK",
+   "d": "1043",
+   "state": "opened",
+   "on": "2026-11-19",
+   "open": "2026-11",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "จส.100",
+     "JS100 Radio",
+     "https://www.js100.com/th/site/news/view/165958",
+     "2026-11-19"
+    ],
+    [
+     "มติชน",
+     "Matichon",
+     "https://www.matichon.co.th/economy/news_5982040",
+     "2026-11-19"
+    ]
+   ],
+   "lon": 100.695068,
+   "lat": 13.806761,
+   "at": "site"
+  },
+  {
+   "id": "F0d63c6c3",
+   "kind": "venue",
+   "what": "new",
+   "th": "แบงค็อก อารีน่า",
+   "en": "Bangkok Arena",
+   "p": "BKK",
+   "d": "1047",
+   "state": "building",
+   "on": "2025-08-31",
+   "open": "2028",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Projects Asia",
+     "Projects Asia",
+     "https://www.projectsasia.co.th/current-project/%E0%B8%BAbangkok-mall-and-bangkok-arena/",
+     ""
+    ],
+    [
+     "AEG Global Partnerships",
+     "AEG Global Partnerships",
+     "https://www.aeggp.com/venues/bangkok-mall-arena",
+     ""
+    ]
+   ],
+   "lon": 100.61063,
+   "lat": 13.67413,
+   "at": "site"
+  },
+  {
+   "id": "F235571e2",
+   "kind": "venue",
+   "what": "redo",
+   "th": "ท้องฟ้าจำลองกรุงเทพ",
+   "en": "Bangkok Planetarium",
+   "p": "BKK",
+   "d": "1033",
+   "state": "opened",
+   "on": "2026-12-22",
+   "open": "2026-12",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "ศูนย์ส่งเสริมและพัฒนาการเรียนรู้ทางวิทยาศาสตร์",
+     "Science learning promotion centre",
+     "https://sciplanet.org/content/19462/",
+     "2026-12-15"
+    ],
+    [
+     "ศูนย์วิทยาศาสตร์เพื่อการศึกษาพระนครศรีอยุธยา",
+     "Ayutthaya Science Centre for Education",
+     "https://sci-ay.dole.go.th/aynew/691222-1/",
+     "2026-12-22"
+    ]
+   ],
+   "lon": 100.582745,
+   "lat": 13.71947,
+   "at": "site"
+  },
+  {
+   "id": "F47b6abfa",
+   "kind": "venue",
+   "what": "new",
+   "th": "ฮาร์เบอร์ ไอแลนด์ เดอะมอลล์ไลฟ์สโตร์ บางแค",
+   "en": "Harbor Island The Mall Lifestore Bangkae",
+   "p": "BKK",
+   "d": "1040",
+   "state": "opened",
+   "on": "2026-03-12",
+   "open": "2026-03",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "ThaiPR ผ่าน RYT9",
+     "ThaiPR, via RYT9",
+     "https://www.ryt9.com/s/prg/12798017",
+     "2026-03-12"
+    ],
+    [
+     "HarborLand Group",
+     "HarborLand Group",
+     "https://harborlandgroup.com/%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89-harbor-island-the-mall-lifestore-bangkae/",
+     ""
+    ]
+   ],
+   "lon": 100.407751,
+   "lat": 13.713587,
+   "at": "site"
+  },
+  {
+   "id": "F5c1645fb",
+   "kind": "venue",
+   "what": "redo",
+   "th": "เซ็นทรัลเวิลด์ ไลฟ์",
+   "en": "CentralWorld LIVE",
+   "p": "BKK",
+   "d": "1007",
+   "state": "opened",
+   "on": "2026-10-12",
+   "open": "2026-Q3",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Central Pattana",
+     "Central Pattana",
+     "https://www.centralpattana.co.th/en/shopping/shopping-update/lifestyle-activities/1605/central-pattana-showcases-the-strength-of-its-central-pattana-multipurpose-halls-network-winning-10-awards-at-mice-standards-day-2026-while-continuing-to-elevate-halls-across-central-shopping",
+     "2026-05-22"
+    ],
+    [
+     "TechOffside ผ่าน Headtopics",
+     "TechOffside, via Headtopics",
+     "https://my.headtopics.com/news/67101110116114961462-88698557",
+     "2026-10-12"
+    ]
+   ],
+   "lon": 100.538875,
+   "lat": 13.747001,
+   "at": "site"
+  },
+  {
+   "id": "Fd13688b5",
+   "kind": "airport",
+   "what": "new",
+   "th": "ท่าอากาศยานบึงกาฬ",
+   "en": "Bueng Kan Airport",
+   "p": "BKN",
+   "d": "3801",
+   "state": "announced",
+   "on": "2026-11-28",
+   "open": "2032",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "กรมท่าอากาศยาน ผ่านเว็บไซต์รัฐบาลไทย",
+     "Department of Airports, via the Thai government’s website",
+     "https://www.thailand.go.th/issue-focus-detail/--------------2?hl=th",
+     "2025-12-26"
+    ],
+    [
+     "ผู้จัดการออนไลน์",
+     "MGR Online",
+     "https://mgronline.com/business/detail/9690000113357",
+     "2026-11-28"
+    ]
+   ]
+  },
+  {
+   "id": "Fada6457a",
+   "kind": "airport",
+   "what": "more",
+   "th": "ท่าอากาศยานบุรีรัมย์",
+   "en": "Buri Ram Airport",
+   "p": "BRM",
+   "d": "3111",
+   "state": "opened",
+   "on": "2026-11-28",
+   "open": "2026-02",
+   "by": "government",
+   "grade": "C",
+   "src": [
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/5574858/",
+     "2026-02-06"
+    ],
+    [
+     "ผู้จัดการออนไลน์",
+     "MGR Online",
+     "https://mgronline.com/business/detail/9690000113357",
+     "2026-11-28"
+    ]
+   ],
+   "lon": 103.251111,
+   "lat": 15.226667,
+   "at": "site"
+  },
+  {
+   "id": "Fdb8dd9b2",
+   "kind": "centre",
+   "what": "new",
+   "th": "ท็อปส์ วงศ์อมาตย์",
+   "en": "Tops Wongamat",
+   "p": "CBI",
+   "d": "2004",
+   "state": "opened",
+   "on": "2026-12-22",
+   "open": "2026-12",
+   "by": "news",
+   "grade": "A",
+   "src": [
+    [
+     "HOMEDAY",
+     "HOMEDAY",
+     "https://homeday.co.th/articles/news/tops-wongamat-20261222",
+     "2026-12-22"
+    ],
+    [
+     "กลุ่มเซ็นทรัล",
+     "Central Group",
+     "https://www.centralgroup.com/th/newsroom/corporate-news/732/%E0%B8%81%E0%B8%A5%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%A5-%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%87%E0%B8%9A-730-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%97-%E0%B8%9B%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B8%9A%E0%B8%B4%E0%B9%8A%E0%B8%81%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%80%E0%B8%88%E0%B8%84-pop-phuket-%E0%B9%81%E0%B8%A5%E0%B8%B0-tops-wongamat-%E0%B9%80%E0%B8%88%E0%B8%B2%E0%B8%B0%E0%B8%81%E0%B8%B3%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%84%E0%B8%AE%E0%B9%80%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C%E0%B9%83%E0%B8%88%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%97%E0%B8%B0%E0%B9%80%E0%B8%A5%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A7%E0%B8%87%E0%B8%A8%E0%B9%8C%E0%B8%AD%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A2%E0%B9%8C",
+     "2026-05-15"
+    ]
+   ],
+   "lon": 100.884506,
+   "lat": 12.958355,
+   "at": "site"
+  },
+  {
+   "id": "F3128ad01",
+   "kind": "estate",
+   "what": "new",
+   "th": "นิคมอุตสาหกรรมบางปะกง",
+   "en": "Bang Pakong Industrial Estate",
+   "p": "CBI",
+   "d": "2001",
+   "state": "building",
+   "on": "2026-04-02",
+   "open": "2027",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "พรอสเพค ดีเวลลอปเมนท์",
+     "Prospect Development",
+     "https://www.bangkokfreetradezone.com/th/newsroom/press-releases/58/%E0%B8%9E%E0%B8%A3%E0%B8%AD%E0%B8%AA%E0%B9%80%E0%B8%9E%E0%B8%84-%E0%B8%94%E0%B8%B5%E0%B9%80%E0%B8%A7%E0%B8%A5%E0%B8%A5%E0%B8%AD%E0%B8%9B%E0%B9%80%E0%B8%A1%E0%B8%99%E0%B8%97%E0%B9%8C-%E0%B8%A3%E0%B8%B8%E0%B8%81%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9B%E0%B8%B5-2569-%E0%B8%8A%E0%B8%B9%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3-bftz-4-%E0%B8%AA%E0%B8%B3%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%88%E0%B9%80%E0%B8%81%E0%B8%B4%E0%B8%99%E0%B9%80%E0%B8%9B%E0%B9%89%E0%B8%B2-%E0%B9%80%E0%B8%A3%E0%B9%88%E0%B8%87%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%99%E0%B8%B4%E0%B8%84%E0%B8%A1%E0%B8%AD%E0%B8%B8%E0%B8%95%E0%B8%AA%E0%B8%B2%E0%B8%AB%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%B0%E0%B8%81%E0%B8%87-%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%AE%E0%B8%B1%E0%B8%9A%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-eec-%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B9%84%E0%B8%94%E0%B9%89%E0%B9%82%E0%B8%95-676-%E0%B8%88%E0%B9%88%E0%B8%AD%E0%B8%82%E0%B8%B2%E0%B8%A2%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%9E%E0%B8%A2%E0%B9%8C%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%AA%E0%B8%95%E0%B9%8C%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2-5040-%E0%B8%A5%E0%B8%9A",
+     "2026-04-02"
+    ],
+    [
+     "TheReporterAsia",
+     "TheReporterAsia",
+     "https://thereporter.asia/2025/05/prospect-reit-transformative-growth-mission/",
+     "2025-05-15"
+    ]
+   ],
+   "size": 1000.0,
+   "unit": "land_rai"
+  },
+  {
+   "id": "F3498a050",
+   "kind": "hospital",
+   "what": "new",
+   "th": "โรงพยาบาลเวิลด์เมดิคอล พัทยา",
+   "en": "World Medical Hospital Pattaya",
+   "p": "CBI",
+   "d": "2004",
+   "state": "announced",
+   "on": "2026-04-23",
+   "open": "2029",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "BCH · รายงานประชุมผู้ถือหุ้น 2569",
+     "BCH, shareholders’ meeting 2026",
+     "https://www.bangkokchainhospital.com/storage/document/shareholder-meeting/agm2026/bch-agm2026-minute-en.pdf#page=14",
+     "2026-04-23"
+    ]
+   ]
+  },
+  {
+   "id": "F2472669a",
+   "kind": "hotel",
+   "what": "new",
+   "th": "พาราดิซุส จอมเทียน รีสอร์ต",
+   "en": "Paradisus Jomtien Resort",
+   "p": "CBI",
+   "d": "2004",
+   "state": "announced",
+   "on": "2026-11",
+   "open": "2031",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "Asset World Corp",
+     "Asset World Corp",
+     "https://www.assetworldcorp-th.com/en/newsroom/news-activities/1133/awc-and-meli%C3%A1-hotels-international-scale-strategic-partnership-to-expand-luxury-and-lifestyle-portfolio-with-over-3000-keys-across-destinations",
+     "2026-09-15"
+    ],
+    [
+     "C9 Hotelworks",
+     "C9 Hotelworks",
+     "https://c9hotelworks.com/wp-content/uploads/2026/11/Greater-Pattaya-Hotel-Tourism-and-Hotel-Residences-Market-Review-2026.pdf#page=9",
+     "2026-11"
+    ]
+   ],
+   "size": 698.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F27d540f7",
+   "kind": "hotel",
+   "what": "new",
+   "th": "โรงแรมธีมดรีมเวิร์กส์ แอนิเมชัน พัทยา",
+   "en": "DreamWorks Animation-Themed Hotel at Aquatique Pattaya",
+   "p": "CBI",
+   "d": "2004",
+   "state": "announced",
+   "on": "2026-11",
+   "open": "2033-Q1",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "Asset World Corp",
+     "Asset World Corp",
+     "https://www.assetworldcorp-th.com/en/newsroom/news-activities/1131/awc-and-universal-destinations-and-experiences-continue-collaboration-with-plans-to-bring-thailand-s-first-dreamworks-animation-themed-hotel-to-aquatique-pattaya",
+     "2026-09-04"
+    ],
+    [
+     "C9 Hotelworks",
+     "C9 Hotelworks",
+     "https://c9hotelworks.com/wp-content/uploads/2026/11/Greater-Pattaya-Hotel-Tourism-and-Hotel-Residences-Market-Review-2026.pdf#page=9",
+     "2026-11"
+    ]
+   ],
+   "size": 300.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F9d3ae93a",
+   "kind": "hotel",
+   "what": "new",
+   "th": "ม็อกซี พัทยา ดิ อควาทีค",
+   "en": "Moxy Pattaya The Aquatique",
+   "p": "CBI",
+   "d": "2004",
+   "state": "announced",
+   "on": "2026-11",
+   "open": "2033-Q1",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "Asset World Corp",
+     "Asset World Corp",
+     "https://www.assetworldcorp-th.com/en/newsroom/news-activities/1115/awc-expands-strategic-partnership-with-marriott-international-to-develop-moxy-pattaya-the-aquatique-strengthening-the-flagship-aquatique-destination-in-pattaya-as-a-world-class-tourism-destination",
+     "2026-07-23"
+    ],
+    [
+     "C9 Hotelworks",
+     "C9 Hotelworks",
+     "https://c9hotelworks.com/wp-content/uploads/2026/11/Greater-Pattaya-Hotel-Tourism-and-Hotel-Residences-Market-Review-2026.pdf#page=9",
+     "2026-11"
+    ]
+   ],
+   "size": 400.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "Fc0e33d2f",
+   "kind": "hotel",
+   "what": "new",
+   "th": "แกรนด์ เซนเตอร์ พอยต์ วอยาจ พัทยา",
+   "en": "Grande Centre Point Voyage Pattaya",
+   "p": "CBI",
+   "d": "2004",
+   "state": "opened",
+   "on": "2026-11-09",
+   "open": "2026-10",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "อินโฟเควสท์ ผ่าน RYT9",
+     "InfoQuest, via RYT9",
+     "https://www.ryt9.com/s/iq/12855451",
+     "2026-11-09"
+    ],
+    [
+     "Grande Centre Point Voyage Pattaya",
+     "Grande Centre Point Voyage Pattaya",
+     "https://voyagepattaya.com/discover",
+     ""
+    ]
+   ],
+   "lon": 100.886187,
+   "lat": 12.953655,
+   "at": "site",
+   "size": 494.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "Fc2fbfa80",
+   "kind": "hotel",
+   "what": "new",
+   "th": "ฮิลตัน การ์เดน อินน์ พัทยา ซิตี้",
+   "en": "Hilton Garden Inn Pattaya City",
+   "p": "CBI",
+   "d": "2004",
+   "state": "announced",
+   "on": "2026-11",
+   "open": "2027-Q1",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "Hilton",
+     "Hilton",
+     "https://stories.hilton.com/releases/new-hilton-openings-in-2027",
+     "2026-10-29"
+    ],
+    [
+     "C9 Hotelworks",
+     "C9 Hotelworks",
+     "https://c9hotelworks.com/wp-content/uploads/2026/11/Greater-Pattaya-Hotel-Tourism-and-Hotel-Residences-Market-Review-2026.pdf#page=9",
+     "2026-11"
+    ]
+   ],
+   "lon": 100.896384,
+   "lat": 12.947523,
+   "at": "site",
+   "size": 300.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "Fb5fb7558",
+   "kind": "port",
+   "what": "more",
+   "th": "ท่าเรือแหลมฉบัง",
+   "en": "Laem Chabang Port",
+   "p": "CBI",
+   "d": "2007",
+   "state": "building",
+   "on": "2026-10-12",
+   "open": "2031",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "กระทรวงคมนาคม ผ่านเว็บไซต์รัฐบาลไทย",
+     "Ministry of Transport, via the Thai government’s website",
+     "https://www.thaigov.go.th/th/news/166687",
+     "2026-07-21"
+    ],
+    [
+     "ฐานเศรษฐกิจ",
+     "Thansettakij",
+     "https://www.thansettakij.com/economy/megaproject/671249",
+     "2026-10-12"
+    ]
+   ],
+   "lon": 100.899344,
+   "lat": 13.073334,
+   "at": "site"
+  },
+  {
+   "id": "F7da02f02",
+   "kind": "road",
+   "sub": "junction",
+   "what": "new",
+   "th": "ทางขึ้นลง M7 ด่านศรีราชา",
+   "en": "M7 Si Racha interchange",
+   "p": "CBI",
+   "d": "2007",
+   "state": "building",
+   "on": "2026-12-24",
+   "open": "2027-Q3",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.doh.go.th/index.php/content/2031",
+     "2026-12-24"
+    ],
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/articles/6267782/",
+     "2026-10-13"
+    ]
+   ]
+  },
+  {
+   "id": "F542a4e04",
+   "kind": "venue",
+   "what": "new",
+   "th": "ลูมิน อาร์ต มิวเซียม",
+   "en": "Lumin Art Museum",
+   "p": "CBI",
+   "d": "2004",
+   "state": "opened",
+   "on": "2026-12-27",
+   "open": "2026-12",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "LUMIN ART MUSEUM ผ่าน IssueWire",
+     "LUMIN ART MUSEUM, via IssueWire",
+     "https://www.issuewire.com/snow-falls-indoors-at-pattayas-new-experience-theme-park-1885794992387313",
+     "2026-12-27"
+    ]
+   ],
+   "lon": 100.892203,
+   "lat": 12.892038,
+   "at": "site"
+  },
+  {
+   "id": "F0459aa25",
+   "kind": "centre",
+   "what": "new",
+   "th": "เอเพ็กซ์ ทาวน์",
+   "en": "APEX Town",
+   "p": "CCO",
+   "d": "2409",
+   "state": "opened",
+   "on": "2026-07-22",
+   "open": "2026-07",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "สำนักงานประชาสัมพันธ์จังหวัดฉะเชิงเทรา",
+     "Chachoengsao public relations office",
+     "https://chachoengsao.prd.go.th/th/content/category/detail/id/57/iid/524749",
+     "2026-07-22"
+    ]
+   ]
+  },
+  {
+   "id": "F4425f87c",
+   "kind": "airport",
+   "what": "more",
+   "th": "ท่าอากาศยานเชียงใหม่",
+   "en": "Chiang Mai Airport",
+   "p": "CMI",
+   "d": "5001",
+   "state": "announced",
+   "on": "2026-06-25",
+   "open": "2034",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "ทอท. ผ่านเว็บไซต์รัฐบาลไทย",
+     "Airports of Thailand, via the Thai government’s website",
+     "https://www.thaigov.go.th/th/news/165627",
+     "2026-06-25"
+    ]
+   ],
+   "lon": 98.962778,
+   "lat": 18.771389,
+   "at": "site"
+  },
+  {
+   "id": "Fb5ab5769",
+   "kind": "centre",
+   "what": "new",
+   "th": "โลตัส แม่ริม",
+   "en": "Lotus’s Mae Rim",
+   "p": "CMI",
+   "d": "5007",
+   "state": "opened",
+   "on": "2026-12-17",
+   "open": "2026-12",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "ซีพี แอ็กซ์ตร้า",
+     "CP Axtra",
+     "https://www.cpaxtra.com/en/newsroom/news/862/ซีพี-แอ็กซ์ตร้า-เปิด-โลตัส-แม่ริม-ปักหมุด-lifestyle-and-food-destination-แหล่งรวมความสุขบทใหม่ของชาวแม่ริม-กิน-ช้อป-เพลิน-ใกล้ชิดธรรมชาติ",
+     "2026-12-17"
+    ]
+   ]
+  },
+  {
+   "id": "Ff92d4619",
+   "kind": "centre",
+   "what": "new",
+   "th": "เดอะ แบ็คยาร์ด มหิดล",
+   "en": "The Backyard Mahidol by Ornsirin",
+   "p": "CMI",
+   "d": "5001",
+   "state": "opened",
+   "on": "2026-11-13",
+   "open": "2026-02",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "อรสิริน โฮลดิ้ง · คำอธิบายฝ่ายจัดการ ไตรมาส 3",
+     "Ornsirin Holding, management discussion Q3",
+     "https://market.sec.or.th/public/idisc/Download?FILEID=dat%2Fnews%2F202611%2F1833NWS131120261758538410T.pdf#page=6",
+     "2026-11-13"
+    ],
+    [
+     "เชียงใหม่นิวส์",
+     "Chiang Mai News",
+     "https://www.chiangmainews.co.th/eattravelrest/shopping/3883344/",
+     "2026-02-16"
+    ]
+   ],
+   "lon": 98.988928,
+   "lat": 18.766633,
+   "at": "site",
+   "size": 3123.62,
+   "unit": "nla"
+  },
+  {
+   "id": "Fb5575ca1",
+   "kind": "hotel",
+   "what": "closed",
+   "th": "โรงแรมโลตัส ปางสวนแก้ว",
+   "en": "Lotus Hotel Pang Suan Kaew",
+   "p": "CMI",
+   "d": "5001",
+   "state": "closed",
+   "on": "2025-01-31",
+   "open": "2025-01",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "ฐานเศรษฐกิจ",
+     "Thansettakij",
+     "https://www.thansettakij.com/business/tourism/618402",
+     "2025-01-31"
+    ],
+    [
+     "Thai MICE Connect",
+     "Thai MICE Connect",
+     "https://www.thaimiceconnect.com/business/detail/11604",
+     ""
+    ]
+   ],
+   "lon": 98.97493,
+   "lat": 18.794998,
+   "at": "site",
+   "size": 420.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F33722b0c",
+   "kind": "road",
+   "sub": "road",
+   "what": "new",
+   "th": "ถนนเชื่อม ชม.3029–ทล.1006 ตอนที่ 1",
+   "en": "Link road, CM 3029–Highway 1006, section 1",
+   "p": "CMI",
+   "d": "5001",
+   "state": "building",
+   "on": "2026-11-20",
+   "open": "2028",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "ไทยรัฐ",
+     "Thairath",
+     "https://www.thairath.co.th/news/governmentpolicy/2927993",
+     "2026-04-21"
+    ],
+    [
+     "เว็บไซต์รัฐบาลไทย",
+     "The Thai government’s website",
+     "https://www.thaigov.go.th/th/news/171500",
+     "2026-11-20"
+    ]
+   ],
+   "also": [
+    [
+     "CMI",
+     "5013"
+    ]
+   ],
+   "size": 3.4,
+   "unit": "km"
+  },
+  {
+   "id": "F6c1a323e",
+   "kind": "hospital",
+   "what": "more",
+   "th": "โรงพยาบาลชัยภูมิ",
+   "en": "Chaiyaphum Hospital",
+   "p": "CPM",
+   "d": "3601",
+   "state": "opened",
+   "on": "2026-10-05",
+   "open": "2026-10",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "เว็บไซต์รัฐบาลไทย",
+     "The Thai government’s website",
+     "https://www.thaigov.go.th/th/news/169774",
+     "2026-10-05"
+    ]
+   ],
+   "lon": 102.034707,
+   "lat": 15.805494,
+   "at": "site",
+   "size": 300.0,
+   "unit": "beds"
+  },
+  {
+   "id": "F5d714797",
+   "kind": "road",
+   "sub": "road",
+   "what": "more",
+   "th": "ขยายทางหลวง 202 โพนทอง–แก้งสนามนาง",
+   "en": "Highway 202 widened, Phon Thong–Kaeng Sanam Nang",
+   "p": "CPM",
+   "d": "",
+   "state": "opened",
+   "on": "2026-11-10",
+   "open": "2026",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.doh.go.th/content/1948",
+     "2026-11-10"
+    ]
+   ],
+   "size": 9.3,
+   "unit": "km"
+  },
+  {
+   "id": "Fe5fe8971",
+   "kind": "airport",
+   "what": "more",
+   "th": "ท่าอากาศยานชุมพร",
+   "en": "Chumphon Airport",
+   "p": "CPN",
+   "d": "8603",
+   "state": "approved",
+   "on": "2026-11-16",
+   "open": "2030",
+   "by": "government",
+   "grade": "C",
+   "src": [
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/5561658/",
+     "2026-02-02"
+    ],
+    [
+     "สำนักข่าวอิศรา",
+     "Isra News Agency",
+     "https://www.isranews.org/article/isranews-scoop/150199-isra-101.html",
+     "2026-11-16"
+    ]
+   ],
+   "lon": 99.361667,
+   "lat": 10.711111,
+   "at": "site"
+  },
+  {
+   "id": "Fdaa939a9",
+   "kind": "centre",
+   "what": "closed",
+   "th": "บิ๊กซี ชุมพร",
+   "en": "Big C Chumphon",
+   "p": "CPN",
+   "d": "8601",
+   "state": "closed",
+   "on": "2026-11-30",
+   "open": "2026-09-30",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "ตีตลาด",
+     "Teetalad",
+     "https://teetalad.com/2026/11/3578/",
+     "2026-11-30"
+    ],
+    [
+     "The Bangkok Insight",
+     "The Bangkok Insight",
+     "https://www.thebangkokinsight.com/news/business/1710496/",
+     "2026-10-25"
+    ]
+   ],
+   "lon": 99.1418,
+   "lat": 10.504113,
+   "at": "site"
+  },
+  {
+   "id": "Fa329ed4e",
+   "kind": "road",
+   "sub": "junction",
+   "what": "new",
+   "th": "ทางแยกต่างระดับปะทิวและท่าแซะ",
+   "en": "Pathio and Tha Sae interchanges",
+   "p": "CPN",
+   "d": "8602",
+   "state": "building",
+   "on": "2025-07-22",
+   "open": "2028",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/4941657/",
+     "2025-07-22"
+    ],
+    [
+     "กรมทางหลวง · รายงานความก้าวหน้า ต.ค. 2569",
+     "Department of Highways, progress report Oct 2026",
+     "https://www.doh.go.th/content/download/detail/7266#page=15",
+     ""
+    ]
+   ],
+   "lon": 99.200056,
+   "lat": 10.664425,
+   "at": "site",
+   "size": 4.2,
+   "unit": "km"
+  },
+  {
+   "id": "F0634fe9a",
+   "kind": "centre",
+   "what": "new",
+   "th": "โลตัส เชียงราย",
+   "en": "Lotus’s Chiang Rai",
+   "p": "CRI",
+   "d": "5701",
+   "state": "opened",
+   "on": "2026-11-25",
+   "open": "2026-11",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "โลตัส",
+     "Lotus’s",
+     "https://my.lotuss.com/articles/1763/th",
+     "2026-11-25"
+    ]
+   ]
+  },
+  {
+   "id": "Ff846a34c",
+   "kind": "centre",
+   "what": "new",
+   "th": "กรีนพาร์คเจียงฮาย",
+   "en": "Greenpark Community Mall Chiang Rai",
+   "p": "CRI",
+   "d": "5701",
+   "state": "opened",
+   "on": "2026-01-22",
+   "open": "2026-01",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "CM108",
+     "CM108",
+     "https://www.cm108.com/w/?p=103892",
+     "2026-01-22"
+    ]
+   ],
+   "lon": 99.839652,
+   "lat": 19.903619,
+   "at": "site",
+   "size": 3800.0,
+   "unit": "nla"
+  },
+  {
+   "id": "Fee0cc757",
+   "kind": "hospital",
+   "what": "more",
+   "th": "โรงพยาบาลกระบี่",
+   "en": "Krabi Hospital",
+   "p": "KBI",
+   "d": "8101",
+   "state": "building",
+   "on": "2026-03-17",
+   "open": "2028",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "กรมประชาสัมพันธ์",
+     "Public Relations Department",
+     "https://krabi.prd.go.th/th/content/category/detail/id/57/iid/486062",
+     "2026-03-17"
+    ],
+    [
+     "กระทรวงสาธารณสุข · รายงานทรัพยากรสุขภาพ",
+     "Ministry of Public Health, resource report",
+     "https://spd.moph.go.th/wp-content/uploads/2025/07/Report-Health-Resource-2024.pdf",
+     ""
+    ]
+   ],
+   "lon": 98.915164,
+   "lat": 8.075971,
+   "at": "site"
+  },
+  {
+   "id": "Fe2de738e",
+   "kind": "road",
+   "sub": "bridge",
+   "what": "new",
+   "th": "สะพานเชื่อมเกาะลันตา",
+   "en": "Ko Lanta link bridge",
+   "p": "KBI",
+   "d": "8103",
+   "state": "approved",
+   "on": "2026-11-12",
+   "open": "2029",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "กระทรวงคมนาคม ผ่านเว็บไซต์รัฐบาลไทย",
+     "Ministry of Transport, via the Thai government’s website",
+     "https://www.thaigov.go.th/th/news/171149",
+     "2026-11-12"
+    ],
+    [
+     "ฐานเศรษฐกิจ",
+     "Thansettakij",
+     "https://www.thansettakij.com/economy/megaproject/672086",
+     "2026-10-23"
+    ]
+   ]
+  },
+  {
+   "id": "F86b65e6f",
+   "kind": "centre",
+   "what": "new",
+   "th": "เซ็นทรัล ขอนแก่น แคมปัส",
+   "en": "Central Khon Kaen Campus",
+   "p": "KKN",
+   "d": "4001",
+   "state": "opened",
+   "on": "2026-05-21",
+   "open": "2026-05",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "กลุ่มเซ็นทรัล",
+     "Central Group",
+     "https://www.centralgroup.com/th/newsroom/corporate-news/733/เปิดแล้วยิ่งใหญ่-เซ็นทรัล-ขอนแก่น-แคมปัส-มิกซ์ยูสใหม่ภาคอีสาน-ต้นแบบศูนย์การค้าที่ขับเคลื่อนด้วยพลังคนรุ่นใหม่-ทุ่ม-2700-ล้านบาท-ผลักดันขอนแก่นเมืองศักยภาพสูงสู่-the-new-growth-capital-of-isan",
+     "2026-05-21"
+    ],
+    [
+     "อีสานทริปนิวส์",
+     "Isan Trip News",
+     "https://themediaesan.com/archives/6738",
+     "2026-05-20"
+    ]
+   ],
+   "lon": 102.830665,
+   "lat": 16.462962,
+   "at": "site",
+   "size": 30.0,
+   "unit": "land_rai"
+  },
+  {
+   "id": "Fe48bae4c",
+   "kind": "centre",
+   "what": "redo",
+   "th": "โลตัส ขอนแก่น 1",
+   "en": "Lotus’s Khon Kaen 1",
+   "p": "KKN",
+   "d": "4001",
+   "state": "opened",
+   "on": "2026-11-03",
+   "open": "2026-10",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "ซีพี แอ็กซ์ตร้า",
+     "CP Axtra",
+     "https://www.cpaxtra.com/th/newsroom/news/838/ซีพี-แอ็กซ์ตร้า-เดินหน้า-happy-and-healthy-mall-ต้นแบบค้าปลีกแห่งอนาคต",
+     "2026-11-03"
+    ],
+    [
+     "โลตัส",
+     "Lotus’s",
+     "https://my.lotuss.com/articles/26-axtra-lotuss-khonkaen-mall/th",
+     "2026-11-02"
+    ]
+   ],
+   "lon": 102.816754,
+   "lat": 16.4011,
+   "at": "site"
+  },
+  {
+   "id": "F928f3551",
+   "kind": "centre",
+   "what": "redo",
+   "th": "โรบินสันไลฟ์สไตล์ กาญจนบุรี",
+   "en": "Robinson Lifestyle Kanchanaburi",
+   "p": "KRI",
+   "d": "7101",
+   "state": "opened",
+   "on": "2026-11-05",
+   "open": "2026-03",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "เซ็นทรัล รีเทล · แผนธุรกิจ",
+     "Central Retail, business plan",
+     "https://www.centralretail.com/th/newsroom/news-and-activities/1518/%E0%B9%82%E0%B8%A3%E0%B8%9A%E0%B8%B4%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B8%A3%E0%B8%B8%E0%B8%81%E0%B8%9B%E0%B8%B5-2570-%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2-4000-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%97-%E0%B8%82%E0%B8%B1%E0%B8%9A%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99-complete-retail-ecosystem-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%9E%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-2-%E0%B9%82%E0%B8%A1%E0%B9%80%E0%B8%94%E0%B8%A5%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-ploen-%E0%B9%81%E0%B8%A5%E0%B8%B0-riva-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B8%AD%E0%B8%B1%E0%B8%95%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%93%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B9%83%E0%B8%99%E0%B8%A8%E0%B8%B9%E0%B8%99%E0%B8%A2%E0%B9%8C%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%AB%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4",
+     "2026-11-05"
+    ],
+    [
+     "เซ็นทรัล รีเทล",
+     "Central Retail",
+     "https://www.centralretail.com/th/newsroom/news-and-activities/1276/%E0%B9%82%E0%B8%A3%E0%B8%9A%E0%B8%B4%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%99%E0%B9%84%E0%B8%A5%E0%B8%9F%E0%B9%8C%E0%B8%AA%E0%B9%84%E0%B8%95%E0%B8%A5%E0%B9%8C-%E0%B8%81%E0%B8%B2%E0%B8%8D%E0%B8%88%E0%B8%99%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5-%E0%B9%82%E0%B8%89%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B8%8F%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%A2%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88-%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%95%E0%B9%89%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%84%E0%B8%B4%E0%B8%94-%E0%B8%81%E0%B8%B2%E0%B8%8D%E0%B8%AF-%E0%B8%9F%E0%B8%B5%E0%B8%A5%E0%B8%81%E0%B8%B9%E0%B9%8A%E0%B8%94-kan-feel-gooooooood-%E0%B8%9C%E0%B8%99%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%90%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%8A%E0%B8%99-%E0%B8%9B%E0%B8%B1%E0%B8%81%E0%B8%AB%E0%B8%A1%E0%B8%B8%E0%B8%94%E0%B9%81%E0%B8%A5%E0%B8%99%E0%B8%94%E0%B9%8C%E0%B8%A1%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%81%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B8%95%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%95%E0%B8%81-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%AD%E0%B8%B4%E0%B9%80%E0%B8%A7%E0%B8%99%E0%B8%95%E0%B9%8C%E0%B9%84%E0%B8%A5%E0%B8%9F%E0%B9%8C%E0%B8%AA%E0%B9%84%E0%B8%95%E0%B8%A5%E0%B9%8C%E0%B9%81%E0%B8%99%E0%B9%88%E0%B8%99%E0%B8%95%E0%B8%A5%E0%B8%AD%E0%B8%94%E0%B8%97%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%9B%E0%B8%B5",
+     "2026-04-01"
+    ]
+   ],
+   "lon": 99.553233,
+   "lat": 14.022547,
+   "at": "site"
+  },
+  {
+   "id": "Fe5fac2a1",
+   "kind": "centre",
+   "what": "new",
+   "th": "โกลบอลเฮ้าส์ สมเด็จ",
+   "en": "Global House Somdet",
+   "p": "KSN",
+   "d": "4613",
+   "state": "opened",
+   "on": "2026-02-11",
+   "open": "2026-02",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "สยามโกลบอลเฮ้าส์",
+     "Siam Global House",
+     "https://sustainability.globalhouse.co.th/th/newsroom/activities/148/%E0%B9%82%E0%B8%81%E0%B8%A5%E0%B8%9A%E0%B8%AD%E0%B8%A5%E0%B9%80%E0%B8%AE%E0%B9%89%E0%B8%B2%E0%B8%AA%E0%B9%8C-%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%AA%E0%B8%A1%E0%B9%80%E0%B8%94%E0%B9%87%E0%B8%88-%E0%B8%A8%E0%B8%B9%E0%B8%99%E0%B8%A2%E0%B9%8C%E0%B8%A3%E0%B8%A7%E0%B8%A1%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B8%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B8%A7%E0%B8%87%E0%B8%88%E0%B8%A3%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%AC%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B8%98%E0%B8%B8%E0%B9%8C",
+     "2026-02-11"
+    ]
+   ],
+   "lon": 103.738925,
+   "lat": 16.699234,
+   "at": "site"
+  },
+  {
+   "id": "F74c142a1",
+   "kind": "centre",
+   "what": "closed",
+   "th": "บิ๊กซี ลพบุรี 2",
+   "en": "Big C Lopburi 2",
+   "p": "LRI",
+   "d": "1601",
+   "state": "closed",
+   "on": "2026-11-30",
+   "open": "2026-07",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "ตีตลาด",
+     "Teetalad",
+     "https://teetalad.com/2026/11/3578/",
+     "2026-11-30"
+    ],
+    [
+     "The Bangkok Insight",
+     "The Bangkok Insight",
+     "https://www.thebangkokinsight.com/news/business/1710496/",
+     "2026-10-25"
+    ]
+   ],
+   "lon": 100.66333,
+   "lat": 14.79875,
+   "at": "site"
+  },
+  {
+   "id": "Fa1e86f59",
+   "kind": "centre",
+   "what": "more",
+   "th": "โรบินสัน ไลฟ์สไตล์ ลพบุรี",
+   "en": "Robinson Lifestyle Lopburi",
+   "p": "LRI",
+   "d": "1601",
+   "state": "announced",
+   "on": "2026-04-08",
+   "open": "2026",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "ลพบุรีทูเดย์",
+     "Lopburi Today",
+     "https://www.lopburitoday.com/business-and-economic-section/business-section/11055",
+     "2026-04-08"
+    ],
+    [
+     "เซ็นทรัล รีเทล",
+     "Central Retail",
+     "https://www.centralretail.com/th/newsroom/news-and-activities/1257/%E0%B9%82%E0%B8%A3%E0%B8%9A%E0%B8%B4%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%99%E0%B9%84%E0%B8%A5%E0%B8%9F%E0%B9%8C%E0%B8%AA%E0%B9%84%E0%B8%95%E0%B8%A5%E0%B9%8C-%E0%B9%83%E0%B8%99%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%A5-%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%97%E0%B8%A5-%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%AA%E0%B8%B3%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%88%E0%B8%9B%E0%B8%B5-68-%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%81%E0%B8%A5%E0%B8%A2%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B9%8C-lifestyle-and-experiential-community-%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1%E0%B8%9E%E0%B8%B4%E0%B8%81%E0%B8%B1%E0%B8%94-%E0%B8%9B%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B9%82%E0%B8%89%E0%B8%A1%E0%B8%A8%E0%B8%B9%E0%B8%99%E0%B8%A2%E0%B9%8C%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B8%AF-%E0%B8%94%E0%B8%B6%E0%B8%87%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2-200-%E0%B9%81%E0%B8%9A%E0%B8%A3%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%A3%E0%B8%B8%E0%B8%81%E0%B8%9B%E0%B8%B5-69",
+     "2026-03-24"
+    ]
+   ],
+   "lon": 100.692838,
+   "lat": 14.775931,
+   "at": "site"
+  },
+  {
+   "id": "Fe76d827f",
+   "kind": "government",
+   "what": "new",
+   "th": "ศาลากลางจังหวัดลพบุรีหลังใหม่",
+   "en": "New Lopburi Provincial Hall",
+   "p": "LRI",
+   "d": "1601",
+   "state": "building",
+   "on": "2025-06-30",
+   "open": "2026",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "สำนักงานประชาสัมพันธ์จังหวัดลพบุรี",
+     "Lopburi public relations office",
+     "https://lopburi.prd.go.th/th/content/category/detail/id/6/cid/57/iid/402094",
+     "2025-06-30"
+    ],
+    [
+     "สำนักงานประชาสัมพันธ์จังหวัดลพบุรี",
+     "Lopburi public relations office",
+     "https://lopburi.prd.go.th/th/content/category/detail/id/33/iid/356486",
+     "2025-01-18"
+    ]
+   ],
+   "lon": 100.648422,
+   "lat": 14.800642,
+   "at": "site"
+  },
+  {
+   "id": "F08ab9f4c",
+   "kind": "centre",
+   "what": "closed",
+   "th": "บิ๊กซี มหาสารคาม",
+   "en": "Big C Maha Sarakham",
+   "p": "MKM",
+   "d": "4401",
+   "state": "closed",
+   "on": "2026-11-30",
+   "open": "2026-09-30",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "ตีตลาด",
+     "Teetalad",
+     "https://teetalad.com/2026/11/3578/",
+     "2026-11-30"
+    ],
+    [
+     "The Bangkok Insight",
+     "The Bangkok Insight",
+     "https://www.thebangkokinsight.com/news/business/1710496/",
+     "2026-10-25"
+    ]
+   ],
+   "lon": 103.27409,
+   "lat": 16.222661,
+   "at": "site"
+  },
+  {
+   "id": "F72a4d70d",
+   "kind": "road",
+   "sub": "road",
+   "what": "more",
+   "th": "ขยายทางหลวง 2040 วาปีปทุม–พยัคฆภูมิพิสัย",
+   "en": "Highway 2040 widened, Wapi Pathum–Phayakkhaphum Phisai",
+   "p": "MKM",
+   "d": "4408",
+   "state": "opened",
+   "on": "2026-11-24",
+   "open": "2026",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.doh.go.th/content/1966",
+     "2026-11-24"
+    ]
+   ],
+   "also": [
+    [
+     "MKM",
+     "4410"
+    ],
+    [
+     "MKM",
+     "4409"
+    ]
+   ],
+   "size": 32.3,
+   "unit": "km"
+  },
+  {
+   "id": "F33fb305c",
+   "kind": "centre",
+   "what": "redo",
+   "th": "เซ็นทรัล นอร์ทวิลล์",
+   "en": "Central Northville",
+   "p": "NBI",
+   "d": "1201",
+   "state": "opened",
+   "on": "2026-07-06",
+   "open": "2026-07",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "Central Pattana",
+     "Central Pattana",
+     "https://www.centralpattana.co.th/en/shopping/shopping-update/lifestyle-activities/1621/central-northville-celebrates-grand-opening-as-thailands-first-longevity-destination-and-the-new-urban-lifestyle-hub-of-north-bangkok",
+     "2026-07-03"
+    ],
+    [
+     "The Nation",
+     "The Nation",
+     "https://www.nationthailand.com/business/property/40068309",
+     "2026-07-06"
+    ]
+   ],
+   "lon": 100.496861,
+   "lat": 13.866101,
+   "at": "site",
+   "size": 59.0,
+   "unit": "land_rai"
+  },
+  {
+   "id": "F9cca82c1",
+   "kind": "centre",
+   "what": "closing",
+   "th": "บิ๊กซี รัตนาธิเบศร์ 1",
+   "en": "Big C Rattanathibet 1",
+   "p": "NBI",
+   "d": "1203",
+   "state": "closing",
+   "on": "2025-03-20",
+   "open": "2025-03-31",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "The Thaiger",
+     "The Thaiger",
+     "https://thethaiger.com/th/news/1370780/",
+     "2025-03-20"
+    ],
+    [
+     "ผู้จัดการออนไลน์",
+     "MGR Online",
+     "https://mgronline.com/business/detail/9680000017007",
+     "2025-02-20"
+    ]
+   ],
+   "lon": 100.411519,
+   "lat": 13.880642,
+   "at": "site"
+  },
+  {
+   "id": "Fb04d54cc",
+   "kind": "centre",
+   "what": "redo",
+   "th": "โฮมโปร × เมกาโฮม รัตนาธิเบศร์",
+   "en": "HomePro × Mega Home Rattanathibeth",
+   "p": "NBI",
+   "d": "1203",
+   "state": "opened",
+   "on": "2026-12-19",
+   "open": "2026-12",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/6449627/",
+     "2026-12-19"
+    ],
+    [
+     "โฮมโปร · แผนที่สาขา",
+     "HomePro, store map",
+     "https://static.homepro.co.th/storeimage/map_pdf/20220805_s002-rtb_storemap.pdf#page=1",
+     ""
+    ]
+   ],
+   "lon": 100.411091,
+   "lat": 13.879329,
+   "at": "site"
+  },
+  {
+   "id": "Fbf5f5312",
+   "kind": "centre",
+   "what": "more",
+   "th": "เดอะ วอล์ค ราชพฤกษ์",
+   "en": "The Walk Ratchaphruek",
+   "p": "NBI",
+   "d": "1202",
+   "state": "opened",
+   "on": "2026-10-27",
+   "open": "2026-10",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Index Living Mall",
+     "Index Living Mall",
+     "https://investor.indexlivingmall.com/th/updates/press-releases/505/index-living-mall-diversifies-into-new-business-with-talent-sport-academy-at-the-walk-ratchapruek",
+     "2026-10-22"
+    ],
+    [
+     "THE STANDARD",
+     "THE STANDARD",
+     "https://thestandard.co/index-living-mall-the-walk-sports/",
+     "2026-10-27"
+    ]
+   ],
+   "lon": 100.449729,
+   "lat": 13.821227,
+   "at": "site"
+  },
+  {
+   "id": "Fef73e41f",
+   "kind": "centre",
+   "what": "new",
+   "th": "ไทวัสดุ และบีเอ็นบี โฮม รัตนาธิเบศร์",
+   "en": "Thai Watsadu x BnB home Rattanathibet",
+   "p": "NBI",
+   "d": "1201",
+   "state": "opened",
+   "on": "2026-01-22",
+   "open": "2026-01",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Central Retail",
+     "Central Retail",
+     "https://www.centralretail.com/en/newsroom/news-and-activities/1211/%E0%B9%84%E0%B8%97%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B8-%E0%B9%83%E0%B8%99%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%A5-%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%97%E0%B8%A5-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%A8%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%9B%E0%B8%B5-69-%E0%B8%AD%E0%B8%B1%E0%B8%94%E0%B8%87%E0%B8%9A%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99-420-%E0%B8%A5%E0%B8%9A-%E0%B8%A5%E0%B8%B8%E0%B8%A2%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-%E0%B9%84%E0%B8%97%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B8-x-%E0%B8%9A%E0%B8%B5%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B8%9A%E0%B8%B5-%E0%B9%82%E0%B8%AE%E0%B8%A1-%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%A3%E0%B8%B1%E0%B8%95%E0%B8%99%E0%B8%B2%E0%B8%98%E0%B8%B4%E0%B9%80%E0%B8%9A%E0%B8%A8%E0%B8%A3%E0%B9%8C-%E0%B8%94%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%B9%E0%B9%88%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A2%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B8%9B%E0%B8%A5%E0%B8%B5%E0%B8%81%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B8%A7%E0%B8%87%E0%B8%88%E0%B8%A3-%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%94%E0%B8%B5%E0%B8%A1%E0%B8%B2%E0%B8%99%E0%B8%94%E0%B9%8C%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1-%E0%B8%95%E0%B8%81%E0%B9%81%E0%B8%95%E0%B9%88%E0%B8%87%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99-%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B8%88%E0%B8%9A%E0%B9%83%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A7",
+     "2026-01-22"
+    ]
+   ],
+   "lon": 100.494077,
+   "lat": 13.865961,
+   "at": "road"
+  },
+  {
+   "id": "Ffd7721b6",
+   "kind": "centre",
+   "what": "redo",
+   "th": "ห้างสรรพสินค้าเซ็นทรัล แจ้งวัฒนะ",
+   "en": "Central Department Store Chaeng Watthana",
+   "p": "NBI",
+   "d": "1206",
+   "state": "opened",
+   "on": "2026-10-01",
+   "open": "2026",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "Central Department Store",
+     "Central Department Store",
+     "https://www.central.co.th/e-shopping/celebrate-the-new-look-of-central-chaengwattana",
+     "2026-10-01"
+    ],
+    [
+     "Life Diary",
+     "Life Diary",
+     "https://lifediary.net/events/54259/",
+     "2026-07-09"
+    ]
+   ],
+   "lon": 100.528188,
+   "lat": 13.903505,
+   "at": "site"
+  },
+  {
+   "id": "Fd599b58c",
+   "kind": "hospital",
+   "what": "more",
+   "th": "โรงพยาบาลเกษมราษฎร์ รัตนาธิเบศร์",
+   "en": "Kasemrad Hospital Rattanathibet",
+   "p": "NBI",
+   "d": "1204",
+   "state": "announced",
+   "on": "2026-11-27",
+   "open": "2029",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "BCH · รายงานประชุมผู้ถือหุ้น 2569",
+     "BCH, shareholders’ meeting 2026",
+     "https://www.bangkokchainhospital.com/storage/document/shareholder-meeting/agm2026/bch-agm2026-minute-en.pdf#page=14",
+     "2026-04-23"
+    ],
+    [
+     "อีไฟแนนซ์ไทย",
+     "eFinanceThai",
+     "https://www.efinancethai.com/LastestNews/LatestNewsMain.aspx?id=NEwzMm03cVQzdGM9",
+     "2026-11-27"
+    ]
+   ],
+   "lon": 100.423338,
+   "lat": 13.875632,
+   "at": "site"
+  },
+  {
+   "id": "F36ce9a57",
+   "kind": "road",
+   "sub": "motorway",
+   "what": "new",
+   "th": "มอเตอร์เวย์ M9 บางบัวทอง–บางปะอิน",
+   "en": "Motorway M9 Bang Bua Thong–Bang Pa-in",
+   "p": "NBI",
+   "d": "",
+   "state": "building",
+   "on": "2026-08-03",
+   "open": "2030",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.motorway.go.th/%E0%B8%AA%E0%B8%A3%E0%B8%B8%E0%B8%9B%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%94%E0%B8%B3%E0%B9%80%E0%B8%99%E0%B8%B4%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B2-28/",
+     "2026-06-12"
+    ],
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/6076172/",
+     "2026-08-03"
+    ]
+   ],
+   "also": [
+    [
+     "PTE",
+     ""
+    ],
+    [
+     "AYA",
+     ""
+    ]
+   ],
+   "line": [
+    "iactA}q|cRoaJg{DuMuAgdDfAwJk@mJqCyyBibA",
+    "kixtAeyddRh|BtcAhItBjnDo@`NzApaJp{D"
+   ]
+  },
+  {
+   "id": "F2af86f8a",
+   "kind": "venue",
+   "what": "new",
+   "th": "พิพิธภัณฑ์ MoNWIC",
+   "en": "MoNWIC Museum",
+   "p": "NBI",
+   "d": "1206",
+   "state": "opened",
+   "on": "2026-12-11",
+   "open": "2026-11",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "THE STANDARD LIFE",
+     "THE STANDARD LIFE",
+     "https://thestandard.co/life/monwic-museum-art-muang-thong-thani/",
+     "2026-12-11"
+    ]
+   ],
+   "lon": 100.539157,
+   "lat": 13.928395,
+   "at": "site"
+  },
+  {
+   "id": "Fe062ad17",
+   "kind": "centre",
+   "what": "new",
+   "th": "โรบินสัน ไลฟ์สไตล์ หนองคาย",
+   "en": "Robinson Lifestyle Nong Khai",
+   "p": "NKI",
+   "d": "4301",
+   "state": "building",
+   "on": "2026-11-05",
+   "open": "2027-Q3",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "เซ็นทรัล รีเทล",
+     "Central Retail",
+     "https://www.centralretail.com/th/newsroom/news-and-activities/1518/โรบินสันเปิดเกมรุกปี-2570-ลงทุนกว่า-4000-ล้านบาท-ขับเคลื่อนเป็น-complete-retail-ecosystem-พร้อมเสริมพอร์ตด้วย-2-โมเดลใหม่-ploen-และ-riva-พร้อมเผยอัตลักษณ์ใหม่และเชื่อมประสบการณ์ในศูนย์และห้างครบทุกมิติ",
+     "2026-11-05"
+    ],
+    [
+     "สำนักงานพาณิชย์จังหวัดหนองคาย",
+     "Nong Khai commerce office",
+     "https://nongkhai.moc.go.th/th/content/category/detail/id/161/iid/154812",
+     "2026-03-23"
+    ]
+   ],
+   "size": 33.0,
+   "unit": "land_rai"
+  },
+  {
+   "id": "Ff20ac6d4",
+   "kind": "centre",
+   "what": "new",
+   "th": "โกลบอลเฮ้าส์ โพนพิสัย",
+   "en": "Global House Phon Phisai",
+   "p": "NKI",
+   "d": "4305",
+   "state": "opened",
+   "on": "2026-03-09",
+   "open": "2026-03",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "สยามโกลบอลเฮ้าส์",
+     "Siam Global House",
+     "https://sustainability.globalhouse.co.th/th/newsroom/activities/153/%E0%B9%82%E0%B8%81%E0%B8%A5%E0%B8%9A%E0%B8%AD%E0%B8%A5%E0%B9%80%E0%B8%AE%E0%B9%89%E0%B8%B2%E0%B8%AA%E0%B9%8C-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B9%82%E0%B8%9E%E0%B8%99%E0%B8%9E%E0%B8%B4%E0%B8%AA%E0%B8%B1%E0%B8%A2-%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%97%E0%B8%B5%E0%B9%88-97-%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%A8%E0%B8%B1%E0%B8%81%E0%B8%A2%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B8%95%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%AD%E0%B8%AD%E0%B8%81%E0%B9%80%E0%B8%89%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%80%E0%B8%AB%E0%B8%99%E0%B8%B7%E0%B8%AD",
+     "2026-03-09"
+    ]
+   ],
+   "lon": 103.086113,
+   "lat": 18.052642,
+   "at": "site"
+  },
+  {
+   "id": "Fc3a8103d",
+   "kind": "road",
+   "sub": "road",
+   "what": "new",
+   "th": "ทางเลี่ยงเมืองหนองคาย ด้านตะวันออก",
+   "en": "Nong Khai eastern bypass",
+   "p": "NKI",
+   "d": "4301",
+   "state": "opened",
+   "on": "2026-04-22",
+   "open": "2026",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "กรมทางหลวง ผ่านเว็บไซต์รัฐบาลไทย",
+     "Department of Highways, via the Thai government’s website",
+     "https://www.thaigov.go.th/th/news/163282",
+     "2026-04-22"
+    ]
+   ]
+  },
+  {
+   "id": "F1ccc79eb",
+   "kind": "centre",
+   "what": "closing",
+   "th": "เดอะมอลล์ โคราช",
+   "en": "The Mall Korat",
+   "p": "NMA",
+   "d": "3001",
+   "state": "closing",
+   "on": "2026-12-27",
+   "open": "2027-01-19",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "มติชน",
+     "Matichon",
+     "https://www.matichon.co.th/region/news_6028713",
+     "2026-12-27"
+    ],
+    [
+     "อมรินทร์ SPOTLIGHT",
+     "Amarin Spotlight",
+     "https://www.amarintv.com/spotlight/business-marketing/566197",
+     "2026-12-25"
+    ]
+   ],
+   "lon": 102.07647,
+   "lat": 14.980669,
+   "at": "site",
+   "size": 52.0,
+   "unit": "land_rai"
+  },
+  {
+   "id": "F410c94c6",
+   "kind": "centre",
+   "what": "closed",
+   "th": "บิ๊กซี นครราชสีมา 1",
+   "en": "Big C Nakhon Ratchasima 1",
+   "p": "NMA",
+   "d": "3001",
+   "state": "closed",
+   "on": "2026-12-27",
+   "open": "2026-07-01",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "มติชน",
+     "Matichon",
+     "https://www.matichon.co.th/region/news_6028713",
+     "2026-12-27"
+    ],
+    [
+     "ตีตลาด",
+     "Teetalad",
+     "https://teetalad.com/2026/11/3578/",
+     "2026-11-30"
+    ]
+   ],
+   "lon": 102.09155,
+   "lat": 14.981793,
+   "at": "site"
+  },
+  {
+   "id": "Fb1063ab2",
+   "kind": "centre",
+   "what": "closed",
+   "th": "บิ๊กซี ด่านขุนทด",
+   "en": "Big C Dan Khun Thot",
+   "p": "NMA",
+   "d": "3008",
+   "state": "closed",
+   "on": "2026-11-30",
+   "open": "2026-07-31",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "ตีตลาด",
+     "Teetalad",
+     "https://teetalad.com/2026/11/3578/",
+     "2026-11-30"
+    ],
+    [
+     "The Bangkok Insight",
+     "The Bangkok Insight",
+     "https://www.thebangkokinsight.com/news/business/1710496/",
+     "2026-10-25"
+    ]
+   ],
+   "lon": 101.762854,
+   "lat": 15.19249,
+   "at": "site"
+  },
+  {
+   "id": "F21e323be",
+   "kind": "hospital",
+   "what": "more",
+   "th": "โรงพยาบาลโชคชัย แห่งใหม่",
+   "en": "Chok Chai Hospital (new site)",
+   "p": "NMA",
+   "d": "3007",
+   "state": "opened",
+   "on": "2026-11-24",
+   "open": "2026-11",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "NBT กาญจนบุรี",
+     "NBT Kanchanaburi",
+     "https://nbtkanchanaburi.prd.go.th/th/content/category/detail/id/2997/iid/563103",
+     "2026-11-24"
+    ]
+   ],
+   "size": 156.0,
+   "unit": "beds"
+  },
+  {
+   "id": "Fd3278334",
+   "kind": "hospital",
+   "what": "more",
+   "th": "โรงพยาบาลปากช่องนานา",
+   "en": "Pak Chong Nana Hospital",
+   "p": "NMA",
+   "d": "3021",
+   "state": "opened",
+   "on": "2026-10-05",
+   "open": "2026-10",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "เว็บไซต์รัฐบาลไทย",
+     "The Thai government’s website",
+     "https://www.thaigov.go.th/th/news/169774",
+     "2026-10-05"
+    ],
+    [
+     "โรงพยาบาลปากช่องนานา",
+     "Pak Chong Nana Hospital",
+     "https://pnnh.moph.go.th/pcnana/history.php",
+     ""
+    ]
+   ],
+   "lon": 101.402559,
+   "lat": 14.676934,
+   "at": "site"
+  },
+  {
+   "id": "Fa5017c79",
+   "kind": "road",
+   "sub": "junction",
+   "what": "new",
+   "th": "ทางลอดเข้าเมืองสีคิ้ว ทางหลวง 2",
+   "en": "Sikhio underpass, Highway 2",
+   "p": "NMA",
+   "d": "3020",
+   "state": "building",
+   "on": "2024-06-04",
+   "open": "2027",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/3498695/",
+     "2024-06-04"
+    ],
+    [
+     "กรมทางหลวง · รายงานความก้าวหน้า ต.ค. 2569",
+     "Department of Highways, progress report Oct 2026",
+     "https://www.doh.go.th/content/download/detail/7266#page=14",
+     ""
+    ]
+   ],
+   "size": 3.4,
+   "unit": "km"
+  },
+  {
+   "id": "Fa5088e54",
+   "kind": "road",
+   "sub": "junction",
+   "what": "new",
+   "th": "ทางลอดแยกนครราชสีมา (เทอร์มินอล)",
+   "en": "Nakhon Ratchasima (Terminal) underpass",
+   "p": "NMA",
+   "d": "3001",
+   "state": "opened_partly",
+   "on": "2026-06-03",
+   "open": "2026-Q2",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.doh.go.th/content/1582",
+     "2026-06-01"
+    ],
+    [
+     "มติชน",
+     "Matichon",
+     "https://www.matichon.co.th/region/news_5745586",
+     "2026-06-03"
+    ]
+   ],
+   "size": 1.2,
+   "unit": "km"
+  },
+  {
+   "id": "Fb587701e",
+   "kind": "road",
+   "sub": "junction",
+   "what": "new",
+   "th": "ทางลอดแยกประโดก",
+   "en": "Pradok underpass",
+   "p": "NMA",
+   "d": "3001",
+   "state": "opened_partly",
+   "on": "2026-06-03",
+   "open": "2026-Q2",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.doh.go.th/content/1582",
+     "2026-06-01"
+    ],
+    [
+     "มติชน",
+     "Matichon",
+     "https://www.matichon.co.th/region/news_5745586",
+     "2026-06-03"
+    ]
+   ],
+   "size": 1.8,
+   "unit": "km"
+  },
+  {
+   "id": "F0f763832",
+   "kind": "venue",
+   "what": "redo",
+   "th": "พิพิธภัณฑสถานแห่งชาติ พิมาย",
+   "en": "Phimai National Museum",
+   "p": "NMA",
+   "d": "3015",
+   "state": "opened",
+   "on": "2026-05-27",
+   "open": "2026-05",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/5896382/",
+     "2026-05-27"
+    ],
+    [
+     "กรมศิลปากร",
+     "Fine Arts Department",
+     "https://www.finearts.go.th/phimaimuseum/view/63922-%E0%B8%9E%E0%B8%B4%E0%B8%9E%E0%B8%B4%E0%B8%98%E0%B8%A0%E0%B8%B1%E0%B8%93%E0%B8%91%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4-%E0%B8%9E%E0%B8%B4%E0%B8%A1%E0%B8%B2%E0%B8%A2-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B9%81%E0%B8%9A%E0%B8%9A---",
+     ""
+    ]
+   ],
+   "lon": 102.494774,
+   "lat": 15.225076,
+   "at": "site"
+  },
+  {
+   "id": "F0e4a7f75",
+   "kind": "road",
+   "sub": "bridge",
+   "what": "new",
+   "th": "สะพานข้ามแม่น้ำปากพนัง ปากแพรก–บางศาลา",
+   "en": "Pak Phanang River Bridge, Pak Phraek–Bang Sala",
+   "p": "NST",
+   "d": "8012",
+   "state": "opened",
+   "on": "2026-12-14",
+   "open": "2026",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "บ้านเมือง",
+     "Banmuang",
+     "https://www.banmuang.co.th/news/economy/501354",
+     "2026-12-14"
+    ],
+    [
+     "กรมประชาสัมพันธ์",
+     "Public Relations Department",
+     "https://prd.go.th/main/article/19979b5c-f08d-479a-8efc-ae72409f67c3",
+     "2026-10-27"
+    ]
+   ]
+  },
+  {
+   "id": "F59a2b525",
+   "kind": "road",
+   "sub": "road",
+   "what": "new",
+   "th": "ถนนเชื่อมทางหลวง 4103–ถนนพุทธภูมิ",
+   "en": "Link road, Highway 4103–Phutthaphum Road",
+   "p": "NST",
+   "d": "8001",
+   "state": "opened",
+   "on": "2026-08-17",
+   "open": "2026-Q2",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "กรมทางหลวงชนบท ผ่านเว็บไซต์รัฐบาลไทย",
+     "Department of Rural Roads, via the Thai government’s website",
+     "https://www.thaigov.go.th/th/news/167712",
+     "2026-08-17"
+    ],
+    [
+     "บ้านเมือง",
+     "Banmuang",
+     "https://www.banmuang.co.th/news/economy/479545",
+     "2026-06-13"
+    ]
+   ],
+   "size": 4.0,
+   "unit": "km"
+  },
+  {
+   "id": "F7b1589f1",
+   "kind": "centre",
+   "what": "closing",
+   "th": "สหไทยดีพาร์ทเม้นสโตร์ เพชรบุรี",
+   "en": "Sahathai Department Store Phetchaburi",
+   "p": "PBI",
+   "d": "7601",
+   "state": "closing",
+   "on": "2026-02-24",
+   "open": "2026-05-10",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/5629463/",
+     "2026-02-24"
+    ],
+    [
+     "ไทยรัฐ Money",
+     "Thairath Money",
+     "https://www.thairath.co.th/money/economics/thai_economics/2953262",
+     ""
+    ]
+   ],
+   "lon": 99.9505,
+   "lat": 13.10946,
+   "at": "site"
+  },
+  {
+   "id": "F5bcc443f",
+   "kind": "road",
+   "sub": "bridge",
+   "what": "new",
+   "th": "สะพานข้ามแม่น้ำยม บ้านหนองแขม",
+   "en": "Yom River Bridge, Ban Nong Khaem",
+   "p": "PCT",
+   "d": "6606",
+   "state": "building",
+   "on": "2026-11-04",
+   "open": "2027",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Car2Day",
+     "Car2Day",
+     "https://car2day.com/phichit-yom-river-bridge-progress/",
+     "2026-11-04"
+    ],
+    [
+     "สวพ.FM91",
+     "FM91 Trafficpro",
+     "https://fm91bkk.com/newsarticle/81435",
+     "2026-11-03"
+    ]
+   ]
+  },
+  {
+   "id": "F053f8cad",
+   "kind": "airport",
+   "what": "more",
+   "th": "ท่าอากาศยานหัวหิน",
+   "en": "Hua Hin Airport",
+   "p": "PKN",
+   "d": "7707",
+   "state": "building",
+   "on": "2026-05-30",
+   "open": "2026",
+   "by": "news",
+   "grade": "A",
+   "src": [
+    [
+     "เว็บไซต์รัฐบาลไทย",
+     "The Thai government’s website",
+     "https://www.thaigov.go.th/th/news/164626",
+     "2026-05-30"
+    ],
+    [
+     "กรมท่าอากาศยาน · แผนปฏิบัติราชการ 2569",
+     "Department of Airports, action plan 2026",
+     "https://www.airports.go.th/backend/uploads/files/4c9bc2a467716e870ee743667a7009cf.pdf#page=29",
+     ""
+    ]
+   ],
+   "lon": 99.953611,
+   "lat": 12.630278,
+   "at": "site"
+  },
+  {
+   "id": "Facf0e6d5",
+   "kind": "centre",
+   "what": "redo",
+   "th": "มาร์เก็ตวิลเลจ หัวหิน",
+   "en": "Market Village Hua Hin",
+   "p": "PKN",
+   "d": "7707",
+   "state": "opened",
+   "on": "2026-11-19",
+   "open": "2026-11",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "สยามรัฐ",
+     "Siamrath",
+     "https://www.siamrath.co.th/regional/336711",
+     "2026-11-19"
+    ]
+   ],
+   "lon": 99.960325,
+   "lat": 12.557858,
+   "at": "site"
+  },
+  {
+   "id": "Fce3da75a",
+   "kind": "road",
+   "sub": "junction",
+   "what": "new",
+   "th": "สะพานข้ามแยกหนองไผ่",
+   "en": "Nong Phai flyover",
+   "p": "PKN",
+   "d": "",
+   "state": "building",
+   "on": "2026-04-13",
+   "open": "2029",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/5778491/",
+     "2026-04-13"
+    ],
+    [
+     "กรมทางหลวง · รายงานความก้าวหน้า ต.ค. 2569",
+     "Department of Highways, progress report Oct 2026",
+     "https://www.doh.go.th/content/download/detail/7266#page=14",
+     ""
+    ]
+   ],
+   "lon": 99.891279,
+   "lat": 12.484976,
+   "at": "site",
+   "size": 1.8,
+   "unit": "km"
+  },
+  {
+   "id": "F7d222420",
+   "kind": "airport",
+   "what": "more",
+   "th": "ท่าอากาศยานภูเก็ต",
+   "en": "Phuket Airport",
+   "p": "PKT",
+   "d": "8303",
+   "state": "announced",
+   "on": "2026-06-25",
+   "open": "2031",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "ทอท. ผ่านเว็บไซต์รัฐบาลไทย",
+     "Airports of Thailand, via the Thai government’s website",
+     "https://www.thaigov.go.th/th/news/165627",
+     "2026-06-25"
+    ]
+   ],
+   "lon": 98.309167,
+   "lat": 8.1125,
+   "at": "site"
+  },
+  {
+   "id": "F17985911",
+   "kind": "centre",
+   "what": "new",
+   "th": "ดูโฮม ภูเก็ต",
+   "en": "DoHome Phuket",
+   "p": "PKT",
+   "d": "8303",
+   "state": "opened",
+   "on": "2026-02-06",
+   "open": "2026-02",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "ดูโฮม · ข่าวนักลงทุน",
+     "DoHome, investor news",
+     "https://investor.dohome.co.th/en/newsroom/set-announcements/2596938/%E0%B8%94%E0%B8%B9%E0%B9%82%E0%B8%AE%E0%B8%A1%E0%B8%A3%E0%B8%B8%E0%B8%81%E0%B8%96%E0%B8%A5%E0%B8%B2%E0%B8%87-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%81%E0%B8%9F%E0%B8%A5%E0%B9%87%E0%B8%81%E0%B8%8A%E0%B8%B4%E0%B8%9E%E0%B8%AA%E0%B9%82%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%A0%E0%B8%B9%E0%B9%80%E0%B8%81%E0%B9%87%E0%B8%95-%E0%B8%AB%E0%B8%99%E0%B8%B8%E0%B8%99%E0%B8%AD%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%B2%E0%B8%AF-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%84%E0%B8%99%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99",
+     "2026-02-06"
+    ],
+    [
+     "สำนักงานพาณิชย์จังหวัดภูเก็ต",
+     "Phuket commerce office",
+     "https://phuket.moc.go.th/th/content/category/detail/id/161/iid/146082",
+     "2026-02-01"
+    ]
+   ],
+   "lon": 98.336379,
+   "lat": 8.038322,
+   "at": "site"
+  },
+  {
+   "id": "F39831bb0",
+   "kind": "centre",
+   "what": "new",
+   "th": "โฮมโปร × เมกาโฮม ภูเก็ต (อนุสาวรีย์)",
+   "en": "HomePro × Mega Home Phuket (Heroines Monument)",
+   "p": "PKT",
+   "d": "8303",
+   "state": "opened",
+   "on": "2026-10-30",
+   "open": "2026-10",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "หุ้นอินไซด์",
+     "Hooninside",
+     "https://www.hooninside.com/news-feed/420914/view/",
+     "2026-10-30"
+    ]
+   ]
+  },
+  {
+   "id": "F4e0bd361",
+   "kind": "centre",
+   "what": "more",
+   "th": "เซ็นทรัล ภูเก็ต ส่วนขยายลักชูรี",
+   "en": "Central Phuket, luxury wing",
+   "p": "PKT",
+   "d": "8301",
+   "state": "building",
+   "on": "2026-11",
+   "open": "2027-Q2",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "เซ็นทรัลพัฒนา · คำอธิบายฝ่ายจัดการ ไตรมาส 3",
+     "Central Pattana, management discussion Q3",
+     "https://market.sec.or.th/public/idisc/Download?FILEID=dat%2Fnews%2F202611%2F0481NWS091120260830514160E.pdf#page=8",
+     "2026-11"
+    ],
+    [
+     "ฐานเศรษฐกิจ",
+     "Thansettakij",
+     "https://www.thansettakij.com/business/marketing/672040",
+     "2026-10-22"
+    ]
+   ],
+   "lon": 98.367576,
+   "lat": 7.891878,
+   "at": "site",
+   "size": 10000.0,
+   "unit": "nla"
+  },
+  {
+   "id": "F56e9c8c4",
+   "kind": "centre",
+   "what": "new",
+   "th": "ไอคอนภูเก็ต",
+   "en": "ICONPHUKET",
+   "p": "PKT",
+   "d": "8303",
+   "state": "announced",
+   "on": "2026-10-05",
+   "open": "2029",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "ICONPHUKET",
+     "ICONPHUKET",
+     "https://www.iconphuket.com/th/news-detail",
+     "2026-10-05"
+    ],
+    [
+     "มติชน",
+     "Matichon",
+     "https://www.matichon.co.th/economy/news_5920394",
+     "2026-10-05"
+    ]
+   ],
+   "lon": 98.3695,
+   "lat": 7.9706,
+   "at": "site"
+  },
+  {
+   "id": "F78887e76",
+   "kind": "centre",
+   "what": "new",
+   "th": "เทอร์ควอยซ์ คอมมูนิตี้ มอลล์",
+   "en": "Turquoise Community Mall",
+   "p": "PKT",
+   "d": "8303",
+   "state": "announced",
+   "on": "2026-12-03",
+   "open": "2027-02",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Royal Lee Phuket",
+     "Royal Lee Phuket",
+     "https://www.royalleephuketth.com/en/blogs/business-opportunities-turquoise-community-mall",
+     "2026-12-03"
+    ],
+    [
+     "Royal Lee Phuket",
+     "Royal Lee Phuket",
+     "https://www.royalleephuketth.com/en/blogs/press-release-tops-daily-grand-opening",
+     "2026-12-08"
+    ]
+   ],
+   "lon": 98.304504,
+   "lat": 8.096412,
+   "at": "road"
+  },
+  {
+   "id": "Fb6ea3e87",
+   "kind": "centre",
+   "what": "new",
+   "th": "ป๊อป ภูเก็ต",
+   "en": "POP Phuket",
+   "p": "PKT",
+   "d": "8303",
+   "state": "opened",
+   "on": "2026-12-15",
+   "open": "2026-12",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "RYT9",
+     "RYT9",
+     "https://www.ryt9.com/s/prg/12863278",
+     "2026-12-15"
+    ],
+    [
+     "Central Group",
+     "Central Group",
+     "https://www.centralgroup.com/th/newsroom/corporate-news/732/%E0%B8%81%E0%B8%A5%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%A5-%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%87%E0%B8%9A-730-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%97-%E0%B8%9B%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B8%9A%E0%B8%B4%E0%B9%8A%E0%B8%81%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%80%E0%B8%88%E0%B8%84-pop-phuket-%E0%B9%81%E0%B8%A5%E0%B8%B0-tops-wongamat-%E0%B9%80%E0%B8%88%E0%B8%B2%E0%B8%B0%E0%B8%81%E0%B8%B3%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%84%E0%B8%AE%E0%B9%80%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C%E0%B9%83%E0%B8%88%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%97%E0%B8%B0%E0%B9%80%E0%B8%A5%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A7%E0%B8%87%E0%B8%A8%E0%B9%8C%E0%B8%AD%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A2%E0%B9%8C",
+     "2026-05-15"
+    ]
+   ]
+  },
+  {
+   "id": "Fc09ee95b",
+   "kind": "centre",
+   "what": "new",
+   "th": "เดอะ โกรฟ บาย โบทานิก้า",
+   "en": "The Grove by Botanica",
+   "p": "PKT",
+   "d": "8303",
+   "state": "building",
+   "on": "2026-12-31",
+   "open": "2026",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Newswit",
+     "Newswit",
+     "https://www.newswit.com/th/ieyqf98q700461k8xrep0jx8i31jc3rc",
+     "2025-10-15"
+    ],
+    [
+     "กรุงเทพธุรกิจ อ้างซาวิลส์",
+     "Krungthep Turakij, citing Savills",
+     "https://www.bangkokbiznews.com/business/property/1255457",
+     "2026-12-31"
+    ]
+   ],
+   "size": 5.0,
+   "unit": "land_rai"
+  },
+  {
+   "id": "Fc36b6a20",
+   "kind": "centre",
+   "what": "new",
+   "th": "วัน มอนท์เอซัวร์",
+   "en": "One MontAzure",
+   "p": "PKT",
+   "d": "8302",
+   "state": "announced",
+   "on": "2026-12-31",
+   "open": "2026-Q4",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "กรุงเทพธุรกิจ อ้างซาวิลส์",
+     "Krungthep Turakij, citing Savills",
+     "https://www.bangkokbiznews.com/business/property/1255457",
+     "2026-12-31"
+    ],
+    [
+     "MontAzure",
+     "MontAzure",
+     "https://www.onemontazure.com/",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "Fcfd266d1",
+   "kind": "centre",
+   "what": "new",
+   "th": "โอเอซิส เชิงทะเล",
+   "en": "Oasis Choeng Thale",
+   "p": "PKT",
+   "d": "8303",
+   "state": "announced",
+   "on": "2026-11-03",
+   "open": "2027-Q1",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "CP Axtra",
+     "CP Axtra",
+     "https://www.cpaxtra.com/en/newsroom/news/838/cp-axtra-drives-happy-and-healthy-mall-as-future-retail-model",
+     "2026-11-03"
+    ],
+    [
+     "Positioning",
+     "Positioning",
+     "https://positioningmag.com/strategic-move/110107",
+     "2025-12-24"
+    ]
+   ]
+  },
+  {
+   "id": "F8b5f7819",
+   "kind": "hospital",
+   "what": "new",
+   "th": "โรงพยาบาลบำรุงราษฎร์ อินเตอร์เนชั่นแนล ภูเก็ต",
+   "en": "Bumrungrad International Hospital Phuket",
+   "p": "PKT",
+   "d": "8303",
+   "state": "building",
+   "on": "2026-11-25",
+   "open": "2027-09",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "โรงพยาบาลบำรุงราษฎร์",
+     "Bumrungrad International Hospital",
+     "https://www.bumrungrad.com/th/blog-news/bumrungrad-phuket-healthcare-investment",
+     "2026-11-25"
+    ],
+    [
+     "Bumrungrad International Hospital",
+     "Bumrungrad International Hospital",
+     "https://www.bumrungrad.com/en/blog-news/phuket-marks-groundbreaking-ceremony",
+     "2025-02-05"
+    ]
+   ],
+   "lon": 98.335913,
+   "lat": 8.107155,
+   "at": "site",
+   "size": 118.0,
+   "unit": "beds"
+  },
+  {
+   "id": "F116ab272",
+   "kind": "hotel",
+   "what": "new",
+   "th": "เชอราตัน ในหาน บีช",
+   "en": "Sheraton Nai Harn Beach",
+   "p": "PKT",
+   "d": "8301",
+   "state": "announced",
+   "on": "2026-11-12",
+   "open": "2029",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Asia Materials Brief",
+     "Asia Materials Brief",
+     "https://asiamaterialsbrief.com/article/thailand-phuket-18bn-new-projects-despite-visitor-traffic-decline",
+     "2026-11-12"
+    ],
+    [
+     "TTR Weekly",
+     "TTR Weekly",
+     "https://www.ttrweekly.com/site/2025/02/sheraton-flag-unfurls-over-new-build-phuket-resort/",
+     "2025-02-27"
+    ]
+   ],
+   "lon": 98.30557,
+   "lat": 7.77868,
+   "at": "site",
+   "size": 600.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F1d71e495",
+   "kind": "hotel",
+   "what": "new",
+   "th": "ริว พาเลซ ภูเก็ต",
+   "en": "Hotel Riu Palace Phuket",
+   "p": "PKT",
+   "d": "8303",
+   "state": "opened",
+   "on": "2026-12-22",
+   "open": "2026-09",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "RIU Hotels & Resorts",
+     "RIU Hotels & Resorts",
+     "https://www.riu.com/blog/en/major-riu-hotel-projects-2026/",
+     "2026-12-22"
+    ],
+    [
+     "TTG Asia",
+     "TTG Asia",
+     "https://www.ttgasia.com/2026/09/10/new-hotels-hotel-riu-palace-phuket-best-western-and-more/",
+     "2026-09-10"
+    ]
+   ],
+   "lon": 98.291237,
+   "lat": 8.177187,
+   "at": "site",
+   "size": 504.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F1e04e8ba",
+   "kind": "hotel",
+   "what": "new",
+   "th": "สเตย์บริดจ์ สวีท ภูเก็ต บางเทา",
+   "en": "Staybridge Suites Phuket Bangtao",
+   "p": "PKT",
+   "d": "8303",
+   "state": "announced",
+   "on": "2026-11-12",
+   "open": "2027",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Asia Materials Brief",
+     "Asia Materials Brief",
+     "https://asiamaterialsbrief.com/article/thailand-phuket-18bn-new-projects-despite-visitor-traffic-decline",
+     "2026-11-12"
+    ],
+    [
+     "C9 Hotelworks",
+     "C9 Hotelworks",
+     "https://c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf#page=5",
+     "2026-10"
+    ]
+   ],
+   "size": 344.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F5085defd",
+   "kind": "hotel",
+   "what": "new",
+   "th": "ชาเทรียม แกรนด์ ไม้ขาว",
+   "en": "Chatrium Grand Mai Khao",
+   "p": "PKT",
+   "d": "8303",
+   "state": "announced",
+   "on": "2026-11-12",
+   "open": "2027",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Asia Materials Brief",
+     "Asia Materials Brief",
+     "https://asiamaterialsbrief.com/article/thailand-phuket-18bn-new-projects-despite-visitor-traffic-decline",
+     "2026-11-12"
+    ],
+    [
+     "C9 Hotelworks",
+     "C9 Hotelworks",
+     "https://c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf#page=5",
+     "2026-10"
+    ]
+   ],
+   "size": 320.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F51ed1b94",
+   "kind": "hotel",
+   "what": "new",
+   "th": "ชาเทรียม ภูเก็ต ราไวย์",
+   "en": "Chatrium Phuket Rawai",
+   "p": "PKT",
+   "d": "8301",
+   "state": "opened",
+   "on": "2026-11-26",
+   "open": "2026",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "Chatrium Hotels & Resorts",
+     "Chatrium Hotels & Resorts",
+     "https://blog.chatrium.com/a-new-resort-in-phuket-opening-in-2026/",
+     "2026-04-01"
+    ],
+    [
+     "TTG Asia",
+     "TTG Asia",
+     "https://www.ttgasia.com/2026/11/26/new-hotels-chatrium-phuket-rawai-kyoto-marriott-hotel-and-more/",
+     "2026-11-26"
+    ]
+   ],
+   "lon": 98.331008,
+   "lat": 7.777354,
+   "at": "site",
+   "size": 304.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F6f0fef04",
+   "kind": "hotel",
+   "what": "new",
+   "th": "โวโค ภูเก็ต ป่าตอง",
+   "en": "voco Phuket Patong",
+   "p": "PKT",
+   "d": "8302",
+   "state": "announced",
+   "on": "2026-05-21",
+   "open": "2028",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "IHG Hotels & Resorts",
+     "IHG Hotels & Resorts",
+     "https://www.ihgplc.com/en/news-and-media/news-releases/2026/voco-brand-continues-growth-momentum-with-new-phuket-signing",
+     "2026-05-21"
+    ]
+   ],
+   "size": 307.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "F7fa3ebda",
+   "kind": "hotel",
+   "what": "new",
+   "th": "เรดิสัน รีสอร์ต ลายัน ภูเก็ต",
+   "en": "Radisson Resort Layan Phuket",
+   "p": "PKT",
+   "d": "8303",
+   "state": "opened",
+   "on": "2026-07-15",
+   "open": "2026-07",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Radisson Hotel Group",
+     "Radisson Hotel Group",
+     "https://www.radissonhotels.com/en-us/corporate/media/press-releases/Radisson-Resort-Layan-Phuket-opens-on-Phukets-peaceful-Northwest-coast",
+     "2026-07-15"
+    ]
+   ],
+   "lon": 98.294082,
+   "lat": 8.029582,
+   "at": "site",
+   "size": 300.0,
+   "unit": "rooms"
+  },
+  {
+   "id": "Fe392bc66",
+   "kind": "centre",
+   "what": "new",
+   "th": "โกลบอลเฮ้าส์ วังทอง",
+   "en": "Global House Wang Thong",
+   "p": "PLK",
+   "d": "6508",
+   "state": "opened",
+   "on": "2026-08-03",
+   "open": "2026-05",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "สยามโกลบอลเฮ้าส์ · คำอธิบายฝ่ายจัดการ",
+     "Siam Global House, management discussion",
+     "https://weblink.set.or.th/dat/news/202608/0991NWS030820261916425240T.pdf#page=1",
+     "2026-08-03"
+    ],
+    [
+     "สยามโกลบอลเฮ้าส์",
+     "Siam Global House",
+     "https://sustainability.globalhouse.co.th/th/newsroom/activities/195/%E0%B8%89%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94-%E0%B9%82%E0%B8%81%E0%B8%A5%E0%B8%9A%E0%B8%AD%E0%B8%A5%E0%B9%80%E0%B8%AE%E0%B9%89%E0%B8%B2%E0%B8%AA%E0%B9%8C-%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%A7%E0%B8%B1%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87",
+     "2026-05-23"
+    ]
+   ],
+   "lon": 100.403304,
+   "lat": 16.83345,
+   "at": "site"
+  },
+  {
+   "id": "Ff05a0b2a",
+   "kind": "hospital",
+   "what": "more",
+   "th": "โรงพยาบาลพิษณุเวช พิษณุโลก",
+   "en": "Pitsanuvej Hospital Phitsanulok",
+   "p": "PLK",
+   "d": "6501",
+   "state": "building",
+   "on": "2026-10-09",
+   "open": "2027-01",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "PRINC Group",
+     "PRINC Group",
+     "https://www.principalcapital.co.th/news/PG-23062026",
+     "2026-06-23"
+    ],
+    [
+     "โรงพยาบาลพิษณุเวช",
+     "Pitsanuvej Hospital",
+     "https://www.pitsanuvej.com/index.php/news/pitsanuvej-wittayarak-cancer-center-opening-inspection-2569",
+     "2026-10-09"
+    ]
+   ],
+   "lon": 100.259728,
+   "lat": 16.808197,
+   "at": "site"
+  },
+  {
+   "id": "Fe333b024",
+   "kind": "road",
+   "sub": "bridge",
+   "what": "new",
+   "th": "สะพานข้ามแม่น้ำน่าน ตำบลมะต้อง",
+   "en": "Nan River Bridge, Matong",
+   "p": "PLK",
+   "d": "6506",
+   "state": "building",
+   "on": "2026-03-05",
+   "open": "2026",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "กรมทางหลวงชนบท ผ่านกรมประชาสัมพันธ์",
+     "Department of Rural Roads, via the Public Relations Department",
+     "https://www.prd.go.th/th/content/category/detail/id/39/iid/482402",
+     "2026-03-05"
+    ],
+    [
+     "บ้านเมือง",
+     "Banmuang",
+     "https://www.banmuang.co.th/news/economy/468177",
+     "2026-03-05"
+    ]
+   ]
+  },
+  {
+   "id": "F67a8011b",
+   "kind": "road",
+   "sub": "road",
+   "what": "more",
+   "th": "ขยายทางหลวง 4 บ้านตำหนัง–แยกโคกเคียน",
+   "en": "Highway 4 widened, Ban Tam Nang–Khok Khian",
+   "p": "PNA",
+   "d": "8205",
+   "state": "opened",
+   "on": "2026-05-15",
+   "open": "2026",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.doh.go.th/content/1480",
+     "2026-05-15"
+    ]
+   ],
+   "size": 8.5,
+   "unit": "km"
+  },
+  {
+   "id": "F8987d5a0",
+   "kind": "airport",
+   "what": "more",
+   "th": "ท่าอากาศยานแพร่",
+   "en": "Phrae Airport",
+   "p": "PRE",
+   "d": "5401",
+   "state": "approved",
+   "on": "2026-09-01",
+   "open": "2029",
+   "by": "news",
+   "grade": "A",
+   "src": [
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/6154469/",
+     "2026-09-01"
+    ],
+    [
+     "กรมท่าอากาศยาน · แผนปฏิบัติราชการ 2569",
+     "Department of Airports, action plan 2026",
+     "https://www.airports.go.th/backend/uploads/files/4c9bc2a467716e870ee743667a7009cf.pdf#page=29",
+     ""
+    ]
+   ],
+   "lon": 100.164722,
+   "lat": 18.132222,
+   "at": "site"
+  },
+  {
+   "id": "F269a6c1c",
+   "kind": "centre",
+   "what": "closed",
+   "th": "บิ๊กซี นวนคร",
+   "en": "Big C Nava Nakorn",
+   "p": "PTE",
+   "d": "1302",
+   "state": "closed",
+   "on": "2026-11-30",
+   "open": "2026-10-05",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "ตีตลาด",
+     "Teetalad",
+     "https://teetalad.com/2026/11/3578/",
+     "2026-11-30"
+    ],
+    [
+     "The Bangkok Insight",
+     "The Bangkok Insight",
+     "https://www.thebangkokinsight.com/news/business/1710496/",
+     "2026-10-25"
+    ]
+   ],
+   "lon": 100.61707,
+   "lat": 14.12262,
+   "at": "site"
+  },
+  {
+   "id": "F41ee9c44",
+   "kind": "centre",
+   "what": "new",
+   "th": "ไทวัสดุ และบีเอ็นบี โฮม รังสิต–คลองหลวง",
+   "en": "Thai Watsadu x BnB home Rangsit–Khlong Luang",
+   "p": "PTE",
+   "d": "1302",
+   "state": "opened",
+   "on": "2026-12-11",
+   "open": "2026-11",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Central Retail",
+     "Central Retail",
+     "https://www.centralretail.com/en/newsroom/news-and-activities/1571/%E0%B9%84%E0%B8%97%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B8-%E0%B8%9A%E0%B8%B5%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B8%9A%E0%B8%B5-%E0%B9%82%E0%B8%AE%E0%B8%A1-%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B8%A3%E0%B8%B8%E0%B8%81%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B8%9B%E0%B8%A5%E0%B8%B5%E0%B8%81%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%AF-%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%AB%E0%B8%99%E0%B8%B7%E0%B8%AD-%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%A1-470-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94-hybrid-store-%E0%B8%A3%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B4%E0%B8%95-%E0%B8%84%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87-%E0%B8%82%E0%B8%A2%E0%B8%B2%E0%B8%A2%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B8%9B%E0%B8%97%E0%B8%B8%E0%B8%A1%E0%B8%AF-%E0%B8%AA%E0%B8%B9%E0%B9%88-6-%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2-%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%81%E0%B8%B3%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%9B%E0%B8%97%E0%B8%B8%E0%B8%A1%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5-%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2",
+     "2026-12-11"
+    ]
+   ],
+   "size": 29.0,
+   "unit": "land_rai"
+  },
+  {
+   "id": "F49ddf37b",
+   "kind": "centre",
+   "what": "new",
+   "th": "เพลิน รังสิต",
+   "en": "Ploen Rangsit",
+   "p": "PTE",
+   "d": "1303",
+   "state": "announced",
+   "on": "2026-11-05",
+   "open": "2027-Q3",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "Central Group",
+     "Central Group",
+     "https://www.centralgroup.com/th/newsroom/corporate-news/761/%E0%B9%82%E0%B8%A3%E0%B8%9A%E0%B8%B4%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B8%A3%E0%B8%B8%E0%B8%81%E0%B8%9B%E0%B8%B5-2570-%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2-4000-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%97-%E0%B8%82%E0%B8%B1%E0%B8%9A%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99-complete-retail-ecosystem-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%9E%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-2-%E0%B9%82%E0%B8%A1%E0%B9%80%E0%B8%94%E0%B8%A5%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-ploen-%E0%B9%81%E0%B8%A5%E0%B8%B0-riva-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B8%AD%E0%B8%B1%E0%B8%95%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%93%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B9%83%E0%B8%99%E0%B8%A8%E0%B8%B9%E0%B8%99%E0%B8%A2%E0%B9%8C%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%AB%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4",
+     "2026-11-05"
+    ]
+   ],
+   "lon": 100.704758,
+   "lat": 14.007494,
+   "at": "road",
+   "size": 16000.0,
+   "unit": "gfa"
+  },
+  {
+   "id": "F17c9bd69",
+   "kind": "road",
+   "sub": "junction",
+   "what": "new",
+   "th": "สะพานข้ามแยกดอนยาง",
+   "en": "Don Yang flyover",
+   "p": "PTN",
+   "d": "",
+   "state": "opened_partly",
+   "on": "2026-09-29",
+   "open": "2026-Q3",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "แขวงทางหลวงปัตตานี",
+     "Pattani Highways District",
+     "https://pattani.doh.go.th/content/10418",
+     "2026-09-29"
+    ],
+    [
+     "กรมทางหลวง · รายงานความก้าวหน้า ต.ค. 2569",
+     "Department of Highways, progress report Oct 2026",
+     "https://www.doh.go.th/content/download/detail/7266#page=14",
+     ""
+    ]
+   ],
+   "lon": 101.32458,
+   "lat": 6.867868,
+   "at": "site",
+   "size": 2.3,
+   "unit": "km"
+  },
+  {
+   "id": "Ffefedd15",
+   "kind": "centre",
+   "what": "new",
+   "th": "โกลบอลเฮ้าส์ เชียงคำ",
+   "en": "Global House Chiang Kham",
+   "p": "PYO",
+   "d": "5603",
+   "state": "opened",
+   "on": "2026-10-27",
+   "open": "2026-09",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "สยามโกลบอลเฮ้าส์ · คำอธิบายฝ่ายจัดการ",
+     "Siam Global House, management discussion",
+     "https://market.sec.or.th/public/idisc/Download?FILEID=dat%2Fnews%2F202610%2F0991NWS271020261806473700T.pdf#page=1",
+     "2026-10-27"
+    ],
+    [
+     "สยามโกลบอลเฮ้าส์",
+     "Siam Global House",
+     "https://sustainability.globalhouse.co.th/en/newsroom/activities/222/global-house-officially-opens-chiang-kham-branch-expanding-its-branch-network-and-strengthening-nationwide-service-coverage",
+     "2026-09-12"
+    ]
+   ],
+   "lon": 100.295093,
+   "lat": 19.521743,
+   "at": "site"
+  },
+  {
+   "id": "Ff7aa98d6",
+   "kind": "centre",
+   "what": "new",
+   "th": "ไทวัสดุ ราชบุรี",
+   "en": "Thai Watsadu Ratchaburi",
+   "p": "RBR",
+   "d": "7001",
+   "state": "opened",
+   "on": "2026-07-13",
+   "open": "2026-07",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "เซ็นทรัล รีเทล",
+     "Central Retail",
+     "https://www.centralretail.com/en/newsroom/news-and-activities/1394/%E0%B9%84%E0%B8%97%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B8-%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%87%E0%B8%9A-360-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%97-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94-%E0%B9%84%E0%B8%97%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B8-%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5-%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%97%E0%B8%B5%E0%B9%88-91-%E0%B8%9B%E0%B8%B1%E0%B8%81%E0%B8%AB%E0%B8%A1%E0%B8%B8%E0%B8%94%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A2%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C-%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B8%95%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%95%E0%B8%81-%E0%B8%A3%E0%B8%AD%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%94%E0%B8%B5%E0%B8%A1%E0%B8%B2%E0%B8%99%E0%B8%94%E0%B9%8C%E0%B8%AD%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%B2%E0%B8%AF-%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87",
+     "2026-07-13"
+    ]
+   ]
+  },
+  {
+   "id": "F4ceb4a50",
+   "kind": "campus",
+   "what": "new",
+   "th": "มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน วิทยาเขตร้อยเอ็ด ณ ทุ่งกุลาร้องไห้",
+   "en": "Rajamangala University of Technology Isan, Roi Et Campus (Thung Kula Rong Hai)",
+   "p": "RET",
+   "d": "4511",
+   "state": "opened",
+   "on": "2026-06-09",
+   "open": "2026",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "มทร.อีสาน",
+     "Rajamangala University of Technology Isan",
+     "https://rmuti.ac.th/one/prnews090669-2/",
+     "2026-06-09"
+    ],
+    [
+     "สยามรัฐ",
+     "Siamrath",
+     "https://siamrath.co.th/regional/330747",
+     "2026-10-23"
+    ]
+   ]
+  },
+  {
+   "id": "F617b4df7",
+   "kind": "airport",
+   "what": "more",
+   "th": "ท่าอากาศยานระนอง",
+   "en": "Ranong Airport",
+   "p": "RNG",
+   "d": "8501",
+   "state": "building",
+   "on": "2025-10-19",
+   "open": "2028",
+   "by": "news",
+   "grade": "A",
+   "src": [
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/5219205/",
+     "2025-10-19"
+    ],
+    [
+     "กรมท่าอากาศยาน · แผนปฏิบัติราชการ 2569",
+     "Department of Airports, action plan 2026",
+     "https://www.airports.go.th/backend/uploads/files/4c9bc2a467716e870ee743667a7009cf.pdf#page=29",
+     ""
+    ]
+   ],
+   "lon": 98.585556,
+   "lat": 9.7775,
+   "at": "site"
+  },
+  {
+   "id": "Ff9ae4f66",
+   "kind": "airport",
+   "what": "more",
+   "th": "ท่าอากาศยานนานาชาติอู่ตะเภา",
+   "en": "U-Tapao International Airport",
+   "p": "RYG",
+   "d": "2102",
+   "state": "building",
+   "on": "2026-11-26",
+   "open": "2032",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "กองทัพเรือ · โครงการทางวิ่งที่ 2",
+     "Royal Thai Navy, second runway project",
+     "https://utprw2.navy.mi.th/view_article?id=42",
+     "2026-11-04"
+    ],
+    [
+     "ฐานเศรษฐกิจ",
+     "Thansettakij",
+     "https://www.thansettakij.com/economy/674661",
+     "2026-11-26"
+    ]
+   ],
+   "lon": 101.005,
+   "lat": 12.679722,
+   "at": "site",
+   "size": 7214.0,
+   "unit": "land_rai"
+  },
+  {
+   "id": "F320feecd",
+   "kind": "hospital",
+   "what": "new",
+   "th": "โรงพยาบาลเกษมราษฎร์ ระยอง",
+   "en": "Kasemrad Hospital Rayong",
+   "p": "RYG",
+   "d": "2101",
+   "state": "building",
+   "on": "2026-11-27",
+   "open": "2027-Q4",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "BCH · รายงานประชุมผู้ถือหุ้น 2569",
+     "BCH, shareholders’ meeting 2026",
+     "https://www.bangkokchainhospital.com/storage/document/shareholder-meeting/agm2026/bch-agm2026-minute-en.pdf#page=14",
+     "2026-04-23"
+    ],
+    [
+     "อีไฟแนนซ์ไทย",
+     "eFinanceThai",
+     "https://www.efinancethai.com/LastestNews/LatestNewsMain.aspx?id=NEwzMm03cVQzdGM9",
+     "2026-11-27"
+    ]
+   ],
+   "lon": 101.181926,
+   "lat": 12.704424,
+   "at": "site",
+   "size": 270.0,
+   "unit": "beds"
+  },
+  {
+   "id": "F003a87ac",
+   "kind": "port",
+   "what": "more",
+   "th": "ท่าเรืออุตสาหกรรมมาบตาพุด",
+   "en": "Map Ta Phut Industrial Port",
+   "p": "RYG",
+   "d": "2101",
+   "state": "building",
+   "on": "2026-09-03",
+   "open": "2029-Q1",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "กัลฟ์ ดีเวลลอปเมนท์ แจ้งตลาดหลักทรัพย์ฯ",
+     "Gulf Development, filing to the Stock Exchange",
+     "https://market.sec.or.th/public/idisc/Download?FILEID=dat%2Fnews%2F202506%2F2023NWS240620251700360676T.pdf#page=1",
+     "2025-06-24"
+    ],
+    [
+     "กนอ. · รายงานความก้าวหน้า",
+     "Industrial Estate Authority, progress report",
+     "https://www.ieat.go.th/en/ieat-news/9710",
+     "2026-09"
+    ]
+   ],
+   "lon": 101.15473,
+   "lat": 12.66842,
+   "at": "site",
+   "size": 200.0,
+   "unit": "land_rai"
+  },
+  {
+   "id": "F3750ee96",
+   "kind": "centre",
+   "what": "new",
+   "th": "ไชยแสง ซูเปอร์สโตร์ อินทร์บุรี",
+   "en": "Chaisaeng Superstore In Buri",
+   "p": "SBR",
+   "d": "1706",
+   "state": "opened",
+   "on": "2026-11-20",
+   "open": "2026-11",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "สยามโพลนิวส์",
+     "Siam Poll News",
+     "https://www.siampollnews.com/detail-economy.php?id_news=230",
+     "2026-11-20"
+    ],
+    [
+     "ไทยรัฐ Money",
+     "Thairath Money",
+     "https://www.thairath.co.th/money/experts_pool/columnist/2919914",
+     "2026-03-13"
+    ]
+   ]
+  },
+  {
+   "id": "F815d2bd8",
+   "kind": "centre",
+   "what": "closing",
+   "th": "ท็อปส์พลาซ่า สิงห์บุรี (เปลี่ยนเป็นไทวัสดุ)",
+   "en": "Tops Plaza Sing Buri (to become Thai Watsadu)",
+   "p": "SBR",
+   "d": "1701",
+   "state": "closing",
+   "on": "2026-03-13",
+   "open": "2026-03-15",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "ไทยรัฐ Money",
+     "Thairath Money",
+     "https://www.thairath.co.th/money/experts_pool/columnist/2919914",
+     "2026-03-13"
+    ]
+   ],
+   "lon": 100.408056,
+   "lat": 14.905317,
+   "at": "site"
+  },
+  {
+   "id": "F5377a41f",
+   "kind": "centre",
+   "what": "redo",
+   "th": "โลตัส หาดใหญ่ แอร์พอร์ต",
+   "en": "Lotus’s Hat Yai Airport",
+   "p": "SKA",
+   "d": "9011",
+   "state": "opened",
+   "on": "2026-12-19",
+   "open": "2026-12",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "ผู้จัดการออนไลน์",
+     "MGR Online",
+     "https://mgronline.com/south/detail/9690000119309",
+     "2026-12-19"
+    ]
+   ],
+   "lon": 100.44345,
+   "lat": 7.00083,
+   "at": "site"
+  },
+  {
+   "id": "Fb3ab2d61",
+   "kind": "centre",
+   "what": "redo",
+   "th": "ท็อปส์ โรบินสันหาดใหญ่ ซิตี้",
+   "en": "Tops Robinson Hat Yai City",
+   "p": "SKA",
+   "d": "9011",
+   "state": "opened",
+   "on": "2026-07-23",
+   "open": "2026-07",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "เซ็นทรัล ฟู้ด รีเทล",
+     "Central Food Retail",
+     "https://corporate.tops.co.th/th/news/central-food-retail-reaffirms-confidence-in-hat-yais-post-flood-recovery-and-long-term-economic-potential-with-the-transformation-of-the-new-tops-robinson-hat-yai-city-featuring-m/",
+     "2026-07-23"
+    ]
+   ],
+   "lon": 100.469,
+   "lat": 7.00326,
+   "at": "site"
+  },
+  {
+   "id": "F2f4fa4c6",
+   "kind": "road",
+   "sub": "junction",
+   "what": "new",
+   "th": "สะพานข้ามแยกคลองนกกระทุง",
+   "en": "Khlong Nok Krathung flyover",
+   "p": "SKA",
+   "d": "9014",
+   "state": "opened",
+   "on": "2026-11-08",
+   "open": "2026-Q4",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.doh.go.th/content/1944",
+     "2026-11-08"
+    ],
+    [
+     "กระทรวงคมนาคม ผ่านเว็บไซต์รัฐบาลไทย",
+     "Ministry of Transport, via the Thai government’s website",
+     "https://www.thaigov.go.th/th/news/171011",
+     "2026-11-08"
+    ]
+   ]
+  },
+  {
+   "id": "F949c4685",
+   "kind": "road",
+   "sub": "bridge",
+   "what": "new",
+   "th": "สะพานข้ามทะเลสาบสงขลา",
+   "en": "Songkhla Lake Bridge",
+   "p": "SKA",
+   "d": "9008",
+   "state": "approved",
+   "on": "2026-11-12",
+   "open": "2029",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "กระทรวงคมนาคม ผ่านเว็บไซต์รัฐบาลไทย",
+     "Ministry of Transport, via the Thai government’s website",
+     "https://www.thaigov.go.th/th/news/171149",
+     "2026-11-12"
+    ],
+    [
+     "ฐานเศรษฐกิจ",
+     "Thansettakij",
+     "https://www.thansettakij.com/economy/megaproject/672086",
+     "2026-10-23"
+    ]
+   ],
+   "also": [
+    [
+     "PLG",
+     "9303"
+    ]
+   ],
+   "size": 6.6,
+   "unit": "km"
+  },
+  {
+   "id": "Fcdc8f389",
+   "kind": "centre",
+   "what": "redo",
+   "th": "บิ๊กซี เอกชัย (โพธิ์แจ้)",
+   "en": "Big C Ekkachai (Pho Chae)",
+   "p": "SKN",
+   "d": "7401",
+   "state": "opened",
+   "on": "2026-04-11",
+   "open": "2026-03",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "สาครออนไลน์",
+     "Sakhon Online",
+     "https://www.sakhononline.com/business/2017/?p=6754",
+     "2026-04-11"
+    ]
+   ]
+  },
+  {
+   "id": "F0f0457c7",
+   "kind": "road",
+   "sub": "motorway",
+   "what": "new",
+   "th": "มอเตอร์เวย์ M82 เอกชัย–บ้านแพ้ว",
+   "en": "Motorway M82 Ekkachai–Ban Phaeo",
+   "p": "SKN",
+   "d": "",
+   "state": "opened_partly",
+   "on": "2026-12-25",
+   "open": "2029",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.motorway.go.th/11462-2/",
+     "2026-08-28"
+    ],
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.motorway.go.th/%E0%B8%87%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99-%E0%B8%A5%E0%B8%87%E0%B8%A1%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C/",
+     "2026-12-25"
+    ]
+   ],
+   "line": [
+    "wrqqA{pqbRkjAi~EkCwUgH}rAiD_RqIeOkqB}zBwGwKcrBm}E}m@c|BaB}LKmK",
+    "m{}qAu|lcRlBhYzm@f|BjqBn{EnHhMprBj|BnHjN`DxQpH|uA|B`RnjAr~E"
+   ],
+   "size": 16.4,
+   "unit": "km"
+  },
+  {
+   "id": "F3fa1458c",
+   "kind": "road",
+   "sub": "junction",
+   "what": "new",
+   "th": "ทางขึ้นลง M82 ด่านสมุทรสาคร 2",
+   "en": "M82 Samut Sakhon 2 interchange",
+   "p": "SKN",
+   "d": "7401",
+   "state": "opened",
+   "on": "2026-12-25",
+   "open": "2026-Q4",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.motorway.go.th/%E0%B8%87%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99-%E0%B8%A5%E0%B8%87%E0%B8%A1%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C/",
+     "2026-12-25"
+    ]
+   ]
+  },
+  {
+   "id": "F2b981378",
+   "kind": "centre",
+   "what": "closed",
+   "th": "บิ๊กซี วังน้ำเย็น",
+   "en": "Big C Wang Nam Yen",
+   "p": "SKW",
+   "d": "2704",
+   "state": "closed",
+   "on": "2026-11-30",
+   "open": "2026-07-31",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "ตีตลาด",
+     "Teetalad",
+     "https://teetalad.com/2026/11/3578/",
+     "2026-11-30"
+    ],
+    [
+     "The Bangkok Insight",
+     "The Bangkok Insight",
+     "https://www.thebangkokinsight.com/news/business/1710496/",
+     "2026-10-25"
+    ]
+   ],
+   "lon": 102.176711,
+   "lat": 13.509503,
+   "at": "site"
+  },
+  {
+   "id": "F11bb3476",
+   "kind": "road",
+   "sub": "road",
+   "what": "new",
+   "th": "ถนนผังเมืองรวมเมืองสระแก้ว สาย ก",
+   "en": "Sa Kaeo town-plan road Ko",
+   "p": "SKW",
+   "d": "2701",
+   "state": "building",
+   "on": "2026-09-23",
+   "open": "2027",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "โพสต์ทูเดย์",
+     "Post Today",
+     "https://www.posttoday.com/smart-city/749175",
+     "2026-09-23"
+    ],
+    [
+     "เว็บไซต์รัฐบาลไทย",
+     "The Thai government’s website",
+     "https://www.thaigov.go.th/th/news/169170",
+     "2026-09-23"
+    ]
+   ],
+   "size": 12.8,
+   "unit": "km"
+  },
+  {
+   "id": "F000e3260",
+   "kind": "airport",
+   "what": "more",
+   "th": "ท่าอากาศยานสมุย",
+   "en": "Samui Airport",
+   "p": "SNI",
+   "d": "8404",
+   "state": "announced",
+   "on": "2026-11-23",
+   "open": "2030",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "มติชน",
+     "Matichon",
+     "https://www.matichon.co.th/economy/news_5986894",
+     "2026-11-23"
+    ]
+   ],
+   "lon": 100.0625,
+   "lat": 9.548889,
+   "at": "site"
+  },
+  {
+   "id": "F48209304",
+   "kind": "centre",
+   "what": "new",
+   "th": "โฮมโปร สมุย (เฉวง)",
+   "en": "HomePro Samui (Chaweng)",
+   "p": "SNI",
+   "d": "8404",
+   "state": "opened",
+   "on": "2026-11-02",
+   "open": "2026-04",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "โฮมโปร · แถลงผลประกอบการ 9 เดือน",
+     "HomePro, nine-month earnings call",
+     "https://hmpro.listedcompany.com/misc/presentation/20261102-hmpro-oppday-3q2026.pdf#page=24",
+     "2026-11-02"
+    ],
+    [
+     "ตลาดบ้านดี",
+     "Talad Baan Dee",
+     "https://taladbandee.com/%E0%B9%82%E0%B8%AE%E0%B8%A1%E0%B9%82%E0%B8%9B%E0%B8%A3-%E0%B8%9B%E0%B8%B1%E0%B8%81%E0%B8%AB%E0%B8%A1%E0%B8%B8%E0%B8%94-%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%A2-%E0%B9%80%E0%B8%89%E0%B8%A7/",
+     "2026-04-08"
+    ]
+   ],
+   "lon": 100.048843,
+   "lat": 9.519525,
+   "at": "site"
+  },
+  {
+   "id": "F4eb59363",
+   "kind": "port",
+   "what": "new",
+   "th": "ท่าเทียบเรือหน้าทอน แห่งที่ 3",
+   "en": "Na Thon Pier 3",
+   "p": "SNI",
+   "d": "8404",
+   "state": "announced",
+   "on": "2026-11-29",
+   "open": "2028",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "เนชั่นทีวี",
+     "Nation TV",
+     "https://www.nationtv.tv/business/378986888",
+     "2026-11-29"
+    ]
+   ]
+  },
+  {
+   "id": "F7dbf6b86",
+   "kind": "port",
+   "what": "new",
+   "th": "ท่าเทียบเรือเกาะพะงัน แห่งที่ 2",
+   "en": "Ko Pha-ngan Pier 2",
+   "p": "SNI",
+   "d": "8405",
+   "state": "announced",
+   "on": "2026-11-29",
+   "open": "2032",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "เนชั่นทีวี",
+     "Nation TV",
+     "https://www.nationtv.tv/business/378986888",
+     "2026-11-29"
+    ]
+   ]
+  },
+  {
+   "id": "F1baf6d6a",
+   "kind": "venue",
+   "what": "new",
+   "th": "พิพิธภัณฑ์ซากดึกดำบรรพ์ ธรณีวิทยา และธรรมชาติวิทยา จังหวัดสุราษฎร์ธานี",
+   "en": "Museum of Fossils, Geology and Natural History, Surat Thani",
+   "p": "SNI",
+   "d": "8417",
+   "state": "opened",
+   "on": "2026-08-28",
+   "open": "2026-08",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "กรมการเปลี่ยนแปลงสภาพภูมิอากาศและสิ่งแวดล้อม",
+     "Department of Climate Change and Environment",
+     "https://www.dcce.go.th/28551/",
+     "2026-08-28"
+    ]
+   ]
+  },
+  {
+   "id": "F6fe5e66a",
+   "kind": "centre",
+   "what": "more",
+   "th": "โฮมโปร × เมกาโฮม สุพรรณบุรี",
+   "en": "HomePro × Mega Home Suphan Buri",
+   "p": "SPB",
+   "d": "7201",
+   "state": "opened",
+   "on": "2026-11-02",
+   "open": "2026-05",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "โฮมโปร · แถลงผลประกอบการ 9 เดือน",
+     "HomePro, nine-month earnings call",
+     "https://hmpro.listedcompany.com/misc/presentation/20261102-hmpro-oppday-3q2026.pdf#page=24",
+     "2026-11-02"
+    ],
+    [
+     "บ้านเมือง",
+     "Banmuang",
+     "https://www.banmuang.co.th/news/property/477894",
+     "2026-05-29"
+    ]
+   ],
+   "lon": 100.105096,
+   "lat": 14.474804,
+   "at": "site"
+  },
+  {
+   "id": "F605f36e5",
+   "kind": "airport",
+   "what": "more",
+   "th": "ท่าอากาศยานสุวรรณภูมิ",
+   "en": "Suvarnabhumi Airport",
+   "p": "SPK",
+   "d": "1103",
+   "state": "announced",
+   "on": "2026-11-02",
+   "open": "2031",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "ทอท. ผ่านเว็บไซต์รัฐบาลไทย",
+     "Airports of Thailand, via the Thai government’s website",
+     "https://www.thaigov.go.th/th/news/165627",
+     "2026-06-25"
+    ],
+    [
+     "อินโฟเควสท์ ผ่าน RYT9",
+     "InfoQuest, via RYT9",
+     "https://www.ryt9.com/s/iq/12853693",
+     "2026-11-02"
+    ]
+   ],
+   "lon": 100.748889,
+   "lat": 13.685833,
+   "at": "site"
+  },
+  {
+   "id": "F089ea2b3",
+   "kind": "centre",
+   "what": "new",
+   "th": "แฮปปี้แทต บางนา",
+   "en": "Happitat Bang Na",
+   "p": "SPK",
+   "d": "1103",
+   "state": "opened",
+   "on": "2026-08-21",
+   "open": "2026-08",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "MQDC",
+     "MQDC",
+     "https://mqdc.com/th/news/824-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7-happitat-%E0%B8%AD%E0%B8%B2%E0%B8%93%E0%B8%B2%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%95%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%82%E0%B8%A5%E0%B8%81",
+     "2026-08-21"
+    ],
+    [
+     "TrueID",
+     "TrueID",
+     "https://news.trueid.net/detail/zgGG8dzQ9RVg",
+     "2026-08-21"
+    ]
+   ],
+   "lon": 100.666112,
+   "lat": 13.656404,
+   "at": "site"
+  },
+  {
+   "id": "F62071cc0",
+   "kind": "centre",
+   "what": "new",
+   "th": "แพดดิโอ บางนา",
+   "en": "Paddio Bang Na",
+   "p": "SPK",
+   "d": "1103",
+   "state": "announced",
+   "on": "2026-08-06",
+   "open": "2026",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "Forbes Thailand",
+     "Forbes Thailand",
+     "https://www.forbesthailand.com/news/property/marketing/paddio-new-community-mall-bangna-to-open-end-of-2026",
+     "2026-08-06"
+    ]
+   ],
+   "lon": 100.67932,
+   "lat": 13.657725,
+   "at": "site",
+   "size": 45.0,
+   "unit": "land_rai"
+  },
+  {
+   "id": "F95d941e3",
+   "kind": "centre",
+   "what": "new",
+   "th": "แอ็กซ์ตร้า คลับ แฮปปี้แทต",
+   "en": "Axtra Club Happitat",
+   "p": "SPK",
+   "d": "1103",
+   "state": "opened",
+   "on": "2026-11-20",
+   "open": "2026-11",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "ซีพี แอ็กซ์ตร้า",
+     "CP Axtra",
+     "https://www.cpaxtra.com/th/newsroom/news/844/cp-axtra-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7-axtra-club-%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3-happitat-%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B8%9B%E0%B8%A5%E0%B8%B5%E0%B8%81%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%AA%E0%B8%B9%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%84%E0%B8%95-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B8%A1%E0%B8%B8%E0%B8%A1%E0%B9%82%E0%B8%A5%E0%B8%81%E0%B9%83%E0%B8%99%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2%E0%B8%84%E0%B8%B8%E0%B9%89%E0%B8%A1%E0%B8%84%E0%B9%88%E0%B8%B2-%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B9%83%E0%B8%99%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%8A%E0%B9%89%E0%B8%AD%E0%B8%9B",
+     "2026-11-20"
+    ]
+   ],
+   "lon": 100.666112,
+   "lat": 13.656404,
+   "at": "site"
+  },
+  {
+   "id": "Fa408441f",
+   "kind": "centre",
+   "what": "more",
+   "th": "เมกาบางนา ส่วนขยาย",
+   "en": "Megabangna, expansion",
+   "p": "SPK",
+   "d": "1103",
+   "state": "building",
+   "on": "2026-11-03",
+   "open": "2028-Q3",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "ฐานเศรษฐกิจ",
+     "Thansettakij",
+     "https://www.thansettakij.com/business/marketing/672595",
+     "2026-11-03"
+    ],
+    [
+     "Megabangna",
+     "Megabangna",
+     "https://www.mega-bangna.com/news-pr/%E0%B8%A5%E0%B9%80%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2-%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B2%E0%B8%A8%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%82%E0%B8%A2%E0%B8%B2%E0%B8%A2%E0%B8%A8%E0%B8%B9%E0%B8%99%E0%B8%A2%E0%B9%8C%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%87%E0%B8%9A%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99-6-000-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%97-%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%95%E0%B9%89%E0%B8%A1%E0%B8%B4%E0%B8%81%E0%B8%8B%E0%B9%8C%E0%B8%A2%E0%B8%B9%E0%B8%AA%E0%B8%A1%E0%B8%B2%E0%B8%AA%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%81%E0%B8%9E%E0%B8%A5%E0%B8%99%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%B0%E0%B8%A2%E0%B8%B2%E0%B8%A7-%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3-70-000-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%97-%E0%B8%9E%E0%B8%A5%E0%B8%B4%E0%B8%81%E0%B9%82%E0%B8%89%E0%B8%A1%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%84%E0%B8%95%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%9D%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%95%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%AD%E0%B8%AD%E0%B8%81/1853",
+     ""
+    ]
+   ],
+   "lon": 100.680027,
+   "lat": 13.645869,
+   "at": "site"
+  },
+  {
+   "id": "Fbe8ba9b1",
+   "kind": "centre",
+   "what": "new",
+   "th": "แกรนด์พาร์ค บางนา",
+   "en": "Grandpark Bangna",
+   "p": "SPK",
+   "d": "1103",
+   "state": "announced",
+   "on": "2026-12-02",
+   "open": "2027-Q3",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "CBRE ผ่าน RYT9",
+     "CBRE, via RYT9",
+     "https://www.ryt9.com/s/prg/12861001",
+     "2026-12-02"
+    ],
+    [
+     "Grandpark Bangna",
+     "Grandpark Bangna",
+     "https://www.grandparkbangna.com/about-1",
+     ""
+    ]
+   ],
+   "lon": 100.69409,
+   "lat": 13.64367,
+   "at": "site"
+  },
+  {
+   "id": "Fcd763737",
+   "kind": "centre",
+   "what": "closing",
+   "th": "บิ๊กซี ศรีนครินทร์",
+   "en": "Big C Srinakarin",
+   "p": "SPK",
+   "d": "1101",
+   "state": "closing",
+   "on": "2025-03-20",
+   "open": "2025-08-31",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "ผู้จัดการออนไลน์",
+     "MGR Online",
+     "https://mgronline.com/onlinesection/detail/9680000026681",
+     "2025-03-20"
+    ],
+    [
+     "ประชาชาติธุรกิจ",
+     "Prachachat Turakij",
+     "https://www.prachachat.net/prachachat-top-story/news-1758356",
+     "2025-02-21"
+    ]
+   ],
+   "lon": 100.64069,
+   "lat": 13.64899,
+   "at": "site"
+  },
+  {
+   "id": "F43fa5efa",
+   "kind": "government",
+   "what": "new",
+   "th": "ศาลากลางจังหวัดสมุทรปราการหลังใหม่",
+   "en": "New Samut Prakan Provincial Hall",
+   "p": "SPK",
+   "d": "1101",
+   "state": "building",
+   "on": "2025-04-29",
+   "open": "2028",
+   "by": "news",
+   "grade": "A",
+   "src": [
+    [
+     "จังหวัดสมุทรปราการ · รายงานการประชุม",
+     "Samut Prakan Province, meeting record",
+     "https://www.samutprakan.go.th/wp-content/uploads/2025/05/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B8%E0%B8%A1-%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%AA%E0%B9%88%E0%B8%A7%E0%B8%99-%E0%B9%80%E0%B8%A1.%E0%B8%A2.-68.pdf#page=4",
+     "2025-04-29"
+    ],
+    [
+     "Prakan News",
+     "Prakan News",
+     "https://prakannews.com/home/2025/03/27/%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3-%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87/",
+     "2025-03-27"
+    ]
+   ],
+   "lon": 100.596973,
+   "lat": 13.599285,
+   "at": "site"
+  },
+  {
+   "id": "Ff1273aa4",
+   "kind": "hospital",
+   "what": "new",
+   "th": "โรงพยาบาลเกษมราษฎร์ สุวรรณภูมิ",
+   "en": "Kasemrad Hospital Suvarnabhumi",
+   "p": "SPK",
+   "d": "1106",
+   "state": "building",
+   "on": "2026-11-27",
+   "open": "2028-Q1",
+   "by": "developer",
+   "grade": "A",
+   "src": [
+    [
+     "BCH · รายงานประชุมผู้ถือหุ้น 2569",
+     "BCH, shareholders’ meeting 2026",
+     "https://www.bangkokchainhospital.com/storage/document/shareholder-meeting/agm2026/bch-agm2026-minute-en.pdf#page=14",
+     "2026-04-23"
+    ],
+    [
+     "อีไฟแนนซ์ไทย",
+     "eFinanceThai",
+     "https://www.efinancethai.com/LastestNews/LatestNewsMain.aspx?id=NEwzMm03cVQzdGM9",
+     "2026-11-27"
+    ]
+   ],
+   "size": 270.0,
+   "unit": "beds"
+  },
+  {
+   "id": "F4acdd820",
+   "kind": "road",
+   "sub": "junction",
+   "what": "new",
+   "th": "ทางแยกต่างระดับวัดศรีวารีน้อย",
+   "en": "Wat Si Wari Noi interchange",
+   "p": "SPK",
+   "d": "",
+   "state": "building",
+   "on": "2025-08-06",
+   "open": "2028",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/4993182/",
+     "2025-08-06"
+    ],
+    [
+     "กรมทางหลวง · รายงานความก้าวหน้า ต.ค. 2569",
+     "Department of Highways, progress report Oct 2026",
+     "https://www.doh.go.th/content/download/detail/7266#page=14",
+     ""
+    ]
+   ],
+   "lon": 100.760357,
+   "lat": 13.611106,
+   "at": "site"
+  },
+  {
+   "id": "F1f942346",
+   "kind": "road",
+   "sub": "junction",
+   "what": "new",
+   "th": "ทางขึ้นลง M6 ด่านสระบุรี",
+   "en": "M6 Saraburi interchange",
+   "p": "SRI",
+   "d": "",
+   "state": "opened",
+   "on": "2026-12-04",
+   "open": "2026-Q4",
+   "by": "government",
+   "grade": "A",
+   "src": [
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.motorway.go.th/11640-2/",
+     "2026-12-02"
+    ],
+    [
+     "กรมทางหลวง ผ่านเว็บไซต์รัฐบาลไทย",
+     "Department of Highways, via the Thai government’s website",
+     "https://www.thaigov.go.th/th/news/171861",
+     "2026-12-01"
+    ]
+   ],
+   "line": [
+    "mgewAyqvfRiGqF"
+   ]
+  },
+  {
+   "id": "F166b2d8f",
+   "kind": "hospital",
+   "what": "more",
+   "th": "โรงพยาบาลสุรินทร์",
+   "en": "Surin Hospital",
+   "p": "SRN",
+   "d": "3201",
+   "state": "opened",
+   "on": "2026-04-28",
+   "open": "2026-04",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "สวท.สุรินทร์",
+     "Radio Thailand Surin",
+     "https://radiosurin.prd.go.th/th/content/category/detail/id/571/iid/498628",
+     "2026-04-28"
+    ]
+   ],
+   "lon": 103.503222,
+   "lat": 14.876421,
+   "at": "site",
+   "size": 300.0,
+   "unit": "beds"
+  },
+  {
+   "id": "Fa565b735",
+   "kind": "hospital",
+   "what": "more",
+   "th": "โรงพยาบาลกันทรลักษ์",
+   "en": "Kantharalak Hospital",
+   "p": "SSK",
+   "d": "3304",
+   "state": "building",
+   "on": "2026-10-09",
+   "open": "2027",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "สำนักประชาสัมพันธ์เขต 2",
+     "Public Relations Office Region 2",
+     "https://region2.prd.go.th/th/content/category/detail/id/1169/iid/549648",
+     "2026-10-09"
+    ]
+   ],
+   "lon": 104.650204,
+   "lat": 14.636459,
+   "at": "site"
+  },
+  {
+   "id": "F28665ae0",
+   "kind": "airport",
+   "what": "more",
+   "th": "ท่าอากาศยานตรัง",
+   "en": "Trang Airport",
+   "p": "TRG",
+   "d": "9201",
+   "state": "building",
+   "on": "2026-07-16",
+   "open": "2027",
+   "by": "news",
+   "grade": "A",
+   "src": [
+    [
+     "สวท.ตรัง",
+     "Radio Thailand Trang",
+     "https://radiotrang.prd.go.th/th/content/category/detail/id/1592/iid/522765",
+     "2026-07-16"
+    ],
+    [
+     "เดลินิวส์",
+     "Daily News",
+     "https://www.dailynews.co.th/news/5219205/",
+     "2025-10-19"
+    ]
+   ],
+   "lon": 99.615833,
+   "lat": 7.508611,
+   "at": "site"
+  },
+  {
+   "id": "Fddf42b57",
+   "kind": "road",
+   "sub": "road",
+   "what": "new",
+   "th": "ถนนผังเมืองรวมเมืองตราด สาย ก1 ข และ ค1",
+   "en": "Trat town-plan roads Ko 1, Kho and Kho 1",
+   "p": "TRT",
+   "d": "2301",
+   "state": "building",
+   "on": "2026-06-06",
+   "open": "2027",
+   "by": "news",
+   "grade": "B",
+   "src": [
+    [
+     "ฐานเศรษฐกิจ",
+     "Thansettakij",
+     "https://www.thansettakij.com/economy/megaproject/660753",
+     "2026-06-06"
+    ],
+    [
+     "เว็บไซต์รัฐบาลไทย",
+     "The Thai government’s website",
+     "https://www.thaigov.go.th/th/news/164814",
+     "2026-06-05"
+    ]
+   ],
+   "size": 8.1,
+   "unit": "km"
+  },
+  {
+   "id": "F5c5e9c10",
+   "kind": "centre",
+   "what": "closed",
+   "th": "บิ๊กซี วารินชำราบ",
+   "en": "Big C Warin Chamrap",
+   "p": "UBN",
+   "d": "3415",
+   "state": "closed",
+   "on": "2026-11-30",
+   "open": "2026-07-31",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "ตีตลาด",
+     "Teetalad",
+     "https://teetalad.com/2026/11/3578/",
+     "2026-11-30"
+    ],
+    [
+     "The Bangkok Insight",
+     "The Bangkok Insight",
+     "https://www.thebangkokinsight.com/news/business/1710496/",
+     "2026-10-25"
+    ]
+   ],
+   "lon": 104.854334,
+   "lat": 15.165644,
+   "at": "site"
+  },
+  {
+   "id": "F8b3e8b61",
+   "kind": "centre",
+   "what": "new",
+   "th": "โกลบอลเฮ้าส์ ตระการพืชผล",
+   "en": "Global House Trakan Phuet Phon",
+   "p": "UBN",
+   "d": "3411",
+   "state": "opened",
+   "on": "2026-08-03",
+   "open": "2026-Q2",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "สยามโกลบอลเฮ้าส์ · คำอธิบายฝ่ายจัดการ",
+     "Siam Global House, management discussion",
+     "https://weblink.set.or.th/dat/news/202608/0991NWS030820261916425240T.pdf#page=1",
+     "2026-08-03"
+    ],
+    [
+     "สยามโกลบอลเฮ้าส์",
+     "Siam Global House",
+     "https://sustainability.globalhouse.co.th/en/newsroom/activities/208/global-house-opens-99th-branch-in-trakan-phuet-phon-driving-expansion-and-creating-economic-value-for-the-community",
+     "2026-07-11"
+    ]
+   ]
+  },
+  {
+   "id": "F9df182f5",
+   "kind": "centre",
+   "what": "new",
+   "th": "อินเด็กซ์ ลิฟวิ่งมอลล์ อุบลราชธานี",
+   "en": "Index Living Mall Ubon Ratchathani",
+   "p": "UBN",
+   "d": "3401",
+   "state": "opened",
+   "on": "2026-05-11",
+   "open": "2026-03",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "อินเด็กซ์ ลิฟวิ่งมอลล์ · คำอธิบายฝ่ายจัดการ",
+     "Index Living Mall, management discussion",
+     "https://weblink.set.or.th/dat/news/202605/1503NWS110520261842211770T.pdf#page=8",
+     "2026-05-11"
+    ],
+    [
+     "สวท.อุบลราชธานี",
+     "Radio Thailand Ubon Ratchathani",
+     "https://radioubonratchathani.prd.go.th/th/content/category/detail/id/9/iid/489279",
+     "2026-03-27"
+    ]
+   ]
+  },
+  {
+   "id": "Ffd54bb05",
+   "kind": "road",
+   "sub": "bridge",
+   "what": "new",
+   "th": "สะพานข้ามลำโดม เดชอุดม",
+   "en": "Lam Dom Bridge, Det Udom",
+   "p": "UBN",
+   "d": "3407",
+   "state": "building",
+   "on": "2026-07-31",
+   "open": "2027-Q1",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "กรมทางหลวงชนบท ผ่านเว็บไซต์รัฐบาลไทย",
+     "Department of Rural Roads, via the Thai government’s website",
+     "https://www.thaigov.go.th/th/news/167068",
+     "2026-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "F2ec62d13",
+   "kind": "centre",
+   "what": "closed",
+   "th": "บิ๊กซี อุดรธานี 2 นาดี",
+   "en": "Big C Udon Thani 2 Na Di",
+   "p": "UDN",
+   "d": "4101",
+   "state": "closed",
+   "on": "2026-11-30",
+   "open": "2026-07-31",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "ตีตลาด",
+     "Teetalad",
+     "https://teetalad.com/2026/11/3578/",
+     "2026-11-30"
+    ],
+    [
+     "The Bangkok Insight",
+     "The Bangkok Insight",
+     "https://www.thebangkokinsight.com/news/business/1710496/",
+     "2026-10-25"
+    ]
+   ],
+   "lon": 102.757575,
+   "lat": 17.385679,
+   "at": "site"
+  },
+  {
+   "id": "F54f660b2",
+   "kind": "centre",
+   "what": "redo",
+   "th": "โลตัส พลัส อุดร",
+   "en": "Lotus’s Plus Udon",
+   "p": "UDN",
+   "d": "4101",
+   "state": "opened",
+   "on": "2026-11-03",
+   "open": "2026",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "ซีพี แอ็กซ์ตร้า",
+     "CP Axtra",
+     "https://www.cpaxtra.com/th/newsroom/news/838/ซีพี-แอ็กซ์ตร้า-เดินหน้า-happy-and-healthy-mall-ต้นแบบค้าปลีกแห่งอนาคต",
+     "2026-11-03"
+    ],
+    [
+     "ซีพี แอ็กซ์ตร้า",
+     "CP Axtra",
+     "https://www.cpaxtra.com/th/newsroom/news/760/%E0%B9%82%E0%B8%A5%E0%B8%95%E0%B8%B1%E0%B8%AA-%E0%B8%9E%E0%B8%A5%E0%B8%B1%E0%B8%AA-%E0%B8%AD%E0%B8%B8%E0%B8%94%E0%B8%A3-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%A1%E0%B9%88%E0%B8%A7%E0%B8%99-%E0%B8%9C%E0%B8%AA%E0%B8%B2%E0%B8%99-happy-mall-%E0%B9%81%E0%B8%A5%E0%B8%B0-plus-happy-experience-%E0%B8%AA%E0%B8%B9%E0%B9%88%E0%B8%88%E0%B8%B8%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%8A%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%95%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%99%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B9%80%E0%B8%88%E0%B9%80%E0%B8%99%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B8%8A%E0%B8%B1%E0%B8%99",
+     "2026-07-01"
+    ]
+   ],
+   "lon": 102.786913,
+   "lat": 17.4307,
+   "at": "site",
+   "size": 18000.0,
+   "unit": "nla"
+  },
+  {
+   "id": "Ff0aef5ed",
+   "kind": "centre",
+   "what": "new",
+   "th": "โกลบอลเฮ้าส์ บ้านผือ",
+   "en": "Global House Ban Phue",
+   "p": "UDN",
+   "d": "4117",
+   "state": "opened",
+   "on": "2026-10-27",
+   "open": "2026-08",
+   "by": "developer",
+   "grade": "B",
+   "src": [
+    [
+     "สยามโกลบอลเฮ้าส์ · คำอธิบายฝ่ายจัดการ",
+     "Siam Global House, management discussion",
+     "https://market.sec.or.th/public/idisc/Download?FILEID=dat%2Fnews%2F202610%2F0991NWS271020261806473700T.pdf#page=1",
+     "2026-10-27"
+    ],
+    [
+     "สยามโกลบอลเฮ้าส์",
+     "Siam Global House",
+     "https://sustainability.globalhouse.co.th/th/newsroom/activities/218/%E0%B9%82%E0%B8%81%E0%B8%A5%E0%B8%9A%E0%B8%AD%E0%B8%A5%E0%B9%80%E0%B8%AE%E0%B9%89%E0%B8%B2%E0%B8%AA%E0%B9%8C-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9C%E0%B8%B7%E0%B8%AD-%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%97%E0%B8%B5%E0%B9%88-100-%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%82%E0%B8%A2%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A2-%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%B4%E0%B8%9A%E0%B9%82%E0%B8%95%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%A2%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%A2%E0%B8%B7%E0%B8%99",
+     "2026-08-08"
+    ]
+   ],
+   "lon": 102.498549,
+   "lat": 17.684461,
+   "at": "site"
+  },
+  {
+   "id": "F404910f9",
+   "kind": "road",
+   "sub": "road",
+   "what": "more",
+   "th": "ขยายทางหลวง 333 เมืองการุ้ง–หนองสรวง",
+   "en": "Highway 333 widened, Mueang Karung–Nong Suang",
+   "p": "UTI",
+   "d": "6106",
+   "state": "opened",
+   "on": "2026-12-17",
+   "open": "2026",
+   "by": "government",
+   "grade": "B",
+   "src": [
+    [
+     "กรมทางหลวง",
+     "Department of Highways",
+     "https://www.doh.go.th/content/2015",
+     "2026-12-17"
+    ]
+   ],
+   "also": [
+    [
+     "UTI",
+     "6108"
+    ],
+    [
+     "UTI",
+     "6104"
+    ]
+   ],
+   "size": 14.5,
+   "unit": "km"
+  },
+  {
+   "id": "F6712fabe",
+   "kind": "centre",
+   "what": "closed",
+   "th": "บิ๊กซี ยโสธร",
+   "en": "Big C Yasothon",
+   "p": "YST",
+   "d": "3501",
+   "state": "closed",
+   "on": "2026-11-30",
+   "open": "2026-09-30",
+   "by": "news",
+   "grade": "C",
+   "src": [
+    [
+     "ตีตลาด",
+     "Teetalad",
+     "https://teetalad.com/2026/11/3578/",
+     "2026-11-30"
+    ],
+    [
+     "The Bangkok Insight",
+     "The Bangkok Insight",
+     "https://www.thebangkokinsight.com/news/business/1710496/",
+     "2026-10-25"
+    ]
+   ],
+   "lon": 104.114758,
+   "lat": 15.827742,
+   "at": "site"
+  }
+ ]
+}

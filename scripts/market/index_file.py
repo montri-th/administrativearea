@@ -240,9 +240,12 @@ def build(b, withheld, near):
         assert set(drawn) <= set(c.get('trends', [])), f'{ds}: `drawn` names a series that is not in `trends`'
         e['trends'], e['spend'] = [t for t in c.get('trends', []) if t not in drawn], c.get('spend', [])
         if c.get('covers'):
-            e['covers'] = {**c['covers'], 'provinces': [G.addr[p] for p in G.P if b.covered(ds)[p]]}
+            e['covers'] = {**c['covers'], 'provinces': c['covers']['provinces'] if c['covers'].get('box') else [G.addr[p] for p in G.P if b.covered(ds)[p]]}
         e['count'] = {'TH': int(b.C[ds][0]), 'noProvince': int(b.C[ds][0] - b.C[ds][G.P].sum()) if ds not in ('road', 'landexpropriation') else None, 'placed': b.placed[ds],
                       'compare': [lv for lv in 'PDS' if b.compare[ds][lv]], **({'rate': False} if c.get('rate') is False else {})}
+        if (c.get('covers') or {}).get('box'):   # records of the sheet in provinces it covers in part: in the country’s figure, in no province’s
+            own = [k for k, v in c.get('kinds', {}).items() if v.get('of') == ['#register']]
+            e['count']['partly'] = int(sum(b.C[ds][p] - sum(b.K[ds][k][p] for k in own) for p in G.P if not b.covered(ds)[p]))
         e['near'] = near.get(ds, [])
         if ds in Pt.WEIGHT:
             e['weight'] = T(*Pt.WEIGHT[ds][1:])

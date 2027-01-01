@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import shapely
 
 import likeness as L
 import signals as S
@@ -13,6 +14,8 @@ from gazetteer import Gazetteer
 # the kinds a subdistrict carries (a province and a district carry every kind): what decides a street corner
 SMALL = {'grocery.C_STORE', 'grocery.SUPERMARKET', 'grocery.HYPERMARKET', 'shoppingcenter.mall', 'shoppingcenter.community', 'shoppingcenter.market', 'school.private',
          'school.international', 'hospital.hospital', 'hospital.clinic', 'governmentoffice.office', 'restaurant.chain', 'transit.operating'}
+
+ON_SHEET = 0.95        # an area is read on a map of one sheet when this share of it lies there
 
 
 def tidy(v, digits=0):
@@ -217,8 +220,22 @@ class Build:
             if rule:
                 inside = {int(p) for p in G.P if self.C[ds][p] > 0} if rule['provinces'] == 'records' else {G.p_index[p] for p in rule['provinces']}
                 ok = np.array([i == 0 or (i if G.level[i] == 'P' else G.p_of[i]) in inside for i in range(G.n)])
+                if rule.get('box'):      # one sheet of a map, not whole provinces: an area counts when nearly all of it lies on the sheet
+                    ok &= (self.on_sheet(rule['box']) >= ON_SHEET) | (np.arange(G.n) == 0)
             self.cover[ds] = ok
         return self.cover[ds]
+
+    def on_sheet(self, box):
+        """The share of every area that lies inside [west, south, east, north]: of a subdistrict by its outline, of the others by their subdistricts."""
+        G = self.G
+        share = np.zeros(G.n)
+        share[G.S] = shapely.area(shapely.intersection(shapely.make_valid(G.geoms), shapely.box(*box))) / np.maximum(shapely.area(G.geoms), 1e-12)
+        for up, of in ((G.D, G.d_of), (G.P, G.p_of)):
+            whole, part = np.zeros(G.n), np.zeros(G.n)
+            np.add.at(whole, of[G.S], G.km2[G.S])
+            np.add.at(part, of[G.S], G.km2[G.S] * share[G.S])
+            share[up] = part[up] / np.maximum(whole[up], 1e-12)
+        return share
 
     def ranked(self, ds):
         """Areas whose count of a dataset is compared with others': those it covers, without the provinces where it holds another
