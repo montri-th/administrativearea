@@ -136,6 +136,7 @@ const ADAPTERS = {
   },
   async shophouserent(n) { return shophouse(n); },
   async shophousesale(n) { return shophouse(n); },
+  async landsale(n) { return land(n); },
   async marketfoodcourt(n) {
     const H = await load(n, 'tests/helpers.js'), M = await load(n, 'js/model.js'), m = H.realModel(), all = M.filterRows(m.rows), totals = M.inTotals(all);
     const P = r => m.provinces[r.p]?.abbr || '', D = r => m.districts[r.d]?.code || '';
@@ -235,6 +236,13 @@ async function shophouse(n) {
   o.all.forEach((r, i) => { if (o.M.isUnverifiedPoint(r)) o.rows[i].held = 'unverified'; });
   write(n, o.rows, o.demo);
 }
+/** Land for sale: one row an offer; a second offer of the same plot adds to no total. A point read from a map search link places nothing. */
+async function land(n) {
+  const o = await register(n, {rowsOf: (L, M) => M.filterRows(L.data.rows), kind: r => r.size, price: r => [fin(o_price(r))]});
+  o.all.forEach((r, i) => { if (!o.M.isPlaced(r)) o.rows[i].held = 'unverified'; });
+  write(n, o.rows, o.demo);
+}
+const o_price = r => (Number.isFinite(r.unitAsk) && r.unitAsk > 0 && !r.odd ? r.unitAsk : null);   // the page's own rule (js/model.js#unitPriceOf)
 for (const n of SHOPS) ADAPTERS[n] = async () => { const o = await shop(n); write(n, o.rows, o.demo, {unverified: o.unverified}); };
 
 const list = args.length ? args : Object.keys(ADAPTERS);

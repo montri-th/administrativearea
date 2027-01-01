@@ -309,6 +309,52 @@
     }
    }
   },
+  "landsale": {
+   "th": "ที่ดินประกาศขาย",
+   "en": "Land for sale",
+   "group": "Land",
+   "mode": "market",
+   "grade": "C",
+   "gradeWhy": {
+    "th": "นับเฉพาะประกาศที่บอกราคา ขนาด และจุดบนแผนที่ครบ จากเว็บที่เงื่อนไขไม่ห้ามใช้ข้อมูล {n} ประกาศ{inProvinces} ยังไม่ใช่ที่ดินทุกแปลงที่ขายอยู่",
+    "en": "only offers that give a price, a size and a map point, from sites whose terms do not forbid the use: {n} offers {inProvinces}, not every plot on sale"
+   },
+   "unitTh": "ประกาศ",
+   "unitEn": "offers",
+   "reachM": [
+    300,
+    1000,
+    3000
+   ],
+   "core": {
+    "ages": [
+     "a35_44",
+     "a45_59"
+    ],
+    "day": [
+     "of",
+     "fw",
+     "st"
+    ],
+    "price": [
+     "re",
+     "co"
+    ]
+   },
+   "whoTh": "ผู้สนใจคือคนที่จะสร้างบ้าน เปิดกิจการ หรือพัฒนาโครงการ ดูถนนหน้าที่ดิน ราคาต่อตารางวา และสิ่งที่อยู่รอบแปลง",
+   "whoEn": "People who will build a home, open a business or develop a project, who look at the road, the price per square wah and what stands around the plot",
+   "hours": null,
+   "hoursBasis": null,
+   "trends": [
+    "population",
+    "companies"
+   ],
+   "spend": [],
+   "sourceTh": "ชีตวิจัย CityMETER",
+   "sourceEn": "CityMETER research register",
+   "asOfFrom": "data/listings.json#meta.asOf",
+   "kinds": {}
+  },
   "office": {
    "th": "สำนักงาน",
    "en": "Offices",
@@ -1278,8 +1324,8 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "ทั้งประเทศทะเบียนวิจัยนับได้ {n} แห่ง{inProvinces} เน้นเครือและสตูดิโอที่มีหน้าเว็บ ยิมท้องถิ่นส่วนใหญ่ยังไม่อยู่ในรายชื่อ",
-    "en": "nationwide, the research list counts {n} places {inProvinces}, mostly chains and studios with a web page; most local gyms are not listed"
+    "th": "ทั้งประเทศทะเบียนวิจัยนับได้ {n} แห่ง{inProvinces} เป็นเครือและสตูดิโอที่มีหน้าเว็บ กับยิมอิสระที่คนลงในแผนที่เปิด ยิมท้องถิ่นอีกมากยังไม่อยู่ในรายชื่อ",
+    "en": "nationwide, the research list counts {n} places {inProvinces}: chains and studios with a web page, and independent gyms people put on the open map; many local gyms are still not listed"
    },
    "unitTh": "สาขา",
    "unitEn": "branches",
@@ -1793,8 +1839,8 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "ทั้งประเทศทะเบียนวิจัยเก็บได้ {n} รายการของ {brands} แบรนด์{inProvinces} จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
-    "en": "nationwide, the research list holds {n} places of {brands} brands {inProvinces}: the count is a lower bound, not the whole market"
+    "th": "ทั้งประเทศทะเบียนวิจัยมี {n} รายการ{inProvinces} ทั้งสาขาของแบรนด์และร้านอิสระที่คนลงในแผนที่เปิด รวมรายการที่ยังรอตรวจ จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
+    "en": "nationwide, the research list holds {n} places {inProvinces}: branches of brands and independent shops people put on the open map, those that wait for a check included. The count is a lower bound, not the whole market"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
@@ -1861,8 +1907,8 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "ทั้งประเทศทะเบียนวิจัยเก็บได้ {n} รายการของ {brands} แบรนด์{inProvinces} จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
-    "en": "nationwide, the research list holds {n} places of {brands} brands {inProvinces}: the count is a lower bound, not the whole market"
+    "th": "ทั้งประเทศทะเบียนวิจัยมี {n} รายการ{inProvinces} ทั้งสาขาของแบรนด์และร้านอิสระที่คนลงในแผนที่เปิด รวมรายการที่ยังรอตรวจ จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
+    "en": "nationwide, the research list holds {n} places {inProvinces}: branches of brands and independent shops people put on the open map, those that wait for a check included. The count is a lower bound, not the whole market"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
@@ -2072,8 +2118,8 @@
    "mode": "market",
    "grade": "C",
    "gradeWhy": {
-    "th": "ทั้งประเทศทะเบียนวิจัยเก็บได้ {n} รายการของ {brands} แบรนด์{inProvinces} จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
-    "en": "nationwide, the research list holds {n} places of {brands} brands {inProvinces}: the count is a lower bound, not the whole market"
+    "th": "ทั้งประเทศทะเบียนวิจัยมี {n} รายการ{inProvinces} ทั้งสาขาของแบรนด์และร้านอิสระที่คนลงในแผนที่เปิด รวมรายการที่ยังรอตรวจ จำนวนที่เห็นคืออย่างน้อย ไม่ใช่ทั้งหมด",
+    "en": "nationwide, the research list holds {n} places {inProvinces}: branches of brands and independent shops people put on the open map, those that wait for a check included. The count is a lower bound, not the whole market"
    },
    "unitTh": "รายการ",
    "unitEn": "listings",
@@ -2279,8 +2325,8 @@
    "mode": "market",
    "grade": "B",
    "gradeWhy": {
-    "th": "ร้านอาหารทั่วไปมาจากแผนที่ร้านอาหารของ CityMETER ซึ่งครอบคลุม {covered} จังหวัด ส่วนสาขาร้านเครือมาจากทะเบียนเครือทั่วประเทศ",
-    "en": "restaurants come from CityMETER’s restaurant map, which covers {covered} provinces; chain outlets come from a national chain register"
+    "th": "ร้านอาหารทั่วไปมาจากแผนที่ร้านอาหารของ CityMETER ซึ่งคลุมกรุงเทพฯ ทั้งหมดและบางส่วนของจังหวัดรอบข้าง รวม {covered} จังหวัด ส่วนสาขาร้านเครือมาจากทะเบียนเครือทั่วประเทศ",
+    "en": "restaurants come from CityMETER’s restaurant map, which covers all of Bangkok and parts of the provinces beside it, {covered} in all; chain outlets come from a national chain register"
    },
    "unitTh": "ร้าน",
    "unitEn": "restaurants",
@@ -2366,6 +2412,12 @@
     }
    },
    "covers": {
+    "box": [
+     100.333,
+     13.482,
+     100.932,
+     13.959
+    ],
     "provinces": [
      "BKK",
      "NBI",
@@ -2375,8 +2427,8 @@
      "CCO",
      "NPT"
     ],
-    "th": "แผนที่ร้านอาหารครอบคลุม {covered} จังหวัด: {coveredNames} จังหวัดอื่นมีเฉพาะสาขาร้านเครือ",
-    "en": "the restaurant map covers {covered} provinces: {coveredNames}; elsewhere only chain outlets are known"
+    "th": "แผนที่ร้านอาหารคลุมกรุงเทพฯ ทั้งหมดและบางส่วนของจังหวัดรอบข้าง ที่อื่นรู้เฉพาะสาขาร้านเครือ",
+    "en": "the restaurant map covers all of Bangkok and parts of the provinces beside it; elsewhere only chain outlets are known"
    }
   },
   "salonbarber": {

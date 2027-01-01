@@ -24,7 +24,7 @@ import {rampFor, rampLegendHTML, inkFor} from './scales.js';
 import {installLayers, setUnitOutlines, paintStates, flag, installAreaLabels, cssVar, SOURCES, LAYERS, UNIT_LABEL_MIN_ZOOM} from './maplayers.js';
 import {loadMapLibrary} from './shell/vendors.js';
 import {buildMapStyle} from './shell/map-style.js';
-import {guardRetainedTiles, guardElevationFreeze, mapBudget, budgetPixelRatio, watchContext} from './shell/maplibre-guard.js';
+import {guardRetainedTiles, guardElevationFreeze, mapBudget, budgetPixelRatio, watchContext, mapTrouble} from './shell/maplibre-guard.js';
 import {buildBreadcrumb, renderBreadcrumb} from './shell/breadcrumb.js';
 import {createCodec, createNavigator, parseTime} from './shell/url.js';
 import {blocksAt, variantOf, fileOf, trendSection, trendSources, validFor} from './trend-view.js';
@@ -895,7 +895,7 @@ async function startMap() {
     console.error(e);
     const f = $('map-failure');
     f.hidden = false;
-    f.innerHTML = `<p>${esc(L('แผนที่โหลดไม่สำเร็จ ข้อมูลในแผงและตารางยังใช้ได้', 'The map did not load; the panel and the table still work'))}</p><button type="button" class="btn" onclick="location.reload()">${esc(L('ลองโหลดใหม่', 'Reload'))}</button>`;
+    f.innerHTML = `<p>${esc(L('แผนที่โหลดไม่สำเร็จ ข้อมูลในแผงและตารางยังใช้ได้', 'The map did not load; the panel and the table still work'))}</p><p class="hint">${esc(mapTrouble(e))}</p><button type="button" class="btn" onclick="location.reload()">${esc(L('ลองโหลดใหม่', 'Reload'))}</button>`;
   }
 }
 

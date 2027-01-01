@@ -54,6 +54,10 @@ GUESTS = {
     'condominium': {'one': True},
     'housingestate': {'spot': 4, 'link': 500, 'walk': 2500, 'least': 8},
 }
+# Kinds whose register holds a small part of the trade: «none within 500 m» would say where nobody has written a shop down, so no openings are
+# listed. Massage and spa: 1,702 places on the page, 15,946 licensed (Department of Health Service Support, 24 February 2026). Pets: 883 shops and
+# clinics, 3,861 animal hospitals and clinics alone (Department of Livestock Development, as reported in September 2026). Nail salons: 314, no register.
+THIN = {'massagespa', 'nail', 'pet'}
 ORDER = KINDS + list(GUESTS)          # a kind's place here is the seed of its sample: add at the end
 MANY = 10_000                      # a kind with more places than this needs five for a neighbourhood, five times as many eight, the others three
 # what stands round a shop: flag → (within metres, words of the page are in js/shell/zones.js)

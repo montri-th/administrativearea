@@ -274,9 +274,15 @@ def openings(W, k, C, X, namer):
     """Business areas that look like those which hold this kind, and hold none within 500 m."""
     T, S, name = W.T, W.S, W.S.KINDS[k]
     placed, guest = (T['kind'] == k).sum(), name in S.GUESTS
-    if placed < 100 or placed / max(1, W.total[name]) < PLACED_LEAST or guest and not S.GUESTS[name].get('open'):
+    if name in S.THIN or placed < 100 or placed / max(1, W.total[name]) < PLACED_LEAST or guest and not S.GUESTS[name].get('open'):
         return None, []
     from scipy.spatial import cKDTree
+    box = (W.index['datasets'][name].get('covers') or {}).get('box')
+    if box:                                   # a kind drawn on one sheet of a map: beyond its edge «none within 500 m» is not known, so nothing there is learnt from or offered
+        lon, lat = T['lon'][C], T['lat'][C]
+        dy, dx = S.OPEN_M / 110_574, S.OPEN_M / (111_320 * np.cos(np.radians(lat)))
+        here = (lon - dx >= box[0]) & (lat - dy >= box[1]) & (lon + dx <= box[2]) & (lat + dy <= box[3])
+        C, X = C[here], X[here]
     if guest:                                 # the yardstick does not hold it: is one of the kind within the same metres of each business area?
         y, F, kinds = (cKDTree(T['xyz'][T['kind'] == k]).query(T['xyz'][C])[0] <= S.NEAR_M).astype(float), X, S.KINDS[:-1]
     else:
@@ -284,7 +290,7 @@ def openings(W, k, C, X, namer):
     common = np.array([(T['kind'] == S.KINDS.index(x)).sum() >= MARK_LEAST for x in kinds] + [True] * (len(S.FLAGS) + 1))
     names = [x for x, ok in zip([*kinds, *S.FLAGS, 'people'], common) if ok]
     F = F[:, common]
-    if y.sum() < 40:
+    if y.sum() < 40 or y.all():               # too few to learn from, or every area has one already
         return None, []
     fold = np.array([sum(ord(c) * (i + 3) for i, c in enumerate(p)) % 5 for p in T['p'][C]])
     out = np.zeros(len(y))
@@ -428,7 +434,11 @@ def pack(W, k, C, X, namer, near):
                 r[4], r[5] = f"{r[4]} · {area_label(W, i, 'th')}", f'{r[5] or r[4]}, {G.name_en[i]}'
     tell_apart(W, rows)
     bound = [sum(h == j for line in lines for h in line[2]) for j in range(4)]
-    why, opened = openings(W, k, C, X, namer)
+    fit, opened = openings(W, k, C, X, namer)
+    around = Y.why(W.round, W, k, 7000 + S.ORDER.index(name), name)
+    # the page shows a share that is sure and clearly more, or clearly less, than in the same districts (js/shell/zones.js): «nothing differs» under it would contradict it
+    if around and not around['rows'] and any(r[5] and (r[3] >= 1.2 and r[1] >= 0.1 or r[3] <= 0.75 and r[2] >= 0.1) for r in liked):
+        around = None
     cfg = W.index['datasets'][name]
     rule = {x: g[y] for x, y in (('sorts', 'sorts'), ('spot', 'spot'), ('oneASpot', 'one'), ('walkM', 'walk'), ('weigh', 'weigh')) if y in g}
     if g:
@@ -436,8 +446,8 @@ def pack(W, k, C, X, namer, near):
     return {'schema': S.SCHEMA, 'dataset': name, 'builtOn': W.index['builtOn'], 'asOf': cfg.get('asOf'), 'counted': W.total[name], 'placed': int(len(mine)), 'inside': int(sum(r[9] for r in rows)), 'bound': bound,
             **({'rule': rule} if rule else {}),
             'gather': {'how': how, 'reachM': reach, 'linkM': link, 'least': least, 'edges': Z.EDGES, 'ratio': None if ratio is None else [round(float(v), 2) for v in ratio], 'read': read},
-            'likes': {'fields': ['what', 'share', 'expected', 'lift', 'n', 'sure'], 'rows': liked}, 'why': Y.why(W.round, W, k, 7000 + S.ORDER.index(name), name),
-            'fields': FIELDS, 'zones': rows, 'fit': why, 'openFields': OPEN_FIELDS, 'openings': opened, 'said': said(name), **({'asked': asked(name)} if asked(name) else {})}
+            'likes': {'fields': ['what', 'share', 'expected', 'lift', 'n', 'sure'], 'rows': liked}, 'why': around,
+            'fields': FIELDS, 'zones': rows, 'fit': fit, 'openFields': OPEN_FIELDS, 'openings': opened, 'said': said(name), **({'asked': asked(name)} if asked(name) else {})}
 
 
 class Beside:

@@ -26,7 +26,7 @@ const both = (o, what) => assert.ok(o && typeof o.th === 'string' && o.th && typ
 
 test('the files: one index, the country with its 77 provinces, and an area pack and a point pack per province, each within its limit', () => {
   assert.equal(codes.length, 77);
-  assert.deepEqual(readdirSync(join(ROOT, DIR)).sort(), ['TH.json', 'areas', 'clusters', 'count-rules.json', 'homes', 'index.json', 'names.json', 'points', 'zones']);
+  assert.deepEqual(readdirSync(join(ROOT, DIR)).sort(), ['TH.json', 'areas', 'clusters', 'coming.json', 'count-rules.json', 'homes', 'index.json', 'names.json', 'points', 'zones']);
   for (const folder of ['areas', 'homes', 'points']) assert.deepEqual(readdirSync(join(ROOT, DIR, folder)).sort(), codes.map(c => `${c}.json`));
   assert.ok(size(`${DIR}/index.json`) <= 400_000, 'index.json');
   for (const c of codes) {
@@ -42,8 +42,8 @@ test('the files: one index, the country with its 77 provinces, and an area pack 
   assert.deepEqual(n, {D: 928, S: 7436});
 });
 
-test('all 48 datasets are described: names, group, mode, grade with its reason, unit, source and date, in Thai and English', () => {
-  assert.equal(ids.length, 48);
+test('all 49 datasets are described: names, group, mode, grade with its reason, unit, source and date, in Thai and English', () => {
+  assert.equal(ids.length, 49);
   const modes = {market: 0, service: 0, base: 0}, grades = {A: 0, B: 0, C: 0};
   for (const [id, d] of Object.entries(index.datasets)) {
     both(d, id);
@@ -57,8 +57,8 @@ test('all 48 datasets are described: names, group, mode, grade with its reason, 
     for (const k of d.spend) assert.ok(index.spending.categories[k], `${id}: spending category ${k}`);
     for (const [k, v] of Object.entries(d.kinds || {})) both(v, `${id}.${k}`);
   }
-  assert.deepEqual(modes, {market: 35, service: 8, base: 5});
-  assert.deepEqual(grades, {A: 14, B: 19, C: 15});
+  assert.deepEqual(modes, {market: 36, service: 8, base: 5});
+  assert.deepEqual(grades, {A: 14, B: 19, C: 16});
 });
 
 test('every figure names its dataset, source, date and boundary', () => {
@@ -76,8 +76,8 @@ test('every figure names its dataset, source, date and boundary', () => {
   for (const k of ['in', 'ic', 'hs', 'hh']) assert.equal(index.price[k].what, 'official_survey', `${k} is a survey estimate`);
   // a price is always said for what it is: an official appraisal, an asking price, a recorded rate or a menu level
   for (const [k, what] of Object.entries({cr: 'official_appraisal', co: 'official_appraisal', cm: 'official_appraisal', re: 'menu', ht: 'recorded', hm: 'recorded', he: 'asking', or: 'asking'})) assert.equal(index.price[k].what, what, k);
-  assert.equal(index.sources.length, 49, '47 sibling demos, this repository and the subdistrict outlines');
-  for (const src of index.sources.slice(0, 46)) assert.match(src.commit, /^[0-9a-f]{40}$/, src.demo);
+  assert.equal(index.sources.length, 50, '48 sibling demos, this repository and the subdistrict outlines');
+  for (const src of index.sources.slice(0, 47)) assert.match(src.commit, /^[0-9a-f]{40}$/, src.demo);
 });
 
 test('the people are the Population page’s: the latest month, December 2018 and the projection of December 2030, for the country and Khon Kaen', () => {
@@ -112,16 +112,17 @@ test('the people are the Population page’s: the latest month, December 2018 an
 
 test('counts: the country equals each demo’s own total, provinces add up to it, and districts to their province', () => {
   const th = area('TH');
-  const expected = {hotel: 30703, school: 40828, hospital: 41828, factory: 74047, pharmacy: 18136, bank: 7280, nonbank: 24838, grocery: 28212, condominium: 8559, housingestate: 19753,
-    shoppingcenter: 6538, governmentoffice: 440005, temple: 52651, company: 1047140, opticalshops: 4258, restaurant: 97413, transit: 301, university: 421, population: 65627487};
+  const expected = {hotel: 30701, school: 40828, hospital: 41828, factory: 74047, pharmacy: 18136, bank: 7280, nonbank: 24838, grocery: 28195, condominium: 8559, housingestate: 19753,
+    shoppingcenter: 6582, governmentoffice: 440005, temple: 52651, company: 1047140, opticalshops: 4258, restaurant: 97413, transit: 301, university: 574, population: 65627487};
   for (const [id, n] of Object.entries(expected)) assert.equal(th.c[id], n, id);
   for (const id of ids) assert.equal(th.c[id], index.datasets[id].count.TH, id);
   for (const id of ids) {
     const none = index.datasets[id].count.noProvince;
     if (none === null) continue; // a road or a decree lies in several provinces
-    // the restaurant map covers seven provinces; elsewhere a province holds the chain register's outlets alone, under their own name
+    // the restaurant map is one sheet round Bangkok: a province it covers in part, or not at all, holds the chain register's outlets alone,
+    // under their own name, and count.partly says how many of the map's own places stand in the provinces it covers in part (0.19.0)
     const of = c => (id === 'restaurant' && area(c).c[id] === null ? area(c).c['restaurant.chain'] : area(c).c[id] ?? 0);
-    assert.equal(codes.reduce((n, c) => n + of(c), 0) + none, th.c[id], `${id}: provinces + records without a province`);
+    assert.equal(codes.reduce((n, c) => n + of(c), 0) + none + (index.datasets[id].count.partly || 0), th.c[id], `${id}: provinces + records without a province`);
   }
   for (const code of ['KKN', 'BKK', 'PKT']) {
     const p = area(code), districts = Object.keys(pack(code).areas).filter(a => a.includes('/D/')).map(area);
@@ -139,6 +140,12 @@ test('missing is never zero: no figure where a dataset does not cover a province
   const covered = index.datasets.restaurant.covers.provinces;
   assert.deepEqual([...covered].sort(), ['BKK', 'CCO', 'NBI', 'NPT', 'PTE', 'SKN', 'SPK']);
   assert.equal(area('KKN').c.restaurant, null, 'the restaurant map does not cover Khon Kaen');
+  // (0.19.0) the sheet of the map ends inside six of the seven: an area with less than 95% of its land on it has no figure, never a low one
+  assert.deepEqual(covered.filter(c => area(c).c.restaurant !== null).sort(), ['BKK', 'SPK']);
+  assert.ok(index.datasets.restaurant.count.partly > 10_000);
+  assert.equal(area('NPT/D/7301').c.restaurant, null, 'the town of Nakhon Pathom lies beyond the sheet');
+  assert.ok(area('NPT/D/7301').c['restaurant.chain'] > 0);
+  assert.ok(area('NBI/D/1201').c.restaurant > 0, 'the town of Nonthaburi lies on it');
   assert.ok(area('KKN').c['restaurant.chain'] > 0, 'but the chain register is national');
   assert.ok(area('BKK').c.restaurant > 0);
   assert.equal(area('KKN').w.re, undefined, 'no menu tiers without the map');
@@ -204,7 +211,7 @@ test('the words name whose figures they are, and a province that holds other thi
   const text = readFileSync(join(ROOT, 'scripts/market/datasets.json'), 'utf8');
   for (const [, words] of text.matchAll(/"(?:th|en|\w+(?:Th|En))": "([^"]*)"/g)) assert.doesNotMatch(words.replace(/ขย\.1|อายุ 45 ปี|people of 45/g, ''), /\d/, `a figure is typed: ${words}`);
   for (const id of ids) for (const words of Object.values(index.datasets[id].gradeWhy)) assert.doesNotMatch(words, /[{}]/, id);
-  assert.match(index.datasets.artsedutainment.gradeWhy.th, /^ทั้งประเทศ.* 1,307 รายการ .* 100 รายการ/);
+  assert.match(index.datasets.artsedutainment.gradeWhy.th, /^ทั้งประเทศ.* 1,307 รายการ .* 506 รายการ/);
   assert.match(index.datasets.company.sourceTh, /กรมสรรพากร/);
   for (const id of ['hotel', 'touristdestination', 'industrialestate', 'factory']) assert.equal(index.datasets[id].count.rate, false, `${id}: its guests or buyers are not the residents`);
   const g = index.datasets.governmentoffice;
@@ -395,7 +402,7 @@ test('points: what a demo already shows with a coordinate, decoded inside the pr
   const near = (c, id, at, m) => pointsOf(points(c).edge.sets[id]).filter(p => Math.hypot((p.lon - at[0]) * 111320 * Math.cos(at[1] * Math.PI / 180), (p.lat - at[1]) * 110574) <= m).length;
   assert.ok(near('BKK', 'grocery', [100.5133, 13.8425], 3000) > 5, 'a point on the line of Bangkok and Nonthaburi sees the shops of Nonthaburi');
   // neighbourhoods and centres ride along, each with its week
-  assert.equal(codes.reduce((n, c) => n + points(c).hoods.length, 0), 907);
+  assert.equal(codes.reduce((n, c) => n + points(c).hoods.length, 0), 1022);
   for (const h of kkn.hoods) assert.match(h[8], /^[1-5]{168}$/);
   const central = kkn.venues.find(v => v[0] === 'SC-002835');
   assert.ok(central && central[6] === Object.values(central[7]).reduce((a, b) => a + b, 0));

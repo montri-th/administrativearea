@@ -37,7 +37,7 @@ const prior = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
 const builtOn = opt('--built-on') || (prior ? JSON.parse(prior).builtOn : new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10));
 const sha = p => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 
-const {nearbyRules, aheadRules, peerRules, incomeRules, tightRules, accessRules, livingRules, floodRules, dayTh, dayEn} = await import(pathToFileURL(path.join(SHOPPING, 'scripts/nearby-cards.mjs')).href);
+const {nearbyRules, aheadRules, peerRules, incomeRules, tightRules, swingRules, accessRules, livingRules, floodRules, dayTh, dayEn} = await import(pathToFileURL(path.join(SHOPPING, 'scripts/nearby-cards.mjs')).href);
 const {provinceLeads, validProvinceFigures} = await import('../js/province-context.js');
 const {withoutLate} = await import('./late-figures.mjs');
 const {direction, trendFromPack, periodLabel} = await import('../js/shell/trend.js');
@@ -121,7 +121,7 @@ const AHEAD = aheadRules(projectionOf, {label, sample: 'BKK'});
 STATES.projected = AHEAD.projected;
 const market = {index: mindex, packOf: marketOf, areaOf};
 const PEERS = peerRules(market, {label}), PEERS_P = peerRules(market, {label, level: 'P'});
-const INCOME = incomeRules(income, {label}), TIGHT = tightRules(income, spending);
+const INCOME = incomeRules(income, {label}), TIGHT = tightRules(income, spending), SWING = swingRules(readJSON('data/trend/visitors-year.json'), figures, {label});   // (0.19.0) a province that lives on visitors
 const FLOOD = floodRules(flood, {label});
 /* How much of a 3 km circle can drive to the middle place of an area (CityMETER Road Accessibility), and how close together its people live (CityMETER Resident; it has no อปท.). A unit is compared with its own type, a district with the districts. */
 const atOf = i => `${u.province[i]}/${u.kind[i]}/${u.code[i]}`, unitAt = new Map(Array.from({length: index.n}, (_, i) => [atOf(i), i])), col = k => ground.columns.indexOf(k);
@@ -235,6 +235,7 @@ const RULES = [
   PEERS.rules['peers-many'],
   N.rules['biz-thin'],
 
+  SWING.rules['visit-swing'],
   FLOOD.rules['flood-seen'],
   {id: 'th-flood', lens: 'risk', state: 'derived', args: ['label'], th: 'จังหวัดที่ดาวเทียมพบน้ำท่วมเป็นสัดส่วนของพื้นที่มากที่สุด เฉลี่ยต่อปี 2554–2567: {0}', en: 'Provinces with the largest share of their area seen under water by satellites, mean of 2011–2024: {0}',
     basis: {th: FLOOD.rules['flood-seen'].basis.th.replace('{0}', 'ทั้งจังหวัด'), en: FLOOD.rules['flood-seen'].basis.en.replace('{0}', 'the whole province')}, when: {th: `สัดส่วนเฉลี่ย 14 ปีสูงสุด ${MAX_LIST} จังหวัด`, en: `the ${MAX_LIST} provinces with the largest 14-year mean`}, next: FLOOD.rules['flood-seen'].next},
@@ -303,6 +304,7 @@ function provinceCards(code) {
   out.push(...both); context.push(...both.map(c => [...c]));
   // the projection, prices, the provinces alike, flooding
   const wet = FLOOD.cardsOf(code, name);
+  out.push(...SWING.cardsOf(code, name));
   out.push(...AHEAD.cardsOf(code, name).map(([id, ...v]) => [`p-${id}`, ...v]), ...priceCards(code, name), ...PEERS_P.cardsOf(code, name), ...wet);
   context.push(...wet.map(c => [...c]));      // a satellite sees little water in a town: a unit without a card of its own reads its district's, then its province's (js/area-cards.js)
   // rail and roads being built, decrees in term, planned centres
