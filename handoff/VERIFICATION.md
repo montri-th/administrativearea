@@ -1,5 +1,7 @@
 # CityMETER Administrative Area — Verification
 
+**Release 0.18.3 (2027-01-01, cache tag `20270101-r3`):** The list of the plants with most workers in a cluster of factories holds named companies only: the next company takes the place of a private person in eight clusters and of a plant without a name in 21. One factory fewer stands in a cluster (22,061 of 57,981), because its point belonged to a private person. No cluster and no outline changes. This demo's own tests pass.
+
 **Release 0.18.2 (2027-01-01, cache tag `20270101-r2`):** the shopping centres and neighbourhoods of each area include the 79 places and the 46 neighbourhoods that joined their registers on 31 December 2026 (`data/context/members.json`: 527 centres by name, 5,775 other places counted by group, 1,019 neighbourhoods). Otherwise this page is as before. This demo's own tests pass.
 
 **Release 0.18.1 (2027-01-01, cache tag `20270101-r1`):** citymeter-shell 0.14.0. The line under the answer that says use is counted also names the page of terms of use of the data. Otherwise shared code only: this page looks and works as before. This demo's own tests pass.

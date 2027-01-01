@@ -44,7 +44,7 @@
    ]
   },
   "industrialestate": {
-   "commit": "5e0358334c51d8a262f843337a7be93863e0d348",
+   "commit": "0186546620416d08b897059e5608c14930a64eb5",
    "inside": "factory",
    "path": "industrialestate/",
    "files": [
@@ -189,7 +189,7 @@
    ]
   },
   "factory": {
-   "commit": "5e0358334c51d8a262f843337a7be93863e0d348",
+   "commit": "0186546620416d08b897059e5608c14930a64eb5",
    "files": [
     "js",
     "tests/helpers.js",

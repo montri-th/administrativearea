@@ -119,7 +119,7 @@ def factory(W, E):
             p = {y: (chain[use] == y).mean() for y in near}
             firms = {}
             for i in f:
-                if not c['person'][i]:
+                if not c['person'][i] and c['name'][i]:          # a company with a name: never a private person, never a blank
                     e = firms.setdefault(c['name'][i], [0, 0])
                     e[0] += int(workers[i])
                     e[1] += 1
